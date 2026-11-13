@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.8
+**Plan revision:** 0.9
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -58,4 +58,5 @@
 - [2. ค้นย้อนหลัง กล่องนับวัน และการจัดการแปลงกับต้น](slices/2.md)
 - [5. โลโก้และหน้าตาสมุดบนมือถือ](slices/5.md)
 - [3. ชั้นยาและปุ๋ยที่ตรวจที่มาได้](slices/3.md)
+- [6. กล่องติดตามและไทม์ไลน์รายงาน](slices/6.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
