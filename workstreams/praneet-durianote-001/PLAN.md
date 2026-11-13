@@ -3,10 +3,10 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.6
+**Plan revision:** 0.7
 **Execution phase:** none
 **Execution state:** idle
-**Parallelism:** proposed
+**Parallelism:** none
 
 ## Goal
 
@@ -56,5 +56,6 @@
 
 - [1. สมุดมือถือจากจดครั้งแรกถึงเปิดประวัติ](slices/1.md)
 - [2. ค้นย้อนหลัง กล่องนับวัน และการจัดการแปลงกับต้น](slices/2.md)
+- [5. โลโก้และหน้าตาสมุดบนมือถือ](slices/5.md)
 - [3. ชั้นยาและปุ๋ยที่ตรวจที่มาได้](slices/3.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
