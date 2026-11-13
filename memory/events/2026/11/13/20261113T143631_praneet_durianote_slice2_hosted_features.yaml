@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261113T143631_praneet_durianote_slice2_hosted_features
+type: closeout
+recorded_at: "2026-11-13T14:36:31+07:00"
+recorded_by:
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Checkpoint the hosted slice 2 journal and its acceptance evidence.
+outcome:
+  status: deployed-awaiting-phone-swipe
+  completed:
+    - After the owner confirmed sign-in and reopen on a real phone, deployed entries, date, watering units, free notes, tags, plot and tree management, history, Thai exact/near search, and box tracking with historical intervals, archive/restore, rename, delete and new phases.
+    - Applied owner-scoped journal content writes with optimistic revision matching. Real database transactions rolled back after proving the owner update and revision increment and zero read/write rows for an unrelated subject.
+    - Tested the deployed frontend at 390px with an isolated in-browser Supabase fixture, including 19 writes, two plots and same-named trees, omitted-diacritic search, history reload, tag and plot filters, old work attachment, retained history, box phase and archive flows, and failed load retry.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "2"
+  repository:
+    head: "70aec994c29c3c1a80b894bcfc29391b9b6eaffd"
+  child_head: "dbd9cac11364d356e7d1f76d02b6351e886d67ba"
+  site: https://durianote.ptplant.com
+  phone_login: memory/events/2026/11/13/20261113T142814_praneet_durianote_owner_phone.yaml
+unresolved:
+  - Manual swipe on a physical phone awaits owner observation. Mobile-width automated flow uses isolated data and does not exercise the real phone's cloud write path.
+  - Offline sync, photos, verified catalog, push and paid trial remain outside this delivery.
+next_action:
+  action: Record physical swipe result, correct any issue and finish slice 2 acceptance.
