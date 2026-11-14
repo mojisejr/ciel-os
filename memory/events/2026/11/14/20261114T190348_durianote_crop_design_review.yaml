@@ -1,0 +1,38 @@
+schema_version: ciel.event.v0.1
+id: evt_20261114T190348_durianote_crop_design_review
+type: closeout
+recorded_at: "2026-11-14T19:03:48+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Present the revised durian lifecycle design for owner review.
+outcome:
+  status: prototype-prepared-for-owner-review
+  summary: Plan revision 0.17 and a ten-chapter isolated interactive mockup are prepared. Product code, deployment and owner database were not changed. Owner acceptance of the UI is pending.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.17"
+  slice: "13"
+  repository:
+    head: b584ef9574b6f55cc87620a2f537cf9e8b6820c1
+  design: workstreams/praneet-durianote-001/UI-FLOW.md
+  prototype: workstreams/praneet-durianote-001/prototype.html
+  validation:
+    - Focused Wake accepted revision 0.17 and slice 13 authorization; staged diff whitespace check and prototype JavaScript syntax check passed.
+    - Browser interaction saved a general 30-minute watering entry without a crop or tracking requirement and returned to its original view.
+    - Browser interaction created a new leaf set while preserving the previous set, and opened the separate name-management flow.
+    - Browser interaction created symptom tracking without treatment and recorded a drainage action without a chemical requirement.
+    - Changing the target from 125 to 130 days from 15 October 2026 changed the visible target from 17 to 22 February 2027, displayed as Buddhist Era dates.
+    - Closing the sample crop displayed retained history and the continuing disease case.
+    - All ten chapter views rendered at the 320px browser setting; the inner preview phone measured 273px wide with no horizontal content overflow.
+    - Product checkout remains clean at 80b2a23a8bb51974ea7384e722d265c18e7ff769.
+unresolved:
+  - This is a presentation prototype, not a persistence, synchronization, image-upload or domain-model implementation. Chapter selection uses separate seeded sample scenarios.
+  - Images are explicitly labeled placeholders. Multi-day pollination, complete chemical selection, full search/add pickers and detailed history filters remain implementation designs, not fully simulated controls.
+  - Real phone/outdoor testing, farmer usability, willingness to pay and effect on crop outcomes remain unproved.
+  - UI owner review is pending. Future slices 14 through 17 and deployment require a subsequent instruction; reminders slice 4 remains deferred.
+next_action:
+  action: Owner reviews the first-log, second-leaf, disease and crop-close paths and gives UI feedback before implementation.
