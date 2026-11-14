@@ -1,0 +1,48 @@
+schema_version: ciel.event.v0.1
+id: evt_20261114T223100_durianote_14a_verified
+type: closeout
+recorded_at: "2026-11-14T22:31:00+07:00"
+recorded_by:
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Separate current journal responsibilities without changing the existing experience or schema.
+outcome:
+  status: checkpoint-verified
+  summary: Checkpoint 14A is implemented and deployed to the existing dev site. UI renderers, history, screen state, pure rules, transactional content updates and persistence adapters are separated. README and DESIGN describe the active application. Edit return restores entry focus without scrolling when the entry remains visible. This is an internal checkpoint record, not delivery of the whole slice 14.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.18"
+  slice: "14"
+  checkpoint: A
+  repository:
+    head: 5190316232c577f20dd04885c17f09fc670788cf
+  product:
+    baseline: 80b2a23a8bb51974ea7384e722d265c18e7ff769
+    head: fc143331c2b88dc38482af152c209d6e439ecc91
+    tests: checkouts/praneet-durianote/test/journal.test.js
+  deployment:
+    site: https://durianote.ptplant.com
+    id: dpl_GkxBCKgo8xswBKE3qxUiisKF67fF
+    url: https://durianote-7qfmgkc4n-nons-projects-2ee1d9ee.vercel.app
+    rollback: dpl_HGXhDfivF2JZG8DewT3cmYUijB53
+    state: Ready, promoted and verified at the custom dev domain.
+  checks:
+    - Eleven Bun tests passed with 44 assertions covering revisions, failed-save rollback, duplicate submissions, repository guards, isolated demo storage, screen-state isolation, calendar dates, ordering, preview escaping and history filters.
+    - Full application build passed with placeholder public configuration locally; Vercel build passed using the existing project environment and emitted the full application bundle.
+    - Compared baseline and extracted renderers across all nine demo entries; 27 individual renders and the full list were identical. CSS was unchanged.
+    - Existing authenticated owner session opened the real empty journal after deployment; no real journal writes or schema changes were performed.
+    - Live dev browser at 390px verified calendar and list, search and two filters, edit cancel and save restoring day/query/filters/focus, new plot/tree/story/tag, note and multi-item spray entry, and attaching work from details.
+    - Calendar day with one matching job and empty day retained scrollY 61 and calendar top 260.359375px in the same month.
+    - Timeline expand/collapse retained 180ms motion; carousel advanced from one to two of four; shelf opened; demo edits survived reload. No console errors were captured.
+    - A 320px browser viewport showed no horizontal document overflow. Temporary test tabs were closed and the viewport override reset.
+  screenshot: .assets/durianote/14a-history.png
+unresolved:
+  - Checkpoints 14B through 14D remain; no row-level migration, durable draft/outbox, private images or leaf-set UI has been delivered.
+  - Browser tests used isolated tab-scoped demo data. New Google sign-in and a real Supabase write were not repeated; the existing session and real journal read were verified, while write guards were checked in tests.
+  - Owner mobile/outdoor acceptance remains pending; browser sizes are not proof of physical-device, camera or offline reliability.
+  - Earlier lifecycle prototypes and rename-modal proposals are not proof of implemented leaf, disease, flower or fruit behavior. Farmer usability, willingness to pay and crop outcomes remain unverified.
+  - Exact migration SQL, image limits, storage costs, backup/file recovery and retention choices remain for their specified checkpoints; no paid-service change was made.
+next_action:
+  action: Owner can test the unchanged flows on dev. Continue checkpoint 14B in a fresh session by inspecting and backing up the current schema/data, then prepare and prove the row-level migration and rollback before cutover.
