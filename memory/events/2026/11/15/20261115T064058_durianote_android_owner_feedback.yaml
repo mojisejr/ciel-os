@@ -1,0 +1,34 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T064058_durianote_android_owner_feedback
+type: closeout
+recorded_at: "2026-11-15T06:40:58+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Record owner feedback from Android after checkpoint 14C dev delivery.
+outcome:
+  status: owner-feedback-recorded
+  summary: Owner replied positively with an Android screenshot after the requested mobile test. The screenshot shows the shared work-detail modal, Buddhist date, watering duration, note, observation thumbnail and sent-photo status. This records positive owner feedback on Android without declaring all device acceptance complete or starting 14D.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.19"
+  slice: "14"
+  checkpoint: C
+  repository:
+    head: b8ba2d1be00dbafc8bf4edf63d558343fe202659
+  preceding_closeout: memory/events/2026/11/15/20261115T000212_durianote_14c_dev_delivered.yaml
+  owner_feedback: "นี่ครับ โอเค เลย"
+  screenshot:
+    location: .assets/durianote/14c-owner-android.jpg
+    provenance: Owner-supplied screenshot, preserved in ignored owner-controlled evidence storage.
+    observed: Android Chrome displays a saved watering entry and an observation image labelled sent. A one-draft badge is also visible behind the modal.
+    boundary: The screenshot alone does not establish camera capture, tab-close recovery, offline retry or full-image orientation step by step; the owner supplied an overall positive response rather than a per-step result.
+unresolved:
+  - iPhone camera/format/orientation and physical device limits remain untested; this feedback does not waive them or mark all of 14C accepted.
+  - No additional browser, database or application changes were made in this feedback checkpoint; the preceding closeout's limits and risks remain, including provisional file limits, HEIC exclusion, device storage/session tests, account-fixture scope, backup scheduling, retention cost, volume performance and rollback requirements.
+  - CIEL records remain on the standing HQ branch rather than origin/main. 14D and later domain flows remain unimplemented.
+next_action:
+  action: Retain the positive Android result, complete outstanding device acceptance or obtain an explicit scope decision, then continue with 14D in a fresh session.
