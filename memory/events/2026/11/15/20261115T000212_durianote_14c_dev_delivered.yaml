@@ -1,0 +1,68 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T000212_durianote_14c_dev_delivered
+type: closeout
+recorded_at: "2026-11-15T00:02:12+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver checkpoint 14C for physical mobile acceptance without starting 14D.
+outcome:
+  status: checkpoint-delivered-awaiting-device-proof
+  summary: Deployed account-scoped durable drafts, protocol-2 outbox, cached offline shell and private observation photos. Text and image delivery have separate statuses; interrupted uploads retry by asset identity. Removed photos remain recoverable with no automatic purge. Browser and database proofs passed; physical camera acceptance is still outstanding, so neither 14C nor slice 14 is declared fully accepted.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.19"
+  slice: "14"
+  checkpoint: C
+  repository:
+    head: 5767a55f1b5aedd3a0a096186fa8e5ca9c230a91
+  product:
+    project_id: praneet-durianote
+    path: checkouts/praneet-durianote
+    implementation: 3108092f13cecf307dfbf57de870c403e56baaf0
+    head: 64254a96e850f97c7a663f463fd9c8d2a5e2f534
+    recovery: checkouts/praneet-durianote/docs/14c-offline-photos.md
+  deployment:
+    id: dpl_FVKumkseDpxPA6grKeAiNgwQxUxn
+    url: https://durianote-r68iba30o-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    result: Ready, promoted, then inspected through the existing owner login at mobile viewport width 390.
+  verification:
+    local: 34 tests and 115 assertions passed; full configured Vite build and diff checks passed. Later photo hint width-only adjustment passed the configured build and hosted inspection.
+    persistence: Reopened IndexedDB retains drafts and blobs, separates account scopes, replays exact lost-response command IDs, preserves FIFO revisions and rejects unacknowledged conflicts. Transaction-abort and newer-text-during-delivery tests passed.
+    database: Additive migration plus rollback-only fixtures passed owner rights, cross-account metadata/object denial, anonymous RPC denial, reservation/finalization retries, incomplete-upload rejection, recoverable removal and six-active-image limit. Applied the migration through the authenticated dashboard after the proof and backup.
+    browser: Attached EXIF-6 JPEG, reopened draft with text and preview, saved while network was offline, reloaded offline, reconnected with image uploads blocked, then retried the same image successfully. Two actual tabs produced an entry conflict and explicit reviewed replacement. Final build showed logout retention warning and resumed/saved an unchanged draft without leaving pending work.
+    media: A synthetic 900-by-600 EXIF-6 source rendered and stored as 600-by-900. Restored both backed-up JPEG files under an isolated new asset ID using the dashboard, finalized, opened from the application and downloaded again; both restored files were byte-identical to backups.
+    original_data: All three pre-existing item payloads match the final reconciliation snapshot. No new work entries were created by testing. The existing note revision moved from 7 to 11 through reversible whitespace edits and exact restoration.
+    cleanup: Two generated test images are in the recoverable removed list, with zero active test photos. Browser network overrides were cleared, viewport reset and temporary tabs closed.
+  private_evidence:
+    location: .assets/durianote/ under owner control, ignored by Git
+    files:
+      - before-14c.json
+      - 14c-database-tests.txt
+      - 14c-after-schema.json
+      - 14c-photo-metadata.json
+      - 14c-backup-image.jpg
+      - 14c-backup-thumb.jpg
+      - 14c-restored-image.jpg
+      - 14c-restored-thumb.jpg
+      - 14c-restore-proof.json
+      - 14c-reconciliation.json
+      - after-14c.json
+      - 14c-offline.png
+      - 14c-conflict.png
+      - 14c-ready-mobile.png
+unresolved:
+  - Owner selected Android first and has received the concrete capture, close/reopen, resume, save and full-image test. No physical Android or iPhone result has been received at this checkpoint. Browser and EXIF-fixture proofs do not replace either device test or outdoor use.
+  - JPEG/PNG/WebP, 12 MB source and six active photos per entry are provisional dev limits. HEIC is not supported; originals are normalized to display JPEGs. Verify real camera formats, orientation and size/count behavior before accepting 14C.
+  - Private access was tested with database identity fixtures and the existing owner browser, not two separate live Google sign-ins. Local cache scope separation is not encryption against access to the same browser profile.
+  - Transaction abort, unsupported photo format and expired-account queue prevention have deterministic coverage. Actual device storage exhaustion, unsupported browser storage and expired mobile login were not reproduced. Full photos may require online access after upload; thumbnails remain cached.
+  - Backup and byte-identical sample restore are proved, but there is no scheduled backup service or agreed long-term retention/storage budget. The two generated test images remain recoverable as the owner requested.
+  - Existing whole-journal reads and unknown high-volume performance from 14B remain; this checkpoint does not claim paging/load proof. Dashboard migrations are not registered in CLI migration history; do not blindly push them.
+  - A web rollback must preserve metadata, bucket objects and local outbox identities. Media recovery is not accomplished by Vercel rollback alone.
+  - Checkpoint 14D and later disease, flower/fruit and crop-close flows remain unimplemented. CIEL records remain on the standing HQ branch for the owner's eventual review.
+next_action:
+  action: Collect the Android acceptance result, resolve any physical-device failures and separately verify iPhone or obtain an explicit scope decision. Only then accept 14C and continue 14D in a fresh session.
