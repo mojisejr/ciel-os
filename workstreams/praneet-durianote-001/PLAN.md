@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.14
+**Plan revision:** 0.15
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -63,4 +63,5 @@
 - [8. ประวัติปฏิทินและรายละเอียดงานเดียวกันทั่วสมุด](slices/8.md)
 - [9. แถวงานและการใส่กล่องจากรายละเอียด](slices/9.md)
 - [10. ไทม์ไลน์งานในกล่องและประวัติชื่อ](slices/10.md)
+- [11. จังหวะการเคลื่อนไหวทั่วสมุด](slices/11.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
