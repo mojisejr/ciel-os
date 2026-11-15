@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.24
+**Plan revision:** 0.25
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -112,3 +112,7 @@
 - [16. รุ่นดอกต่อผลและเป้าหมายเก็บเกี่ยว](slices/16.md)
 - [17. ปิดรอบและย้อนดูประวัติ](slices/17.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
+
+## เกณฑ์จาก scenarios ที่เจ้าของรับรอง
+
+ใช้ [SCENARIOS.md](SCENARIOS.md) เป็นเกณฑ์รับจากมุมคนสวนและเป้าหมายจำนวนแตะ. เจ้าของอนุมัติเริ่ม15U พร้อมตรวจและdeploy dev; ขอบเขตเฉพาะหน้าจอร่วมและส่วนที่มีอยู่ S14–20ยังตาม16A/16B/17 ไม่อนุมัติทำDB/ระยะอนาคตใน15U.
