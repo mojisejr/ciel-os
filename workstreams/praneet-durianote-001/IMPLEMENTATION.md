@@ -1,6 +1,6 @@
 # Durianote · แผน implement และ refactor
 
-ข้อกำหนดร่วมของ plan revision 0.18. ขอบเขตแต่ละจุดส่งมอบและ acceptance อยู่ใน slices/14.md ถึง slices/17.md. เอกสารนี้กำหนดวิธีทำก่อนเริ่ม ไม่ใช่รายงานว่างานเสร็จแล้ว การรับแบบ UI และคำสั่งเริ่มสร้างจริงยังเป็นจุดตรวจรับถัดไป
+ข้อกำหนดร่วมของ plan revision 0.24 (ฐานออกแบบข้อมูลเดิม0.18). ขอบเขตแต่ละจุดส่งมอบและ acceptance อยู่ใน slices/14.md ถึง slices/17.md. เอกสารนี้กำหนดวิธีทำก่อนเริ่ม ไม่ใช่รายงานว่างานเสร็จแล้ว แบบ UI0.24 ได้รับการรับรองแล้ว; คำสั่งรอบนี้ให้ปรับเอกสารเท่านั้น การลงมือ15U/16/17ยังต้องมีคำสั่งเริ่ม
 
 ## ฐานอ้างอิงและขอบเขต
 
@@ -8,7 +8,7 @@
 
 คง Vite + JavaScript, Supabase Auth/Postgres/Storage และ Vercel. ไม่ย้าย framework พร้อมกับเปลี่ยนความหมายข้อมูล ไม่เพิ่ม backend อีกชุดถ้า Supabase transaction และสิทธิ์รองรับงานนั้นได้. เขียนกติกาที่ตรวจได้แยกจากหน้าจอและใช้คำอธิบายชนิดข้อมูลเท่าที่จำเป็น
 
-ต้นแบบ UI-FLOW.md/prototype.html ใช้อธิบายการโต้ตอบเท่านั้น ห้ามนำข้อมูลตัวอย่าง ชื่อโรค วันเริ่ม หรือพฤติกรรมจำลองไปเป็นข้อมูลเริ่มต้นของสมุดจริง. รักษาธีมและพฤติกรรมที่ผู้ใช้ตกลงไว้ใน product DESIGN.md; ปรับเอกสารนั้นให้ตรงกับส่วนประกอบใหม่เมื่อเริ่ม implementation ที่อนุมัติแล้ว
+ต้นแบบ UI-FLOW.md/prototype.html ใช้อธิบายการโต้ตอบเท่านั้น ห้ามนำข้อมูลตัวอย่าง ชื่อโรค วันเริ่ม หรือพฤติกรรมจำลองไปเป็นข้อมูลเริ่มต้นของสมุดจริง. รักษาธีมและพฤติกรรมที่ผู้ใช้ตกลงไว้ใน product DESIGN.md; DESIGN.md0.24 กำหนดเป้าหมายที่รับแล้วก่อนเริ่ม implementation; อย่าอ้างเอกสารเป็นหลักฐานว่าโค้ดพร้อม
 
 ## ขอบเขตการ refactor
 
@@ -130,3 +130,11 @@ Slice 4 push reminders รอหลังโครงสร้างติดต
 - [Database backups และขอบเขต Storage](https://supabase.com/docs/guides/platform/backups)
 
 ตรวจเอกสาร/เวอร์ชันเครื่องมือจริงก่อนเปลี่ยน hosted project ไม่ถือว่าคำสั่งหรือ capability จากการวิจัยก่อนหน้าคงเดิมเสมอ
+
+## การนำแบบ0.24ลงมืออย่างแคบ
+
+เริ่ม15Uจาก navigation/return context → home/settings → tracking list/grid/view preferences → contextual form/history/calendar/shared details → motion/device checks. ใช้โมดูลร่วมเดิม ไม่ลอก form แยกทุกประเภท. หน้าแรกใหม่เลิกใช้carouselเป็นทางหลัก แต่ไม่ต้องลบโค้ดเก่าที่ส่วนอื่นยังใช้. สถานะviewเพิ่มแบบaccount-scopedโดยไม่ปนกับข้อมูลสวน ไม่เพิ่มschemaดอก/ผลเพื่อหน้าshellก่อนถึง16
+
+ก่อนแก้ตรวจ baseline snapshotและdraft/outboxที่มีจริง; การซ่อนdraft launcherไม่ลบข้อมูล ไม่ปิดautosave ไม่ซ่อนfailed sends. การตรวจdraftว่างสะสมต้องแยกหลักฐาน ไม่ลบทิ้งจากการเดา. มุมมอง100เรื่องใช้ชุดข้อมูลทดสอบแยก ไม่seedเจ้าของ; pagination UIไม่ใช่ข้อพิสูจน์ว่าทั้งjournalโหลดได้ไม่จำกัด
+
+ทุกcheckpointตรวจ0/1/many records, multi-plot, long Thai names, no known anchor, date/calendar-filter return, cross-modal focus, reduced motion และไม่มี writeจากการเปิดดู. สถานะsuccessหลังacknowledgementตามกติกาเดิม. นำขึ้นdevเมื่อได้รับคำสั่งลงมือและตรวจโค้ด/flowเสร็จ; 16A/B/17ยังมีSQLและสิทธิ์พิสูจน์ตามขอบเขตเดิม ไม่แทนด้วยภาพต้นแบบ
