@@ -6,11 +6,11 @@
 
 - วันนี้ → เลือกงานจาก6ปุ่ม → formตรงประเภท → บันทึก → วันนี้
 - วันนี้ → เรื่องที่ติดตาม → จดงานในเรื่อง → formเติมบริบท → บันทึก → เรื่องเดิม
-- วันนี้ → รอบสวนของฉัน → เลือกแปลง/รอบ (ถ้ามีหลายรอบ) → ตอนนี้กำลังตาม + ทำใบ/เตรียมออกดอก/ดอกและผล/เก็บเกี่ยว
+- เมนู สวนของฉัน → เลือกแปลง/รอบ (ถ้ามีหลายรอบ) → ตอนนี้กำลังตาม + ทำใบ/เตรียมออกดอก/ดอกและผล/เก็บเกี่ยว
 - วันนี้ → ค้นบันทึกเก่า → ประวัติพร้อมคำค้น; วันนี้ → avatar/ตั้งค่า → จัดการสมุด/บัญชี
 - ทุกแถวงาน → modalรายละเอียดร่วม → แก้งาน → บันทึก → modalข้อมูลล่าสุด → ปิดคืนวัน/กรอง/ตำแหน่งเดิม
 
-เมนูล่างเฉพาะวันนี้/ประวัติ; +จดงานเป็นactionไปformเต็มหน้า. หน้าย่อยมีปุ่มกลับต้นทางจริงและ browser Back ที่สอดคล้องกัน. ไม่บังคับผ่านรอบเพื่อเข้าถึงเรื่อง ไม่บังคับสร้างรอบก่อนจด
+เมนูล่าง วันนี้ / สวนของฉัน / ประวัติ; +จดงานเป็นactionไปformเต็มหน้า. หน้าย่อยมีปุ่มกลับต้นทางจริงและ browser Back ที่สอดคล้องกัน. ไม่บังคับผ่านรอบเพื่อเข้าถึงเรื่อง ไม่บังคับสร้างรอบก่อนจด
 
 ## ตั้งแต่ใบถึงปิดรอบ
 
@@ -37,3 +37,9 @@
 ## สิ่งที่แบบไม่อนุญาตให้เดา
 
 ไม่ลบร่างที่มีอยู่ การซ่อนแถบร่างไม่ซ่อนงานค้างหรือส่งผิดพลาด. ไม่ใช้ภาพตัวอย่างเป็นข้อมูลจริง. ไม่ถือรับแบบเป็นผ่าน Android/iPhone หรือรูปสองวัน. ไม่สร้างหน้าส่วนอนาคตให้ดูเหมือนทำงานแล้ว: 15Uปรับส่วนร่วม,16Aเตรียมดอก/รุ่น/วันนับ,16Bผล/เก็บเกี่ยว,17ปิดรอบ/ประวัติ และคงข้อพิสูจน์เดิม
+
+## Revision 0.28 · One recording form
+
+Primary navigation: วันนี้ · สวนของฉัน · ประวัติ · จดงาน. สวนของฉัน groups plots, named รอบการทำสวน and add-round actions prefilled with that plot. No separate inline cycle door on Home. Detail pages retain contextual Back without bottom nav.
+
+Every record opens the same จดงาน shell: date, plot, จดอะไร, fields for that choice, notes/photos and optional tracking/cycle/tags. Six home shortcuts preset this shell. Generic จดงาน opens its choice modal; contextual recording presets plot/cycle/story without forcing a new round. A saved milestone cannot be silently converted to another event because other records count from it; editing its date/details remains available. Shared fields and draft/photo identity survive work-choice changes.

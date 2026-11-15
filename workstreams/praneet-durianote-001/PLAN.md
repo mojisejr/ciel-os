@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.27
+**Plan revision:** 0.28
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -120,3 +120,7 @@
 Revision 0.26: เจ้าของให้แก้จุดเริ่มนับของ15Uก่อนเดินต่อ สร้างเรื่องจากงานต้องเห็นวันเริ่มและเปลี่ยนก่อนบันทึกได้ เรื่องเดิมไม่มีวันเริ่มเลือกได้ตรงการ์ด/หน้าเรื่อง ไม่เดาย้อนให้เอง งานต่อหรือย้อนหลังไม่เปลี่ยนหมุดเดิม ใช้กรณีกักโศก11พ.ย.เป็นเกณฑ์ทดสอบและdeploy dev.
 
 Revision 0.27: เจ้าของให้ลดการจดตัดใน16Bเหลือวันที่ตัดและน้ำหนักประมาณกิโลกรัมที่ไม่บังคับ เอาการนับลูกออกจากฟอร์ม รายการ รายละเอียด และยอดรวม ตัดรุ่นเดียวหลายครั้งได้ จบรุ่นแยกจากการปิดรอบสวน.
+
+## Navigation and shared entry revision 0.28
+
+Owner chooses สวนของฉัน as a primary bottom destination beside วันนี้, ประวัติ and จดงาน. It groups plots and their named รอบการทำสวน, explained as รวมงานตั้งแต่บำรุงต้นจนตัด; user-created names/identities stay intact. Remove the inline cycle door from Home. All quick, contextual and generic recording entrances render one form with a stable จดอะไร selector and conditional fields. Home presets the choice; generic entry lets the user choose; contextual entry keeps plot/cycle/story. Use จดบันทึก for the action/category, บันทึก for the filter, and ติดตามเพิ่มเติม for relationship choices. Dates, notes, photos and return context survive changing work choice; unsaved generated tracking records must not leak. Existing milestone event identities retain their validation. No new database schema or Slice 17/reminders work is authorized here.

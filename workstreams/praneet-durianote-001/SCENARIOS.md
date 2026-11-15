@@ -34,3 +34,12 @@
 ทุกกรณีตรวจปุ่มกลับ/browser Backและmodal focus ไม่หลงไปหน้าคนละต้นทาง. S14–20เป็นเกณฑ์รอ16/17ไม่สร้างหน้าปลอมใน15U. เก็บtap countที่วัดได้ในcloseoutพร้อมจุดเริ่มและข้อยกเว้น ไม่รับรองจำนวนโดยยังไม่ลอง
 
 S27 · 15U วันเริ่ม: จดกักโศกวันที่11พ.ย.2569 สร้างเรื่องใหม่ เห็นวันเริ่มก่อนบันทึกและแก้วันที่ได้ → บันทึกนับจาก11 → เพิ่มงาน15และย้อนหลัง9ยังนับ11. เรื่องเดิมไม่มีหมุดมีปุ่มเลือกวันเริ่มและยืนยันงาน11เอง ไม่เดาหรือเปลี่ยนจากการจดต่อ. การยกเลิกและการเลือกยังไม่นับไม่สร้างหมุด. ทดสอบการแก้วันที่งานหมุดพร้อมคำยืนยันเดิม.
+
+## Revision 0.28 · Garden navigation / unified entry acceptance
+
+- On 320/390/430px, four bottom destinations are readable and tappable; สวนของฉัน is selected in its hub; children hide nav and return to their actual origin.
+- Empty garden → add plot → add named round (plot preselected) → open round. Multiple plots/rounds are grouped without rewriting names. Hidden plots with history remain readable.
+- Each Home shortcut and the generic จดงาน choice open the same date/plot/จดอะไร/notes/photo/tracking structure. Water/fertilizer conditional fields match across entrances.
+- Change type after entering backdated date, note and photo: identity and common values survive, type-specific values do not leak. Change unsaved leaf/disease to general work: generated story is not saved as an orphan.
+- Contextual entry retains plot/round/story; edit saves back to the same source/date/filter. A saved milestone retains its event identity and date-change safeguards.
+- Display no จดเรื่องอื่น / เรื่องอื่น category. Relationship copy is ติดตามเพิ่มเติม, not a renamed data identity.
