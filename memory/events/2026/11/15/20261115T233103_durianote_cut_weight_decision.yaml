@@ -1,0 +1,24 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T233103_durianote_cut_weight_decision
+type: decision
+recorded_at: "2026-11-15T23:31:03+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Simplify cutting records in 16B to optional approximate kilograms per cutting visit.
+outcome:
+  status: decided
+  summary: Owner rejected fruit counting and requested a simple cut-completed record with optional approximate kilograms, with multiple cutting visits per cohort before closing the crop. Plan revision 0.27 removes fruit counts from all presented harvest surfaces and retains explicit cohort completion distinct from whole-round close.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.27"
+  slice: "16"
+  repository:
+    head: 5c97f692c930d7388e6e310ddff0c388e0a83191
+unresolved:
+  - Existing acceptance and operational limits from the 16B delivery remain. Existing stored counts are not destructively purged; the app no longer requests, displays or aggregates them.
+next_action:
+  action: Deploy the simplified shared form, rows, detail and totals; verify multiple cuts with one unknown weight and independent cohort completion.
