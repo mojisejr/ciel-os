@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T152001_durianote_15u_dev_delivery
+type: closeout
+recorded_at: "2026-11-15T15:20:01+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver 15U mobile home, contextual navigation and shared journal views for owner review.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: Recorded 26 owner-approved gardener scenarios as acceptance criteria in plan revision 0.25. Implemented greeting/settings, six quick actions, searchable list/grid tracking views with grouping/sorting/pagination, contextual forms and browser Back, date-first history and stable calendar results. Removed the routine home draft/recent feed without deleting stored drafts. Optional symptom-only notes do not create a tracked case. Existing round/leaf/disease functions remain; no future flower/fruit/closure buttons were fabricated. DESIGN.md now names the implemented module boundaries. This checkpoint does not close all slice-15 device and photo acceptance.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.25"
+  slice: "15"
+  scenarios: workstreams/praneet-durianote-001/SCENARIOS.md
+  repository:
+    head: 7500a51065d617b535d08aa193d125fa3d9aba66
+  product:
+    path: checkouts/praneet-durianote
+    head: 74f71691df9ef41258b48af5ef21e72c63da4ad7
+    runtime_head: a08ea78fec4ddab56c28d8068406e4804c87bc1a
+    note: The final product commit only documents module boundaries; deployed runtime is identical.
+  deployment:
+    id: dpl_FtJ6sVCvbriMXnhoogYWgqYYP54Y
+    url: https://durianote-7yhpndpa6-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    result: Build completed and promotion succeeded. Final alias loaded in demo and the owner book through computer use.
+  verification:
+    automated: 55 tests and 199 assertions passed. Includes 100-story identity/filter/sort preservation, day-before-garden history, Back restoring day/filter/scroll and rejecting stale form identity, plus existing persistence/conflict/photo/domain regressions. Configured full Vite build passed; final CSS-only correction built successfully on Vercel; diff checks passed.
+    demo: Exercised S03 quick water save, S08 new leaf and contextual follow-up form, S05 two-item spray selection without saving doses, S10 symptom-only save without a new case, S22 calendar populated/empty days, S23 edit-save returning to detail and original filter/day, and S24 grid/list/search-plot preferences. Settings/plots and cancel/browser Back returned to their origins. These are exercised paths, not full acceptance of every branch or all 26 scenarios.
+    calendar: After the first click brought the calendar into view, alternating 15 November with four demo jobs and 16 November with none kept the calendar top at 214.703125 CSS pixels in both directions. Results reserve previous height so removing rows does not collapse the scroll position.
+    responsive: Requested 320/390/430 viewport checks. Observed document scroll width equalled client width at narrow and wide layouts; no horizontal page overflow. Keyboard Enter and browser Back exercised. Physical font scaling, reduced-motion perception and device ergonomics still require owner review.
+    owner_book: Read-only owner-book check showed the Google greeting, existing November history and matching empty active-tracking state in both home and all-tracking view. No owner records, drafts, media, database schema or credentials were edited by this checkpoint.
+    errors: Demo and real-book captured browser error logs were empty. Temporary browser tabs closed and viewport override reset.
+    icons: Added official Lucide package, bug and user SVG paths from the Lucide repository, using the existing icon wrapper and license.
+    screenshots:
+      - .assets/durianote/15u-home-mobile.png
+      - .assets/durianote/15u-water-form-mobile.png
+unresolved:
+  - Scenario tap counts remain design targets, not measured end-to-end counts. S01 new-owner setup, complete S05/S06/S07/S11/S13/S25 branches, 100-card browser interaction and real-device S26 are not newly certified by this checkpoint; existing automated domain/persistence checks are narrower evidence.
+  - Owner must review 15U on Android. Full font enlargement, keyboard focus coverage and reduced-motion preference testing remain; opening/canceling quick forms no longer deliberately saves empty drafts, but existing drafts are retained and their permanent entry point remains a separate decision.
+  - All unresolved items from memory/events/2026/11/15/20261115T104337_durianote_disease_dev_delivery.yaml and memory/events/2026/11/15/20261115T123411_durianote_garden_language_delivery.yaml remain, including two-date private-photo comparison and physical Android/iPhone camera, reopen, orientation, limits and outdoor proof.
+  - JPEG/PNG/WebP limits remain provisional at 12 MB and six images, with normalized JPEG and no HEIC. Removed photos remain recoverable without automatic purge. Browser-profile cache exposure, quota/session exhaustion, backup/retention/storage budget and whole-journal scale remain unproved.
+  - Protocol-4 and old-client safeguards, database migration-history constraints and web-only rollback limits remain. Security Advisor access is limited; no security certification is claimed. Cross-cycle closure belongs to slice 17.
+  - HQ stays on its standing branch for owner review. Slice 16, 17, reminders and billing have not started; S14–20 remain future acceptance criteria.
+next_action:
+  action: Review this checkpoint and fast-forward local product main to the documented product head. Owner tries 15U on mobile; address findings and remaining slice-15 photo/device gates before deciding the next slice.
