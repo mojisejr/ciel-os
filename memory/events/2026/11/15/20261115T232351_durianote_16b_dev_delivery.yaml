@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T232351_durianote_16b_dev_delivery
+type: closeout
+recorded_at: "2026-11-15T23:23:51+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver fruit care and repeated harvest in the existing flower cohort with explicit completion and unknown-safe totals.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: 16A acceptance and 16B authorization are recorded separately. Added fruit development and thinning observations, repeated harvest with actual dates and optional count/weight, explicit completion confirmation, reopening and corrected completion. Totals count original records by owning cohort, not links. Earlier flower work and shared photos keep their identities. Updated DESIGN.md and deployed the dev alias. Mobile owner acceptance of this checkpoint is pending; whole-round closing remains slice 17.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.26"
+  slice: "16"
+  repository:
+    head: 0924845ba8d4e870b2a07a6ed1da06485e91f482
+  product:
+    head: ca9f537cb6be355bb51a9addf15089ba47ad624d
+    commits: [5bf0630, ca9f537]
+  acceptance: memory/events/2026/11/15/20261115T231109_durianote_16a_accept_16b_start.yaml
+  automated:
+    result: 75 tests passed, zero failed, 316 assertions; git diff check passed. New coverage includes repeated harvest, missing amounts retained as unknown, unique original-record totals, independent cohort status, completion correction, unchanged actual harvest after target edits, invalid quantities and protocol-5 queued-command upgrade.
+    build: Configured Vercel build passed with 76 modules and 382.42 kB application bundle. Local no-environment build is not the configured proof.
+  database:
+    migration: checkouts/praneet-durianote/supabase/migrations/20261115161138_fruit_harvest_16b.sql
+    test: checkouts/praneet-durianote/supabase/tests/16b.sql
+    result: Transaction proof passed on Durianote through its authenticated SQL editor with all fixtures rolled back, then exact migration applied. Fixed an ambiguous SQL alias found by proof before applying. Tests cover prior 16A, repeated harvest totals without link multiplication, null amounts, unaffected second cohort, invalid quantities/cohort/completion, atomic correction, target edits retaining actual harvest and owner isolation.
+    preservation: Before/after private snapshots compare original rows exactly unchanged (1 journal, 27 items, 5 links, 4 photos). No owner-book fixture writes or media uploads.
+    protocol: Server and app use protocol 6; exact earlier receipts replay, new older-protocol writes reject, queued protocol-5 identity and payload survive upgrade. No permissions or credentials changed.
+  browser:
+    setup: Isolated empty tab-local demo on the dev alias, 390px viewport; 320px summary reflow also inspected with no observed horizontal document overflow.
+    continuity: Created round and cohort from flower observation, added pollination and 120-day target, then fruit observation, development and thinning. Earlier flower records remained in the same list.
+    harvest: First harvest November 14 recorded 10 fruit and 35.5 kg. Second November 15 recorded unknown count and 12.25 kg, showing 47.75 kg with one missing count. Completion confirmation closed only the cohort. Editing second count to 4 and status to incomplete returned to the same details modal, reopened the cohort and totaled 14 fruit across two records.
+    independence: Changing target to 130 days changed only target date, leaving actual November 14/15 harvest and 14 fruit/47.75 kg unchanged. Created another cohort, completed the first again and observed first closed while second remained at flower observation. Reload showed only second on active Home; both remained accessible in the round. Final shared detail identifies the owning cohort.
+    limitations: Browser demo is tab-local. SQL fixtures separately verify live persistence and RLS; no new private-photo upload, camera or physical Android test claimed.
+    final: Alias loaded index-BZiGfBmv.js, no captured console warnings/errors. Temporary viewport reset and created tabs closed.
+  deployment:
+    id: dpl_HUXNL2Ue8RKbQP7gHVEYo8uNK2mw
+    url: https://durianote-6jrcucekp-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+    state: Ready, promoted and verified through alias.
+  local_evidence:
+    - .assets/durianote/16b-sql-proof.txt
+    - .assets/durianote/16b-migration-result.txt
+    - .assets/durianote/16b-final-browser-proof.txt
+    - .assets/durianote/16b-cohorts-mobile.jpg
+    - .assets/durianote/16b-harvest-mobile.jpg
+    - .assets/durianote/16b-harvest-detail-mobile.jpg
+unresolved:
+  - Owner should try fruit development/photos, two harvest dates, missing amounts and completing one of two cohorts on Android. This delivery does not claim new physical-device acceptance or close the whole round.
+  - Existing physical camera orientation/limits/outdoor, iPhone and live device offline/logout-pending-photo gates remain. Prior accepted Android text/keyboard, two-date-photo reopen and start-date reports retain their reported scope; injected quota/auth failures are not physical exhaustion.
+  - Carry forward provisional image size/count limits and no HEIC, recoverable removed media without automatic purge, browser-profile cache exposure, storage/backup/retention budget and whole-journal scaling decisions, Security Advisor access and incomplete dashboard migration-history limits.
+  - Frontend-only rollback to protocol 5 blocks new writes. Compatibility rollback must retain protocol 6 and harvest validation; do not blindly push migration history or erase harvest records. Target dates remain user calculations, not maturity certification.
+  - HQ standing branch and unrelated Mumate work remain untouched for owner review. No remote merge performed.
+next_action:
+  action: Review this closeout and fast-forward local product main. Owner tests 16B on Android; after acceptance, request the next slice decision for whole-round closing in 17 in a fresh session.
