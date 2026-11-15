@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T072654_durianote_14d_dev_delivered
+type: closeout
+recorded_at: "2026-11-15T07:26:54+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver continuous leaf sets and optional production cycles for owner mobile review.
+outcome:
+  status: checkpoint-delivered-awaiting-owner-mobile-review
+  summary: Deployed 14D with independently identified leaf sets, explicit start-entry anchors, one pinned leaf summary per plot, continuous prior-set access and optional same-plot crop cycles. Shared entry/detail/date/picker flows are retained. Starting a set does not close previous sets; cycle assignment is explicit and does not move entries by date. This is a checkpoint delivery, not acceptance of all slice 14 device gates or authorization to start slice 15.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.20"
+  slice: "14"
+  checkpoint: D
+  decision: memory/events/2026/11/15/20261115T070036_durianote_14d_authorized.yaml
+  repository:
+    head: 9751db80f7bb310b945c9d49d7a5ada293a4dcdc
+  product:
+    project_id: praneet-durianote
+    path: checkouts/praneet-durianote
+    implementation: e6e56fa49c718e345385d0eac10caf6dd490d242
+    head: 6e6b749ee63d2fef0dc7160757d8e41bd7f44881
+    design: checkouts/praneet-durianote/DESIGN.md
+    recovery: checkouts/praneet-durianote/docs/14d-leaf-cycles.md
+  deployment:
+    id: dpl_4T56ypJoamC6S3Ct69SWb9EgbdP5
+    url: https://durianote-121me931t-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    result: Inspected Ready, promoted, then reloaded and exercised through the authenticated dev site at a 390-by-844 viewport.
+  verification:
+    local: 42 tests and 140 assertions passed, configured full Vite build and diff checks passed. The final one-line selected-work-title fix passed configured build and hosted edit/save proof.
+    database: Migration plus 14D fixtures passed in a rollback-only transaction, then migration was applied through the authenticated SQL dashboard. Proof covers atomic leaf/anchor/cycle creation, overlapping cycles, same-plot checks, owner isolation, invalid-anchor rollback, old-protocol receipt replay and new-write guard, stable anchors, rename/unpin and stale conflicts. All synthetic identities and data were rolled back.
+    compatibility: IndexedDB tests prove protocol-2 commands upgrade without changing their UUID, payload or row revisions; real conflicts remain blocked. Old root-metadata overlays cannot hide or replace the new cycles collection. Existing shared offline/photo/history tests pass.
+    browser: In the separate demo book, created first and next leaf sets, added backdated work, selected previous sets, attached an optional cycle during creation and assigned the previous set later, confirmed an anchor-date edit and returned to the same set, viewed all sets continuously, created a second cycle and edited its Buddhist-year start. Home grouped two new leaf sets into one card while retaining independent stories and elapsed-work summaries. Final-build work-type edit changed its displayed title while retaining the anchor.
+    owner_data: Before/after snapshots of the one journal, all four item rows, links and three photo metadata rows are identical, excluding only new generated columns. No owner work was created or edited. The actual saved watering note and ready photo opened correctly. Two existing browser drafts remained visible and were not changed or cleared.
+    diagnostics: No error console entries were reported in the final demo tab. Health Advisor displayed zero errors, warnings and suggestions. Security Advisor connector access was denied and dashboard navigation did not yield its report; no clean-security-advisor claim is made.
+    cleanup: Temporary test/dashboard tabs closed and viewport override reset. Demo writes remained in the isolated demo book; no permanent owner seed data was added.
+  private_evidence:
+    location: .assets/durianote/14d/ under owner control, ignored by Git
+    files:
+      - before.json
+      - after.json
+      - transaction-proof.sql
+      - sql-proof.txt
+      - leaf-mobile.png
+      - leaf-sets-mobile.png
+unresolved:
+  - Owner Android feedback for 14C is positive as recorded separately, but detailed physical camera/reopen/orientation/size behavior and iPhone/outdoor acceptance remain unproved. 14D still needs owner mobile review; browser viewport and SQL identity fixtures are not physical-device or two-live-Google-account proof.
+  - 14C provisional JPEG/PNG/WebP 12 MB and six-photo limits, no HEIC, normalized JPEG rather than camera-original retention, online full-image availability, unencrypted browser-profile cache and untested real device quota/session exhaustion remain. Removed images are retained recoverably without automatic purge.
+  - There is no scheduled backup or agreed long-term retention/storage budget. Existing whole-journal reads and large-volume performance limitations remain. Dashboard migrations are not registered in CLI history; do not blindly push them.
+  - Protocol 3 blocks new writes from old clients until reopening the updated app; pending commands are retained. A web-only rollback does not reverse the new schema or safely restore old writers. Preserve all accepted data, local drafts and queues; follow the recovery document.
+  - Security Advisor report could not be obtained this turn. New references remain on existing owner-RLS tables and database isolation tests passed; advisor review can be retried through an authorized dashboard later.
+  - Disease, flower/fruit cohorts, harvesting/full cycle closure, reminders and billing were not started. Product changes are local-only; CIEL records remain on the standing HQ branch for owner review.
+next_action:
+  action: Owner tries first/next leaf, prior-set history and optional cycle assignment on Android. Address feedback and carry the separate 14C device gates; start the next approved checkpoint only in a fresh session after owner direction.
