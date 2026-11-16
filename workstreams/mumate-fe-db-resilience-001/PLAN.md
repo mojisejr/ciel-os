@@ -6,7 +6,7 @@
 **Plan revision:** 0.1
 **Execution phase:** 1
 **Execution state:** executing
-**Parallelism:** approved
+**Parallelism:** proposed
 
 ## Goal and owner agreement
 
@@ -14,11 +14,15 @@ On 2026-11-16 the owner authorized opening this workstream, implementing the res
 
 Existing FE sessions stalled while a fresh postgres-js client in the same container returned SELECT 1 in 242 ms. Bazi already has a stall guard and recorded twelve read retries around this incident. The initiating driver/network/pooler cause remains unknown. This work bounds and contains the failure without claiming that its origin is fixed.
 
-## Projects and boundaries
+## Project links
 
-- `mootech-fe`: stable guarded SQL facade, bounded operations and transaction lifetime, tests and staging image.
-- `mumate-infra`: existing staging release/control-room tools; no production configuration change.
-- `ciel-os`: plan, decision and closeout evidence.
+| Project ID | Role |
+|---|---|
+| `mootech-fe` | Guarded SQL facade, tests and staging image |
+| `mumate-infra` | Existing staging release tools; no production change |
+| `ciel-os` | Plan, decision and closeout |
+
+## Boundaries
 
 Use the existing postgres 3.4.9 first; no major upgrade or pool-size increase without a demonstrated need. Never replay writes or transactions automatically after an ambiguous outcome. Retry only explicitly audited safe reads. A timed-out transaction callback must not dispatch subsequent writes or escape onto a new pool. Log bounded metadata, never SQL parameters or personal data.
 
