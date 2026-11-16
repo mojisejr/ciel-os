@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.29
+**Plan revision:** 0.30
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -18,6 +18,10 @@
 |---|---|---|
 | `praneet-durianote` | แอปแยก เก็บข้อมูลของตัวเอง | checkouts/praneet-durianote |
 | `ciel-os` | แผนและหลักฐาน | . |
+
+## Flow เพิ่มเติม · revision 0.30
+
+เจ้าของยืนยันหน้าจดเดียวเลือกชนิดงานได้ ปุ่มเฉพาะงานเป็น preset ของฟอร์มเดียว ไม่มี batch หลายงานต่อการบันทึกหนึ่งครั้ง. หน้าแรกตอบเรื่องที่ตาม ค้นงานได้; สวนของฉันแยกแปลงแสดงรอบล่าสุดและพับรอบก่อน. นโยบายติดตามและฐานวิจัยสำหรับ review อยู่ที่ [FLOW-RESEARCH.md](FLOW-RESEARCH.md) ใช้ประกอบ 16U; ยังไม่อนุมัติเริ่ม refactor/deploy ในคำสั่งนี้. ปิดทั้งรอบยังเป็น17 และเตือนเป็น4.
 
 ## ข้อตกลงของผลิตภัณฑ์
 

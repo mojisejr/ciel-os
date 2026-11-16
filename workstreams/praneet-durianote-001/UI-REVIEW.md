@@ -86,3 +86,7 @@
 ## ขอบเขตความมั่นใจ
 
 ครบเชิง inventory/source coverage ไม่ใช่ทุก flow ผ่านการกดจริงแล้ว. Parent browser ตรวจสามหน้ารองข้างต้น; หน้าสวน/รอบอาศัย source และภาพเจ้าของ. Android 200% text, keyboard, camera, offline/live private-photo, storage/backup/retention/scale และข้อจำกัด security/migration/protocol เดิมยังต้องตรวจตาม checkpoint จริง. ข้อเท็จจริง deployment ยังคงอยู่ closeout ก่อนหน้า ไม่บันทึกว่าทำ UI ใหม่แล้ว.
+
+## เพิ่มเติม revision 0.30
+
+รายละเอียดสวนของฉันและการจดใช้ [FLOW-RESEARCH.md](FLOW-RESEARCH.md): แสดงรอบล่าสุดต่อแปลงก่อน พับรอบก่อนแต่ค้นพบได้; latest ไม่เท่ากับ active. 16Uรวม explicit start/tracking defaults และ F01–F08 เพิ่มจากงาน presentation เดิม. ไม่รวม batch recording.

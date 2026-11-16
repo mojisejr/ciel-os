@@ -139,6 +139,10 @@ Slice 4 push reminders รอหลังโครงสร้างติดต
 
 ทุกcheckpointตรวจ0/1/many records, multi-plot, long Thai names, no known anchor, date/calendar-filter return, cross-modal focus, reduced motion และไม่มี writeจากการเปิดดู. สถานะsuccessหลังacknowledgementตามกติกาเดิม. นำขึ้นdevเมื่อได้รับคำสั่งลงมือและตรวจโค้ด/flowเสร็จ; 16A/B/17ยังมีSQLและสิทธิ์พิสูจน์ตามขอบเขตเดิม ไม่แทนด้วยภาพต้นแบบ
 
-## UI refactor 16U · revision 0.29
+## UI refactor 16U · revision 0.30
 
 ตาม UI-REVIEW.md ย้าย presentation consumers ทั้งหมดด้วย shared shell/action/search/disclosure/status และ navigation context เดิม. ไม่ย้าย framework หรือ domain model. เพิ่ม state ของ task-body scroll, accordion, picker query/selection/focus ใน context ที่มีอยู่; draft/photo IDsและversion checksไม่เปลี่ยน. ทำ A–D เป็นหนึ่งงานส่งมอบที่ตรวจทุก surface ก่อนให้ownerลอง ไม่deployเฉพาะรูปแรก. ขอบเขตปัจจุบันเป็นแผน; ไม่มี DB/schema/retention change.
+
+## Flow และ defaults · revision 0.30
+
+ใช้ [FLOW-RESEARCH.md](FLOW-RESEARCH.md) เป็นกติกาเฉพาะล่าสุด: สองทางเข้าฟอร์มเดียวหนึ่งชนิดงาน, รอบล่าสุดต่อแปลงและรอบก่อนพับ, ปฏิทินย้อนงานเชื่อมเรื่อง, แยกบันทึก/เชื่อม/ปัก. นโยบาย default เป็นข้อเสนอรอ review; ไม่มีการปักข้อมูลเก่าอัตโนมัติ. ตรวจ F01–F08 เพิ่มจาก S/U เดิมก่อนส่ง16U.
