@@ -73,3 +73,12 @@ S27 · 15U วันเริ่ม: จดกักโศกวันที่1
 - F06: ใบทั่วไปเสนอ opt-in; โรคใหม่เสนอ on; ดอกไปผลเรื่องเดิม; หลายรุ่นอิสระ ตัดหลายครั้งน้ำหนักว่างไม่เท่าศูนย์.
 - F07: จดน้ำทั่วไปไม่สร้างเรื่อง; จดจากเรื่องเชื่อมเดิม; ผูกงานเก่าเข้าหลายเรื่องไม่ทำสำเนาและห้ามข้ามแปลง.
 - F08: ข้อความ “ไม่ได้กักโศก”/แก้โน้ตเก่าไม่เริ่มติดตาม; วันไม่ทราบไม่เดา; offline/retry/cancel ไม่เกิดเรื่องกำพร้าหรือสร้างซ้ำ. ข้อมูลเดิมไม่ถูก bulk ปัก.
+
+## V01–V06 · คุณภาพ UI revision 0.31
+
+- V01: ภาพ browserจริงก่อน/หลัง ณ320/390/430pxด้วยfixtureเดียวกัน; 4หน้าหลัก+detail+picker+settings มีhierarchy/spacing/icon/shapeตรงDESIGN ไม่มีหน้าเก่าตกค้างใน18กลุ่ม.
+- V02: 0/1/100รายการ, ชื่อไทยยาว, noteยาว, รูปหลายรูป และวันที่ไม่ทราบ; ข้อมูลสำคัญไม่ล้น/ถูกellipsisผิดจุด ไม่มีกรอบใหญ่เปล่าหรือปุ่มหาย.
+- V03: ตรวจcomputed colors/contrastและขนาดtouchจริง; keyboard focus/labels/selectedไม่ใช้สีอย่างเดียว; เพิ่มตัวอักษร200%และreflow320โดยไม่เสียงาน.
+- V04: state coverage default/pressed/focus/selected/disabled/loading/error/offline; retryไม่ทิ้งร่าง; ไม่ทำให้local saveดูเหมือนsyncสำเร็จ.
+- V05: modal/disclosure/calendarที่วันว่างและวันงานมากไม่กระโดด/scrollผิด; reduced motion; Androidkeyboard/Backจริง ปุ่มไม่ถูกบัง.
+- V06: dev-only component referenceใช้primitivesจริง ไม่เป็นUIอีกชุด; ภาพเจนไม่แทนผลrender; บันทึกความต่างกับต้นแบบและข้อจำกัด device ที่ยังไม่ผ่านก่อนcloseout.

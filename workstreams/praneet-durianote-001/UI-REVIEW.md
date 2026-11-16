@@ -90,3 +90,29 @@
 ## เพิ่มเติม revision 0.30
 
 รายละเอียดสวนของฉันและการจดใช้ [FLOW-RESEARCH.md](FLOW-RESEARCH.md): แสดงรอบล่าสุดต่อแปลงก่อน พับรอบก่อนแต่ค้นพบได้; latest ไม่เท่ากับ active. 16Uรวม explicit start/tracking defaults และ F01–F08 เพิ่มจากงาน presentation เดิม. ไม่รวม batch recording.
+
+## คุณภาพหน้าตาระบบจริง · revision 0.31
+
+เจ้าของเห็นว่าภาพเสนอมีคุณภาพกว่าระบบจริง จึงยกระดับ16Uจากแก้ความสม่ำเสมอไปสู่การออกแบบและประกอบทุกหน้าด้วยมาตรฐานเดียว. หลักฐานเดิมรองรับว่า controls/actions/spacing ยังแยกหลายรูปแบบ; ไม่อ้างว่าตรวจ live เพิ่มในรอบเอกสารนี้. ภาพสี่หน้าที่เจ้าของชอบเก็บที่ .assets/durianote/mobile-ui-review/flow-quality-reference.png. ภาพเป็น visual direction ไม่ใช่ข้อกำหนด pixel-perfect: โลโก้จริง, หนึ่งทางเข้า avatar/ตั้งค่า, วันและคำจริง, Lucide และกติกาข้อมูลมีอำนาจเหนือภาพที่เจน.
+
+### เกณฑ์หน้าตาที่ต้องได้
+
+- บุคลิก modern orchard utility: ครีมอุ่น เขียวเข้ม sage ส้มเน้นเล็กน้อย; ข้อมูลสำคัญเด่นด้วย typography และพื้นที่ว่าง. ดูเป็นแอปที่ออกแบบเสร็จ ไม่เป็นชุดฟอร์ม browser ต่อกัน.
+- ใช้ semantic tokens กลางสำหรับสี/ระยะ/type/radius/elevation/motion และ shared primitives. ห้ามปรับแต่ละหน้าด้วย CSS override สะสมหรือเพิ่ม library/framework เพียงเพื่อความสวย.
+- องค์ประกอบที่ทำให้ภาพดูดีต้องทำจริง: icon+label จังหวะเดียว, ปุ่มหลัก/รองชัด, card padding สมดุล, หัวข้อและตัวเลขนับวันเด่น, แถวข้อมูล compact และแนวข้อความตรงกัน, ขอบบางตามหน้าที่และเงานุ่มเฉพาะชั้นลอย. ไม่เพิ่มกรอบทุกข้อความหรือ pill ทุก action.
+- หก shortcut เป็นชุดเดียว; วันนี้เน้นเรื่องที่ตาม; สวน/รอบใช้ hierarchy และ disclosure; ประวัติใช้ timeline เดิม; form/detail ใช้ task shell; ตั้งค่าเป็นหมวดและ navigation rows. ทุกหน้าใน inventory18กลุ่มใช้รากเดียว รวม error/empty/offline/photos/conflict.
+- controls มี default/pressed/focus/selected/disabled/loading/error ตามหน้าที่, ไม่ใช้สีอย่างเดียวบอกสถานะ. ข้อมูลจริงยาวต้องไม่ทำโครงพัง; หน้าตายังคงคุณภาพเมื่อมี0/1/100รายการ.
+
+### ลำดับและการรับงาน
+
+Aเพิ่ม design foundation และหน้ารวมส่วนประกอบแบบ dev-only โดยใช้รากเดียวกับแอป → ทำหน้า representative วันนี้/จด/รายละเอียดให้เห็นเป็น rendered reference → Bนำไปใช้ทุก18กลุ่ม → Cตรวจ S/U/F และ V → Dส่ง dev ชุดเดียวพร้อมหลักฐานก่อน/หลัง. หน้ารวมไม่เป็นเมนูผู้ใช้และไม่ใช้ข้อมูลจริง. ไม่ต้องขออนุมัติทุก component หลังเจ้าของสั่งลงมือ แต่ต้องรายงานความต่างจากต้นแบบและแก้ quality gap ก่อนส่ง.
+
+การส่งต้องแนบภาพ browser จริงที่viewportและfixtureเดียวกัน ไม่ใช้ภาพเจนเป็นหลักฐานว่า implementationเสร็จ. ตรวจหน้าหลัก4หน้า รายละเอียด ตัวเลือก ตั้งค่า และหน้าข้อมูลยาว; ตรวจ coverage ของทุก18กลุ่ม. สีและฟอนต์จากcomputed styles/contrast, layoutจากภาพ, interactionจากการกดจริง. ไม่อ้างผ่านWCAGทั้งมาตรฐานเพียงเพราะตรวจบางข้อ.
+
+### ฐานมาตรฐาน
+
+- Apple HIG Buttons: https://developer.apple.com/design/human-interface-guidelines/buttons — hierarchy, spacing, pressed state, label และ feedback. ประยุกต์กับเว็บ ไม่อ้างว่า CSS px เท่ากับ native pt.
+- W3C Contrast: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html — ข้อความทั่วไป4.5:1 ข้อความใหญ่3:1; วัดคู่สีจริง ไม่ดูจากภาพด้วยตา.
+- W3C Reflow: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html — ตรวจ320 CSS pxและการขยายข้อความ; รักษาข้อมูล/การใช้งาน ไม่บังคับเลื่อนสองทิศในเนื้อหาทั่วไป.
+- W3C Target Size: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum — AA24pxพร้อมข้อยกเว้น ไม่ใช่48px. โครงการเลือก48pxสำหรับcontrolsหลัก และ44pxขั้นต่ำทั่วไปเป็นมาตรฐานใช้นิ้วของเราเองที่เข้มกว่าเกณฑ์ขั้นต่ำ.
+- Material3เป็นแหล่งแนวทางเสริม ไม่ใช้เป็นข้ออ้างการตรวจครบ: หน้า states ต้องใช้JavaScriptและไม่ได้อ่านเนื้อหาฉบับเต็มในการค้นรอบนี้. ไม่มีมาตรฐานชื่อ “frontier” ที่ตรวจรับได้โดยตัวมันเอง จึงแปลงเจตนาเป็นเกณฑ์วัดด้านบน.

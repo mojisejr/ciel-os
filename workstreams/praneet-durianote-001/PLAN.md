@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.30
+**Plan revision:** 0.31
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -18,6 +18,10 @@
 |---|---|---|
 | `praneet-durianote` | แอปแยก เก็บข้อมูลของตัวเอง | checkouts/praneet-durianote |
 | `ciel-os` | แผนและหลักฐาน | . |
+
+## ยกระดับคุณภาพ UI · revision 0.31
+
+เจ้าของขอให้ของจริงมีคุณภาพการออกแบบเทียบภาพต้นแบบ ไม่หยุดที่ functional UI. 16U เป็นงานยกระดับ design system และนำไปใช้ครบทุกหน้า ตาม UI-REVIEW.md และ product DESIGN.md. เพิ่ม visual acceptance V01–V06 และหลักฐานภาพจาก browser จริงก่อนส่ง; คำสั่งนี้อนุมัติอัปเดตแผน/มาตรฐาน ยังไม่เริ่มแก้แอปหรือ deploy.
 
 ## Flow เพิ่มเติม · revision 0.30
 

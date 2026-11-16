@@ -146,3 +146,7 @@ Slice 4 push reminders รอหลังโครงสร้างติดต
 ## Flow และ defaults · revision 0.30
 
 ใช้ [FLOW-RESEARCH.md](FLOW-RESEARCH.md) เป็นกติกาเฉพาะล่าสุด: สองทางเข้าฟอร์มเดียวหนึ่งชนิดงาน, รอบล่าสุดต่อแปลงและรอบก่อนพับ, ปฏิทินย้อนงานเชื่อมเรื่อง, แยกบันทึก/เชื่อม/ปัก. นโยบาย default เป็นข้อเสนอรอ review; ไม่มีการปักข้อมูลเก่าอัตโนมัติ. ตรวจ F01–F08 เพิ่มจาก S/U เดิมก่อนส่ง16U.
+
+## Design quality · revision 0.31
+
+16Uต้องยกระดับ visual quality ทั้ง18กลุ่ม ตาม UI-REVIEW.md และ product DESIGN.md ไม่จบเพียง behaviorถูก. เพิ่ม shared token/primitive reference แบบdev-only และ rendered representative screens ก่อนย้ายทุกหน้า; ส่งภาพbrowserจริงก่อน/หลังและ V01–V06 พร้อม S/U/F เดิม. ยังไม่เริ่ม implementation/deployจากคำสั่งอัปเดตแผนนี้.
