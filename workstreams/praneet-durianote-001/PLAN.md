@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.35
+**Plan revision:** 0.36
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -152,3 +152,7 @@ Owner chooses สวนของฉัน as a primary bottom destination beside
 ## Whole-app UI review · revision 0.29
 
 เจ้าของให้ agents เทียบภาพต้นแบบกับระบบจริงทั้งแอป รวมสวนของฉัน หน้ารอบ และตั้งค่า. ใช้ [UI-REVIEW.md](UI-REVIEW.md) เป็น inventory หลักฐานและแผนปรับร่วม: หน้าหลัก/หน้าย่อย/task surface, icon+label actions, search single/multi, disclosure พร้อม summary, status/error และการคืน context. เป้าหมายคือหนึ่งชุดส่งมอบ 16U ตาม slice16 ไม่ใช่แก้และdeployทีละภาพ. UI-FLOW/SCENARIOS และ product DESIGN/COPY ต้องสอดคล้อง. คำสั่งรอบนี้ครอบคลุมตรวจและอัปเดตเอกสาร ไม่เริ่มโค้ด/DB/deploy; ขั้นลงมือรอคำสั่งเจ้าของ.
+
+## Single Back control · revision 0.36
+
+Owner requests one Back per page across the app. Keep bottom outlined Back on contextual action pages and entry/edit forms; remove their duplicate header Back. Preserve top Back where no bottom Back exists, including settings and scoped History. Existing return context and draft protection remain required. Implement, verify and deploy as a16U correction, not whole-slice acceptance.
