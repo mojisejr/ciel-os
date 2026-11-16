@@ -1,0 +1,48 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T114516_mumate_fe_incident_recovery
+type: closeout
+recorded_at: 2026-11-16T11:45:16Z
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: mumate-control-room-ops-001
+  lane: single
+  objective: Diagnose the production loading incident and restore FE on the owner's explicit request.
+  scope:
+    - Read-only production diagnosis and one owner-authorized FE recreation with its existing image.
+  out_of_scope:
+    - Application code, database contents, image versions, and configuration changes.
+outcome:
+  status: recorded
+  completed:
+    - FE recreated through bin/app-recover.sh at 11:40:12 UTC; new container started at 11:40:23 and recovery script reported healthy at 11:40:30.
+    - Used a separate one-attempt owner recovery state path through the script's supported environment override; preserved the automatic recovery latch. Its normal timer cleared the automatic latch after fresh healthy observation at 11:41:18.
+    - Public health probes every 30 seconds from 11:40:51 through 11:44:52 returned 200 with DB latency 3 to 9 ms. Customer traffic after recovery included 200 responses for user, missions and qi-wallet APIs.
+    - Scheduled reconcile-payment completed at 11:45:02 with HTTP 200, provisioned=0 and unreachable=0; its recovery alert followed at 11:45:03. The agent did not manually run payment reconciliation.
+evidence:
+  plan: workstreams/mumate-control-room-ops-001/PLAN.md
+  repository:
+    head: 6f5f5cb3d1d4c8f5a27a982fb24f330558acd433
+    branch: hq/20261111
+  infra_revision: b45fd75660a653b53e1425774d982d545bafbff2
+  fe_image: 9c456e23e0aed05a4af86e50d05bffe1303cef50
+  host: mumate-prod-1
+  diagnosis:
+    - Existing FE DB probe failed at 5002 ms while a fresh postgres-js client inside that same container using the same DATABASE_URL returned SELECT 1 in 242 ms; that fresh client was closed.
+    - Five established pooler sockets matched FE DB_POOL_MAX=5. Visible database activity showed no blocked queries, no active query over 60 seconds and no idle transaction; seven sessions had unknown state under current visibility.
+    - Automatic recreation at 11:10 briefly recovered before failure returned by 11:13. Reconcile-payment timer remained active, but 11:15 and 11:30 calls timed out after 90 seconds.
+    - Production source health timeout does not cancel the losing DB query. Existing FE pool or its sessions are implicated; the initial trigger is unproven.
+  checks:
+    - Compose configuration validation and recovery dry-run passed before mutation.
+    - Remote Git working tree remained clean after recovery; unrelated HQ changes preserved.
+unresolved:
+  - Recovery is mitigation; existing pool or pooler-session stall may recur and its triggering request or driver defect is not established.
+  - Health probes and observed API successes do not prove every authenticated customer flow; exact affected customer/payment count remains unknown.
+  - Database session visibility was incomplete. No customer content was queried.
+  - Other Wake attention remains for overlapping manychat/pay-signals and video workstreams; this incident did not execute their plans or change their files.
+  - Prior control-room candidates and application observability gaps remain outside this incident; human approvals and external rules are known only where recorded.
+next_action:
+  action: Develop and stage a bounded DB queue/query cancellation and recovery fix, reproduce failure safely, and verify payment idempotency before any production release; monitor for recurrence meanwhile.
+  acceptance_check:
+    - A stalled connection cannot leave customer API requests queued indefinitely, and recovery survives concurrent requests with health and scheduled payment reconciliation passing.
