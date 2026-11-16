@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T113014_durianote_16u_dev_delivery
+type: closeout
+recorded_at: "2026-11-16T11:30:14+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver the approved 16U unified mobile design and recording flow to dev.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: Implemented shared component styling and mobile task shells, searchable selectors, optional form disclosures, garden latest-round grouping and retained search, grouped settings, bounded story collections, explicit stress-start tracking and leaf opt-in. Deployed to the existing dev domain; physical Android acceptance remains open.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.31"
+  slice: "16"
+  repository:
+    head: 5f24d7d7ce3b096f4161e59d343b9b1895f5816a
+  product:
+    head: 46ec0c17ee3f595d872ab35300365eecb935ca58
+    commits: [03c8170, e9c838f, 46ec0c1]
+    design: checkouts/praneet-durianote/DESIGN.md
+    shared_components: checkouts/praneet-durianote/web/components.css
+    shared_surfaces: checkouts/praneet-durianote/web/presentation.js
+    dev_reference: /?demo=tracking&components=1
+  checks:
+    automated: 84 tests passed, zero failures, 349 assertions across 12 files; configured production build passed.
+    browser: Isolated authenticated demo verified water shortcut and save, searchable single-select return, multi-supply selection, stress-start backdated November 11 showing five days on November 16, calendar detail edit preserving selected date, latest-round grouping and older-round search, settings, and dense fixture of 100 stories across 20 plots.
+    responsive: Observed 320, 390 and 430 pixel layouts; no document horizontal overflow at 320 and 430. Dense active-story results loaded twelve at a time.
+    screenshots: .assets/durianote/16u/home.jpg and settings.jpg are local ignored evidence, not durable Git artifacts.
+  deployment:
+    id: dpl_8CwpU2qWgU9vmrGNW1GzHJFniTqo
+    url: https://durianote-gcjk69buk-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    verified_bundle: index-C2jwXqG4.js
+    method: Authenticated CLI staged production build then promoted to the existing dev domain; connector project access returned 403. No protection, schema or authentication changes.
+unresolved:
+  - Physical Android keyboard, enlarged text, Back and camera acceptance remain; viewport checks do not substitute for device verification. Not every scenario or exceptional state was manually exercised in this checkpoint.
+  - Previous offline/private-photo, storage, backup, retention, scale, security-advisor, migration-history and protocol-6 rollback caveats remain open.
+  - Latest navigation and simplified cutting device acceptance are not implicitly closed; whole-round closure remains Slice 17 and reminders Slice 4.
+  - Shared component CSS overlays legacy CSS; further removal of obsolete rules can follow evidence of conflict. No claim of complete legacy-style removal.
+next_action:
+  action: Owner tests dev on Android, especially task scrolling with keyboard, enlarged text, garden older-round search and history edit-return; reconcile any findings before accepting 16U and proceeding.
