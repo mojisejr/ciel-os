@@ -116,3 +116,35 @@ Aเพิ่ม design foundation และหน้ารวมส่วนป
 - W3C Reflow: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html — ตรวจ320 CSS pxและการขยายข้อความ; รักษาข้อมูล/การใช้งาน ไม่บังคับเลื่อนสองทิศในเนื้อหาทั่วไป.
 - W3C Target Size: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum — AA24pxพร้อมข้อยกเว้น ไม่ใช่48px. โครงการเลือก48pxสำหรับcontrolsหลัก และ44pxขั้นต่ำทั่วไปเป็นมาตรฐานใช้นิ้วของเราเองที่เข้มกว่าเกณฑ์ขั้นต่ำ.
 - Material3เป็นแหล่งแนวทางเสริม ไม่ใช้เป็นข้ออ้างการตรวจครบ: หน้า states ต้องใช้JavaScriptและไม่ได้อ่านเนื้อหาฉบับเต็มในการค้นรอบนี้. ไม่มีมาตรฐานชื่อ “frontier” ที่ตรวจรับได้โดยตัวมันเอง จึงแปลงเจตนาเป็นเกณฑ์วัดด้านบน.
+
+
+## Browser feedback proposal · revision 0.34
+
+Scope: seven owner browser comments after navigation delivery. This section is proposed implementation intent, not evidence of changed live UI. Group comments2/5/6 as one shared command-menu defect and3/7 as one round information hierarchy change.
+
+### Shared controls
+
+1. Home search is one composite control. Remove the input's nested border/outline/shadow when clicked or touched; retain its caret. Keyboard focus is indicated on the outer search container only, never double-framed. The blue browser annotation is not app styling and must not be implemented or removed as if it were.
+2. Back uses one outlined secondary-button primitive with left chevron and label, horizontally arranged. Use it in sticky top navigation, contextual bottom bars and entry footer, with clear parent names in the header. Preserve route behavior; do not turn Back into discard or Home.
+3. Management opens a compact contextual menu: desktop max-width360px, mobile compact bottom sheet with one dismissal control. Title names the context (จัดการรอบ / จัดการเรื่อง). Actions are left-aligned icon+label rows with optional short subtext, no individual pill outlines or right alignment; minimum48px target. No green full-width Close or duplicate Cancel+Close. A single command uses the same compact menu. Keep dangerous commands separated and original confirmation/recovery semantics. Do not add another nested จัดการเรื่อง layer: expose the relevant actual commands together where feasible, preserving existing validation.
+
+### Round page hierarchy
+
+- Retain round title, plot, start date and small category entry points. Main content becomes “ไทม์ไลน์รอบนี้”, replacing the flat “เรื่องในรอบนี้” collection.
+- Vertical nodes represent actual dated starts/milestones and tracked subjects in this round: leaf sets, preparation/stress, disease observations, flower cohorts and fruit milestones. No obligatory sequence or automatic stage advancement; disease and multiple leaf/flower cohorts can overlap.
+- Latest dated node first, with date, actual label, elapsed days and work count visible while collapsed. Expand latest by default, earlier nodes collapsed; allow independent expand/collapse and collapse-all using existing motion/reduced-motion rules. Expanded preview shows up to3 linked works and a clear route to that subject. Use existing shared detail for work clicks.
+- Untracked explicit preparation/milestone records still belong to the round timeline. Avoid rendering the same start as both a subject and a standalone duplicate. An ordinary note is not promoted to a milestone by keywords. Subjects without a known anchor date go into a clearly labelled undated group; never substitute creation time or latest care work. Closed/archived subjects remain accessible as round history.
+- “งานในรอบนี้” is secondary: keyword search plus a compact filter trigger (work type and date range; plot/round scope fixed and visible). Show at most3 matching works, one-line summaries, matched count and “ดูทั้งหมด (N)”. Empty results give clear reset action within round scope.
+- View-all opens History list mode scoped to the exact cycle, its plot, query, work type and date range. Do not accidentally inherit an unrelated selected calendar day. List/calendar toggles keep cycle scope. User can explicitly clear/change scope in History. Back restores the round's filters, expanded timeline and scroll position. Editing a result keeps that history context.
+- Source gap: current journal-history.js filters plot/type/tag/query but not cycle. Extend shared state/filter/navigation instead of faking a round with date or plot filtering. Use cycleEntries membership semantics (direct cycle or a linked subject's cycle), deduplicate by entry identity. No data migration planned.
+
+### Acceptance before dev delivery
+
+C01: mouse/touch search has no nested focus frame; keyboard Tab still identifies focus on outer control.
+C02: header/footer/form Back uses same outlined primitive, unchanged return destinations and visible target names.
+C03: management menus with1/2/many/long Thai actions align left, fit320px, have48px targets, one dismissal and no nested redundant menu.
+C04: timeline handles zero/one/many subjects, unknown anchors, simultaneous disease/leaf cohorts and closed/archived history; no inferred milestones or duplicate starts.
+C05: expand/collapse keeps reading position and reduced-motion behavior; shared details remain one surface.
+C06: round preview capped3 after filters; view-all exact count/scope with two rounds in one plot and duplicate membership tested. Calendar/list and edit-return preserve scope; Back restores round filters and expansion.
+
+No claim of complete16U acceptance. Physical Android keyboard/font/camera and preceding operational caveats remain in closeouts.

@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.33
+**Plan revision:** 0.34
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -18,6 +18,10 @@
 |---|---|---|
 | `praneet-durianote` | แอปแยก เก็บข้อมูลของตัวเอง | checkouts/praneet-durianote |
 | `ciel-os` | แผนและหลักฐาน | . |
+
+## Round timeline and control refinement · revision 0.34
+
+Owner requests a proposal and workstream update for seven browser comments, not implementation/deployment in this turn. Use UI-REVIEW.md revision0.34 proposal: unified outlined Back, compact left-aligned management actions, no inner focus frame in Home search, collapsible vertical round timeline, and a short searchable/filterable job preview linking to History with exact round scope. Keep accessibility focus indication on the composite search control for keyboard users. Existing 16U acceptance remains open.
 
 ## แถบงานและทางกลับ · revision 0.33
 
