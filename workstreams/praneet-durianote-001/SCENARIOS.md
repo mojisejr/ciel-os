@@ -43,3 +43,22 @@ S27 · 15U วันเริ่ม: จดกักโศกวันที่1
 - Change type after entering backdated date, note and photo: identity and common values survive, type-specific values do not leak. Change unsaved leaf/disease to general work: generated story is not saved as an orphan.
 - Contextual entry retains plot/round/story; edit saves back to the same source/date/filter. A saved milestone retains its event identity and date-change safeguards.
 - Display no จดเรื่องอื่น / เรื่องอื่น category. Relationship copy is ติดตามเพิ่มเติม, not a renamed data identity.
+
+## U01–U12 · ตรวจ UI ทั้งระบบ 16U / revision 0.29
+
+| ID | เกณฑ์ที่ต้องพิสูจน์ |
+|---|---|
+| U01 | ทุก shell ที่320/390/430px และข้อความ200%: หัว/ปิด/ปุ่มหลักถึงได้,ไม่มีoverflowแนวนอนหรือscrollแนวตั้งซ้อน, footerไม่บังช่องท้าย; keyboardจริงAndroid |
+| U02 | detail: noteยาว,ยา10รายการ,รูป6รูป,20เรื่องเชื่อม → รู้ภาพรวม/เปิดครบ/แก้/คืนposition; ไม่ซ่อนdoseสำคัญ |
+| U03 | 0/1/100แปลง ต้น รอบ แท็ก เรื่อง ยา: keyword/ไม่มีผล/ชื่อไทยยาว/เลือกค่าที่อยู่นอกquery/เพิ่มและยกเลิก; ไม่ต้องscrollทั้งหมด |
+| U04 | เลือกยา3ตัวข้ามquery → เพิ่มรายการ → ยกเลิกหรือบันทึก → กลับครบselection/query/ปริมาณ; presetลบไม่ได้ snapshotเก่าคงเดิม |
+| U05 | รอบมี0ใบแต่มีโรค/เตรียมดอก;สองชุดใบ+สองรุ่นพร้อมกัน;ชื่อรอบซ้ำต่างแปลง/ไม่ทราบวันเริ่ม;เรื่องไม่ซ้ำสองsection งานหลายเรื่องไม่ซ้ำผลรวม |
+| U06 | ค้นสวน→รอบ→รุ่น→งาน→แก้→กลับ: query/filter/expanded/scrollเดิม; Android/system/browser Back, close, cancel ต่างหน้าที่ชัด |
+| U07 | ฟอร์มshortcut/general/contextเหมือนกัน;เปลี่ยนงานหลังใส่วัน/note/รูป: IDเดิมไม่มีorphan; required/errorเปิดsectionและfocus |
+| U08 | ประวัติlist/calendarวัน0/1/100งาน: calendarไม่เด้ง, filterร่วม, detail/editคืนวันและตำแหน่ง |
+| U09 | รูป→เปลี่ยนวัน/นำออก/กู้คืน/เทียบ→กลับงานเดิม; pending/errorเห็นแม้พับ; headingรูปไม่เปลี่ยนretention |
+| U10 | ตั้งค่า→แปลง/ต้น/ชั้นยา/คลัง: searchและการกลับร่วม;จัดการ/เลิกตาม/คลัง/ลบความหมายเดิม;logoutงานค้างเตือนตามจริง |
+| U11 | offline/conflictมากกว่า1รายการ:เห็นข้อมูลต้นทางก่อนแทน,ไม่ทับเงียบ,local≠synced,สถานะไม่อยู่หลังoverlay;แหล่งร่างระบุเครื่องนี้ |
+| U12 | login/loading/empty/retry/reduced-motion/keyboard/screen-reader labels ใช้grammarเดียว;logoจริงและcopyไม่หลงจากmockup;ไม่มีmodal/linkconsumerเดิมตกค้างโดยไม่อธิบาย |
+
+เป็น acceptance intent ไม่ใช่ผลผ่านแล้ว. Live demo/source/physicalAndroidต้องบอกแยกในcloseout และรูป/keyboardจริงยังต้องownerลอง.

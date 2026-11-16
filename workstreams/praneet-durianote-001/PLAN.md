@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.28
+**Plan revision:** 0.29
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -53,7 +53,7 @@
 
 [แผน implement และ refactor](IMPLEMENTATION.md) เป็นข้อกำหนดร่วมเรื่องสถาปัตยกรรม ข้อมูล การซิงก์ ภาพ การย้าย/กู้คืน การทดสอบ และการส่งขึ้นเว็บ ส่วนขอบเขตและเกณฑ์รับแต่ละช่วงอยู่ใน slice ของตนเอง ไม่ใช้แผนเก็บสถานะความคืบหน้า
 
-ลำดับส่งมอบ: 14A แยกแกนโค้ด → 14B ข้อมูลรายรายการ → 14C ร่าง/ออฟไลน์/ภาพ → 14D ชุดใบและรอบแบบเบา → 15 โรคและแมลง + 15U หน้าจอร่วมตามแบบที่รับ → 16A เตรียมดอก/รุ่น/วันนับ → 16B ผลและเก็บเกี่ยว → 17 ปิดรอบ/ประวัติ/ส่งออกพื้นฐาน ตัวอักษรเป็น checkpoint ภายใน slice เดิม ไม่ใช่ slice ใหม่ แต่ละ checkpoint ต้องมีผลที่เปิดลองได้ เกณฑ์ตรวจ และ closeout ก่อนเดินต่อ
+ลำดับส่งมอบ: 14A แยกแกนโค้ด → 14B ข้อมูลรายรายการ → 14C ร่าง/ออฟไลน์/ภาพ → 14D ชุดใบและรอบแบบเบา → 15 โรคและแมลง + 15U หน้าจอร่วมตามแบบที่รับ → 16A เตรียมดอก/รุ่น/วันนับ → 16B ผลและเก็บเกี่ยว → 16U ปรับ UI ร่วมทั้งระบบ → 17 ปิดรอบ/ประวัติ/ส่งออกพื้นฐาน ตัวอักษรเป็น checkpoint ภายใน slice เดิม ไม่ใช่ slice ใหม่ แต่ละ checkpoint ต้องมีผลที่เปิดลองได้ เกณฑ์ตรวจ และ closeout ก่อนเดินต่อ
 
 คง Vite + JavaScript, Google login, Vercel และ Supabase แยกโมดูลตามหน้าที่โดยไม่ย้าย framework ทั้งแอป รูปใช้ Storage ส่วนตัว ไม่เพิ่มระบบทีม AI วินิจฉัย เซนเซอร์ หรือการขายสมาชิกในรอบนี้
 
@@ -124,3 +124,7 @@ Revision 0.27: เจ้าของให้ลดการจดตัดใ�
 ## Navigation and shared entry revision 0.28
 
 Owner chooses สวนของฉัน as a primary bottom destination beside วันนี้, ประวัติ and จดงาน. It groups plots and their named รอบการทำสวน, explained as รวมงานตั้งแต่บำรุงต้นจนตัด; user-created names/identities stay intact. Remove the inline cycle door from Home. All quick, contextual and generic recording entrances render one form with a stable จดอะไร selector and conditional fields. Home presets the choice; generic entry lets the user choose; contextual entry keeps plot/cycle/story. Use จดบันทึก for the action/category, บันทึก for the filter, and ติดตามเพิ่มเติม for relationship choices. Dates, notes, photos and return context survive changing work choice; unsaved generated tracking records must not leak. Existing milestone event identities retain their validation. No new database schema or Slice 17/reminders work is authorized here.
+
+## Whole-app UI review · revision 0.29
+
+เจ้าของให้ agents เทียบภาพต้นแบบกับระบบจริงทั้งแอป รวมสวนของฉัน หน้ารอบ และตั้งค่า. ใช้ [UI-REVIEW.md](UI-REVIEW.md) เป็น inventory หลักฐานและแผนปรับร่วม: หน้าหลัก/หน้าย่อย/task surface, icon+label actions, search single/multi, disclosure พร้อม summary, status/error และการคืน context. เป้าหมายคือหนึ่งชุดส่งมอบ 16U ตาม slice16 ไม่ใช่แก้และdeployทีละภาพ. UI-FLOW/SCENARIOS และ product DESIGN/COPY ต้องสอดคล้อง. คำสั่งรอบนี้ครอบคลุมตรวจและอัปเดตเอกสาร ไม่เริ่มโค้ด/DB/deploy; ขั้นลงมือรอคำสั่งเจ้าของ.

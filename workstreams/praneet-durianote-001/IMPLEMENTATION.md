@@ -138,3 +138,7 @@ Slice 4 push reminders รอหลังโครงสร้างติดต
 ก่อนแก้ตรวจ baseline snapshotและdraft/outboxที่มีจริง; การซ่อนdraft launcherไม่ลบข้อมูล ไม่ปิดautosave ไม่ซ่อนfailed sends. การตรวจdraftว่างสะสมต้องแยกหลักฐาน ไม่ลบทิ้งจากการเดา. มุมมอง100เรื่องใช้ชุดข้อมูลทดสอบแยก ไม่seedเจ้าของ; pagination UIไม่ใช่ข้อพิสูจน์ว่าทั้งjournalโหลดได้ไม่จำกัด
 
 ทุกcheckpointตรวจ0/1/many records, multi-plot, long Thai names, no known anchor, date/calendar-filter return, cross-modal focus, reduced motion และไม่มี writeจากการเปิดดู. สถานะsuccessหลังacknowledgementตามกติกาเดิม. นำขึ้นdevเมื่อได้รับคำสั่งลงมือและตรวจโค้ด/flowเสร็จ; 16A/B/17ยังมีSQLและสิทธิ์พิสูจน์ตามขอบเขตเดิม ไม่แทนด้วยภาพต้นแบบ
+
+## UI refactor 16U · revision 0.29
+
+ตาม UI-REVIEW.md ย้าย presentation consumers ทั้งหมดด้วย shared shell/action/search/disclosure/status และ navigation context เดิม. ไม่ย้าย framework หรือ domain model. เพิ่ม state ของ task-body scroll, accordion, picker query/selection/focus ใน context ที่มีอยู่; draft/photo IDsและversion checksไม่เปลี่ยน. ทำ A–D เป็นหนึ่งงานส่งมอบที่ตรวจทุก surface ก่อนให้ownerลอง ไม่deployเฉพาะรูปแรก. ขอบเขตปัจจุบันเป็นแผน; ไม่มี DB/schema/retention change.

@@ -1,4 +1,6 @@
-# UI และ flow ที่รับรอง · revision 0.24
+# UI และ flow · revision 0.29
+
+ทิศทางเดิม0.24และ0.28ยังคงกติกาสวน. Revision0.29วางแผนเปลี่ยน presentation ร่วมตาม [UI-REVIEW.md](UI-REVIEW.md); ยังไม่ใช่ผล implementation. คำว่า modal ในคำอธิบายเดิมหมายถึงรายละเอียด/งานเฉพาะบริบท โดยเป้าหมายมือถือใช้ task surface เต็มพื้นที่และไม่ซ้อนกรอบเลื่อน.
 
 เจ้าของรับแบบหน้าแรก รอบสวน ทำใบ เตรียมออกดอก ดอกต่อผล เก็บเกี่ยว ปิดรอบ ฟอร์ม และประวัติ/ปฏิทิน วันที่15พ.ย.2569. นี่คือข้อกำหนดก่อนแก้จริง ไม่ใช่สถานะ deployment. สี ส่วนประกอบ motion และ responsive มีแหล่งเดียวที่ product DESIGN.md; คำใช้ COPY.md. prototype.html เดิมเป็นตัวอย่างก่อนรับแบบ ไม่ใช่ UIล่าสุด ภาพ generated ใช้ข้อมูลสมมุติและอาจคลาดเคลื่อนที่โลโก้/ไอคอน ให้ยึด assetจริงและข้อความข้อกำหนด
 
@@ -43,3 +45,10 @@
 Primary navigation: วันนี้ · สวนของฉัน · ประวัติ · จดงาน. สวนของฉัน groups plots, named รอบการทำสวน and add-round actions prefilled with that plot. No separate inline cycle door on Home. Detail pages retain contextual Back without bottom nav.
 
 Every record opens the same จดงาน shell: date, plot, จดอะไร, fields for that choice, notes/photos and optional tracking/cycle/tags. Six home shortcuts preset this shell. Generic จดงาน opens its choice modal; contextual recording presets plot/cycle/story without forcing a new round. A saved milestone cannot be silently converted to another event because other records count from it; editing its date/details remains available. Shared fields and draft/photo identity survive work-choice changes.
+## เส้นทางร่วม 0.29
+
+วันนี้ → จดแบบ preset หรือเรื่องที่ตาม. สวนของฉัน → ค้นแปลง/รอบ → ขยายแปลง → รอบชื่อจริง → หมวดข้อมูล/เรื่อง/งาน. หมวดทำใบ เตรียมออกดอก ดอกและผล โรคและแมลงเป็น destinations พร้อมกัน ไม่ใช่ลำดับขั้น. รอบมีงานที่ไม่ปักหน้าแรกด้วย.
+
+ทุก work row → detail เดียวแบบเต็มมือถือ → แก้/ติดตาม/รูป → กลับ detail → คืนต้นทางเดิม. ตัวเลือกหนึ่งค่า: กดช่อง → ค้น/ดูรายการ → แตะค่า → กลับทันที; หลายค่า: ค้น/เลือกข้าม query → ใช้ที่เลือก(N). ยกเลิกไม่เปลี่ยนค่าที่บันทึก; ไปเพิ่มรายการใน picker ต้องคืน query/selection/scroll.
+
+ตั้งค่า → บัญชี / จัดการสวน / ข้อมูลในเครื่อง / สมุดตัวอย่าง / logout. แปลงและต้น ชั้นยา คลัง งานค้างและconflictใช้ส่วนประกอบรายการ/งานร่วม ไม่สร้างระบบ navigation อีกแบบ. หน้าหลักมี nav; หน้าย่อย/task ไม่มี navซ้ำ.
