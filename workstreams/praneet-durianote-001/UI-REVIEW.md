@@ -148,3 +148,7 @@ C05: expand/collapse keeps reading position and reduced-motion behavior; shared 
 C06: round preview capped3 after filters; view-all exact count/scope with two rounds in one plot and duplicate membership tested. Calendar/list and edit-return preserve scope; Back restores round filters and expansion.
 
 No claim of complete16U acceptance. Physical Android keyboard/font/camera and preceding operational caveats remain in closeouts.
+
+## Approved refinement · revision 0.35
+
+Supersedes0.34 round work preview: remove general work list entirely and retain only exact-cycle History entrance. Two-level timeline previews are linked works inside each chapter, with3 initially and incremental expansion; they are not a second general jobs section. Phase cards use titles plus short purpose/benefit subtitles. Recorded active subjects and the newest explicit development event are separate from latest routine care work; neither implies automatic stage completion. All seven browser control comments remain in scope. C06 now checks the scoped History entrance directly, with no general preview requirement.

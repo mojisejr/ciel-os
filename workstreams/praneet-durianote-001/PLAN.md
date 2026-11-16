@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.34
+**Plan revision:** 0.35
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -18,6 +18,10 @@
 |---|---|---|
 | `praneet-durianote` | แอปแยก เก็บข้อมูลของตัวเอง | checkouts/praneet-durianote |
 | `ciel-os` | แผนและหลักฐาน | . |
+
+## Two-layer round timeline · revision 0.35
+
+Owner authorizes implementation/tests/dev deployment of the two-layer round timeline, phase-recording buttons and title/subtitle pattern, together with prior browser comments. Supersedes0.34 job-preview proposal: remove duplicated round work list; keep only “ค้นงานในรอบนี้” opening exact round-scoped History list. Outer nodes show actual subject/milestone starts and age; inner timeline expands linked works with shared details. Leaf sets and simultaneous disease/cohorts remain independent, unknown dates truthful, archived history retained. “ตอนนี้สวนถึงไหนแล้ว” shows recorded active subjects, not an inferred stage from latest work. Phase buttons describe observation/action and why to record; flower/fruit continuation selects existing cohort. No new schema or automated agronomy decisions.
 
 ## Round timeline and control refinement · revision 0.34
 
