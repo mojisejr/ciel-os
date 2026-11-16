@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261117T055213_mumate_incident_standby_closeout
+type: closeout
+recorded_at: 2026-11-17T05:52:13+07:00
+recorded_by:
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Preserve the incident checkpoint and owner's instruction to observe before further changes.
+outcome:
+  status: standby-checkpoint-recorded
+  summary: Owner requested waiting on2026-11-17 for recurrence and then a closeout. Implementation and deployment are on hold pending renewed direction or incident report. This is a session checkpoint, not incident resolution or final workstream delivery. No background monitoring was established.
+evidence:
+  repository:
+    head: ae0a2c2361bb9d369d2b41d945d8dd3ebb6d97e3
+  owner_direction: Wait today to see whether symptoms recur and stand by to repair. Owner answered unsure about Threads or Linktree posting; exact campaign attribution remains unknown rather than awaiting an answer.
+  release_record: memory/events/2026/11/16/20261116T160059_mumate_fe_qi_production_released.yaml
+  observation_record: memory/events/2026/11/16/20261116T160200_mumate_release_extended_observation.yaml
+  traffic_record: memory/events/2026/11/16/20261116T163824_mumate_traffic_source_attribution.yaml
+  last_observed_release: FE2f1003edafc2377a46eb983b5922ecd93e2037b2 and Bazi799ffc8e35f41d438bac2c0b2081e083d23efce6 were released2026-11-16at22:50Bangkok after staging proof. Natural reconcile at23:00returnedHTTP200. This closeout does not assert a fresh production health check.
+  findings: Archived traffic and account growth support external arrivals through Threads and Linktree, amplified by1315image precaching. Samples and synthetic browser tests do not establish an infinite loop. No precache change was implemented.
+unresolved:
+  - Incident remains open; last extended postrelease observation recorded12HTTP5xxof68832requests. Current health was not rechecked for this documentation-only checkpoint.
+  - Initiating database driver/network/pooler stall cause remains unproven; earlier traffic growth establishes timing, not causation.
+  - Exact social post, campaign attribution and classification of every request as human or bot remain unknown. Ebook initial-entry telemetry is incomplete; old links can still bring visitors.
+  - Client cache eviction and quotas remain unmeasured. Request reduction estimates are not measured fixes.
+  - Production backup evidence was linked but not independently checked; historical wallet integrity is not certified. Generic Bazi write retries outside the repaired paid QI path remain outside this change.
+  - Previously disclosed four FE architecture violations and91Bazi lint errors remain baseline failures, not passing checks.
+next_action:
+  action: On a new owner alert or recurrence report, run focused Wake for this workstream, inspect current health and cron state read-only, correlate the exact alert interval with archive traffic and database errors, then choose the smallest evidenced repair. Keep further changes on hold meanwhile; do not claim autonomous standby monitoring.
