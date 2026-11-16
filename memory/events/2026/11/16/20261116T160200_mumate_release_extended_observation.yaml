@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T160200_mumate_release_extended_observation
+type: closeout
+recorded_at: 2026-11-16T16:02:00Z
+recorded_by:
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Preserve the extended postrelease observation returned after the release checkpoint.
+outcome:
+  status: extended-observation-recorded
+  summary: Healthy release and successful natural cron are confirmed; intermittent errors persist, so the incident remains open.
+evidence:
+  repository:
+    head: 5369517
+  release_checkpoint: memory/events/2026/11/16/20261116T160059_mumate_fe_qi_production_released.yaml
+  source: Read-only production Caddy JSON timestamps and application stall metadata, with no member content retained.
+  window: 2026-11-16T15:50:15Z through2026-11-16T16:00:30Z
+  counts: 68832requests,12HTTP5xx comprising11referral503 and1missions500;567responses exceeded5seconds and161status0/client-abandoned records were counted separately.
+  stall_metadata: Three FE pool retirements; generic Bazi114read retries,7write retries,2read give-ups. Most occurred during startup. These logs do not establish replay by the dedicated paid-grant client.
+  final_health: At16:00:29Z both exact-release containers healthy with zero restarts and no OOM; FE DB6ms and Bazi DB9ms.
+  natural_cron: At16:00:01Z reconcile-payment returned200,0seconds,provisioned0,unreachable0.
+unresolved:
+  - All limitations and unknowns in the release checkpoint remain; this subsequent observation supersedes none of them.
+  - Twelve errors in the extended window confirm no incident all-clear; investigate remaining referral/missions and database stalls.
+next_action:
+  action: Continue the bounded remaining-error investigation described in the release checkpoint; preserve the deployed atomic paid-grant protection.
