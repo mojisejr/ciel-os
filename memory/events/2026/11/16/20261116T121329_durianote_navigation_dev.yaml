@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T121329_durianote_navigation_dev
+type: closeout
+recorded_at: "2026-11-16T12:13:29+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver contextual task bars, predictable returns and recording board.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: Added full-page searchable recording board with remembered grid/list mode, contextual task bars and sticky labelled Back. Shared entry footer has Back/Save and work details Close/Edit/Track. Preserved original domain actions by moving controls, with secondary commands in management menus. Fixed save return to use the actual originating history entry rather than duplicating routes.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.33"
+  slice: "16"
+  repository:
+    head: e07bad1762e88fe3bd7b3edb4af8d41f471ad362
+  product:
+    head: 819c5a0648d1b27f8a5b572ed312e6e3df1e91d3
+    deployed_code_head: d8b4ed7
+    shared_chrome: checkouts/praneet-durianote/web/task-navigation.js
+    regression: checkouts/praneet-durianote/test/navigation-return.test.js
+  tests: 85 pass, zero fail, 355 assertions across 13 files; configured production build and diff check pass. Final product commit adds regression test only after deployed source commit.
+  browser:
+    scope: Authenticated isolated demo only; no owner journal mutations.
+    recording: Generic board to water form, enter 25 minutes, Back to board, reselect water retains 25, Save returns board with success. Search and list/grid switch preserve query.
+    contextual_return: Plot to board to note form, Save returns original plot, bottom Back reaches garden overview without revisiting board. Context plot preserved.
+    edit: Calendar day16 to detail to edit to save returns updated detail; closing restores day16 selected.
+    toolbar: Verified plot, round, preparation, flower collection, generic tracking and shelf action bars; management menu opens existing commands. Added demo round via plot management and checked named parent Back. Settings retains top Back without artificial toolbar.
+    responsive: 390px task toolbar measured79.92px with111.92px bottom padding; 320px flower list has320px document width and visible toolbar. This is not physical keyboard or font-scaling proof.
+    assets: Local ignored .assets/durianote/16u/workboard.jpg, round-toolbar.jpg, story-toolbar.jpg and detail-actions.jpg.
+  deployment:
+    id: dpl_GtpTbgQ6s7BHXPysQUaY1qJTLMS6
+    immutable: https://durianote-fcf6lfrgw-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    verified_bundle: index-C06s4sTX.js
+unresolved:
+  - Android keyboard, enlarged text and system Back require owner verification. Leaf/disease/flower-detail toolbar configuration is shared and source-reviewed, but not every domain state was manually exercised in this delivery.
+  - 16U remains pending owner acceptance; no claim that all UI inventory or whole Slice16 is accepted.
+  - Carry previous offline/private-photo, camera, storage/backup/retention/scale, security-advisor/migration-history/protocol-6 rollback and cutting device-acceptance caveats. Slice17 and reminders4 remain outside scope.
+next_action:
+  action: Owner tests recording board, contextual save/Back and long-form keyboard behavior on Android; reconcile findings before accepting16U.

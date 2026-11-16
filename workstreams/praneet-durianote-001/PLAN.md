@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.32
+**Plan revision:** 0.33
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -18,6 +18,10 @@
 |---|---|---|
 | `praneet-durianote` | แอปแยก เก็บข้อมูลของตัวเอง | checkouts/praneet-durianote |
 | `ciel-os` | แผนและหลักฐาน | . |
+
+## แถบงานและทางกลับ · revision 0.33
+
+เจ้าของอนุมัติทำและ deploy แถบหน้าย่อย กลับต้นทาง และหน้าแผงจดงานทั้งแอป. เมนูหลักสี่ช่องคงที่; หน้าย่อยใช้ toolbar กลับ/งานหลัก/จัดการ ไม่สลับความหมายแท็บหลัก. จดงานทั่วไปเป็นหน้าเลือกงานค้นได้และเลือกไอคอน/รายการแล้วจำค่า จากนั้นเข้าฟอร์มเดียว. จดจากแปลง/รอบ/เรื่องรักษาบริบทและบันทึกคืนต้นทาง; แก้งานคืนรายละเอียดเดิม. Header แสดงปลายทางกลับ ปุ่มกลับล่างและ browser Back สอดคล้อง คืนวัน/คำค้น/ตัวกรอง/ตำแหน่ง. Modal ยังคงใช้รายละเอียดร่วม ตัวเลือกสั้นและยืนยัน. ไม่มี schema/auth/retention change; 16U ยังต้องรับบน Android.
 
 ## ปรับหลังลอง Android · revision 0.32
 
