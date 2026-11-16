@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T161429_mumate_traffic_precache_diagnosis
+type: closeout
+recorded_at: 2026-11-16T16:14:29Z
+recorded_by:
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Verify unexpectedly high request counts and distinguish application traffic from ebook retries or abuse.
+outcome:
+  status: traffic-diagnosis-recorded
+  summary: The high count is real. Most observed requests carry the app service-worker referrer, consistent with an oversized precache manifest. No ebook endpoint requests were observed in the exact window. No application or infrastructure configuration was changed.
+evidence:
+  repository:
+    head: 25c5fa3
+  source: Production Caddy access archive files under /var/log/mumate/caddy, filtered by JSON event timestamps; independently matched the initial Docker-log count before Docker rotation. Only aggregates retained, no raw client addresses or query values.
+  window: 2026-11-16T15:50:15Z through2026-11-16T16:00:30Z
+  request_counts: Total68832; images49134; Next static8035; Next data4222; API5288; service-worker files143; other2010. Exact duplicate JSON records0 in initial Docker audit.
+  service_worker: Referer contains /sw.js for50261requests, including45155image requests. Image Sec-Fetch-Dest empty45730 versusimage3348. Current compiled manifest has1520entries including1315image entries. Image response bytes sum5037526824.
+  deployed_sources: mootech-fe2f1003e next.config.mjs,sw.ts,pages/_app.tsx; these files are unchanged from prior production9c456e2. Registration installs a worker whose injected manifest is precached; runtimeCaching is empty.
+  before_release: In15:43:00Z–15:48:00Z,37515requests,28594with/sw.js referrer,27989images,2598API,zeroebook requests. The amplification therefore existed before this release.
+  sources: The postrelease window contains188distinct logged source addresses, predominantly browser-shaped user agents; addresses are not user counts and headers do not authenticate clients.
+  ebook: Zero/ebook-api/requests in both compared windows. Ebook container emitted no events or retry-item logs in the postrelease window. Its deployed retry timer ticks once per minute with an overlap guard.
+unresolved:
+  - Oversized precaching strongly explains the majority of request amplification; a service-worker referrer is supporting evidence, not cryptographic attribution.
+  - No demonstrated attack explains the majority; this audit does not exclude all bot traffic.
+  - Whether some clients repeatedly reinstall or retry their precache still needs browser lifecycle measurement; do not label the entire volume an infinite loop.
+  - The causal relationship between asset traffic and the database stalls is not established. Existing paid-QI and incident caveats remain.
+  - The earlier12/68832ratio mixed asset requests with APIs and must not be used as an API-only reliability or customer-impact measure.
+next_action:
+  action: Propose a narrow precache reduction to essential assets, load large image collections on demand, and prove install/update request counts and PWA behavior on staging before any production change.
