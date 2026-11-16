@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.31
+**Plan revision:** 0.32
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -18,6 +18,10 @@
 |---|---|---|
 | `praneet-durianote` | แอปแยก เก็บข้อมูลของตัวเอง | checkouts/praneet-durianote |
 | `ciel-os` | แผนและหลักฐาน | . |
+
+## ปรับหลังลอง Android · revision 0.32
+
+สวนของฉันใช้ timeline ของรอบแยกตามแปลง ลดกรอบซ้อนและย้ายปุ่มเพิ่มรอบ/จดงานเข้าแปลง. รอบที่ไม่ระบุวันต้องเห็นได้โดยไม่ถูกเรียกรอบก่อนหน้า; รอบมีวันเรียงล่าสุดก่อน รอบเก่าพับค้นได้. แก้หน้าจดเลื่อนถึงท้ายและให้เนื้อหาสุดท้ายพ้นปุ่มบันทึกทั้งตอนย่อขยายส่วนเสริมและตัวอักษรใหญ่. อยู่ใน 16U ซึ่งยังรอ acceptance ไม่ใช่ปิดทั้ง slice16.
 
 ## ยกระดับคุณภาพ UI · revision 0.31
 

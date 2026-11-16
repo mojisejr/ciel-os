@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T115500_durianote_16u_correction_dev
+type: closeout
+recorded_at: "2026-11-16T11:55:00+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Correct garden timeline and recording form scroll after Android review.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: Replaced nested garden cards with plot-separated round timelines and moved writing/round creation into plot detail. Unknown-date rounds remain visible. Fixed higher-specificity secondary-page padding overriding entry clearance; reserve measured footer height plus keyboard inset and spacing.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.32"
+  slice: "16"
+  repository:
+    head: 5307529
+  product_head: 5fff5db
+  tests: 84 pass, zero fail, configured build and diff check pass.
+  browser: Authenticated isolated demo at 390x844; expanded leaf-entry final context section and scrolled to document end. Final section bottom 722.55px, save footer top 767px, leaving 44.45px visible clearance. Navigated plot detail, created unknown-date demo round, returned to overview and verified visible timeline and no duplicate writing controls.
+  deployment:
+    id: dpl_Eo6cxdeqoKEYP1wL5gQ1ejsuzFjW
+    url: https://durianote-6v6n755rb-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    verified_bundle: index-B3mb2N-H.js
+  screenshots: Local ignored .assets/durianote/16u/form-tail-fixed.jpg and garden-timeline-fixed.jpg.
+  design_review: DESIGN.md is prose only, grounded in existing CSS tokens. Reused cream/sage palette, timeline grammar, Lucide, task surfaces and navigation. No framework added.
+unresolved:
+  - 16U remains unaccepted pending owner Android recheck; this does not certify every planned screen or device scenario complete.
+  - Physical keyboard, enlarged text and private photo/camera flow not reverified in this correction; demo does not expose private photo controls.
+  - Carry previous offline/private-photo, storage/backup/retention/scale, security-advisor/migration-history/protocol-6 rollback and cutting device-acceptance caveats. Slice17 and reminders4 remain outside scope.
+next_action:
+  action: Owner refreshes dev and checks final recording section with photos expanded, and garden timeline navigation on Android; reconcile findings before accepting16U.
