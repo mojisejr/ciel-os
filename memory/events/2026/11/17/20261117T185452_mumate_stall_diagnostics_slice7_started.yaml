@@ -1,0 +1,65 @@
+schema_version: ciel.event.v0.1
+id: evt_20261117T185452_mumate_stall_diagnostics_slice7_started
+type: decision
+recorded_at: "2026-11-17T18:54:52+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: >-
+    Start slice 7 of plan revision 0.4: record connection state at each
+    database stall in Bazi so the cause can be read from the log.
+  scope:
+    - "bazi-sft-dataset stall guard: bounded diagnostics at a stall and when an abandoned query settles, with tests."
+    - "Fault injection on staging, production by the release workflow, then at least 24 hours of natural stalls."
+  out_of_scope:
+    - "Any change to timeouts, retries or recovery behaviour."
+    - "SQL text, parameters or member data in any log line."
+    - "Slice 8, which needs a plan revision from this slice's evidence."
+
+outcome:
+  status: decided
+  slice: "7"
+  decision: >-
+    Slice 7 starts under the owner's statement of 2026-11-17, which approved
+    plan revision 0.4 and told the agent to carry on through every slice. The
+    owner also allowed, for slices 6 and 7, pushing past the FE hook and
+    merging the agent's own pull requests.
+  owner_statements:
+    - >-
+      อนุมัติแผน 0.4 เริ่มข้อ 1 ใช้เลข 5 หลัก แล้วทำต่อให้เสร็จทุก slice เลยครับ
+      พร้อมทั้ง deploy แล้ว release ให้ผมเลยถ้าไม่ต้องเคาะอะไรแล้วครับผม ลุยได้คับ
+      ติดตรงไหนหยุดถามก่อน
+    - "ได้ ทั้ง slice 6-7"
+  conditions:
+    - "Behaviour does not change: same timeouts, same single retry."
+    - "Proven on staging before production."
+    - "The closeout waits for at least 24 hours of production collection and does not claim a fix."
+    - "Stop and ask the owner when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "7"
+  repository:
+    head: f39e56a238a1f93a00598fc8cec07a0998b43d7c
+    branch: hq/20261111
+  basis:
+    - memory/events/2026/11/17/20261117T093212_mumate_incident_repair_plan_authorized.yaml
+    - memory/events/2026/11/17/20261117T185426_mumate_precache_scope_released.yaml
+  production_at_decision:
+    fe_sha: 753a83c4a818a198f7e7fd486b5be9747e6ba50a
+    bazi_sha: 149cb108d7b29872ecb06a5e78ed3df3f8332d54
+
+unresolved:
+  - "All unresolved items of memory/events/2026/11/17/20261117T185426_mumate_precache_scope_released.yaml stand."
+  - "The provider's pooler logs for 2026-11-16 remain unread; the plan treats them as useful input, not a condition."
+  - "Human approval, review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: >-
+    Read Bazi's stall guard and pool code, add the bounded diagnostics with
+    tests, and open a draft pull request against pdf-dev.
