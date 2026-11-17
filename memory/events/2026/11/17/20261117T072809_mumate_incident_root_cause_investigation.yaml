@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261117T072809_mumate_incident_root_cause_investigation
+type: closeout
+recorded_at: 2026-11-17T07:28:09+07:00
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: On the owner's request, read all production logs for the 2026-11-16 evening incident, find the cause, and say how to repair it. Read-only; no application, configuration or data change.
+outcome:
+  status: root-cause-investigation-recorded
+  summary: The traffic was real people from one Threads post, multiplied about 900 times per visitor by the service-worker precache. The site went down because the old FE lost its five database connections one at a time and had no query timeout. What makes a single connection stop answering is narrowed to the applications' own database client path but is not yet pinned. One new customer-facing defect was found and is still live, the referral code space is used up. This is a record, not the workstream's delivery.
+evidence:
+  repository:
+    head: d41f87f430379b5a8215994252f671b024315734
+    branch: hq/20261111
+  sources: Production Caddy access archives for 2026-11-10 through 2026-11-17 06:25 Bangkok (2,779,399 requests) copied through a read-only mount and analysed off the host, then deleted, keeping only aggregates with hashed addresses. FE and Bazi container logs since the 22:50 release. Health and cron journal. Database statistics views through bin/prod-sql.sh dry runs. Kernel TCP counters and control-group pressure files. Source at mootech-fe 2f1003e and bazi-sft-dataset 3cd6ea7.
+  traffic:
+    - Before 17:00 on 2026-11-16 an hour carried a few hundred to a few thousand requests from about 30 to 50 addresses. From 17:00 it carried 180,000 to 367,000 requests from 320 to 615 addresses.
+    - From 17:00 to 06:25 there were 2,532,637 requests from 2,782 addresses. The largest single address is 0.3 percent of them. No address fetched more than five full image sets.
+    - 5,033 page arrivals carried a Threads referrer, 400 to 780 an hour through the evening, landing on the home page. Every arrival that carried a post identifier (1,503) named the same single post.
+    - About three quarters of all requests are images requested by the service worker. The public folder is 110 MB and 1,315 image entries are precached per browser context. Measured egress was 13 to 27 GB an hour.
+  outage:
+    - Nine episodes between 18:07 and 22:50 Bangkok in which every database-backed FE route hung. The first lasted 33 minutes because automatic recovery makes one attempt per incident. The later ones lasted about four minutes each, ended by the automatic recreate.
+    - During each episode FE answered routes that do not touch the database in 10 to 30 ms, and image latency was unchanged. The FE process and the host were not starved.
+    - Before each total stop there were two to eight isolated hung requests spread over the preceding 20 to 67 minutes, matching a pool of five losing one connection at a time.
+    - Since the 22:50 release there has been no total stop. FE retired its pool 11 times (10 before 23:37, one at 06:26). Bazi logged 248 five-second stalls, 121 of them in the first minute after start.
+  ruled_out:
+    - Attack or request loop. Distribution is flat, sources are Thai mobile carriers, user agents are in-app browsers, and logins and account creation follow.
+    - Database load. Measured statement time is 0.5 percent of one core at 14 statements a second. No statement other than known admin and backup queries exceeds five seconds. Deadlocks 0. No runtime DDL with a long wait.
+    - Locks or abandoned transactions at the moment of a stall. Sessions were sampled every 1.5 seconds across a Bazi stall at 00:10:45 UTC and none was active, waiting or idle in transaction for more than one second.
+    - Packet loss. No retransmission timeout in the FE network namespace since release, and no retransmit on any Bazi pooler socket across four observed stalls.
+    - The pooler dropping queries for any client. From the same host, same credentials and same minutes, 45,307 queries on held connections and 1,981 fresh connections with libpq, then 28,913 queries with postgres.js pipelined and sequential, all answered, the slowest in 330 ms. Bazi stalled six times in those windows.
+  referral_defect: Bazi generates referral codes as a fixed prefix plus three digits from 100 to 999, so 900 codes exist. The table holds 900 rows, 478 created since 16:00 on 2026-11-16. Every member without a code now gets HTTP 503 from the referral route. It accounts for 904 of the 917 HTTP 5xx between 23:00 and 06:25.
+  other_findings:
+    - FE and Bazi use the same database user through the shared transaction pooler, so they share one backend pool. The database is the smallest compute size, max_connections 60, statement_timeout 120 s, idle_in_transaction_session_timeout 0.
+    - The admin member list in Bazi runs two queries averaging 5 to 14 seconds each. They were not run during the incident.
+    - The Bazi knowledge cache has no in-flight sharing, so every request that misses at expiry runs the 0.4 to 0.8 second, 3 to 6 MB domain-matrix read itself.
+    - Bazi's stall guard abandons a slow query without cancelling it and runs it again.
+unresolved:
+  - What makes one established application connection stop answering is not pinned. It is in the applications' client path under real workload and not reproduced by synthetic probes. The old FE container's logs are gone from the host.
+  - Whether the Bazi five-second stalls seen now are the same fault that killed the old FE's connections is an inference, not a demonstrated identity.
+  - Pooler-side logs and connection graphs are in the database provider's dashboard and were not read. The pooler's configured pool size was not confirmed; 15 backends were observed at most.
+  - The referral defect is live and no fix is authorized. The precache reduction is not implemented or measured.
+  - Customer impact is counted in requests, not members. Members who gave up during the nine episodes were not counted.
+  - All unresolved items of memory/events/2026/11/17/20261117T055213_mumate_incident_standby_closeout.yaml remain, including unverified production backup evidence and uncertified historical wallet integrity.
+  - Other Wake attention on overlapping manychat, pay-signals and video workstreams is unchanged. Uncommitted manychat files in HQ were not touched. Human approval, review and external rules remain unknown unless a repository record establishes them.
+next_action:
+  action: Owner decides the order of repair. Recommended order is the referral code space first because members are failing now, then the precache reduction with a staging cold-install measurement, then per-stall connection-state logging in Bazi proven on staging to pin the remaining fault before changing the database path.
