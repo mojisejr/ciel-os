@@ -1,0 +1,96 @@
+schema_version: ciel.event.v0.1
+id: evt_20261117T192557_mumate_stall_diagnostics_released_collecting
+type: closeout
+recorded_at: "2026-11-17T19:25:57+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: >-
+    Checkpoint of slice 7 of plan revision 0.4: the stall diagnostics are in
+    production and the 24 hours of collection have started. This is a record,
+    not the slice's delivery.
+  scope:
+    - "bazi-sft-dataset: connection-state diagnostics on the stall guard, with tests."
+    - "Fault injection on staging, then production by the release workflow."
+  out_of_scope:
+    - "Any change to timeouts, retries or recovery."
+    - "Classifying 24 hours of natural stalls and proposing slice 8, which the slice closeout will do."
+
+outcome:
+  status: released-collecting-evidence
+  slice: "7"
+  summary: >-
+    Released. Production runs Bazi f1eada2 with FE 753a83c, both healthy, and
+    the release workflow ended green. Each stall line now says whether the
+    query was sent, whether it was being answered or written behind another,
+    the pool's counts and the database sockets' byte counters; an abandoned
+    query that settles later says how. Three injected cases were told apart
+    on staging from the log alone. Collection on production started at
+    2026-11-17T12:18:43Z and the slice closeout is due no earlier than
+    2026-11-18T12:19Z.
+  owner_statements:
+    - "ได้ ทั้ง slice 6-7 (the agent pushes past the hook and merges its pull requests for slices 6 and 7)"
+
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "7"
+  repository:
+    head: 2645a81a07110cc389cc527e76ae515a85ac9d91
+    branch: hq/20261111
+  decision: memory/events/2026/11/17/20261117T185452_mumate_stall_diagnostics_slice7_started.yaml
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/76
+    released_sha: f1eada2ce25f9e38e8ed59613396bbe5bcba8d35
+    merge_commit: c2b7c0ddeaa4a795433ac4ffd8f175524ec6a5ed
+    base: pdf-dev
+    branched_from: 149cb108d7b29872ecb06a5e78ed3df3f8332d54
+    change: "New src/db/stall-diagnostics.ts; src/db/resilient-sql.ts adds diag to the existing db_query_stall line and logs db_query_late_settle. Bounds, the single retry and pool retirement are unchanged. src/db/bounded-sql.ts is untouched."
+    how_it_reads_state: "From the driver's own query object (state and active) and from process._getActiveHandles for socket counters. No connection path was changed and the driver's debug option was not used, because it would attach SQL and parameters to errors."
+    pull_request_check: https://github.com/mojisejr/bazi-sft-dataset/actions/runs/44079949550
+    staging_image_build: https://github.com/mojisejr/bazi-sft-dataset/actions/runs/44079974023
+    production_image_build: https://github.com/mojisejr/bazi-sft-dataset/actions/runs/44081252758
+  local_checks:
+    bazi: "Four stall test files, 27 of 27, including five tests on a real PostgreSQL 17 through a loopback proxy and ten without a database. Default gate 107 of 107. tsc clean. eslint clean on changed files; the repository-wide lint keeps its baseline errors. gitleaks clean on the commit."
+    privacy_test: "A test feeds SQL text, parameters, an error message and personal-looking values through a stall and asserts every string in every log line is an event name, an action, a kind, a label from the fixed table list or an error code."
+  staging_proof:
+    host: mumate-2, database mumate_staging over TLS
+    release: https://github.com/mojisejr/mumate-infra/actions/runs/44080435657
+    released_at: "2026-11-17T12:09:49Z"
+    slow_statement: "A nine-second exclusive lock on bazi_referral_code and one lookup: sent true, active true, label read:bazi_referral_code; then late settle answered, 3,309 ms late; that socket read bytes when the answer came."
+    waiting_for_connection: "The same lock and sixteen lookups at once: seventeen stall lines on one pool of ten; ten sent and active, seven not sent with pool active 10 and not_sent 7. One of the seven was an unrelated query. All answered about three seconds late."
+    silent_socket: "The staging database container paused for 45 seconds between two health ticks: the query already sent ended rejected with CONNECTION_DESTROYED 30,011 ms late and its socket read no byte; queries needing a new connection were not sent and ended with CONNECT_TIMEOUT."
+    log_content: "44 lines collected: the only strings are two event names, one action, read, two labels, answered, rejected and two error codes. Longest line 2,101 bytes."
+    after: "Staging database running, FE and Bazi healthy, the task's hold removed."
+  production_release:
+    workflow: https://github.com/mojisejr/mumate-infra/actions/runs/44081801661
+    deployed_at: "2026-11-17T12:18:43Z"
+    pair: "FE 753a83c4a818a198f7e7fd486b5be9747e6ba50a (unchanged), Bazi f1eada2ce25f9e38e8ed59613396bbe5bcba8d35"
+    previous_bazi: 149cb108d7b29872ecb06a5e78ed3df3f8332d54
+    gates: "Release branches, staging history and production health passed; allow_unhealthy was not used. The five-minute watch passed."
+    verification: "ops-status shows configured, running and health-reported SHAs agreeing for both services."
+  first_production_lines:
+    window: "2026-11-17T12:18:43Z to 12:25Z, four stalls. Too few to conclude anything."
+    read: "All four were sent. Three were the statement their connection was answering and one was written behind one of those. All four ended rejected with CONNECTION_DESTROYED about 30 seconds late, and the sockets carrying them read no byte in that time while other sockets of the same pool read megabytes. The pool held one to three queries of ten. The timer was at most 2 ms late. Two connections went silent within 80 ms of each other. The connections had served 43 to 208 queries and were 55 to 263 seconds old."
+    kept_at: ".assets/mumate-stall-diag/ in HQ (not tracked): the staging lines, the first production lines and the classifier script."
+
+unresolved:
+  - "The slice is not closed. Its closeout needs at least 24 hours of production lines, a classification of each stall, a statement of what is pinned and what is not, and a proposed scope for slice 8."
+  - "Bazi's log lines live only in the running container. A Bazi release before the collection is read would lose the earlier lines; save them first with docker logs, as was done for the first six minutes."
+  - "Queries inside a transaction bypass the guard, so only the number of open transactions is counted. The paid-grant client (bounded-sql.ts) has no diagnostics."
+  - "The diagnostics read driver internals. If a driver upgrade moves them the fields become null and nothing else changes; no test pins the driver version."
+  - "The 45-second pause of the staging database may have raised an external uptime alert for staging. None was looked for."
+  - "Staging now follows the release branches again and production Bazi is one merge commit behind pdf-dev (c2b7c0d), with the same content."
+  - "All unresolved items of memory/events/2026/11/17/20261117T185426_mumate_precache_scope_released.yaml stand."
+  - "Wake attention on the overlapping manychat and pay-signals workstreams is unchanged; their uncommitted files in HQ were not touched. Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: >-
+    No earlier than 2026-11-18T12:19Z, read the production stall lines
+    (docker logs of the Bazi container, both event names), classify them with
+    the saved script, and write the slice 7 closeout with the proposed scope
+    of slice 8. Slice 8 then needs a plan revision and an owner decision.
