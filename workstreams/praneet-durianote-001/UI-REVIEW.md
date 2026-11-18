@@ -1,3 +1,5 @@
+> Current authority: revision0.38 [CONTEXT-FEED.md](CONTEXT-FEED.md). Context-first semantic actions, grower-owned names and no required cycle setup supersede conflicting earlier proposals. UI concepts await owner review.
+
 # ตรวจ UI ทั้งระบบและแผนปรับร่วม · revision 0.29
 
 > Current authority: revision0.37 [CONNECTED-JOURNAL.md](CONNECTED-JOURNAL.md) and product DESIGN.md supersede conflicting primary UI/flow priorities below. Earlier material remains historical implementation/context; no new implementation or deployment is authorized by the design checkpoint.

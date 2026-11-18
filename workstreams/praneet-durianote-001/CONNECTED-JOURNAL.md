@@ -1,3 +1,5 @@
+> Current authority: revision0.38 [CONTEXT-FEED.md](CONTEXT-FEED.md). Context-first semantic actions, grower-owned names and no required cycle setup supersede conflicting earlier proposals. UI concepts await owner review.
+
 # Connected journal · revision0.37
 
 18Nov2026 · owner-confirmed product direction, design/prototype review scope. This is intent and acceptance, not a progress log. Product contract: checkouts/praneet-durianote/DESIGN.md. No changes to production application/database/auth/deployment in this checkpoint.

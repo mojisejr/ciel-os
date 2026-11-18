@@ -97,3 +97,7 @@ J09: long Thai/garden/drug names,320/390/430 widths,200% text and keyboard/back/
 J10: empty/one/many/loading/error/offline/retry/reduced-motion and camera not-permitted states.
 J11: follow-up preview enters correct story; real push/scheduler/cold-start routing remain future acceptance, not mock proof.
 J12: hide cycles/cohorts without deleting records, relations, photos, snapshots or archival access.
+
+## Context-first feed review · revision0.38
+
+K01–K12 in [CONTEXT-FEED.md](CONTEXT-FEED.md#เกณฑ์ยืนยันก่อน-implementation) extend J01–J12. Fixed flower prototype paths and generated UI images do not prove semantic inference, migration, accessibility or Android behavior.

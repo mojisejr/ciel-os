@@ -1,9 +1,9 @@
-# Durianote — สมุดรอบสวนทุเรียน
+# Durianote — สมุดของคนสวน
 
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.37
+**Plan revision:** 0.38
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -12,7 +12,13 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision 0.37
+## Current decision · revision 0.38
+
+Owner requests consolidation of context-first capture, own grower wording, seamless leaf-to-harvest continuity without mandatory crop creation, and Facebook-inspired Home/Composer/Timeline UI examples. See [CONTEXT-FEED.md](CONTEXT-FEED.md) for the complete contract, flows, visual proposal and K01–K12 acceptance. This supersedes conflicting0.37 interpretations: context comes from explicit action selection and the entry point, not keyword inference. Human titles remain editable while stable event meaning and subject identity organize history. Pollination is a chosen counting anchor within the same subject, not proof of fruit set. Partial harvest does not close a subject; new leaves do not silently close concurrent fruit or disease. Existing round/cohort data remains accessible; no inferred crop reset is required.
+
+**Documentation and UI concept only. No implementation, data migration or deployment in this checkpoint.** White-card/neutral-feed visual language with Durianote green is a review proposal, not current deployed appearance. Generated examples are not rendered-layout or Android evidence. Slice16/16U and future work remain open.
+
+## Prior decision · revision 0.37
 
 Owner confirms syncup and authorizes detailed research, consolidated DESIGN.md/workstream updates and isolated interactive UI examples (Home → capture → recognizable prior observation → connection preview → timeline plus component/state examples). **Documentation and prototype only; no application implementation, schema/data changes, deployment or external-access change authorized in this checkpoint.** See [CONNECTED-JOURNAL.md](CONNECTED-JOURNAL.md) for full scope, sources, acceptance and prototype boundaries. It supersedes conflicting UI/flow/priority statements in earlier revisions; past slice delivery evidence remains valid history, not acceptance of the new design.
 
