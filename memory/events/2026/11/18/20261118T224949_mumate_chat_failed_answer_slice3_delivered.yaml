@@ -1,0 +1,65 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T224949_mumate_chat_failed_answer_slice3_delivered
+type: closeout
+recorded_at: "2026-11-18T22:49:49+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: "Slice 3 of plan revision 0.2: no charge after the member leaves, failed replies out of history, team wording."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "3"
+  summary: >-
+    Merged and proven on staging together with the teammates' merged work.
+    The FE route stops reading Bazi and does not charge when the member's
+    connection closes first; the chat screen keeps failed replies out of
+    history and context and drops old error texts on restore; Bazi and the
+    screen use the team's wording.
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "3"
+  repository:
+    head: 4f10850f0db4df1cd0a59e2d1eddcdf5880769ec
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/18/20261118T221050_mumate_chat_failed_answer_slice3_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/957
+    released_sha: aab7ee09131cb4d64a7d46c40de87a24bd026b4e
+    merge_commit: 8b38e7fadc3f1b8f243931c338830e145cf0f56f
+    base: main
+    branched_from: 39a93fb (teammate PR 956 included)
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/80
+    released_sha: 0547e36119cc10e42164913dca5215ac63cbc51a
+    merge_commit: c91af59635ee17a6773f54b804b19fb99130eda8
+    base: pdf-dev
+    branched_from: f73fb74 (teammate PRs 78 and 79 included)
+  local_checks:
+    fe: "Route tests 11 of 11 (three new disconnect cases; removing the close listener fails two). History tests 4 of 4. Real Node server: client abort gives gone=true, a completed read gives gone=false. Full vitest with one worker: 4,021 passed, 1 failed, 225 skipped; the failure is scripts/bazi-fetch-secret.test.ts flagging teammate file pages/api/v2/line-oa-claim.ts (a fetch to api.line.me, while its Bazi call uses baziFetch), red on main without this change. tsc and eslint clean, gitleaks clean, verify-architecture four baseline violations; pushed with --no-verify under the owner's earlier permission for this workstream."
+    bazi: "open-webui tests 134 of 134, default gate 107 of 107, tsc and eslint clean, gitleaks clean; wording byte-identical to the FE constant."
+  staging_proof: >-
+    FE aab7ee0 with Bazi 0547e36 released to staging at 2026-11-18T15:28:13Z.
+    /v2 200, /v2/qi 200, /api/v2/line-oa-claim 401 without a session, Bazi
+    ops coupon 401 without a secret. A synthetic question answered with no
+    failure frame; a disposable container with a wrong AI key gave the
+    failure frame, the team's wording and one chat_answer_failed line with
+    reason upstream_error; container and env file removed; staging hold
+    removed after the merge.
+
+unresolved:
+  - "The FE charge and disconnect paths were not exercised with a member session on staging."
+  - "A member whose network dies after the bytes left the server is still charged and cannot be detected there; refunds for that case stay manual via LINE OA."
+  - "Teammate test failure in scripts/bazi-fetch-secret.test.ts on main is reported, not fixed."
+
+next_action:
+  action: "Slice 4: release FE aab7ee0 and Bazi 0547e36 to production."
