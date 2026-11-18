@@ -1,4 +1,4 @@
-# Timeline-first journal · revision 0.42
+# Timeline-first journal · revision 0.43
 
 ## Vertical presentation restored · revision0.42
 
@@ -8,9 +8,9 @@ Motion supports reading: expand/collapse200–240ms; reveal content with a small
 
 ## Owner decision and boundary
 
-The garden timeline is the core product: see past work, understand the recorded present, decide the next step. Home answers last performed spray/water/fertilizer and the explicitly recorded current main garden phase. Pins and reminders return to original timeline nodes, not containers with another timeline. Author documentation and an isolated interactive UI proposal now; no app implementation, deployment, database changes or real reminder scheduling in this checkpoint.
+The garden timeline is the core product: see past work, understand the recorded present, decide the next step. Home answers last performed spray/water/fertilizer and the explicitly recorded current main garden phase. Pins and reminders return to original timeline nodes, not containers with another timeline. Revision0.43 authorizes implementation and dev deployment in slices19–22 using the accepted vertical prototype. Keep each slice independently tested and deployable. Real reminder scheduling remains outside these slices.
 
-Owner permits a fresh architecture and UI: remove unused/duplicated menus, forms, tracking-box interfaces and implementation when replaced. Do not maintain obsolete interfaces or compatibility wrappers merely to preserve earlier effort. This overrides earlier reuse-first and legacy-UI retention constraints. Real-data migration/deletion is a separate implementation decision with an explicit affected-data inventory; this prototype changes no real journal data. Prior code remains reconstructable in Git.
+Owner permits a fresh architecture and UI: remove unused/duplicated menus, forms, tracking-box interfaces and implementation when replaced. Do not maintain obsolete interfaces or compatibility wrappers merely to preserve earlier effort. This overrides earlier reuse-first and legacy-UI retention constraints. Real-data migration/deletion is a separate implementation decision with an explicit affected-data inventory; retain existing real records and their photos; new normal records use the explicit phase/relation model. No destructive data cutover is authorized. Prior code remains reconstructable in Git.
 
 ## One information model
 
@@ -86,3 +86,7 @@ Current chapter accent; older chapters full readable contrast, quieter structure
 Phase vocabulary is a product simplification of owner workflow, consistent with DOA durian production manual sections on postharvest/leaf preparation, flowering and fruit development, not an official required five-stage taxonomy. Source reviewed18Nov2026: https://www.doa.go.th/hort/wp-content/uploads/2024/12/KM-การจัดการทุเรียนเพื่อการส่งออกตลอดห่วง.pdf . UI constraints retain W3C reflow/focus/target and Android accessibility sources in DESIGN.md. No new agronomy claims or prescriptions.
 
 Outstanding: previous18 Android/text/keyboard acceptance not formally closed;16/16U delivery not globally closed. Photo outbox/recovery/retention/security and migration/rollback validation remain. Real reminders, OCR, export, billing and evidence of paid value/yield improvement are not delivered. New design is allowed to replace old UI/code; exact data cutover must be reviewed before migration.
+
+## Photo boundary · revision0.43
+
+Offer new photos only for useful observations, symptoms and development, not every routine work form. New uploads and thumbnails must be encoded as WebP before saving, with bounded dimensions and useful visual clarity. On failure, retain the local source/draft for retry. Older attachments remain readable; removed photos stay recoverable without automatic purge. Physical camera quality requires Android acceptance.
