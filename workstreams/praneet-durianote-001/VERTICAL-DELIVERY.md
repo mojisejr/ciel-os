@@ -1,8 +1,8 @@
-# Vertical delivery · revision0.40
+# Vertical delivery · revision0.41
 
 ## Agreement
 
-TIMELINE-FIRST.md and product DESIGN.md are the current product contract. Each slice is an end-to-end owner-testable flow. Current authorization covers this design/prototype checkpoint only; no implementation19 onward until owner review/go-ahead. Previous18 delivery still needs explicit acceptance closure. Do not force replacement UI into obsolete tracking-box architecture; owner allows removal/replacement of unused code and menus. Data cutover/deletion is separately reviewed, not implied by UI replacement.
+GRAPH-SPRAY.md (graph/spray/performance), TIMELINE-FIRST.md and product DESIGN.md are the current product contract. Each slice is an end-to-end owner-testable flow. Current authorization covers this design/prototype checkpoint only; no implementation19 onward until owner review/go-ahead. Previous18 delivery still needs explicit acceptance closure. Do not force replacement UI into obsolete tracking-box architecture; owner allows removal/replacement of unused code and menus. Data cutover/deletion is separately reviewed, not implied by UI replacement.
 
 ## Whole-app sequence
 
@@ -10,7 +10,7 @@ TIMELINE-FIRST.md and product DESIGN.md are the current product contract. Each s
 |---|---|---|
 |18|Existing Home all-record recency and record/detail/edit round trip|Close remaining mobile feedback; no new features implicitly accepted|
 |19|Home current recorded phase → garden timeline → ordinary full-page recording → saved node; explicit phase editor|Unknown phase; preparation11Nov; retrospective work; confirm/cancel phase; own title, no boxes|
-|20|Find/focus the past: chapter expansion, filters, pins, shared detail/photo/edit/delete return|Pin node, Home→exact node, filtered target reveal/restore, recover deleted entry, same scroll|
+|20|Find/focus the past: bounded node graph, camera/semantic zoom, chapter expansion, filters, pins, shared detail/photo/edit/delete return|Pin node, Home→exact node, filtered target reveal/restore, recover deleted entry, same scroll|
 |21|Continuity where needed without setup burden|Explicit node links, parallel leaves/cohorts/tree disease, pollination anchor, multiple cuts and optional kg|
 |22|Whole-app consistency after new flow|History/calendar/settings/catalog; one Back; remove replaced menus/forms; long/empty/error/keyboard/text|
 |17|Optional long-range history/export|Separately refine scope; no mandatory close-crop prerequisite|
@@ -20,4 +20,4 @@ Each slice includes only necessary data behavior, UI, tests, dev release, browse
 
 ## Common acceptance gate
 
-T01–T14 in TIMELINE-FIRST.md override conflicting older K/J/S flows. Owner reviews each deployed slice before next. Report actual tests/device gaps and immutable release. Preserve date truth, photo recovery and permission boundaries; no evidence of paid value or yield improvement yet.
+G01–G08 in GRAPH-SPRAY.md plus T01–T14 in TIMELINE-FIRST.md override conflicting older K/J/S flows. Owner reviews each deployed slice before next. Report actual tests/device gaps and immutable release. Preserve date truth, photo recovery and permission boundaries; no evidence of paid value or yield improvement yet.

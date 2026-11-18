@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.40
+**Plan revision:** 0.41
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.40 · timeline-first design review
+## Current decision · revision0.41 · graph timeline and detailed spray review
+
+Owner accepts Home and pin/reminder design direction and requests an interactive expandable/zoomable graph timeline plus detailed spray/shelf/previous-current comparison, with performance research before real changes. [GRAPH-SPRAY.md](GRAPH-SPRAY.md) is the graph/composer/performance contract; TIMELINE-FIRST.md remains domain/navigation authority. Production performance/device acceptance is not established by this prototype. This checkpoint authorizes documentation and isolated prototype only, no app deployment or data changes.
+
+## Prior decision · revision0.40 · timeline-first design review
 
 Owner approves consolidation of garden timeline as the core, explicit garden phase changes, ordinary recording without tracking setup, and pins/reminders as references to original timeline nodes. See [TIMELINE-FIRST.md](TIMELINE-FIRST.md) for the authoritative current contract, five broad phase names, flow/edge cases, and T01–T14 acceptance. It supersedes conflicting current/older box, crop-navigation, followed-subject and context-first requirements below. [VERTICAL-DELIVERY.md](VERTICAL-DELIVERY.md) defines revised end-to-end slices.
 
