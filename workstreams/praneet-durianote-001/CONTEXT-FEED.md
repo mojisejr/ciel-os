@@ -1,5 +1,7 @@
 # สมุดของคนสวน · revision 0.38
 
+> Current authority: TIMELINE-FIRST.md revision0.40 supersedes conflicting box, phase, linking, navigation and legacy-preservation rules here. This document retains prior design rationale only.
+
 ## ขอบเขตและสิ่งที่ตกลง
 
 Owner requests detailed consolidation and three UI concept screens, inspired by Facebook's familiar composer/feed layout. This checkpoint updates documentation and produces a visual proposal only. No application, database, migration, deployment or notification changes. Supersedes conflicting0.37 keyword-driven linking impressions; that prototype was a fixed flower scenario, not semantic recognition.

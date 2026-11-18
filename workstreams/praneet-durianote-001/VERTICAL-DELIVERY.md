@@ -1,27 +1,23 @@
-# Vertical delivery · revision0.39
+# Vertical delivery · revision0.40
 
 ## Agreement
 
-Whole-app design follows CONTEXT-FEED.md and DESIGN.md: private feed, context-first composer, own-word titles, same-subject continuity without mandatory crop setup. Deliver one useful end-to-end path at a time. Owner mobile feedback is a delivery gate, not replaced by tests or build success. Complete fixes in the same slice; do not begin the next until accepted. Slice18 is authorized now. Future slices state intent only. Existing16/16U deliveries remain history; remaining UI work is redistributed here, not claimed complete.17/export and4/reminders remain later separately scoped work; mandatory close-crop UI in old17 is superseded by21.
+TIMELINE-FIRST.md and product DESIGN.md are the current product contract. Each slice is an end-to-end owner-testable flow. Current authorization covers this design/prototype checkpoint only; no implementation19 onward until owner review/go-ahead. Previous18 delivery still needs explicit acceptance closure. Do not force replacement UI into obsolete tracking-box architecture; owner allows removal/replacement of unused code and menus. Data cutover/deletion is separately reviewed, not implied by UI replacement.
 
 ## Whole-app sequence
 
-| Slice | User-visible outcome | What the owner tries |
+| Slice | User-visible outcome | What owner tries |
 |---|---|---|
-|18|Home per-plot latest work from all records, new feed visual, record/detail/edit round trip|Record untracked watering yesterday; Home says1day; edit date; reopen; correct plot and elapsed|
-|19|One full-page composer, semantic shortcuts and personal text, visible same/new/unsure context|Write own title; start new leaf without cycle; enter from existing subject with no repeated chooser|
-|20|Text-first phase chapter + inner work timeline, expand/collapse and filters|Read pollination age without image, expand jobs, filter one/all phases and date range, return same state|
-|21|Flower/pollination/fruit/harvest continuity with explicit unusual transition confirmation|Two concurrent subjects, multiple harvests, close one only; new leaf leaves old fruit/disease intact|
-|22|Consistent History/settings/detail/navigation and exceptional states across app|Search/calendar to subject, edit/back preserves filters, keyboard/200%text/long and empty collections|
+|18|Existing Home all-record recency and record/detail/edit round trip|Close remaining mobile feedback; no new features implicitly accepted|
+|19|Home current recorded phase → garden timeline → ordinary full-page recording → saved node; explicit phase editor|Unknown phase; preparation11Nov; retrospective work; confirm/cancel phase; own title, no boxes|
+|20|Find/focus the past: chapter expansion, filters, pins, shared detail/photo/edit/delete return|Pin node, Home→exact node, filtered target reveal/restore, recover deleted entry, same scroll|
+|21|Continuity where needed without setup burden|Explicit node links, parallel leaves/cohorts/tree disease, pollination anchor, multiple cuts and optional kg|
+|22|Whole-app consistency after new flow|History/calendar/settings/catalog; one Back; remove replaced menus/forms; long/empty/error/keyboard/text|
+|17|Optional long-range history/export|Separately refine scope; no mandatory close-crop prerequisite|
+|4|Owner appointments and real notification→original node|Persist/reschedule/cancel, future vs done, permission denied, closed-app Android push exact destination|
 
-Each slice includes only needed data behavior, UI, meaningful regression tests, dev release, observed browser flow and owner acceptance checklist. No horizontal 'database only' or 'CSS only' release as a completed feature. Reuse current save/outbox/photo/date/context primitives; change schema only where required and explicitly scoped. Preserve all owner records. Test with isolated demo, never seed/clear real journal.
+Each slice includes only necessary data behavior, UI, tests, dev release, browser evidence and owner mobile checklist. No silent schema rewrite. Cross-cutting design is specified now, delivered by user journey. Reminder UI shown in prototype is simulation only; there is no fake production scheduling action before Slice4 persistence/delivery exists.
 
-## Text-first timeline direction added by owner
+## Common acceptance gate
 
-A phase chapter has own name, actual anchor date, elapsed today, latest summary, optional image and expand control. No-image chapters remain complete: strong title and number, no empty photo hole. Expanded inner timeline shows real dates, works and explicit interval from anchor. Filter all/one phase, work type and date range; preserve anchor date outside filtered window. Latest summary does not infer a whole-garden stage. A highlight is visual emphasis not a semantic transition. Use existing pin where adequate; avoid arbitrary rich-text styling.
-
-Forward ordering is default only within selected subject. Explicitly moving same subject backward prompts confirmation and preserves old events. New parallel leaves, retrospective entries and observations within a fruit subject do not silently move its current phase or trigger repetitive warnings. Prompt offers new subject / observation here / choose another when genuinely ambiguous. Exact phase persistence/model mapping belongs to19–21, not18.
-
-## Common done/owner gate
-
-Agent reports: deployed URL+revision, what works, what remains, checks actually performed, exact mobile scenario. A deployed slice is 'ready to try', not owner-accepted. Record acceptance only from owner's actual result. No new slice automatically started in the same closeout. Known photo/offline/retention/security/migration/rollback limitations remain; UI age is evidence from recorded dates, not agronomic instruction. Paid value and yield improvement unproven.
+T01–T14 in TIMELINE-FIRST.md override conflicting older K/J/S flows. Owner reviews each deployed slice before next. Report actual tests/device gaps and immutable release. Preserve date truth, photo recovery and permission boundaries; no evidence of paid value or yield improvement yet.

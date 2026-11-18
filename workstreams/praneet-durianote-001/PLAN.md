@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.39
+**Plan revision:** 0.40
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -12,7 +12,13 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.39 · incremental vertical delivery
+## Current decision · revision0.40 · timeline-first design review
+
+Owner approves consolidation of garden timeline as the core, explicit garden phase changes, ordinary recording without tracking setup, and pins/reminders as references to original timeline nodes. See [TIMELINE-FIRST.md](TIMELINE-FIRST.md) for the authoritative current contract, five broad phase names, flow/edge cases, and T01–T14 acceptance. It supersedes conflicting current/older box, crop-navigation, followed-subject and context-first requirements below. [VERTICAL-DELIVERY.md](VERTICAL-DELIVERY.md) defines revised end-to-end slices.
+
+Owner explicitly permits removing/replacing unused UI and code rather than preserving legacy architecture. Current authorization is **documentation plus isolated UI review only**, not application implementation, database deletion/migration, real reminders or deployment. Do not start19 until review and implementation go-ahead. Prior18 mobile acceptance remains a closeout item, not fabricated from the design decision.
+
+## Prior decision · revision0.39 · incremental vertical delivery
 
 Owner authorizes implementation in owner-reviewed vertical slices, preserving a whole-app direction. Begin Slice18 now, including tests and existing dev deployment so the owner can try it. No automatic progression: each delivery remains awaiting owner mobile acceptance and corrections before the next slice. See VERTICAL-DELIVERY.md for the whole-app map and acceptance gates. CONTEXT-FEED.md and DESIGN.md remain the visual/semantic direction, augmented by text-first expandable phase chapters, filters and explicit confirmation for unusual same-subject phase changes. Do not implement an all-app refactor as one release.
 
@@ -151,10 +157,10 @@ Owner requests a proposal and workstream update for seven browser comments, not 
 - [15. โรคและแมลงรายต้นพร้อมภาพติดตาม](slices/15.md)
 - [16. รุ่นดอกต่อผลและเป้าหมายเก็บเกี่ยว](slices/16.md)
 - [18. หน้าแรกเห็นงานล่าสุดของแต่ละสวนและจดต่อได้จริง](slices/18.md)
-- [19. จดด้วยคำของตัวเองและบริบทที่เลือกชัดเจน](slices/19.md)
-- [20. ไทม์ไลน์ช่วงและงานย่อยที่กรองได้](slices/20.md)
-- [21. ต่อใบดอกผลถึงตัดโดยไม่ต้องเปิดรอบ](slices/21.md)
-- [22. เก็บความสม่ำเสมอและทางกลับทั้งแอป](slices/22.md)
+- [19. ไทม์ไลน์สวน จดงาน และเปลี่ยนระยะอย่างชัดเจน](slices/19.md)
+- [20. ค้นย้อนหลัง ปักไว้ และกลับจุดเดิมในไทม์ไลน์](slices/20.md)
+- [21. ต่อสิ่งที่สังเกตโดยไม่ต้องสร้างกล่องหรือรอบ](slices/21.md)
+- [22. เก็บทั้งแอปให้เป็นเส้นทางเดียวกัน](slices/22.md)
 - [17. ปิดรอบและย้อนดูประวัติ](slices/17.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
 
