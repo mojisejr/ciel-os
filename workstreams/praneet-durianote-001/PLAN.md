@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.38
+**Plan revision:** 0.39
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision 0.38
+## Current decision · revision0.39 · incremental vertical delivery
+
+Owner authorizes implementation in owner-reviewed vertical slices, preserving a whole-app direction. Begin Slice18 now, including tests and existing dev deployment so the owner can try it. No automatic progression: each delivery remains awaiting owner mobile acceptance and corrections before the next slice. See VERTICAL-DELIVERY.md for the whole-app map and acceptance gates. CONTEXT-FEED.md and DESIGN.md remain the visual/semantic direction, augmented by text-first expandable phase chapters, filters and explicit confirmation for unusual same-subject phase changes. Do not implement an all-app refactor as one release.
+
+## Prior decision · revision0.38
 
 Owner requests consolidation of context-first capture, own grower wording, seamless leaf-to-harvest continuity without mandatory crop creation, and Facebook-inspired Home/Composer/Timeline UI examples. See [CONTEXT-FEED.md](CONTEXT-FEED.md) for the complete contract, flows, visual proposal and K01–K12 acceptance. This supersedes conflicting0.37 interpretations: context comes from explicit action selection and the entry point, not keyword inference. Human titles remain editable while stable event meaning and subject identity organize history. Pollination is a chosen counting anchor within the same subject, not proof of fruit set. Partial harvest does not close a subject; new leaves do not silently close concurrent fruit or disease. Existing round/cohort data remains accessible; no inferred crop reset is required.
 
@@ -146,6 +150,11 @@ Owner requests a proposal and workstream update for seven browser comments, not 
 - [14. จดที่เชื่อถือได้ ภาพ และชุดใบต่อเนื่อง](slices/14.md)
 - [15. โรคและแมลงรายต้นพร้อมภาพติดตาม](slices/15.md)
 - [16. รุ่นดอกต่อผลและเป้าหมายเก็บเกี่ยว](slices/16.md)
+- [18. หน้าแรกเห็นงานล่าสุดของแต่ละสวนและจดต่อได้จริง](slices/18.md)
+- [19. จดด้วยคำของตัวเองและบริบทที่เลือกชัดเจน](slices/19.md)
+- [20. ไทม์ไลน์ช่วงและงานย่อยที่กรองได้](slices/20.md)
+- [21. ต่อใบดอกผลถึงตัดโดยไม่ต้องเปิดรอบ](slices/21.md)
+- [22. เก็บความสม่ำเสมอและทางกลับทั้งแอป](slices/22.md)
 - [17. ปิดรอบและย้อนดูประวัติ](slices/17.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
 

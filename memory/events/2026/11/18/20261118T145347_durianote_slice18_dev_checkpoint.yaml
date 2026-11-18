@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T145347_durianote_slice18_dev_checkpoint
+type: closeout
+recorded_at: "2026-11-18T14:53:47+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Slice18 all-record plot recency and record/detail/edit return on the existing dev site.
+outcome:
+  status: checkpoint-awaiting-owner-mobile
+  summary: Home now derives latest spray/fertilizer/water from all valid actual-date records per visible plot, independent of tracked subjects. Added scoped feed appearance, searchable bounded plot summaries, direct original details and correct-plot preset entry for missing work. Existing save/edit persistence reused. Deployed and exercised isolated demo; owner acceptance remains open, do not start19.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.39"
+  slice: "18"
+  repository:
+    head: 846173a4fa2c149373cf9b0c2a2d4793da102781
+    branch: hq/20261111
+  product:
+    branch: feat/home-record-recency
+    head: f97f70b
+    deployed_code_head: f486b87
+    head_difference: Additional regression test only; deployed application source unchanged.
+  deployment:
+    id: dpl_BHtj1K4qfxS2ejSDtRoB4HWZQxFw
+    immutable: https://durianote-2s9rb678i-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+    target: Existing owner-only dev site on Vercel production target.
+    status: Ready; alias verified by CLI inspect.
+  verification:
+    automated: 91 tests passed,387 assertions,15files; includes invalid/future/unknown dates, unlinked work, edit/removal, same-day order, independent plots,100garden bounded rendering/search and escaping.
+    build: Configured Vite build passed with Supabase public configuration injected; app bundle418KB. Initial unconfigured build excluded from app proof.
+    browser: Hosted isolated demo at390px recorded unlinked18minute watering today; Home immediately showed today. Detail opened original18minute entry; edit to16Nov returned detail with2days and Home correctly selected pre-existing17Nov entry with1day. Query retained across return. Reload preserved recorded edit. Missing fertilizer on gardenB opened correct garden/type; cancel preserved search.
+    layout: Observed320px Home without horizontal overflow; final390px screenshot inspected. Fixed pinned-card shared-style cascade after visual inspection; final backgroundwhite/textdark confirmed. No browser console errors observed before final CSS-only correction.
+    screenshot: .assets/durianote/slice18/home-mobile.png
+    checks: DESIGN.md strict validation and diff checks passed; no schema or owner-data writes in testing.
+  deployment_access: Vercel connector lacked team scope; existing authorized CLI accessed intended project. No access grants or credentials changed. Ignored local environment file not committed or exposed.
+unresolved:
+  - Await owner Android acceptance;200percent text and physical keyboard not verified in this checkpoint. Does not close18 or16U and does not authorize starting19 without owner feedback.
+  - Composer, narrative chapters, actual photos in feed, phase filters and continuity refinements remain19–22. Existing four main navigation entries retained until coordinated navigation slice.
+  - Existing tracked stories with unknown anchors remain truthfully unknown; no inferred dates added. Home recency is recorded work, not a recommended schedule.
+  - Existing photo/outbox/retention/security/migration/rollback risks remain. Real reminders, OCR, export and paid-value/yield evidence are not delivered.
+next_action:
+  action: Owner tries untracked watering dated yesterday, opens Home detail, edits its date and reopens app. Fix18feedback before next slice. Future19–22 remain planned.
