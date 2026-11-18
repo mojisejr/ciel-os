@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T124215_mumate_chat_failed_answer_refunds_applied
+type: closeout
+recorded_at: "2026-11-18T12:42:15+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: "Refund members charged for a chat answer they did not get, on the owner's approval of the verified list."
+
+outcome:
+  status: refunds-applied
+  summary: >-
+    2,160 QI returned to 51 members for 72 charges between 2026-11-16 and the
+    release, each through Bazi's admin-adjust route with one ledger row per
+    member. Since the release no failed answer was logged and no charge
+    lacks an answer.
+  owner_statements:
+    - "ตรวจแล้วเตรียมยอด"
+    - "คืน 2,160 QI"
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.1"
+  repository:
+    head: bb74e2569c1d9fe8447761f307ff716d6f918fcd
+    branch: hq/20261111
+  method: >-
+    Each qi:spend:chat_question row since 2026-11-10 was matched to the
+    /api/chat/bazi request in the Caddy access log that ended in the same
+    second (667 of 688 within one second). A response of exactly 2,177 bytes
+    is the old fallback stream, computed byte for byte from the released
+    streamer; real answers were almost all above 6,000 bytes. Those charges
+    form the list, minus the member refunded earlier.
+  list: ".assets/mumate-chat-failed-answer/refund-list-20261118.csv (gitignored; member ids stay out of the repository)"
+  by_day: "2026-11-16: 4, 2026-11-17: 4 (excluding the earlier refund), 2026-11-18 before release: 64; all 30 QI each; at most 90 QI per member."
+  applied: >-
+    Before: 51 wallets, no qi:ops row for them since 2026-11-16, wallet sum
+    2,726. Run once, sequentially, no retries: 51 responses of 200. After:
+    51 rows with reason qi:ops:adjust:refund_chat_no_answer_20261118, sum
+    2,160, and no other row with that reason; wallet sum 4,886. A first
+    attempt failed in shell quoting before any request; checked zero rows
+    before the real run.
+  since_release: "To 2026-11-18T05:41Z: 0 chat_answer_failed lines, 40 answers, 18 chat charges."
+
+unresolved:
+  - "13 charges (390 QI) were not refunded because the match was uncertain: 11 met a 223-byte response with an unusual time gap, 2 look like short real answers."
+  - "177 fallback answers on 2026-11-18 before the release; the 113 not charged in QI used the free daily quota or a purchased credit. Credit use is not in the ledger, so members who lost a paid credit are not known."
+  - "The cause of today's fast failures (all under 2.3 seconds, so errors, not timeouts) is unknown; the released build now logs a reason per failure."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: >-
+    Read chat_answer_failed reasons once failures appear, and write slice 7's
+    closeout of mumate-fe-db-resilience-001 from the saved log plus the new
+    container's lines.
