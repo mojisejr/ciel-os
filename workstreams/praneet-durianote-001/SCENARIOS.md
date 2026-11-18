@@ -82,3 +82,18 @@ S27 · 15U วันเริ่ม: จดกักโศกวันที่1
 - V04: state coverage default/pressed/focus/selected/disabled/loading/error/offline; retryไม่ทิ้งร่าง; ไม่ทำให้local saveดูเหมือนsyncสำเร็จ.
 - V05: modal/disclosure/calendarที่วันว่างและวันงานมากไม่กระโดด/scrollผิด; reduced motion; Androidkeyboard/Backจริง ปุ่มไม่ถูกบัง.
 - V06: dev-only component referenceใช้primitivesจริง ไม่เป็นUIอีกชุด; ภาพเจนไม่แทนผลrender; บันทึกความต่างกับต้นแบบและข้อจำกัด device ที่ยังไม่ผ่านก่อนcloseout.
+
+## Connected journal review · J01–J12 · revision0.37
+
+J01: one past unlinked work → Home plot elapsed answer, no story/cycle required.
+J02: no record vs unknown group/quantity vs zero are distinguished.
+J03: meaningful human title dominates; generic “จดบันทึก” is fallback only when no content.
+J04: concurrent observations show photo/date/label candidates; explicit choice, new, unsure all retain draft.
+J05: choice previews date interval before save; change selection is possible; no silent linkage.
+J06: timeline actual chronology, milestone vs work, no cause inference; same work linked elsewhere remains one original.
+J07: previous spray rounds accessible before picking new medicines; group/reason/unknown snapshot preserved.
+J08: past dates/B.E./unknown anchors; multi-day and per-tree scope never falsely whole-garden completion.
+J09: long Thai/garden/drug names,320/390/430 widths,200% text and keyboard/back/footer clearance.
+J10: empty/one/many/loading/error/offline/retry/reduced-motion and camera not-permitted states.
+J11: follow-up preview enters correct story; real push/scheduler/cold-start routing remain future acceptance, not mock proof.
+J12: hide cycles/cohorts without deleting records, relations, photos, snapshots or archival access.

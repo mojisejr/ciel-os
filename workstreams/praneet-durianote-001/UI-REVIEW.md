@@ -1,5 +1,7 @@
 # ตรวจ UI ทั้งระบบและแผนปรับร่วม · revision 0.29
 
+> Current authority: revision0.37 [CONNECTED-JOURNAL.md](CONNECTED-JOURNAL.md) and product DESIGN.md supersede conflicting primary UI/flow priorities below. Earlier material remains historical implementation/context; no new implementation or deployment is authorized by the design checkpoint.
+
 ## ขอบเขตและหลักฐาน
 
 เจ้าของให้เทียบภาพต้นแบบกับระบบจริงทั้งแอป รวมสวนของฉัน หน้ารอบ และตั้งค่า และอัปเดตแผนก่อนเริ่มแก้จริง. เอกสารนี้เป็นผลตรวจและเป้าหมายที่เสนอ ไม่ใช่หลักฐานว่า UI ถูกแก้หรือ deploy แล้ว. ตรวจ source ที่ product `4472cdef7c1e474dd5bfded484c5bac52f2d9c9e`; agents สามส่วนตรวจฟอร์ม/รายละเอียด/ประวัติ, สวน/วงจร/เรื่องติดตาม, ตั้งค่า/จัดการ/สถานะ. Parent ตรวจ source ร่วมและเว็บ dev ในสมุดตัวอย่างเฉพาะตั้งค่า แปลงและต้น ชั้นยา ไม่แก้ข้อมูลเจ้าของ. ภาพมือถือของเจ้าของยืนยันอาการในรายละเอียด ตัวกรอง สวนของฉันและรอบ. ภาพ generated เก็บเป็น reference ส่วนตัว `.assets/durianote/mobile-ui-review/proposal-reference.png`.

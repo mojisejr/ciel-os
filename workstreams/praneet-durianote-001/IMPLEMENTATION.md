@@ -1,5 +1,7 @@
 # Durianote · แผน implement และ refactor
 
+> Current authority: revision0.37 [CONNECTED-JOURNAL.md](CONNECTED-JOURNAL.md) and product DESIGN.md supersede conflicting primary UI/flow priorities below. Earlier material remains historical implementation/context; no new implementation or deployment is authorized by the design checkpoint.
+
 ข้อกำหนดร่วมของ plan revision 0.24 (ฐานออกแบบข้อมูลเดิม0.18). ขอบเขตแต่ละจุดส่งมอบและ acceptance อยู่ใน slices/14.md ถึง slices/17.md. เอกสารนี้กำหนดวิธีทำก่อนเริ่ม ไม่ใช่รายงานว่างานเสร็จแล้ว แบบ UI0.24 ได้รับการรับรองแล้ว; คำสั่งรอบนี้ให้ปรับเอกสารเท่านั้น การลงมือ15U/16/17ยังต้องมีคำสั่งเริ่ม
 
 ## ฐานอ้างอิงและขอบเขต

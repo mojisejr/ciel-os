@@ -3,14 +3,20 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.36
+**Plan revision:** 0.37
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
 
 ## Goal
 
-ให้ชาวสวนทุเรียนที่ดูแลสวนเองจดงานและสิ่งที่พบจากมือถือ แล้วรู้ว่าใบ รุ่นดอก–ผล และโรคที่กำลังติดตามเริ่มเมื่อไร ทำอะไรไปแล้ว และเปลี่ยนแปลงอย่างไร เริ่มจดได้โดยไม่ต้องสร้างรอบหรือจัดเรื่องล่วงหน้า เก็บภาพและประวัติข้ามรอบผลิตได้
+เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
+
+## Current decision · revision 0.37
+
+Owner confirms syncup and authorizes detailed research, consolidated DESIGN.md/workstream updates and isolated interactive UI examples (Home → capture → recognizable prior observation → connection preview → timeline plus component/state examples). **Documentation and prototype only; no application implementation, schema/data changes, deployment or external-access change authorized in this checkpoint.** See [CONNECTED-JOURNAL.md](CONNECTED-JOURNAL.md) for full scope, sources, acceptance and prototype boundaries. It supersedes conflicting UI/flow/priority statements in earlier revisions; past slice delivery evidence remains valid history, not acceptance of the new design.
+
+First-value data derives from all actual plot records, independent of tracked boxes. Human event titles dominate timeline; stored task category is secondary. Ordinary capture offers contextual recognizable candidates only when useful, explicit selection + preview, new/unsure exits, no automatic causal/group/cohort inference. Preserve old records and rich domain relations while hiding large cycle/cohort/season management from primary v1 flows. Reminder and label scanning remain separately staged; pricing/yield claims unproven. Recipe-required validation change is a proposed implementation requirement to explicitly test, not silently applied here.
 
 ## Project links
 

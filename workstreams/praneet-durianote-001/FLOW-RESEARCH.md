@@ -1,5 +1,7 @@
 # Flow จดและติดตาม · revision 0.30
 
+> Current authority: revision0.37 [CONNECTED-JOURNAL.md](CONNECTED-JOURNAL.md) and product DESIGN.md supersede conflicting primary UI/flow priorities below. Earlier material remains historical implementation/context; no new implementation or deployment is authorized by the design checkpoint.
+
 ## ขอบเขตและความมั่นใจ
 
 เจ้าของขอวิจัยและปรับแผน และยืนยันว่า “ฟอร์มรวม” คือหน้าจดเดียวเลือกชนิดงาน ไม่ใช่บันทึกหลายงานพร้อมกัน. ข้อตกลงทางเดินด้านล่างเป็น intent; defaults การติดตามเป็นข้อเสนอออกแบบสำหรับเจ้าของ review ก่อน implementation16U. ไม่ใช่ผลทดสอบชาวสวนกลุ่มใหญ่หรือหลักฐานว่า deploy แล้ว.

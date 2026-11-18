@@ -1,5 +1,7 @@
 # UI และ flow · revision 0.30
 
+> Current authority: revision0.37 [CONNECTED-JOURNAL.md](CONNECTED-JOURNAL.md) and product DESIGN.md supersede conflicting primary UI/flow priorities below. Earlier material remains historical implementation/context; no new implementation or deployment is authorized by the design checkpoint.
+
 ทิศทางเดิม0.24และ0.28ยังคงกติกาสวน. Revision0.29วางแผนเปลี่ยน presentation ร่วมตาม [UI-REVIEW.md](UI-REVIEW.md); ยังไม่ใช่ผล implementation. คำว่า modal ในคำอธิบายเดิมหมายถึงรายละเอียด/งานเฉพาะบริบท โดยเป้าหมายมือถือใช้ task surface เต็มพื้นที่และไม่ซ้อนกรอบเลื่อน.
 
 เจ้าของรับแบบหน้าแรก รอบสวน ทำใบ เตรียมออกดอก ดอกต่อผล เก็บเกี่ยว ปิดรอบ ฟอร์ม และประวัติ/ปฏิทิน วันที่15พ.ย.2569. นี่คือข้อกำหนดก่อนแก้จริง ไม่ใช่สถานะ deployment. สี ส่วนประกอบ motion และ responsive มีแหล่งเดียวที่ product DESIGN.md; คำใช้ COPY.md. prototype.html เดิมเป็นตัวอย่างก่อนรับแบบ ไม่ใช่ UIล่าสุด ภาพ generated ใช้ข้อมูลสมมุติและอาจคลาดเคลื่อนที่โลโก้/ไอคอน ให้ยึด assetจริงและข้อความข้อกำหนด
