@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T120022_mumate_chat_failed_answer_slice2_started
+type: decision
+recorded_at: "2026-11-18T12:00:22+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: "Start slice 2 of plan revision 0.1: release FE and Bazi together to production."
+  scope:
+    - "Save slice 7's production stall log before the Bazi container is replaced."
+    - "Merge both pull requests, build production images, release by the workflow."
+  out_of_scope:
+    - "Refunds of earlier charges."
+
+outcome:
+  status: decided
+  slice: "2"
+  parallelism: approved
+  decision: >-
+    The owner lifted the 19:19 wait because members were hitting the defect,
+    on condition that the stall log is checked first, and asked that any new
+    teammate commits ship together if ready. The full log of the running
+    Bazi container was saved before release. Neither release branch held
+    teammate commits beyond production, and no pull request was open.
+    Recorded after the release it covers, because the owner's go-ahead came
+    mid-run; the order of saved log, merge and release is in the closeout.
+  owner_statements:
+    - "ไม่ต้องรอ แล้วได้หรือเปล่า ตอนนี้ user เริ่มเจอปัญหา มาสักพักแล้ว ถ้าเราจะ เชค log ประเมินแล้ว ก็ merge ได้ได้หรือเปล้่าครับ ?"
+    - "ก่อนคุนจะ merge อ่ะคุนเชค commit เพื่อนผมด้วยนะว่ามีอะไรขึ้นมาใหม่หรืเปล่า แล้วจัดการ deploy ไปพร้อมกันเลย ถ้า หากว่า ทุกอย่างพร้อมกันได้"
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "2"
+  repository:
+    head: a901c9c7c2917e510ebf0b8617ce5629346829a1
+    branch: hq/20261111
+  basis:
+    - memory/events/2026/11/18/20261118T120021_mumate_chat_failed_answer_slice1_delivered.yaml
+
+unresolved:
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Release FE 524bf86 and Bazi a9bda4f to production by the release workflow."
