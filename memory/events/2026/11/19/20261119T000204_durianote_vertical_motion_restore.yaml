@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T000204_durianote_vertical_motion_restore
+type: closeout
+recorded_at: "2026-11-19T00:02:04+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Restore vertical timeline after owner rejects graph prototype.
+outcome:
+  status: design-correction-checkpoint
+  summary: Owner rejects node/graph and requests previous vertical timeline with motion. Updated plan and DESIGN0.42; removed graph/pan/zoom from intended delivery, specified stable expand/collapse and focus return. Detailed spray/shelf/previous-current comparison and Home/pin/reminder direction retained. No application code, data, prototype or deployment modified in this correction.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.42"
+  slice: "20"
+  repository:
+    head: 9726b91b7ebf2c702621d223b1052d5e7c3a47d0
+    branch: hq/20261111
+  specification: workstreams/praneet-durianote-001/TIMELINE-FIRST.md
+  checks:
+    - Strict DESIGN validator and both repository whitespace checks passed.
+    - Earlier graph prototype retained only as rejected review history; no production rollback needed because graph was never deployed.
+unresolved:
+  - Motion targets require implementation/rendered Android proof; no real app implementation authorized by this design correction.
+  - Previous18 and16/16U acceptance, Android keyboard/text, photo/outbox/retention/security/cutover risks remain; reminders4,OCR,export,billing remain future work.
+next_action:
+  action: Continue from vertical timeline design plus detailed spray; implementation remains awaiting owner go-ahead rather than starting graph work.

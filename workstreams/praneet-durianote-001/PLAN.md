@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.41
+**Plan revision:** 0.42
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.41 · graph timeline and detailed spray review
+## Current decision · revision0.42 · vertical timeline with restrained motion
+
+Owner rejects the node/graph prototype and chooses the previous vertical phase/inner-work timeline, with motion to ease expansion, collapse and return. Remove graph camera, pan, pinch, zoom controls and graph dependencies from planned scope. TIMELINE-FIRST.md is current timeline authority. Detailed spray, shelf and previous/current comparison from GRAPH-SPRAY.md remain in scope; that document's graph design is superseded. Home and pin/reminder direction unchanged. This updates the design/plan only; production implementation and deployment remain awaiting go-ahead.
+
+## Prior decision · revision0.41 · graph timeline and detailed spray review
 
 Owner accepts Home and pin/reminder design direction and requests an interactive expandable/zoomable graph timeline plus detailed spray/shelf/previous-current comparison, with performance research before real changes. [GRAPH-SPRAY.md](GRAPH-SPRAY.md) is the graph/composer/performance contract; TIMELINE-FIRST.md remains domain/navigation authority. Production performance/device acceptance is not established by this prototype. This checkpoint authorizes documentation and isolated prototype only, no app deployment or data changes.
 

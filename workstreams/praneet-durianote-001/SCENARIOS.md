@@ -1,6 +1,6 @@
 # Scenarios ตรวจรับจากมุมคนสวน · revision 0.26
 
-Current revision0.41 acceptance: GRAPH-SPRAY.md G01–G08 plus TIMELINE-FIRST.md T01–T14. These supersede conflicting older story/round creation flows below; old scenarios remain regression evidence where compatible.
+Current revision0.42 acceptance: vertical motion in TIMELINE-FIRST.md; detailed spray GRAPH-SPRAY.md G03–G06 plus TIMELINE-FIRST.md T01–T14. These supersede conflicting older story/round creation flows below; old scenarios remain regression evidence where compatible.
 
 เจ้าของรับ flow และให้เก็บเป็นเกณฑ์ทดสอบก่อนเริ่ม15U. จำนวนแตะเป็นเป้าหมายออกแบบ ไม่ใช่ผลวัด ไม่รวมพิมพ์ เลื่อน หรือกล้อง เริ่มหน้าแรกยกเว้นระบุไว้. ผลทดสอบจริงอยู่closeout ไม่เขียนสถานะผ่านลงแผน. ใช้สมุดตัวอย่าง/ข้อมูลแยก ไม่ล้างหรือseedสมุดจริง
 

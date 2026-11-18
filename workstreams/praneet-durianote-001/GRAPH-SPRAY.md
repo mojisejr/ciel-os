@@ -1,5 +1,7 @@
 # Graph timeline + detailed spray · revision0.41
 
+> Revision0.42 supersedes the graph proposal below: owner rejects node/graph and restores vertical timeline with restrained motion. The detailed spray section, comparison safeguards and general bounded-rendering/device research remain useful. Do not implement graph camera, pinch/pan or graph/list switch. The graph prototype remains historical review evidence only.
+
 ## Owner-approved review scope
 
 Home and pin/reminder direction from0.40 remain accepted as design. Owner requests a modern expandable node/graph timeline with zoom/pan and a realistic detailed spray composer including shelf selection and previous/current comparison. Update workstream/DESIGN and deliver an isolated interactive prototype before production changes. This is not authorization to implement/deploy the app or migrate real data.

@@ -1,4 +1,10 @@
-# Timeline-first journal · revision 0.40
+# Timeline-first journal · revision 0.42
+
+## Vertical presentation restored · revision0.42
+
+Owner rejects0.41 graph after trying it. Restore the vertical two-layer timeline: phases as outer chapters and dated events/work inside; current phase expanded, older phases collapsed. No canvas, camera, zoom/pan, diagram editor or alternate graph mode. Detailed spray/previous-current comparison remains as specified in GRAPH-SPRAY.md. Home, explicit phase editor, original-record pins/reminders and ordinary recording semantics stay unchanged.
+
+Motion supports reading: expand/collapse200–240ms; reveal content with a small<=6px movement/opacity; preserve the clicked chapter's viewport position. On collapse, return focus to its header. Detail enter180ms/exit140ms with focus return; edit/save returns to the affected node and briefly highlights it once, without pulsing. A pin/reminder expands its containing chapter, scrolls the original node into view once and restores previous filters when requested. No autoplay, bounce or constant movement. Reduced-motion performs the same state changes immediately. One page scroll owner; no fixed-height inner list. Test long chapters, image loading, rapid toggles,200%text and Android keyboard/back. Timing targets do not certify smoothness until rendered/device checks.
 
 ## Owner decision and boundary
 
