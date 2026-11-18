@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T221050_mumate_chat_failed_answer_slice3_started
+type: decision
+recorded_at: "2026-11-18T22:10:50+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: >-
+    Start slice 3 of plan revision 0.2: no charge after the member's
+    connection is gone, failed replies kept out of chat history, and the
+    team's wording for a failed reply.
+  scope:
+    - "mootech-fe: /api/chat/bazi disconnect handling; v2 chat hook history and context."
+    - "bazi-sft-dataset: fallback wording only."
+  out_of_scope:
+    - "Charging on a client acknowledgement or automatic refunds on a client report; that is a product decision with an abuse trade-off for the owner."
+    - "Refunds without the owner naming the amount."
+
+outcome:
+  status: decided
+  slice: "3"
+  parallelism: approved
+  decision: >-
+    The owner asked for research and a fix to ship together with the
+    teammates' newly merged work, after checking it does not collide. The
+    teammates changed LINE OA QI and ops coupons (FE 39a93fb; Bazi 3bdbfd4
+    and f73fb74) and no chat file; the only shared file is vitest.config.mts.
+    Revision 0.2 adds slices 3 and 4. This decision was written after the
+    research, before any code change.
+  owner_statements:
+    - "ผมคิดว่า เราควร research เพื่อแก้ปัญหา อีกครั้งแล้ว ค่อย push ขึ้นไป และ release พร้อมกับของเพื่อนผมเลยครับ ก่อนแก้ อย่าลืมเชคก่อนนะว่า เพื่อแก้ให้หหรือยัง เดี่ยวทับกัน"
+    - "ตาม เคสนี้เลยครับ (the team's refund request and proposed wording)"
+  conditions:
+    - "Wording is the team's proposal as the owner forwarded it."
+    - "Release takes the current heads of FE main and Bazi pdf-dev so the teammates' work ships together."
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "3"
+  repository:
+    head: 1209a21e95e4aab8aea6cb6888fb60d8c65a5677
+    branch: hq/20261111
+  research:
+    - "Production since the release to 2026-11-18T15:10Z: no response of the old fallback size (2,177 bytes); two chat_answer_failed lines, both empty_response; 184 chat charges, 180 matched to responses of 3 KB or more."
+    - "Four charges came 3 to 6 seconds after Caddy logged a 223-byte response for the same chat: the member's connection ended at the first frame and the FE route still read Bazi to the end and charged."
+    - "The reported member was charged at 09:27:29Z with an answer row at 09:27:26Z and saw the client's network-error text; Caddy logged a 37,341-byte response 27 seconds later. Bytes that left the server and never arrived cannot be seen on the server."
+    - "features/v2-chat/useBaziChatStream.ts saves every non-empty reply, error texts included, to localStorage and sends saved turns as context."
+
+unresolved:
+  - "Silent delivery failures stay undetectable on the server; members in that case still need a manual refund via LINE OA."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Branch from origin/main and origin/pdf-dev, implement with tests, prove on staging."

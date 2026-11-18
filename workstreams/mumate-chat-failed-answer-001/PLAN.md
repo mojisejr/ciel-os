@@ -3,8 +3,8 @@
 **Workstream:** `mumate-chat-failed-answer-001`
 **State:** active
 **Execution lane:** chat-failed-answer
-**Plan revision:** 0.1
-**Execution phase:** 1
+**Plan revision:** 0.2
+**Execution phase:** 2
 **Execution state:** executing
 **Parallelism:** none
 
@@ -29,7 +29,15 @@ The stream stays OpenAI-shaped so every existing client still renders the text; 
 
 Both sides ship in one release, because the new text says no QI was taken and that is only true once the FE also changed. Bazi must not be released before slice 7 of `mumate-fe-db-resilience-001` has read its stall lines, which live only in the running container (no earlier than 2026-11-18T12:19Z).
 
+## Revision 0.2 (owner, 2026-11-18 evening)
+
+After the release a member was charged and saw "การเชื่อมต่อมีปัญหา ลองใหม่อีกครั้งนะ", and the team asked for a refund and proposed new wording. The owner asked for research and a fix, released together with the teammates' newly merged work, after checking it does not collide. He said: "ผมคิดว่า เราควร research เพื่อแก้ปัญหา อีกครั้งแล้ว ค่อย push ขึ้นไป และ release พร้อมกับของเพื่อนผมเลยครับ ก่อนแก้ อย่าลืมเชคก่อนนะว่า เพื่อแก้ให้หหรือยัง เดี่ยวทับกัน".
+
+Research after revision 0.1, read without member content. The server no longer sends the old text. The FE route keeps reading Bazi after the member's connection is gone and charges at the end. Caddy logged several 223-byte responses a few seconds before such charges. A member whose network dies after the bytes left the server cannot be detected on the server at all. The chat screen also stores error replies in local history and sends them back as conversation context, so an old error stays on screen.
+
 ## Slices
 
 - [1. Mark failed answers and stop the charge](slices/1.md)
 - [2. Release both sides after slice 7's collection](slices/2.md)
+- [3. No charge after the member is gone; clean history; team wording](slices/3.md)
+- [4. Release with the teammates' merged work](slices/4.md)
