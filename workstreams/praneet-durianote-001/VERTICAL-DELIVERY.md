@@ -1,8 +1,8 @@
-# Vertical delivery · revision0.42
+# Vertical delivery · revision0.43
 
 ## Agreement
 
-TIMELINE-FIRST.md (vertical timeline/motion), GRAPH-SPRAY.md (detailed spray only) and product DESIGN.md are the current product contract. Each slice is an end-to-end owner-testable flow. Current authorization covers this design/prototype checkpoint only; no implementation19 onward until owner review/go-ahead. Previous18 delivery still needs explicit acceptance closure. Do not force replacement UI into obsolete tracking-box architecture; owner allows removal/replacement of unused code and menus. Data cutover/deletion is separately reviewed, not implied by UI replacement.
+TIMELINE-FIRST.md (vertical timeline/motion), GRAPH-SPRAY.md (detailed spray only) and product DESIGN.md are the current product contract. Each slice is an end-to-end owner-testable flow. Owner now authorizes implementation and dev deployments19–22 sequentially, with a tested release checkpoint per slice and no overnight feedback wait. Previous18 delivery still needs explicit acceptance closure. Do not force replacement UI into obsolete tracking-box architecture; owner allows removal/replacement of unused code and menus. Data cutover/deletion is separately reviewed, not implied by UI replacement.
 
 ## Whole-app sequence
 
@@ -20,4 +20,4 @@ Each slice includes only necessary data behavior, UI, tests, dev release, browse
 
 ## Common acceptance gate
 
-G03–G06 spray comparison checks in GRAPH-SPRAY.md plus T01–T14 in TIMELINE-FIRST.md override conflicting older K/J/S flows. Owner reviews each deployed slice before next. Report actual tests/device gaps and immutable release. Preserve date truth, photo recovery and permission boundaries; no evidence of paid value or yield improvement yet.
+G03–G06 spray comparison checks in GRAPH-SPRAY.md plus T01–T14 in TIMELINE-FIRST.md override conflicting older K/J/S flows. Owner can review every released slice; the latest decision permits continuing19–22 without waiting. Stop affected work for unresolved owner decisions. Report actual tests/device gaps and immutable release. Preserve date truth, photo recovery and permission boundaries; no evidence of paid value or yield improvement yet.

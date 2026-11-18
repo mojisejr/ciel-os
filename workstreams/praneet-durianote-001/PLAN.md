@@ -3,16 +3,22 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.42
-**Execution phase:** none
-**Execution state:** idle
+**Plan revision:** 0.43
+**Execution phase:** 19
+**Execution state:** executing
 **Parallelism:** none
 
 ## Goal
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.42 · vertical timeline with restrained motion
+## Current decision · revision0.43 · implement the accepted vertical prototype
+
+Owner approves sequential implementation and existing dev deployment of slices19–22, beginning with19. Ship a testable checkpoint for each slice and continue without waiting for overnight mobile feedback; stop the affected work if an unresolved owner decision is required. This supersedes the prior per-slice permission gate. Prototype acceptance is not physical-device validation. Real notifications, OCR, billing and export remain outside this authorization.
+
+Use the accepted vertical timeline with restrained motion, detailed spray and previous/current comparison. New photos are offered only for observation/development/symptom evidence, not on every ordinary task; preserve access to existing photos. Every new upload and thumbnail must be encoded as WebP, strip source metadata, constrain dimensions and compress while preserving useful visual detail. Existing JPEG objects remain readable/recoverable. Storage MIME/path validation must be compatible before deploying the encoder; do not silently upload a fallback PNG/JPEG. Failed conversion retains the draft for retry.
+
+## Prior decision · revision0.42 · vertical timeline with restrained motion
 
 Owner rejects the node/graph prototype and chooses the previous vertical phase/inner-work timeline, with motion to ease expansion, collapse and return. Remove graph camera, pan, pinch, zoom controls and graph dependencies from planned scope. TIMELINE-FIRST.md is current timeline authority. Detailed spray, shelf and previous/current comparison from GRAPH-SPRAY.md remain in scope; that document's graph design is superseded. Home and pin/reminder direction unchanged. This updates the design/plan only; production implementation and deployment remain awaiting go-ahead.
 
