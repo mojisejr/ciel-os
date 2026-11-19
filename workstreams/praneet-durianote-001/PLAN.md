@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.50
+**Plan revision:** 0.51
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.50 · adopt reviewed History
+## Current decision · revision0.51 · capture menu
+
+Owner authorizes redesign and dev deployment of the record chooser shown in the screenshot. Replace nested bordered tiles with flat grouped rows, two understandable headings, restrained colored Lucide icons and compact search/view controls matching accepted Home. Preserve detailed forms, contextual return, search and layout preference. No database changes. Verify normal menu, search to observation, ordinary work form and mobile width.
+
+## Prior decision · revision0.50 · adopt reviewed History
 
 Owner approves the real-code History preview as the normal History screen, with existing dev deployment. Adopt its compact calendar, garden-grouped day results, shared details, full-width search, list/calendar switch and quiet filters. Preserve selected day, filters, return position, saved view preference and accepted Home. The earlier preview URL remains a deep link. No new date-range feature, database change or expanded scope.
 
