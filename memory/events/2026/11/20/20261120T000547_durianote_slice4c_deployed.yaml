@@ -1,0 +1,41 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T000547_durianote_slice4c_deployed
+type: closeout
+recorded_at: "2026-11-20T00:05:47.290009+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Receive private reminders while the app is closed and return to original work.
+outcome:
+  status: checkpoint-delivered
+  summary: Delivered4C server-scheduled Web Push and per-device controls; physical Android receipt remains owner acceptance. Owner confirmed4B create/edit/cancel works on Android.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.55"
+  slice: "4"
+  checkpoint: "4C"
+  owner_authorization: Owner accepted4B and requested4C test and deploy, offering locked Android receipt testing. No plan scope change.
+  repository:
+    head: 126704db19ac573466dded58d470e2ec06c6926b
+    branch: hq/20261111
+  product_head: f58401b
+  deployment: https://durianote-a44k6398b-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - 142 tests655 assertions pass; configured build, DESIGN validation and whitespace pass.
+    - Correct Durianote database migrations applied after transactional rollback proof; installed-schema SQL suite passed with synthetic records rolled back.
+    - SQL proves owner/session isolation, stale edits and cancellation, claim leases, retry, expired endpoints and server-only secrets. Worker/device tests prove account binding and neutral payload.
+    - Edge handler deployed with explicit Auth.getUser or Vault cron capability verification; anonymous POST401. Scheduler actual HTTP200 twice with zero due jobs, no outbound device receipt claimed.
+    - Vercel Ready and public alias confirmed. Real UI shows enable reception; old worker asks close/reopen safely, then update notice disappears. Permission prompt remains unresolved in IAB; no live subscription or provider acceptance claim.
+    - Settings measured document305px at320px viewport; actual390px settings screenshot saved. No claim of whole-app layout audit.
+  screenshots:
+    - .assets/durianote/push-4c/settings.jpg
+unresolved:
+  - Android installed/locked-device receipt and tap-through remain owner proof; iPhone untested. Provider acceptance cannot establish phone display or exact delivery timing.
+  - Browser permission/subscription and encrypted provider transport require physical/live acceptance; sender transport unit tests are mocked. Edit/cancel cannot recall a push already accepted by provider.
+  - Live Google sign-out/sign-in roundtrip and new-user photo acceptance remain open; account isolation has SQL proof.
+  - Sample notebook has no appointments;14 retained legacy pending rows, broader22 acceptance and HQ integration remain separate open items. Earlier320px home6px overflow is outside this settings check.
+next_action:
+  action: Owner reopens updated Android app, enables reception in settings, sends test and locks screen; then schedules a real appointment and checks tap returns to original work before closing Slice4.
