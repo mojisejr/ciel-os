@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.49
+**Plan revision:** 0.50
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.49 · interval visual polish
+## Current decision · revision0.50 · adopt reviewed History
+
+Owner approves the real-code History preview as the normal History screen, with existing dev deployment. Adopt its compact calendar, garden-grouped day results, shared details, full-width search, list/calendar switch and quiet filters. Preserve selected day, filters, return position, saved view preference and accepted Home. The earlier preview URL remains a deep link. No new date-range feature, database change or expanded scope.
+
+## Prior decision · revision0.49 · interval visual polish
 
 Owner requests removal of the phase-start dashed line, comfortable selected-node padding and a more integrated interval result surface. Refine within Slice22: padded rounded selection, compact white sticky result with expandable selected dates/titles. Preserve arithmetic, original data, accepted Home and single bottom Done/Record. Test rendered mobile and deploy existing dev.
 

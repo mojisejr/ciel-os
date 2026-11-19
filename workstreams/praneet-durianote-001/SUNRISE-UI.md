@@ -40,3 +40,7 @@ Replace ดูวันเริ่มระยะ with an original-record node 
 ## Interval polish · revision0.49
 
 Remove dashed phase-start divider. Selected nodes:16px padding,14px rounded corners,10px vertical gap, pale peach and restrained warm border; original track/dot retained. Result: compact white sticky surface with day count and เลือกใหม่; selected titles/dates are available through ดูบันทึกที่เลือก disclosure. No permanent large peach overlay. Only bottom Done exits. Preserve date math, records and Home.
+
+## History adoption · revision0.50
+
+Adopt the owner-reviewed real-code History preview through the normal menu. Use full-width search, compact list/calendar switch, hidden filters, Buddhist month/year and compact calendar with garden-grouped day results. Preserve shared details and return context; remember view preference; keep Home unchanged. Verify empty/day results, search, filters, mobile width and dev deployment. Keep the previous preview URL useful. No database changes or new date-range filtering.

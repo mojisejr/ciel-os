@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T150411_durianote_history_adoption_delivered
+type: closeout
+recorded_at: "2026-11-19T15:04:11.722276+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Adopt the reviewed real History interface.
+outcome:
+  status: checkpoint-delivered
+  summary: Adopted reviewed History layout via normal menu, preserving Home, saved view preference and shared details. Legacy preview URL remains a deep link. No database changes.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.50"
+  slice: "22"
+  repository:
+    head: 5a47852ef2bffab29752815b8f078e8fc9e8307c
+    branch: hq/20261111
+  product_head: 2460c3b1cfc798b7e49b3bbdb4c978fba8dea0bb
+  deployment: https://durianote-arrv7eqeo-nons-projects-2ee1d9ee.vercel.app
+  dev: https://durianote.ptplant.com/
+  checks:
+    - 113 tests and538 assertions pass; configured build and DESIGN validator pass.
+    - Browser normal menu opens adopted History; empty day, garden filter, detail modal return and keyword search verified.
+    - Mobile320 width305 matches scroll width305;390 screenshot recorded. Vercel Ready and alias verified.
+  screenshots:
+    - .assets/durianote/history-adopt/calendar.jpg
+    - .assets/durianote/history-adopt/results.jpg
+unresolved:
+  - Physical Android touch, keyboard and enlarged text acceptance remains with owner; browser proof does not replace it.
+  - Date-range filter is outside this adoption; staged-data cleanup, notifications, OCR, billing and export remain deferred.
+  - HQ integration remains outstanding; unrelated work preserved. This is a checkpoint, not full Slice22 completion.
+next_action:
+  action: Owner tries History through normal menu on Android; refine feedback before closing the broader slice.
