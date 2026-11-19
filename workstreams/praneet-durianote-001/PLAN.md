@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.53
+**Plan revision:** 0.54
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,13 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.53 · bulk phase assignment
+## Current decision · revision0.54 · public Google trial, core only
+
+Owner authorizes opening to all verified Google accounts rather than an email allowlist. Each gets a private empty journal; never seed examples into a real account. Audit new-account provisioning, journal ownership, RPC isolation and private photo read/write across accounts. Keep existing data and removed-photo recovery intact.
+
+Pause local drafts/offline queues and old pre-timeline Settings tools. Save online with explicit failure/retry, no new durable pending work, no automatic replay or deletion of old pending data. Preserve old pending data with a scoped notice if present. Simplify Settings to account/gardens/shelf/removed work/demo/sign-out, matching accepted Home. Refresh the sample journal around current phase timelines, pins, four garden stages and safe ephemeral edits. Update DESIGN, relevant tests, deploy dev and verify rendered paths. Distinguish synthetic database proof from a real fresh Google/Android sign-in; carry that final owner smoke test explicitly if unavailable.
+
+## Prior decision · revision0.53 · bulk phase assignment
 
 Owner authorizes multi-select unassigned garden work, move into an existing same-garden phase with date-range warning and explicit confirmation, and undo. Preserve dates/details/current phase. Follow DESIGN.md bulk assignment contract; test atomic validation, undo and UI, then deploy dev.
 
