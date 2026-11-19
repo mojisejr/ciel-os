@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.45
+**Plan revision:** 0.46
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.45 · implement approved garden feed
+## Current decision · revision0.46 · reference-matched Home
+
+Owner authorizes the selected header, search, date, portrait pins and compact bold feed presentation. Apply FEED-CARDS.md revision0.46, update DESIGN.md, verify rendered mobile and deploy existing dev. Domain/data behavior is unchanged.
+
+## Prior decision · revision0.45 · implement approved garden feed
 
 Owner selects the0.44 one-garden card proposal and authorizes implementation, tests and existing dev deployment. Apply FEED-CARDS.md with the approved compact actions and phase-specific rows, preserve original-record routes and return state. Add optional pollination marker metadata without changing identity or migrating/deleting old records. Use existing garden ordering and progressive display; favorites and smart ranking are not part of this change. Physical Android acceptance remains separate.
 

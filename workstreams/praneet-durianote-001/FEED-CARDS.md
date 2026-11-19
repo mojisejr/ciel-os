@@ -34,3 +34,13 @@ Review0,1,3,20 gardens; no phase; absent work; unknown start; long Thai names;2 
 ## Visual acceptance before implementation
 
 Show phase-specific example cards and a complete first viewport with real touch proportions. Check name, phase, elapsed time and contextual controls at a glance. Confirm the selected composition with owner before modifying the app. Generated image is a design example, not evidence of responsive layout, motion or device performance.
+
+## Home presentation · revision 0.46
+
+Owner approves the reference composition for implementation and existing dev deployment. Preserve the actual Durianote logo. Home header has only a gear button; account/avatar belongs inside Settings. Below it place a full-width keyword search and a bold dynamic Buddhist-calendar date prefixed วันนี้ วันที่.
+
+Show pinned original records above the garden feed as portrait cards in a manual horizontal snap rail; no autoplay. Include garden, meaningful record title, elapsed time and date, plus ดูทั้งหมด. Hide the entire section when empty. Pins open their original timeline node, never a duplicate collection. Restore horizontal reading position on return.
+
+Match the reference density, not only colors: garden/phase headings 1.4rem bold, date 1.18rem, ordinary data about 1rem, compact 12–14px card inset, 12px between cards, quiet separators. Keep one outer garden card, three side-by-side care facts and phase rows; no nested cards. Touch targets remain at least 44px and content wraps rather than clipping at small widths/large text. Do not add avatar, composer, duplicated recording buttons or ornamental empty blocks to Home.
+
+Acceptance: inspect real rendered mobile at 320/390px; no document horizontal overflow; pins/no pins; long labels; search to history; gear to account settings; pinned node and return; existing feed actions. Verify tests/build and dev deployment. Browser proof does not replace physical Android/large-text/keyboard/photo-quality acceptance. Notifications/OCR/billing/export and retention changes remain out of scope.
