@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.48
+**Plan revision:** 0.49
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.48 · timeline interval tool
+## Current decision · revision0.49 · interval visual polish
+
+Owner requests removal of the phase-start dashed line, comfortable selected-node padding and a more integrated interval result surface. Refine within Slice22: padded rounded selection, compact white sticky result with expandable selected dates/titles. Preserve arithmetic, original data, accepted Home and single bottom Done/Record. Test rendered mobile and deploy existing dev.
+
+## Prior decision · revision0.48 · timeline interval tool
 
 Owner requests a tool to measure days between two recorded events, removal of duplicate inline record actions, and an understandable phase-start marker. Implement within Slice22 and deploy dev. See SUNRISE-UI.md interval contract. Preserve the accepted Home, existing records and timeline return/filter behavior. No database writes or new schema are needed.
 
