@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.2
+**Plan revision:** 0.3
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -19,6 +19,10 @@ The goal is a MuMate page that tells each person how the Year of the Goat 丁未
 The owner set the direction: the LINE broadcast is the team's job, not ours. Ours is a complete page with full motion in MuMate's own form, plus the entry points, the share paths and the QI code paths. Staying close to the reference's structure is fine, but the page uses MuMate's theme, assets and mascots, and its grandeur must equal or exceed the reference. He said: "การใช้ broadcast ผมคิดว่าไม่ใช่เรื่องของเรา สิ่งที่เราต้องทำคือ หน้าที่สมบูรณ์ motion จัดเต็ม ในรูปแบบของเราเลยครับ และเตรียมทางเข้า และ ทางแชร์ ทางแจก code รับ qi ต่างๆ แล้วที่เหลือ ให้ ทีมเอาไปจัดการ boradcast ต่อเองครับ ... ใช้ theme ใช้ asset ใช้ mascot ของเรา ครับ และความ อลังการให้มากกว่า หรือ เท่ากับเขาเท่านั้นครับ".
 
 Decided in the same talk: the agent drafts the reading content and the Sinse approves it; there is no fixed launch date, and the team chooses when to broadcast. The concept for the owner's pick is [design/CONCEPT.md](design/CONCEPT.md).
+
+## Revision 0.3 (owner, 2026-11-19)
+
+The agent may generate new assets, including backgrounds and motion assets, while keeping MuMate's theme, so the page feels new and as interesting as it can: "เราสามารถที่จะ generate asset ใหม่ๆ bg และ motion asset ใหม่ๆ ได้เลยนะครับ โดยยังรักษา theme เพื่อให้ เกิดความแปลกใหม่ และน่าสนใจขั้นสุด". That settles who produces the art pack (slice 6). Tools that spend paid generation credits are used after the owner confirms the volume.
 
 ## Design kit (reusable)
 
