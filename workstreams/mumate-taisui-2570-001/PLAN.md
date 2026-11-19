@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.3
+**Plan revision:** 0.4
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -24,6 +24,10 @@ Decided in the same talk: the agent drafts the reading content and the Sinse app
 
 The agent may generate new assets, including backgrounds and motion assets, while keeping MuMate's theme, so the page feels new and as interesting as it can: "เราสามารถที่จะ generate asset ใหม่ๆ bg และ motion asset ใหม่ๆ ได้เลยนะครับ โดยยังรักษา theme เพื่อให้ เกิดความแปลกใหม่ และน่าสนใจขั้นสุด". That settles who produces the art pack (slice 6). Tools that spend paid generation credits are used after the owner confirms the volume.
 
+## Revision 0.4 (owner, 2026-11-19)
+
+The agent cannot draw raster art itself. Painted pieces therefore go to Codex, working from a brief the agent prepares in `design/ASSET-BRIEF.md`. The agent keeps the code-native pieces, prepares every piece for the web, and integrates it. The owner agreed to this split, asked for the workstream to be updated, and asked to see a preview of how the page will look. The preview is a sample for discussion. It is not committed, and its private link stays out of this public repository.
+
 ## Design kit (reusable)
 
 The findings are kept in `design/` so that any later page can reuse them, not only this one:
@@ -32,6 +36,7 @@ The findings are kept in `design/` so that any later page can reuse them, not on
 - [design/MOTION-KIT.md](design/MOTION-KIT.md): MuMate's own motion recipes drawn from that study, including easing tokens, the timing ladder, scroll-scrub, the envelope choreography and reduced-motion rules.
 - [design/MUMATE-INVENTORY.md](design/MUMATE-INVENTORY.md): what MuMate already has (engine tables, art, share, referral, chat) with source paths, what is missing, and the decisions that are open.
 - [design/CONCEPT.md](design/CONCEPT.md): the MuMate concept, covering the look, the scene script, the entry, share and QI paths, and the asset list.
+- [design/ASSET-BRIEF.md](design/ASSET-BRIEF.md): the brief Codex works from for the painted pieces. It is a skeleton until slice 3 picks a direction.
 
 Reference screenshots are copyrighted third-party images and stay out of this public repository, in `.assets/mumate-taisui-2570/reference-shots/` (gitignored).
 
