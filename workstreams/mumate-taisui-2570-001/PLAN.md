@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.6
+**Plan revision:** 0.7
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -61,6 +61,19 @@ The owner then split the build: "ส่งให้ codex ทำส่วน ui 
 
   Codex and the agent never edit the same files.
 
+## Revision 0.7 (owner, 2026-11-19)
+
+The owner confirmed the summary of open decisions and answered each one:
+
+1. **Access gate:** as the agent leaned. The four characters and the twelve-animal view are free. The full reading, the twelve-month lanterns and the year plan come after LINE login, which offers the OA add for 100 QI (already live). Members with a saved chart see the full result at once. Visitors give no birthplace; it defaults to Thailand (UTC+7).
+2. **Red packet QI:** "ช่วยจำกัดไม่ให้ ปั้มหน่อยที่เหมาะสม". The agent sets limits that stop pumping. No new QI amount is invented: the receiver's reward is the existing referral reward on a real new sign-up, with the agent's caps on top (slice 8).
+3. **Wish lanterns:** wish text is not stored; only the lantern count is kept.
+4. **Path:** one public page at `/taisui-2570`, used by the broadcast, posts and every in-app entry, told apart by `utm_*`; `?code=` prefills a coupon.
+5. **No Codex:** "ทรงนี้ได้แล้ว ไม่ต้องให้ codex ทำละ คุนทำได้เลยมันสวยแล้ว". The agent builds the UI from preview D as well as the mechanics. The art is what the preview uses: the existing MuMate characters, mascots and BG01, plus the code-drawn pieces. No painted pack is made, and `design/ASSET-BRIEF.md` stays only as a reference.
+6. **Parallel work:** "ทำพร้อมงานอื่นได้เลยครับ". This lane runs alongside the other MuMate lanes on `mootech-fe` and `bazi-sft-dataset`, on its own topic branches.
+
+He asked for the team to try the real path on staging once it is built, and to release to production later, together with a friend's update: "ทำเสร็จแล้วให้ทีมลองง path จริงสักรอบได้หรือเปล่าครับ บน staging ? แล้วเดี๋ยวพร้อมค่อย deploy ... ถ้าทุกอย่างพร้อมแล้ว ลุยได้เลยครับ". Revision 0.6's split and its contract for Codex are superseded; `design/CONTRACT.md` becomes the data shape the page reads from the engine and the routes.
+
 ## Design kit (reusable)
 
 The findings are kept in `design/` so that any later page can reuse them, not only this one:
@@ -89,7 +102,8 @@ Reference screenshots are copyrighted third-party images and stay out of this pu
 - Copy, art direction, reward amounts and the access gate are the owner's decisions. The broadcast and its timing are the team's.
 - Performance: images on demand and sized per screen, nothing large in the service worker precache (lesson of mumate-fe-db-resilience-001 slice 6).
 - No member content in logs, analytics or social-proof numbers; counts only.
-- Every UI slice starts with rendered samples on the real page for the owner to pick, and the whole flow is designed before pages are built.
+- Every UI slice starts with rendered samples on the real page for the owner to pick, and the whole flow is designed before pages are built. For this page the samples were previews A, C and D, which the owner accepted (revision 0.7).
+- Production release is the owner's call, after the team has tried the staging page and the Sinse has approved the reading content.
 
 ## Slices
 
