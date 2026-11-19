@@ -29,7 +29,8 @@ The first version asked for a native date input and seven hour chips. On 2026-11
 - **Row 2:** a time box (`type=time`, the phone's own wheel) with a "เลือก" placeholder, and a two-button gender toggle.
 - **A tick box:** "ไม่ทราบเวลาเกิด (จะเห็นนักษัตร 3 ตัว)". Ticking it greys out the time box and switches the sky to the unknown-time day sky.
 - **Checking on submit:** every missing box gets a red border and a short shake, and one line under the tick box says what is missing. The line clears once each box is filled. The time is satisfied by a time or by the tick box.
-- **Out of scope here:** the reference also asks for a birthplace (it sets the timezone). The preview does not; the engine needs one, so the contract in slice 2 decides whether it is asked or defaults to Thailand. With the tick box, the preview still shows four characters; the real page shows three.
+- **Birthplace:** the reference also asks for a birthplace, which sets the timezone. On 2026-11-19 the owner decided that the sheet does not ask for it: "ใช้ไทยเป็นค่าเริ่มต้น". The visitor's birthplace defaults to Thailand (UTC+7), and `design/CONTRACT.md` in slice 2 carries that default. A member's saved chart keeps its own place.
+- **Preview only:** with the tick box, the preview still shows four characters; the real page shows three.
 - **The months row shows that it swipes:** the first time it is in view, it slides 96 px and back, then opens the first strong month's tip by itself.
 
 ## Build notes
