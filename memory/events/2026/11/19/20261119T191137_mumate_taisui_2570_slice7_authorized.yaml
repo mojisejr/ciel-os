@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T191137_mumate_taisui_2570_slice7_authorized
+type: decision
+recorded_at: "2026-11-19T19:11:37+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 7 of plan revision 0.8: the page with full motion, built by the agent from preview D."
+  scope:
+    - "mootech-fe feat/taisui-2570: /taisui-2570, features/v2-taisui, lib/taisui, pages/api/taisui, the analytics events and the return to the page after login."
+  out_of_scope:
+    - "The Sinse's approval of the content (slice 5); the page carries agent drafts marked as drafts and stays closed on production (TAISUI_2570_LIVE = false)."
+    - "Scene 12 (twelve-animal grid and FAQ) and the story-deck mode, which preview D did not have."
+
+outcome:
+  status: decided
+  slice: "7"
+  parallelism: approved
+  decision: >-
+    The owner told the agent to build the UI itself from preview D and to go
+    ahead through staging. This record was written after the page was built
+    in the same sitting, while slice 8's decision was the latest record; it
+    is recorded so slice 7 has its own authorization.
+  owner_statements:
+    - "5. ผมว่า ทรงนี้ได้แล้ว ไม่ต้องให้ codex ทำละ คุนทำได้เลยมันสวยแล้ว"
+    - "ถ้าทุกอย่างพร้อมแล้ว ลุยได้เลยครับ"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "7"
+  repository:
+    head: 30369c16364c458e06af97693ba6cfaabc9365b1
+    branch: hq/20261111
+
+unresolved:
+  - "The FE push is blocked by the pre-push gate on one test that already fails on mootech-fe main (bazi-fetch-secret.test.ts flags pages/api/v2/line-oa-claim.ts, from PR 956); pushing needs the owner's word for --no-verify or the owner's own push."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Owner decides how the FE branch is pushed; then open the FE PR, mark both PRs ready, and the owner merges bazi PR 83 first, then the FE PR, for the team's staging trial."
