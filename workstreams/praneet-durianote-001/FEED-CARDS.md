@@ -1,8 +1,8 @@
-# Garden feed cards · revision0.44
+# Garden feed cards · revision0.45
 
 ## Authority and boundary
 
-Owner confirms an information-first feed: one card per garden, useful facts for its explicitly recorded phase visible immediately, access to all phases in its timeline, and unobtrusive contextual recording. This checkpoint authorizes this plan and a visual proposal only. It does not authorize app edits, deployment, new data migration or claims of mobile acceptance. DESIGN.md implementation contract will be reconciled with the selected rendered design before implementation.
+Owner confirms an information-first feed: one card per garden, useful facts for its explicitly recorded phase visible immediately, access to all phases in its timeline, and unobtrusive contextual recording. Revision0.45 authorizes implementing the selected visual proposal, tests and existing dev deployment. No destructive migration or claims of mobile acceptance. Reconcile DESIGN.md with this contract.
 
 ## Information hierarchy
 

@@ -3,16 +3,20 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.44
-**Execution phase:** none
-**Execution state:** idle
+**Plan revision:** 0.45
+**Execution phase:** 22
+**Execution state:** executing
 **Parallelism:** none
 
 ## Goal
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.44 · one garden per feed card, design review first
+## Current decision · revision0.45 · implement approved garden feed
+
+Owner selects the0.44 one-garden card proposal and authorizes implementation, tests and existing dev deployment. Apply FEED-CARDS.md with the approved compact actions and phase-specific rows, preserve original-record routes and return state. Add optional pollination marker metadata without changing identity or migrating/deleting old records. Use existing garden ordering and progressive display; favorites and smart ranking are not part of this change. Physical Android acceptance remains separate.
+
+## Prior decision · revision0.44 · one garden per feed card, design review first
 
 Owner requests workstream update and a visual feed-card proposal before app changes. [FEED-CARDS.md](FEED-CARDS.md) defines the current Home refinement: information first, one card per garden, latest spray/fertilizer/water plus relevant recorded phase details within that card; multiple pollination cohorts stay inside their garden. One compact contextual record action, access to the full all-phase timeline, no oversized top composer. This supersedes conflicting Home/card presentation in earlier designs, not stored-record semantics. Current scope is documentation and mockup only. Do not implement or deploy this refinement until owner review. Prior19–22 delivery remains recorded in closeouts, with physical-device acceptance unresolved.
 
