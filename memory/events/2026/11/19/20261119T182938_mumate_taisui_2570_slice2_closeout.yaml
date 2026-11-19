@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T182938_mumate_taisui_2570_slice2_closeout
+type: closeout
+recorded_at: "2026-11-19T18:29:38+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 2 of plan revision 0.7: the whole flow, the content count and the contract the page reads."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "2"
+  summary: >-
+    The owner confirmed the gate, the path, the narrator flow and the scene
+    script in words (revision 0.7 decision; preview D accepted as the
+    samples). design/FLOW.md holds who sees what, the screen map with the
+    gate per scene, every branch's relation with 未, and the content count:
+    about 93 entries, 32 of them pillar readings. design/CONTRACT.md fixes
+    where each piece lives, the production switch, the reading shape, the
+    actions, the caps against pumping, the events and the states.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "2"
+  repository:
+    head: 73d9e70cc6eeb5bbc68c031f584caf1ba235d76a
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/19/20261119T181929_mumate_taisui_2570_rev07_slice2_authorized.yaml
+  documents:
+    - workstreams/mumate-taisui-2570-001/design/FLOW.md
+    - workstreams/mumate-taisui-2570-001/design/CONTRACT.md
+  source_read: "mootech-fe origin/main 54dc497 and bazi-sft-dataset origin/pdf-dev 19be215, read-only"
+
+unresolved:
+  - "The referral caps (5 rewarded referrals per referrer per Thai day, 30 per 30 days) would apply to every referral, not only this page's. They go in their own bazi PR, so the owner can take or leave them apart from the page."
+  - "The wish-lantern table is one additive migration that must run on the production database before the FE PR merges, on the owner's word."
+  - "Slice 3 has the owner's picks recorded (direction A, the eight C moments, preview D) but no closeout of its own."
+  - "The Sinse who approves the content is not yet named; annual stars wait for the Sinse's choice of set."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Start slice 4: the year-against-pillars facts in bazi-sft-dataset outside the frozen engine paths."

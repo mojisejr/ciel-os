@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T182949_mumate_taisui_2570_slice4_authorized
+type: decision
+recorded_at: "2026-11-19T18:29:49+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Start slice 4 of plan revision 0.7: the year 丁未 against all four pillars, in bazi-sft-dataset."
+  scope:
+    - "src/features/taisui/ and src/app/api/taisui/route.ts on a chat/* topic branch from origin/pdf-dev, importing only already-exported engine symbols."
+    - "Tests over known charts, a birth near Lichun and an unknown birth time."
+    - "A draft PR to pdf-dev; the owner merges."
+  out_of_scope:
+    - "Any edit under src/lib/bazi/** or src/app/api/reading/** (the friend's frozen engine)."
+    - "Annual stars, which wait for the Sinse's choice."
+
+outcome:
+  status: decided
+  slice: "4"
+  parallelism: approved
+  decision: >-
+    The owner told the agent to go ahead with building the system after
+    answering the open decisions, and approved parallel work with the other
+    MuMate lanes. Slice 2 is delivered on hq/20261111, so slice 4 starts.
+  owner_statements:
+    - "ถ้าทุกอย่างพร้อมแล้ว ลุยได้เลยครับ"
+    - "6. ทำพร้อมงานอื่นได้เลยครับ"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  repository:
+    head: 73d9e70cc6eeb5bbc68c031f584caf1ba235d76a
+    branch: hq/20261111
+
+unresolved:
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Build and test the taisui facts route in a bazi worktree, then open its PR."
