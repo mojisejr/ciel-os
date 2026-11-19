@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T143046_mumate_taisui_2570_plan_rev06
+type: decision
+recorded_at: "2026-11-19T14:30:46+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Revise the plan to 0.6: preview D carries the team's phone feedback; Codex builds the UI and the agent builds the mechanics."
+
+outcome:
+  status: plan-revised
+  decision: >-
+    Preview D is the UI reference for the page. It is C with the team's phone
+    feedback, recorded in design/PREVIEW-D.md:
+    - one guide button in เสี่ยวมู่'s bubble
+    - a stories-style progress bar
+    - short predictions instead of relation chips
+    - a button after the member count
+    - a birth-date sheet for visitors
+    - less clutter
+    The build is split. Codex builds the UI, its motion and the art in
+    mootech-fe (slices 6 and 7). The agent builds the engine and the
+    mechanics (slices 4 and 8) and reviews Codex's UI. Slice 2 gains a
+    UI-mechanics contract in design/CONTRACT.md that names the data, the
+    actions, the events and the files each side owns, so the two never edit
+    the same files. No slice is authorized by this record.
+  owner_statements:
+    - "โครงสร้งอ่ะ ทีม buy แล้วเหลือปรับนิดหน่อยตามความเห็นทีมและผมอ่ะ ขอดูตัวอ่างอีกครั้งได้ป่ะ ก่อนที่เราจะ ส่งให้ codex ทำส่วน ui ต่อ แล้วเรา ทำ ส่วนกลไก"
+    - "บันทึกแผน 0.6"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.6"
+  repository:
+    head: 6d103f653c00dc179c54593b4990c7f65fbdd9ea
+    branch: hq/20261111
+  previews: "private claude.ai artifacts A, C and D; links and source snapshots kept outside the repository in .assets/mumate-taisui-2570/ (preview-d-v1 for D)"
+  team_feedback: "relayed by the owner on 2026-11-19 as three phone screenshots of preview C with comments; not stored in the repository"
+
+unresolved:
+  - "The team has not yet tried preview D on a phone; D was checked in headless Chromium at 390 and 412 wide and in WebKit at 390."
+  - "The two-line predictions under the characters are sample wording; the Sinse approves the real text in slice 5."
+  - "Slice 2 still needs its owner decision: the access gate, the red-packet QI amount, and now the contract."
+
+next_action:
+  action: "Owner decision on slice 2: confirm the gate and the QI amount; the agent then writes design/CONTRACT.md so Codex can start the UI on fixtures."

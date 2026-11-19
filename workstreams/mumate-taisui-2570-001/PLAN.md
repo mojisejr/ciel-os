@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.5
+**Plan revision:** 0.6
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -32,6 +32,35 @@ The agent cannot draw raster art itself. Painted pieces therefore go to Codex, w
 
 The owner picked look A and asked to keep it as built. He then confirmed all eight MuMate-only moments of preview C for the real page: "เก็บทั้ง 8 ข้อ". The moments are: the opening sky at the member's birth time, the four characters running in and acting out their relation, the receiver's compatibility with the sender inside the red packet, a shared wish-lantern sky, the year's element flowing into each pillar, twelve monthly lanterns, เสี่ยวมู่'s expressions following the result, and opening the packet by dragging the seal. The look and the moments are recorded in `design/PREVIEW-A.md`, `design/PREVIEW-C.md` and `design/CONCEPT.md`. Slices 4, 6, 7 and 8 now carry them.
 
+## Revision 0.6 (owner, 2026-11-19)
+
+The team reviewed preview C on a phone. The owner reported that the team accepts the structure and that only small changes remain, from the team's comments and his own: "โครงสร้งอ่ะ ทีม buy แล้วเหลือปรับนิดหน่อยตามความเห็นทีมและผมอ่ะ". Preview D makes those changes, and it is recorded in `design/PREVIEW-D.md`. The changes are:
+
+- one guide button in เสี่ยวมู่'s bubble
+- a stories-style progress bar
+- short predictions in place of the relation chips
+- a button after the member count
+- a birth-date sheet for visitors
+- less clutter on the phone
+
+The owner then split the build: "ส่งให้ codex ทำส่วน ui ต่อ แล้วเรา ทำ ส่วนกลไก". After seeing D, he said to record it: "บันทึกแผน 0.6".
+
+- **Codex builds the UI:**
+  - every scene, its motion and the guidance, in `mootech-fe`
+  - its source is look A, the eight C moments and D's changes (`design/PREVIEW-A.md`, `PREVIEW-C.md`, `PREVIEW-D.md`), with `CONCEPT.md` and `MOTION-KIT.md`
+  - it also paints the art pack, as in revision 0.4, and places it in the page
+- **The agent builds the mechanics:**
+  - the engine (slice 4)
+  - the data the page reads, and the routes behind the form, the red packet, sharing, referral, coupon codes, the wish-lantern count and analytics (slice 8)
+  - it reviews Codex's UI against the contract and the preview recipes
+- **The contract between the two** is written in slice 2. It names:
+  - the data each scene needs
+  - the actions the UI calls
+  - the events it sends
+  - the files each side owns
+
+  Codex and the agent never edit the same files.
+
 ## Design kit (reusable)
 
 The findings are kept in `design/` so that any later page can reuse them, not only this one:
@@ -41,7 +70,7 @@ The findings are kept in `design/` so that any later page can reuse them, not on
 - [design/MUMATE-INVENTORY.md](design/MUMATE-INVENTORY.md): what MuMate already has (engine tables, art, share, referral, chat) with source paths, what is missing, and the decisions that are open.
 - [design/CONCEPT.md](design/CONCEPT.md): the MuMate concept, covering the look, the scene script, the entry, share and QI paths, and the asset list.
 - [design/ASSET-BRIEF.md](design/ASSET-BRIEF.md): the brief Codex works from for the painted pieces.
-- [design/PREVIEW-A.md](design/PREVIEW-A.md) and [design/PREVIEW-C.md](design/PREVIEW-C.md): how the picked look and the eight moments were built in the previews.
+- [design/PREVIEW-A.md](design/PREVIEW-A.md), [design/PREVIEW-C.md](design/PREVIEW-C.md) and [design/PREVIEW-D.md](design/PREVIEW-D.md): how the picked look, the eight moments and the team's phone changes were built in the previews.
 
 Reference screenshots are copyrighted third-party images and stay out of this public repository, in `.assets/mumate-taisui-2570/reference-shots/` (gitignored).
 
