@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T094920_durianote_garden_feed_dev_closeout
+type: closeout
+recorded_at: "2026-11-19T09:49:20+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver the approved one-garden feed card design.
+outcome:
+  status: dev-release-checkpoint
+  summary: One card per garden combines explicit phase, latest care facts and phase-specific rows. Removed top composer; compact searchable garden selector and view tabs; contextual record footer. Optional pollination cohort name and marker metadata preserve record identity. Existing legacy cohorts remain grouped by explicit ID, not title or color.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.45"
+  slice: "22"
+  repository:
+    head: dfd300c58e91780be593adc2015f740e0787bd02
+    branch: hq/20261111
+  product_head: 3ee87df6d38d948c045bc64ad7b1501ccb039354
+  deployment: https://durianote-ri6r8v349-nons-projects-2ee1d9ee.vercel.app
+  screenshot: .assets/durianote/delivery-045/feed-mobile.png
+  checks:
+    - 106 tests with445 assertions pass; configured build and strict DESIGN contract validation pass.
+    - Domain tests cover20 searchable gardens, concurrent pollination anchors, legacy cohort grouping and closed-cohort exclusion, overlapping phases, no inferred phase, safe marker color and own-title precedence.
+    - Browser isolated demo tested searchable garden selection, contextual record with date/name/color, three pollination records in one card, expansion/collapse, phase recording, filtered work detail and return, reload persistence. No console errors observed.320px width305px content and390px mobile inspected without horizontal overflow.
+    - Web app and production alias verified through Vercel; no real owner journal test records or destructive migration. Existing photo policy unchanged.
+unresolved:
+  - Physical Android text scaling, keyboard, touch feel and prior photo quality/motion acceptance remain owner checks; browser proof is not device acceptance.
+  - Legacy named color tones remain readable; new optional marker metadata is on original pollination records. Closed-state management for new pollination records is not introduced in this visual refinement; records remain until explicit recoverable removal.
+  - 20-garden behavior is domain-tested, not a new backend pagination implementation. Existing ordering retained; favorites and smart ranking not introduced.
+  - Prior18/16U acceptance, real notifications, OCR, billing and export remain as previously recorded. No automatic photo purge. Unrelated Mumate attention and HQ integration remain outside this closeout.
+next_action:
+  action: Owner reviews the new feed on Android, especially phase-specific rows, contextual record and return; refine from concrete UI feedback without starting a new feature automatically.
