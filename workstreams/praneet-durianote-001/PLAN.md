@@ -3,16 +3,20 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.43
-**Execution phase:** 19
-**Execution state:** executing
+**Plan revision:** 0.44
+**Execution phase:** none
+**Execution state:** idle
 **Parallelism:** none
 
 ## Goal
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.43 · implement the accepted vertical prototype
+## Current decision · revision0.44 · one garden per feed card, design review first
+
+Owner requests workstream update and a visual feed-card proposal before app changes. [FEED-CARDS.md](FEED-CARDS.md) defines the current Home refinement: information first, one card per garden, latest spray/fertilizer/water plus relevant recorded phase details within that card; multiple pollination cohorts stay inside their garden. One compact contextual record action, access to the full all-phase timeline, no oversized top composer. This supersedes conflicting Home/card presentation in earlier designs, not stored-record semantics. Current scope is documentation and mockup only. Do not implement or deploy this refinement until owner review. Prior19–22 delivery remains recorded in closeouts, with physical-device acceptance unresolved.
+
+## Prior decision · revision0.43 · implement the accepted vertical prototype
 
 Owner approves sequential implementation and existing dev deployment of slices19–22, beginning with19. Ship a testable checkpoint for each slice and continue without waiting for overnight mobile feedback; stop the affected work if an unresolved owner decision is required. This supersedes the prior per-slice permission gate. Prototype acceptance is not physical-device validation. Real notifications, OCR, billing and export remain outside this authorization.
 
