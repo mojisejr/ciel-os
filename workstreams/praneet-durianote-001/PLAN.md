@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.52
+**Plan revision:** 0.53
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.52 · retire tag UI
+## Current decision · revision0.53 · bulk phase assignment
+
+Owner authorizes multi-select unassigned garden work, move into an existing same-garden phase with date-range warning and explicit confirmation, and undo. Preserve dates/details/current phase. Follow DESIGN.md bulk assignment contract; test atomic validation, undo and UI, then deploy dev.
+
+## Prior decision · revision0.52 · retire tag UI
 
 Owner removes the tag feature as unnecessary complexity. Remove capture fields, detail badges, preview fallback and History filter; ignore restored legacy tag filters. Retain stored tags on old records without migration and preserve other search/filter/timeline/pin behavior. Update DESIGN, test and deploy existing dev.
 

@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T183845_durianote_bulk_phase_delivered
+type: closeout
+recorded_at: "2026-11-19T18:38:45.372041+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Batch-organize unassigned garden timeline records with undo.
+outcome:
+  status: checkpoint-delivered
+  summary: Delivered same-garden multi-selection, filtered select-all, dated destination picker, outside-range confirmation and guarded last-batch undo. Only phaseId changes; work dates, details and current phase remain unchanged.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.53"
+  slice: "22"
+  repository:
+    head: bb48e2b93d38e2dad1bdc82ca71a785519cbcd40
+    branch: hq/20261111
+  product_head: 14a76d04728f1774e5fb410f33ecd019a8c18984
+  deployment: https://durianote-54wqp5cmn-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - 116 tests and553 assertions pass; tests cover unchanged work data/current phase, exact assignment restoration, stale/deleted/cross-garden rejection and undo refusing later reassignment.
+    - Configured build, DESIGN validator and whitespace checks pass.
+    - Real dev browser selected four unassigned สวนมะขาม records, confirmed warning for two outside-range records, committed and immediately undid. Reload verified four records back in unassigned chapter.
+    - Mobile320 viewport305 equals scroll width305.390 screenshot proof captured. No test records added or removed.
+  screenshots:
+    - .assets/durianote/bulk-phase/selection.jpg
+    - .assets/durianote/bulk-phase/undo.jpg
+unresolved:
+  - Undo is last batch in the open app session; reload discards the undo shortcut. Individual assignment remains editable.
+  - Physical Android acceptance and broader Slice22 closeout remain open. Staged-data cleanup, notifications, OCR, billing and export remain deferred.
+  - HQ integration remains outstanding; unrelated work preserved.
+next_action:
+  action: Owner tries multi-select assignment and undo on Android.
