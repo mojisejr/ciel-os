@@ -36,14 +36,18 @@
 | ID | Piece | Size (px, @2x) | Alpha | Layers | Used in scene | Motion it must allow |
 |---|---|---|---|---|---|---|
 | R1 | Trial: fire-goat standing on a cloud, new pose | 1080×1350 | yes | goat, cloud | 1 Hero | float 6 px, cloud drift |
-| R2 | Day sky, painted | 1080×1920 | no | sky, sun | 1–2 | sun breathe; crossfades to night |
+| R2 | Birth-time skies, painted: night (02:00), dawn (06:00), morning (08:30), afternoon (15:00), dusk (18:00), evening (21:00) | 1080×1920 ×6 | no | sky, sun or moon | 1–2 | interpolated by hour; crossfade to night |
 | R3 | Night festival sky, painted | 1080×1920 | no | sky, stars | 2–12 | star twinkle (code) |
 | R4 | Cloud layers ×3 depths | 1600×500 each | yes | far, mid, near | 1–2 | parallax at 3 speeds |
 | R5 | Lantern ×3 variants, unlit and lit | 360×520 each | yes | body, glow | 2 | sway ±0.8°, ignite |
 | R6 | 火 medallion (fire goat inside a ring) | 640×640 | yes | ring, goat | 2–6 | shrink from hero, glow |
 | R7 | Red packet: envelope body, flap, Mu seal | 900×1200 | yes | body, flap, seal, inner card | 10–11 | flap rotateX, seal pop |
 | R8 | QI coin, front and edge | 256×256 ×2 | yes | — | 11 | spin, burst sprite |
-| R9 | Mascot poses: wave, point, cheer (เสี่ยวมู่ and เสี่ยวมี่) | 720×900 each | yes | — | all | bob, pop in |
+| R9 | Mascot expressions for เสี่ยวมู่ and เสี่ยวมี่: greet, happy, think, surprised, comfort, cheer | 720×900 each | yes | — | all | crossfade with a pop |
+| R11 | Character reaction poses for the run-in: run, hop (harmony), wiggle (half harmony), shiver (clash), nod (no relation), for the 12 animals; the element changes only the hood glyph and colour | 600×800 each | yes | — | 4 | run-in hops, reaction loops |
+<!-- R11 note: the preview animated the existing characters with CSS hops, and that already read well. Make one animal's poses first, and the other eleven only if the owner wants more than CSS gives. -->
+| R12 | Wish lantern, lit, with a soft flame core, plus a small far-lantern sprite | 300×400, 64×86 | yes | body, flame | 11b | rise, drift, flicker |
+| R13 | Month lantern, unlit, lit (peak) and warning (clash) states | 180×250 ×3 | yes | body, glow | 8b | sway, glow by state |
 | R10 | OG images: page, per-share template area | 1200×630 | no | — | share | — |
 
 _(after slice 3)_: final palette weight per scene, cloud shapes, lantern design and night sky mood.

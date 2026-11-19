@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.4
+**Plan revision:** 0.5
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -28,6 +28,10 @@ The agent may generate new assets, including backgrounds and motion assets, whil
 
 The agent cannot draw raster art itself. Painted pieces therefore go to Codex, working from a brief the agent prepares in `design/ASSET-BRIEF.md`. The agent keeps the code-native pieces, prepares every piece for the web, and integrates it. The owner agreed to this split, asked for the workstream to be updated, and asked to see a preview of how the page will look. The preview is a sample for discussion. It is not committed, and its private link stays out of this public repository.
 
+## Revision 0.5 (owner, 2026-11-19)
+
+The owner picked look A and asked to keep it as built. He then confirmed all eight MuMate-only moments of preview C for the real page: "เก็บทั้ง 8 ข้อ". The moments are: the opening sky at the member's birth time, the four characters running in and acting out their relation, the receiver's compatibility with the sender inside the red packet, a shared wish-lantern sky, the year's element flowing into each pillar, twelve monthly lanterns, เสี่ยวมู่'s expressions following the result, and opening the packet by dragging the seal. The look and the moments are recorded in `design/PREVIEW-A.md`, `design/PREVIEW-C.md` and `design/CONCEPT.md`. Slices 4, 6, 7 and 8 now carry them.
+
 ## Design kit (reusable)
 
 The findings are kept in `design/` so that any later page can reuse them, not only this one:
@@ -36,7 +40,8 @@ The findings are kept in `design/` so that any later page can reuse them, not on
 - [design/MOTION-KIT.md](design/MOTION-KIT.md): MuMate's own motion recipes drawn from that study, including easing tokens, the timing ladder, scroll-scrub, the envelope choreography and reduced-motion rules.
 - [design/MUMATE-INVENTORY.md](design/MUMATE-INVENTORY.md): what MuMate already has (engine tables, art, share, referral, chat) with source paths, what is missing, and the decisions that are open.
 - [design/CONCEPT.md](design/CONCEPT.md): the MuMate concept, covering the look, the scene script, the entry, share and QI paths, and the asset list.
-- [design/ASSET-BRIEF.md](design/ASSET-BRIEF.md): the brief Codex works from for the painted pieces. It is a skeleton until slice 3 picks a direction.
+- [design/ASSET-BRIEF.md](design/ASSET-BRIEF.md): the brief Codex works from for the painted pieces.
+- [design/PREVIEW-A.md](design/PREVIEW-A.md) and [design/PREVIEW-C.md](design/PREVIEW-C.md): how the picked look and the eight moments were built in the previews.
 
 Reference screenshots are copyrighted third-party images and stay out of this public repository, in `.assets/mumate-taisui-2570/reference-shots/` (gitignored).
 

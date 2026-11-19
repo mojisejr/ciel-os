@@ -33,19 +33,23 @@ Directions for samples (slice 3):
 
 | # | Scene | Motion (see MOTION-KIT) | Beyond the reference |
 |---|---|---|---|
-| 1 | Hero: the fire goat on a cloud, the title "ปีมะแม 2570", one button | ambient layer: float, sway, breathe, particles, sheen, nudge | Mu peeks and waves; clouds at three parallax depths |
+| 1 | Hero: the fire goat on a cloud **under the sky of the member's birth time** (C1), the title "ปีมะแม 2570", one button | ambient layer; sky presets interpolated by hour | Every member opens on a different sky |
 | 2 | Scroll: day → night, the goat shrinks into a 火 medallion, lanterns light, 丁未 appears with the Lichun time | scroll-scrub, sky gradient interpolation | Sky colour shift, lantern ignition sequence |
 | 3 | Entry: members see their result instantly; visitors get a bottom-sheet form (date, time or "unknown", gender, place) | bottom sheet | Mu explains the form in one bubble |
-| 4 | Four-pillar reveal: four "?" coins flip into the member's **own four characters** with life areas | glide, coin flip, thud, 230 ms stagger | Personalised characters, not generic medallions |
-| 5 | Relation lines: from the 火 medallion to each pillar, coloured by relation, each lit in turn with Mu's line | line draw, spotlight | Relation colour language |
+| 4 | Four-pillar reveal: the member's **own four characters run in** and act out their relation with the year (C2) | run-in hops, 0.18 s stagger; react by relation | Personalised actors, not coins |
+| 5 | **The year's fire flows into each pillar** (C5): warm and steady where fire feeds, red and fast where it controls; each pillar lit in turn with Mu's line | particles along paths, spotlight | Element generate and control, not only clash |
 | 6 | Twelve-animal parade: twelve chibis circle the medallion; the member's animals jump out with their labels | orbit, pop | Characters, not coins |
 | 7 | Social proof: "of N MuMate members, X% clash with this year" (counts only) | count-up | Our own members, no outside claim |
-| 8 | Reading per pillar: opportunity, strengths, cautions, three actions, peak month, stars, "ask Mu more" | rise on enter, pills pop | Chat handoff with context |
+| 8 | Reading per pillar: opportunity, strengths, cautions, three actions, peak month, stars, "ask Mu more"; **Mu's expression follows the result** (C7) | rise on enter, pills pop, face crossfade | Chat handoff with context |
+| 8b | **Twelve monthly lanterns** (C6): peak months glow, the clash month is orange; tap for the month's tip | horizontal snap row, sway | A year calendar of when to push and when to wait |
 | 9 | Year plan: four focus lines, save as image | card glow | ShareCard pipeline |
 | 10 | Red packet: sender name, preview with four characters, send by LINE, link or image | medal pin, glow | QI gift tied to the referral code |
-| 11 | Receiver: envelope with the Mu seal opens, QI coins burst, then their own reading | envelope choreography, coin burst | Real QI reward on open (owner sets amount) |
+| 11 | Receiver: **drags the Mu seal up to open** (C8); the card comes out in front and shows **how receiver and sender get on this year** (C3); QI coins burst; then their own reading | drag gesture, envelope choreography, coin burst | Compatibility from our engine; real QI reward |
+| 11b | **Wish lantern** (C4): type a short wish and release a lantern into a sky shared by all members (counts only) | lantern release 6 s | A shared night sky across members |
 | 12 | Below: twelve-animal grid with detail overlay and deep links, FAQ, "check my family" | shared-element zoom, 3D turn | Family from saved profiles |
 | — | In-app LINE browser | story-deck mode for short sessions | — |
+
+The C moments were confirmed by the owner on 2026-11-19 ("เก็บทั้ง 8 ข้อ"). Their preview recipes are in [PREVIEW-C.md](PREVIEW-C.md).
 
 ## 4. Entry, share and QI paths
 
