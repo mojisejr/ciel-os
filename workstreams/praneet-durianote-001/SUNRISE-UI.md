@@ -30,3 +30,9 @@ Research basis: Department of Agricultural Extension Phang Nga production knowle
 ## Proof and exclusions
 
 Roundtrip records through existing guarded journal writer, inspect readback, original-record hashes/counts unchanged, no duplicate batch. Domain tests prove four phases/two cohorts/100-day anchor. Browser checks Home, all four gardens, chapter expand/collapse/reversal, search, detail/return, filters and contextual record. Build/design checks, immutable dev deployment, real screenshots. Physical Android remains separate. No actual push, OCR, billing, export, database migration or photo purge.
+
+## Interval tool · revision0.48
+
+Add a labeled วัดระยะห่าง tool to garden timeline. Enter selection mode, tap two dated original records in the same garden (including phase-start nodes and across chapters); display both titles/dates and absolute elapsed calendar days, not inclusive date counting. Same day is0days; selection order does not change answer. Unknown dates/deleted records cannot be measured. Selection is ephemeral, never changes entries, cleared on tool exit or entering another garden. Selected nodes carry a numbered marker and outline, not color alone. User can deselect or replace the second choice; show instructions and live result while scrolling. Exit returns normal detail tapping, preserves filters/chapter state/scroll. Keep controls reachable on mobile and reduced-motion behavior.
+
+Replace ดูวันเริ่มระยะ with an original-record node tagged จุดเริ่มต้น and named เริ่ม + phase title at the oldest end of each phase track. Unknown start dates explicitly unknown. Remove inline จดในสวนนี้ and empty-phase duplicate record CTA; retain only contextual bottom Record action. While measuring use bottom เสร็จ instead of Record. Test date reversal, leap/month/year edges, same-day, unknown/deleted/cross-garden rejection and UI selection/exit/filter preservation. No changes to Home, stored phase identity or original data.

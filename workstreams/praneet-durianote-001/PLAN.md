@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.47
+**Plan revision:** 0.48
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.47 · sunrise reference and four garden scenarios
+## Current decision · revision0.48 · timeline interval tool
+
+Owner requests a tool to measure days between two recorded events, removal of duplicate inline record actions, and an understandable phase-start marker. Implement within Slice22 and deploy dev. See SUNRISE-UI.md interval contract. Preserve the accepted Home, existing records and timeline return/filter behavior. No database writes or new schema are needed.
+
+## Prior decision · revision0.47 · sunrise reference and four garden scenarios
 
 Owner authorizes implementation/deployment matching the selected green/orange Home and vertical timeline reference, including typography, geometry and restrained motion, not a palette-only change. See [SUNRISE-UI.md](SUNRISE-UI.md). Add four modest, natural-language garden scenarios to the existing owner dev journal, without visible simulation labels; retain separate manifest/IDs for later cleanup and preserve all original records. These are staged records for owner evaluation, not factual field observations or agronomic recommendations. No deletion or auth change.
 
