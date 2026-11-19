@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T183101_mumate_taisui_2570_rev08_packet_gift
+type: decision
+recorded_at: "2026-11-19T18:31:01+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Revise the plan to 0.8: the owner sets the red-packet gift at a random 5 to 10 QI; slice 4 continues."
+  scope:
+    - "Slice 4 as recorded in the slice 4 decision; slice 8 later pays the gift under the caps in design/CONTRACT.md."
+
+outcome:
+  status: decided
+  slice: "4"
+  parallelism: approved
+  decision: >-
+    Opening a red packet pays a logged-in receiver a random 5 to 10 QI. The
+    caps: once per receiver per sender, never your own packet, at most 3 paid
+    packets per receiver per Thai day, and at most 20 paid opens per sender
+    per Thai day. Claims use the existing bazi_qi_claim table, so no
+    migration is needed; the wish lantern uses the same table. This replaces
+    the agent's reading of decision 2 in revision 0.7.
+  owner_statements:
+    - "งั้นผมบอกเลยละกัน จำนวนชี่ ต้อง vary ไม่เกิน 5 - 10 อ่ะคับได้ป่ะ แบบนั้น"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "4"
+  repository:
+    head: 418828b52941226c6a4773557934db6da8ebc88c
+    branch: hq/20261111
+
+unresolved:
+  - "The cap numbers (3 per receiver per day, 20 per sender per day) are the agent's; the owner set the amount and asked for limits."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Build and test the taisui facts route in the bazi worktree, then open its PR."

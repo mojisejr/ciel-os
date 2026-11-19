@@ -66,16 +66,26 @@ The bazi route returns only the facts: pillars, relations, flow, `mine` and mont
 | Send a red packet | the member's existing referral code from `GET /api/referral`; link `/taisui-2570?ref=<code>` | No name in the URL. The receiver's page looks the sender up by code on the server |
 | Receiver signs up | the existing referral flow (`/invite` storage key and `POST /api/referral` after the profile saves) | Reward = the existing referral reward. Caps against pumping are below |
 | Claim a coupon | the existing `POST /api/coupon-redeem`; `?code=` fills the field | One use per member per code (existing) |
-| Release a wish lantern | `POST /api/taisui/lantern` returns `{ count }`; `GET` returns the count | Member only, one lantern per member. Only the count and the member's id are kept; the wish text never leaves the browser |
+| Release a wish lantern | `POST /api/taisui/lantern` returns `{ count }`; `GET` returns the count | Member only, one lantern per member. Only the member's claim row is kept; the wish text never leaves the browser |
+| Open a red packet | `POST /api/taisui/packet/open` with the sender's code returns `{ qi, paid, reason? }` | Random 5 to 10 QI for a logged-in receiver, under the caps below |
 | Save the year plan | the existing `ShareCard` | — |
 
-## Caps against pumping (owner, revision 0.7: "ช่วยจำกัดไม่ให้ปั้ม")
+## Red-packet gift and caps against pumping
 
-Today a code can be redeemed once per account, never your own, with no other limit. Each redemption pays the referrer 50 QI and the new member 30 QI. A person with many LINE accounts could pump the referrer's 50. The caps:
+Owner, revision 0.8: opening a red packet pays a random 5 to 10 QI ("จำนวนชี่ ต้อง vary ไม่เกิน 5 - 10"). Revision 0.7 asked for limits that stop pumping ("ช่วยจำกัดไม่ให้ปั้ม").
 
-- **Referrer reward:** at most 5 rewarded referrals per referrer per Thai day and 30 per 30 days. Redemptions past the cap are still recorded and the new member still gets their 30, but the referrer gets nothing for them. The cap is counted from the existing `bazi_referral_redemption` rows, so no table is added.
-- **No extra QI for opening a packet:** opening pays nothing by itself, so opening and re-opening has nothing to farm.
-- **Lantern:** one per member, so the shared count cannot be pumped.
+**The gift:** `POST /api/taisui/packet/open` with the sender's referral code. The server draws the amount, 5 to 10, and pays it through `applyLedger` with reason `qi:earn:taisui_packet`. A visitor who is not logged in sees the packet open, with "ล็อกอินเพื่อรับชี่"; the gift is paid when they open it again after login.
+
+**Caps on the gift:** each is checked on the server, and none needs a new table. The claims are rows in the existing `bazi_qi_claim` (code `taisui_packet`, period key = the sender's id).
+
+- once per receiver per sender, ever
+- never from your own packet
+- at most 3 paid packets per receiver per Thai day
+- at most 20 paid opens per sender per Thai day, so a farm of fake receivers cannot drain one link
+
+**Referrals:** today a code can be redeemed once per account, never your own, with no other limit. Each redemption pays the referrer 50 QI and the new member 30 QI. A proposed extra cap, at most 5 rewarded referrals per referrer per Thai day and 30 per 30 days, would apply to every referral, not only this page's. It goes in its own bazi PR so the owner can take it or leave it.
+
+**Lantern:** one per member (`bazi_qi_claim`, code `taisui_lantern`), so the shared count cannot be pumped. The count is the number of those rows.
 
 ## Events (GA4, through `lib/analytics/track.ts`)
 
@@ -89,5 +99,5 @@ Today a code can be redeemed once per account, never your own, with no other lim
 
 ## Needs the owner or the team
 
-- **Production database:** the lantern table is one additive migration. It runs on the production database before the FE PR merges (`MUMATE-GITHUB-FLOW.md` §3), on the owner's word, and on staging too.
+- **Production database:** nothing. The gift and the lantern use the existing `bazi_qi_claim` and ledger tables, so no migration is needed.
 - **Production switch:** turned on by a PR once the Sinse approves the content and the owner says so.

@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.7
+**Plan revision:** 0.8
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -73,6 +73,10 @@ The owner confirmed the summary of open decisions and answered each one:
 6. **Parallel work:** "ทำพร้อมงานอื่นได้เลยครับ". This lane runs alongside the other MuMate lanes on `mootech-fe` and `bazi-sft-dataset`, on its own topic branches.
 
 He asked for the team to try the real path on staging once it is built, and to release to production later, together with a friend's update: "ทำเสร็จแล้วให้ทีมลองง path จริงสักรอบได้หรือเปล่าครับ บน staging ? แล้วเดี๋ยวพร้อมค่อย deploy ... ถ้าทุกอย่างพร้อมแล้ว ลุยได้เลยครับ". Revision 0.6's split and its contract for Codex are superseded; `design/CONTRACT.md` becomes the data shape the page reads from the engine and the routes.
+
+## Revision 0.8 (owner, 2026-11-19)
+
+The owner set the red-packet amount himself: "จำนวนชี่ ต้อง vary ไม่เกิน 5 - 10 อ่ะคับได้ป่ะ แบบนั้น". A member who opens a red packet gets a random 5 to 10 QI. This replaces the "no new QI amount" reading of decision 2 in revision 0.7; the caps against pumping still apply (slice 8, `design/CONTRACT.md`).
 
 ## Design kit (reusable)
 
