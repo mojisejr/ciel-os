@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -12,7 +12,13 @@
 
 On 2026-11-19 the owner asked to study the Tai Sui 2570 page of Sesheta (sesheta.app/th/tai-sui) in depth, covering its flow, design and every motion, and to plan how MuMate could build its own. He then asked for a workstream for this page that keeps the detailed design findings where later talks can cite, reuse and extend them: "คุนอาจจะเปิด workstream เพื่อทำหน้านี้โดยเฉพาะให้หน่อยครับ แล้วเราเอา ข้อมูล designต่างๆ ที่เราเก็บข้อมูลมาได้อย่างละเอียด เก็บไว้ใน workstream เลย ... เปิด workstream เลยครับ".
 
-The goal is a MuMate page that tells each member, from their own four pillars, how the Year of the Goat 丁未 (starting at Lichun, 2027-02-04) touches each part of life. It should make that worth sharing, carry members into the chat and the referral loop, and ship before Chinese New Year 2027.
+The goal is a MuMate page that tells each person how the Year of the Goat 丁未 (starting at Lichun, 2027-02-04) touches each part of their life, from their own four pillars. It should make that worth sharing, and carry people into membership, the chat and the referral and QI loop. The page ships complete, with a campaign kit the team can broadcast from.
+
+## Revision 0.2 (owner, 2026-11-19)
+
+The owner set the direction: the LINE broadcast is the team's job, not ours. Ours is a complete page with full motion in MuMate's own form, plus the entry points, the share paths and the QI code paths. Staying close to the reference's structure is fine, but the page uses MuMate's theme, assets and mascots, and its grandeur must equal or exceed the reference. He said: "การใช้ broadcast ผมคิดว่าไม่ใช่เรื่องของเรา สิ่งที่เราต้องทำคือ หน้าที่สมบูรณ์ motion จัดเต็ม ในรูปแบบของเราเลยครับ และเตรียมทางเข้า และ ทางแชร์ ทางแจก code รับ qi ต่างๆ แล้วที่เหลือ ให้ ทีมเอาไปจัดการ boradcast ต่อเองครับ ... ใช้ theme ใช้ asset ใช้ mascot ของเรา ครับ และความ อลังการให้มากกว่า หรือ เท่ากับเขาเท่านั้นครับ".
+
+Decided in the same talk: the agent drafts the reading content and the Sinse approves it; there is no fixed launch date, and the team chooses when to broadcast. The concept for the owner's pick is [design/CONCEPT.md](design/CONCEPT.md).
 
 ## Design kit (reusable)
 
@@ -21,6 +27,7 @@ The findings are kept in `design/` so that any later page can reuse them, not on
 - [design/REFERENCE-SESHETA.md](design/REFERENCE-SESHETA.md): what the reference page does, scene by scene, with measured motion values, design tokens and growth mechanics.
 - [design/MOTION-KIT.md](design/MOTION-KIT.md): MuMate's own motion recipes drawn from that study, including easing tokens, the timing ladder, scroll-scrub, the envelope choreography and reduced-motion rules.
 - [design/MUMATE-INVENTORY.md](design/MUMATE-INVENTORY.md): what MuMate already has (engine tables, art, share, referral, chat) with source paths, what is missing, and the decisions that are open.
+- [design/CONCEPT.md](design/CONCEPT.md): the MuMate concept, covering the look, the scene script, the entry, share and QI paths, and the asset list.
 
 Reference screenshots are copyrighted third-party images and stay out of this public repository, in `.assets/mumate-taisui-2570/reference-shots/` (gitignored).
 
@@ -34,9 +41,9 @@ Reference screenshots are copyrighted third-party images and stay out of this pu
 
 ## Boundaries
 
-- Learn the principles of the reference: flow, pacing, easing and growth loop. Do not copy its art, wording, scene order one to one, or brand.
+- Learn from the reference's flow, pacing, easing and growth loop. Its structure may stay close (owner, revision 0.2), but its art, wording and brand are not copied.
 - Reading content and star rules are the Sinse's to author or approve; the agent may draft, never publish unreviewed.
-- Copy, art direction, price or reward amounts, and whether the page is public are the owner's decisions.
+- Copy, art direction, reward amounts and the access gate are the owner's decisions. The broadcast and its timing are the team's.
 - Performance: images on demand and sized per screen, nothing large in the service worker precache (lesson of mumate-fe-db-resilience-001 slice 6).
 - No member content in logs, analytics or social-proof numbers; counts only.
 - Every UI slice starts with rendered samples on the real page for the owner to pick, and the whole flow is designed before pages are built.
@@ -44,11 +51,11 @@ Reference screenshots are copyrighted third-party images and stay out of this pu
 ## Slices
 
 - [1. Study the reference and keep a reusable design kit](slices/1.md)
-- [2. Sync up and design the whole flow](slices/2.md)
+- [2. Concept and the whole flow](slices/2.md)
 - [3. Rendered samples for the owner to pick](slices/3.md)
 - [4. Engine: the year against all four pillars](slices/4.md)
 - [5. Reading content approved by the Sinse](slices/5.md)
-- [6. Result page without motion](slices/6.md)
-- [7. Motion scenes](slices/7.md)
-- [8. Red-packet share and referral](slices/8.md)
-- [9. Release before Chinese New Year](slices/9.md)
+- [6. Art pack in MuMate style](slices/6.md)
+- [7. The page with full motion](slices/7.md)
+- [8. Entry, share and QI paths](slices/8.md)
+- [9. Release and hand the campaign kit to the team](slices/9.md)
