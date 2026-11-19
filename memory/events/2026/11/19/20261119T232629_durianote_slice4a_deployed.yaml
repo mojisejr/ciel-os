@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T232629_durianote_slice4a_deployed
+type: closeout
+recorded_at: "2026-11-19T23:26:29.074117+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Installable app and record-linked reminders, beginning with device readiness.
+outcome:
+  status: checkpoint-delivered
+  summary: Delivered4A installation/manual guidance, standalone detection, explicit notification permission state, safe waiting-update guidance and current manifest identity.4B appointments and4C push are not implemented by this checkpoint.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.55"
+  slice: "4"
+  checkpoint: "4A"
+  repository:
+    head: a39f708cf2a607189a5fe4e2477f77434249f3d3
+    branch: hq/20261111
+  product_head: 0a41e848773b2ee0f1971929a4fb0c61367ec2af
+  deployment: https://durianote-iyikzxh11-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - 128 tests and605 assertions pass; configured build, DESIGN validation and whitespace checks pass.
+    - Tests cover no automatic permission prompt, explicit grant, denial without re-prompt, unsupported browser, install dismissal/single-use prompt, standalone detection, registration failure and update without forced reload.
+    - Real dev Settings renders device rows, manual install guide opens/closes, permission remains not requested. Agent did not grant desktop permission or install an app on the owner's computer.
+    - 320px responsive viewport has client and scroll widths305px;390px screenshot saved. Vercel Ready and durianote.ptplant.com alias verified.
+  screenshots:
+    - .assets/durianote/pwa-4a/device.jpg
+unresolved:
+  - Physical Android install and launch from home-screen icon still require owner observation. Notification permission alone is not subscription or delivery proof.
+  - 4B durable appointments and4C scheduler, private subscriptions and Web Push remain next implementation work; no real notifications are sent yet. Physical locked-phone delivery and iPhone proof remain open.
+  - Public-trial new Google login/photo test remains open;14 legacy pending rows are untouched. Broader22 acceptance, data cleanup, OCR, billing/export and HQ integration remain separate.
+next_action:
+  action: Owner tries installation from Settings on Android; continue4B durable original-record appointments at the next checkpoint, then4C and the closed-phone test.
