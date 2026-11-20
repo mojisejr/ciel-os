@@ -3,8 +3,8 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.55
-**Execution phase:** 4
+**Plan revision:** 0.56
+**Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
 
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.55 · PWA and reminders next
+## Current decision · revision0.56 · mobile spray comparison
+
+Owner approves the rendered HTML proposal and authorizes implementation, verification and deployment as a Slice22 refinement. Replace the narrow two-column comparison with full-width previous/current medicine-and-group rows. Replace native previous-record select with searchable newest-first history, showing date, own title and medicine preview. Preserve draft values, original snapshots, quantity form and explicit copy confirmation. See slices/22.md for acceptance.
+
+## Prior decision · revision0.55 · PWA and reminders next
 
 Owner makes installable PWA and notifications the next product priority. Activate Slice4 around the current garden timeline and original record IDs, replacing the earlier tracking-box interpretation. Preserve online-only capture; installing the app must not reactivate local drafts/outboxes. Deliver installation/device readiness, durable record-linked appointments and server-sent push as independently verifiable checkpoints in slices/4.md. Physical Android delivery with the app closed is required proof, not inferred from browser or sender success. Prior public-trial fresh-account acceptance, retained legacy pending rows and HQ integration remain open independently.
 
