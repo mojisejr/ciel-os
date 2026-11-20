@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.59
+**Plan revision:** 0.60
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.59 · compact date row
+## Current decision · revision0.60 · bottom-sheet browsing
+
+Owner authorizes implementation and deployment: calendar day selection opens a bottom sheet instead of inline rows. Pin collections and original-record details use the same bounded bottom-sheet grammar; preserve list-to-detail return, page position, long-title readability, keyboard dismissal and reduced motion. Audit related dialogs; keep long editing forms as dedicated task surfaces. No journal or reminder data changes.
+
+## Prior decision · revision0.59 · compact date row
 
 Owner corrects date-view spacing: place the calendar button opposite the date on the same row, and remove the separate next-appointment cue entirely. Retain calendar markers, inline day details and pin appointment clocks. Implement and deploy this narrow presentation correction.
 
