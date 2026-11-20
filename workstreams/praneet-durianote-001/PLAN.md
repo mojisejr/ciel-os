@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.63
+**Plan revision:** 0.64
 **Execution phase:** 23
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.63 · actual app samples
+## Current decision · revision0.64 · focused farmer feature stories
+
+Owner corrects the prior interpretation: retain orchard art and remove only its visible AI caption. Replace full-app frames with designed feature-scoped scenarios: seven previous spray items and interactive current group comparison, three Home-to-timeline garden states (unassigned, stress, three pollination cohorts), and pin/appointment/original-record return. Use concrete farmer speech and communicate usefulness across the year. Keep full sample as an optional link. Refine the live landing against the supplied visual reference; no production journal or reminder changes.
+
+## Prior decision · revision0.63 · actual app samples
 
 Owner authorizes replacing the simplified landing demos with actual app screens using isolated fictional data and removing the AI orchard illustration. Reuse journal components, expose real detail/timeline/form interactions without authentication or backend writes, and provide bounded mobile viewports with full-screen entry. Preserve existing real journals and notification delivery.
 
