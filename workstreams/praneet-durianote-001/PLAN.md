@@ -3,8 +3,8 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.60
-**Execution phase:** 22
+**Plan revision:** 0.61
+**Execution phase:** 23
 **Execution state:** executing
 **Parallelism:** none
 
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.60 · bottom-sheet browsing
+## Current decision · revision0.61 · landing scenarios design review
+
+Owner authorizes updating this workstream and presenting a new desktop/mobile UI proposal before implementation. Slice23 defines a public landing experience around ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: scroll to discover a scenario, tap to reveal its answer, then optionally explore the sample journal. Guidance stays inside the demo; installation and record-linked reminders support the future scenario. This decision authorizes planning and visual review only, not product code, billing, analytics installation or deployment.
+
+## Prior decision · revision0.60 · bottom-sheet browsing
 
 Owner authorizes implementation and deployment: calendar day selection opens a bottom sheet instead of inline rows. Pin collections and original-record details use the same bounded bottom-sheet grammar; preserve list-to-detail return, page position, long-title readability, keyboard dismissal and reduced motion. Audit related dialogs; keep long editing forms as dedicated task surfaces. No journal or reminder data changes.
 
@@ -247,6 +251,7 @@ Owner requests a proposal and workstream update for seven browser comments, not 
 - [22. เก็บทั้งแอปให้เป็นเส้นทางเดียวกัน](slices/22.md)
 - [17. ปิดรอบและย้อนดูประวัติ](slices/17.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
+- [23. Landing page และสถานการณ์สาธิตก่อนเริ่มใช้](slices/23.md)
 
 ## เกณฑ์จาก scenarios ที่เจ้าของรับรอง
 
