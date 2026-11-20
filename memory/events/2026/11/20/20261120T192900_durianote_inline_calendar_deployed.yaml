@@ -1,0 +1,39 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T192900_durianote_inline_calendar_deployed
+type: closeout
+recorded_at: "2026-11-20T19:29:00.099457+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Swap date/calendar and open bounded day rows directly into details.
+outcome:
+  status: refinement-deployed
+  summary: Date and calendar now swap in one region. Selected-day rows stay Home, use bounded scrolling and two-line titles, and open original details with appointment controls first when relevant. Removed0.57 day-scoped History extension. No production records or reminder schedules changed.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.58"
+  slice: "22"
+  repository:
+    head: 998aa9c6217442d88f2f8eb927da938faa79adf7
+    branch: hq/20261111
+  product:
+    path: checkouts/praneet-durianote
+    head: ef264b5
+    branch: main
+  validation:
+    - 148 tests passed,699 expectations across29 files; production build and design validation passed.
+    - Actual component with19 same-day rows capped at280px; opening and closing detail preserved231px list scroll. Selecting another day reset scroll to0; one row measured72px at320px viewport with no document overflow.
+    - Production calendar selection stayed Home, active appointment opened detail with reminder controls above original record, and closing returned to selected-day calendar.
+    - Ready production deployment retains the existing public alias.
+  deployment:
+    url: https://durianote-3okya0cxn-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+unresolved:
+  - Physical Android touch-scroll handoff and motion acceptance remain owner checks; browser geometry and keyboard proof are not physical device proof.
+  - Prior iPhone and fresh-account photo acceptance, retained legacy pending rows, installed PWA icon replacement and HQ integration remain outside this refinement.
+  - Existing main bundle warning remains above500kB uncompressed; gzip138.63kB. No architecture expansion undertaken.
+next_action:
+  action: Owner tries date/calendar switching, scrolling day rows and closing details on mobile.
