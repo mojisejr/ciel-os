@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T192151_mumate_taisui_2570_rev09_slice10_authorized
+type: decision
+recorded_at: "2026-11-20T19:21:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Rework the year reading by the Sinse's reaction method and make the page mobile first, then put it on staging for the owner to try."
+  scope:
+    - "bazi: a year-reaction layer over the engine's own tables (ชง เฮ้ง ไห่ ผั่ว ซำเฮ้ง, stem clash and combine, position, element role to the day master)."
+    - "mootech-fe: content keyed by reaction and position, the wheel showing every animal the member holds, and a phone-first pass on layout, motion and gestures."
+    - "A fresh study of the reference on a phone, a new preview for the owner, and the 100 QI reward route's 502 if its cause is found."
+  out_of_scope:
+    - "Approving reading content; that is the Sinse's."
+    - "Production; that is slice 9 and the owner's call."
+
+outcome:
+  status: decided
+  slice: "10"
+  parallelism: approved
+  decision: >-
+    The owner approved the proposal in design/SINSE-REACTIONS.md and made the
+    page mobile first, asking for a new preview and the rework on staging.
+  owner_statements:
+    - "อนุมัติครับ"
+    - "ผู้คนส่วนใหญ๋ไม่ได้ใช้ ใน web ครับ แต่เป็น mobile ผมคิดว่าเราควรจะต้อง design ให้ mobile first ครับ"
+    - "ขอดูตัวอย่าง artifact ใหม่หน่อยครับ และคุนก็แก้ไข ตาม updated workstream แล้วให้ผมลองเล่นบน staging ได้ลเย"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.9"
+  slice: "10"
+  findings: workstreams/mumate-taisui-2570-001/design/SINSE-REACTIONS.md
+  repository:
+    head: 1659d9ad4c9185bed8e497ec27464b3a29e24608
+    branch: hq/20261111
+
+unresolved:
+  - "Slices 7 and 8 have no closeout yet; the team's trial feedback is folded into slice 10."
+  - "The Sinse's open questions (เฮ้ง naming, good-side relations, Goat meeting Goat, months, plain words) are unanswered."
+  - "The 100 QI reward route returns 502 on staging; its cause is unknown."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Study the reference on a phone, then build the reaction layer in bazi."

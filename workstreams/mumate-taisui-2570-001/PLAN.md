@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.8
+**Plan revision:** 0.9
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -78,6 +78,24 @@ He asked for the team to try the real path on staging once it is built, and to r
 
 The owner set the red-packet amount himself: "จำนวนชี่ ต้อง vary ไม่เกิน 5 - 10 อ่ะคับได้ป่ะ แบบนั้น". A member who opens a red packet gets a random 5 to 10 QI. This replaces the "no new QI amount" reading of decision 2 in revision 0.7; the caps against pumping still apply (slice 8, `design/CONTRACT.md`).
 
+## Revision 0.9 (owner, 2026-11-20)
+
+The team's staging trial and the Sinse found that the page reads the year the wrong way. The page calls every relation "ชง", and it misses reactions the Sinse reads, because its relation layer took the engine's hour-rectification classical tables instead of the Sinse's own tables, which the engine already holds. The findings are in [design/SINSE-REACTIONS.md](design/SINSE-REACTIONS.md).
+
+The owner approved the proposal there ("อนุมัติครับ"):
+
+1. Replace the year relation layer with the Sinse's method (reaction × position × element role to the day master), read from the engine's own tables.
+2. Key the content by reaction and position, using "ชง" for 冲 alone.
+3. Make the wheel show every animal the member holds.
+
+In the same message he made the page **mobile first**: most people use it on a phone, so the design, motion and gestures are built for the phone first ("ผู้คนส่วนใหญ๋ไม่ได้ใช้ ใน web ครับ แต่เป็น mobile ผมคิดว่าเราควรจะต้อง design ให้ mobile first ครับ และ motion , gesture ต่างๆ ต้องเน้นไปที่ mobile"). He also asked for:
+
+- a fresh look at the reference for what to improve and what was missed
+- a new preview to see
+- the rework on staging for him to try
+
+This is slice 10. The Sinse's open questions stay his to answer: the เฮ้ง naming, the good-side relations, Goat meeting Goat, how months are judged, and the plain words shown to visitors. Until he answers, the agent drafts and the page keeps its draft label.
+
 ## Design kit (reusable)
 
 The findings are kept in `design/` so that any later page can reuse them, not only this one:
@@ -119,4 +137,5 @@ Reference screenshots are copyrighted third-party images and stay out of this pu
 - [6. Art pack in MuMate style](slices/6.md)
 - [7. The page with full motion](slices/7.md)
 - [8. Entry, share and QI paths](slices/8.md)
+- [10. The Sinse's reactions and a mobile-first pass](slices/10.md)
 - [9. Release and hand the campaign kit to the team](slices/9.md)
