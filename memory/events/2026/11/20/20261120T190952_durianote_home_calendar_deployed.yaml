@@ -1,0 +1,40 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T190952_durianote_home_calendar_deployed
+type: closeout
+recorded_at: "2026-11-20T19:09:52.737004+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Refine Home calendar, appointment visibility, collapsible pins and Praneet identity.
+outcome:
+  status: refinement-deployed
+  summary: Deployed compact Home calendar, date-scoped History, collapsible pins with appointment clocks, and existing Praneet face in header/favicon. Removed separate Home appointment list; retained one quiet next/due appointment cue. No production records or reminder schedules changed.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.57"
+  slice: "22"
+  repository:
+    head: ef4a2d1699090c5594b293dea78b4677278518e7
+    branch: hq/20261111
+  product:
+    path: checkouts/praneet-durianote
+    head: cd1f61b
+    branch: main
+  validation:
+    - 147 tests passed with 690 expectations across 29 files; production build and design contract validation passed.
+    - Verified 320px component layout without document horizontal overflow and 390px deployed layout.
+    - Production active appointment appears on Bangkok due date; tapping date opens list-only History then original timeline record; Back restores calendar and collapsed pins.
+    - Deployment Ready with existing public alias; private screenshot proof retained only in ignored local assets.
+  deployment:
+    url: https://durianote-lj5sdnafm-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+unresolved:
+  - Physical Android and prior iPhone/fresh-account photo acceptance remain owner checks.
+  - Existing installed PWA icon assets retained; this change replaces header and favicon only.
+  - Build reports the main bundle just above 500 kB uncompressed; production gzip is approximately 138 kB. No device performance regression measured in this UI proof.
+  - Prior legacy pending rows and HQ integration remain outside this refinement.
+next_action:
+  action: Owner reviews Home calendar and pin presentation on their phone.
