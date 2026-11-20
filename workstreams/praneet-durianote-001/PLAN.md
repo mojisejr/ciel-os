@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.65
+**Plan revision:** 0.66
 **Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.65 · pricing and PromptPay review
+## Current decision · revision0.66 · payment methods
+
+Review one-month card and TrueMoney App Redirection alongside default PromptPay for the same 49/99 offers. Merchant capability governs live visibility. See slice24.
+
+## Prior decision · revision0.65 · pricing and PromptPay review
 
 Owner confirms99THB/month and first20 co-development accounts49THB/month for12months after90-day trial. Authorizes application-wide research, Omise PromptPay/account/tracking plan and clickable flow/UI review before implementation. Use existing Google identity and journal; QR-first manual monthly renewal. No live payment, product billing code, analytics collection, merchant submission or deployment authorized at this checkpoint. Commercial policy gaps and merchant eligibility are recorded in slices/24.md.
 
