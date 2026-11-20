@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.62
+**Plan revision:** 0.63
 **Execution phase:** 23
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.62 · implement reviewed landing
+## Current decision · revision0.63 · actual app samples
+
+Owner authorizes replacing the simplified landing demos with actual app screens using isolated fictional data and removing the AI orchard illustration. Reuse journal components, expose real detail/timeline/form interactions without authentication or backend writes, and provide bounded mobile viewports with full-screen entry. Preserve existing real journals and notification delivery.
+
+## Prior decision · revision0.62 · implement reviewed landing
 
 Owner approves the visual direction and authorizes implementation after reference research and asset preparation. Build the public responsive landing, isolated three-scenario demo and installation guidance; preserve direct journal access and verify real rendered UI and motion. Prepare a reviewable release under the existing product delivery workflow. No billing, analytics collection, private-data publication or reminder backend changes. Generated orchard illustration is explicitly labeled, pending owner-approved real photography.
 
