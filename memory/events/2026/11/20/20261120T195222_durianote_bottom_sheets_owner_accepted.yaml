@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T195222_durianote_bottom_sheets_owner_accepted
+type: closeout
+recorded_at: "2026-11-20T19:52:22.871526+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Close the accepted Home calendar and bottom-sheet refinement.
+outcome:
+  status: owner-accepted-refinement
+  summary: Owner says the current UI is satisfactory and requests closeout. Record acceptance of the deployed calendar, pin and detail sheet refinement; no further implementation or deployment in this checkpoint. This is not whole-workstream completion.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.60"
+  slice: "22"
+  repository:
+    head: 39a268a6b7860966f6abb375976abea7e5465421
+    branch: hq/20261111
+  product_commit: 376ed67a563bcaadd9f60f4aeb88e441ed271641
+  prior_closeout: memory/events/2026/11/20/20261120T194221_durianote_bottom_sheets_deployed.yaml
+  owner_feedback: "ผมว่าโอเคละ closeout ไว้หน่อยเนาะ"
+  checks:
+    - Product main is clean at the previously tested and deployed revision; no code changes requiring repeated tests.
+  lessons:
+    - Date and calendar are alternative views; selecting a day should not expand Home content.
+    - Bottom sheets suit day and pin browsing; one bounded scrolling body and list-position restoration keep context stable.
+    - Short lists size to content; long lists scroll; long editing forms retain dedicated task space.
+unresolved:
+  - General UI acceptance does not separately prove physical Android Back behavior, iPhone or fresh-account photo checks.
+  - Retained legacy pending rows, installed PWA icon replacement and existing bundle-size warning remain outside this refinement.
+  - HQ standing-branch integration remains owner-controlled and unmerged.
+next_action:
+  action: Continue from the next owner-requested feature or observed usability issue; no additional UI change is queued by this closeout.
