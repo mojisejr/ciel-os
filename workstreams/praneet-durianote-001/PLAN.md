@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.57
+**Plan revision:** 0.58
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.57 · Home calendar and identity
+## Current decision · revision0.58 · inline calendar details
+
+Owner approves replacing the date row with calendar view rather than expanding below it. Calendar selection stays on Home, showing bounded scrollable day rows with two-line titles and distinct work/reminder semantics. Row tap opens original record detail; appointment detail leads with appointment controls. Close restores selected date and list scroll; timeline remains an explicit detail action. Remove the day-scoped History extension added in0.57. Implement and deliver through the existing UI deployment flow.
+
+## Prior decision · revision0.57 · Home calendar and identity
 
 Owner requests Home refinement: toggle a compact calendar from the date, distinguish recorded work from active appointments, open a selected day as History list without calendar, collapse pins, show appointment clocks on pinned records, and replace the header mark with the existing Praneet owner-face identity. Remove the separate Home appointment list, retain a compact next-appointment cue so collapsed calendar does not hide due work. Preserve garden feed, record identities and notification delivery. Implement and verify as Slice22 refinement under the continuing UI delivery authorization.
 
