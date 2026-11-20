@@ -3,16 +3,20 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.61
+**Plan revision:** 0.62
 **Execution phase:** 23
 **Execution state:** executing
 **Parallelism:** none
 
 ## Goal
 
-เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
+ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.61 · landing scenarios design review
+## Current decision · revision0.62 · implement reviewed landing
+
+Owner approves the visual direction and authorizes implementation after reference research and asset preparation. Build the public responsive landing, isolated three-scenario demo and installation guidance; preserve direct journal access and verify real rendered UI and motion. Prepare a reviewable release under the existing product delivery workflow. No billing, analytics collection, private-data publication or reminder backend changes. Generated orchard illustration is explicitly labeled, pending owner-approved real photography.
+
+## Prior decision · revision0.61 · landing scenarios design review
 
 Owner authorizes updating this workstream and presenting a new desktop/mobile UI proposal before implementation. Slice23 defines a public landing experience around ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: scroll to discover a scenario, tap to reveal its answer, then optionally explore the sample journal. Guidance stays inside the demo; installation and record-linked reminders support the future scenario. This decision authorizes planning and visual review only, not product code, billing, analytics installation or deployment.
 
