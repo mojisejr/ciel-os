@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T230857_mumate_taisui_2570_rev010_engine_first
+type: decision
+recorded_at: "2026-11-20T23:08:57+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.10: the answer first, ฮะ on the wheel, plain Thai, and every page fact read from the engine."
+  scope:
+    - "mootech-fe: layout A, ฮะ links on the wheel, plain words outside the fold, ฮะ and good-or-careful worded from bazi."
+    - "bazi-sft-dataset: the Tai Sui layer calls the engine's ฮะ rules and 用神; no change under src/lib/bazi."
+    - "ciel-os: design/ENGINE-AUDIT.md and the plan revision."
+  out_of_scope:
+    - "Any change to the engine or its calculations."
+    - "Production; that is slice 9 and the owner's call."
+
+outcome:
+  status: decided
+  slice: "10"
+  # carried unchanged from the revision 0.9 decision for the same lane and slice
+  parallelism: approved
+  decision: >-
+    The owner picked layout A, asked for ฮะ on the wheel, plain Thai first, and set the rule that
+    every fact on the page is checked against the engine and taken out correctly. He confirmed the fix
+    calls the engine without changing it, and asked for it on staging.
+  owner_statements:
+    - "เอา A นะ"
+    - "ทุกอย่างที่เราทำในหน้านี้ ต้อง เชคก่อนอ่ะว่า มีใน engine ให้ใชหรือเปล่า แล้ว เราหยิบออกมาถูกหรือเปล่า"
+    - "โอเคเลย เริ่มแก้ไข ได้ update workstream แล้ว push staging เลยครับ"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.10"
+  slice: "10"
+  audit: workstreams/mumate-taisui-2570-001/design/ENGINE-AUDIT.md
+  previous_decision: memory/events/2026/11/20/20261120T192151_mumate_taisui_2570_rev09_slice10_authorized.yaml
+
+unresolved:
+  - "The Sinse picks which of the engine's two ฮะ transform rules fits a year that comes in, and checks the results that change (亥 with 未, good-or-careful by 用神)."
+  - "Months and the red-packet partner relation still use the hour-rectification tables (audit items 7 and 15)."
+
+next_action:
+  action: "Verify bazi 0d54694 and mootech-fe 9a2172a on staging with real charts, then hand the page to the owner and the Sinse."

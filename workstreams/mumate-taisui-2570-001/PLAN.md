@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.9
+**Plan revision:** 0.10
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -95,6 +95,18 @@ In the same message he made the page **mobile first**: most people use it on a p
 - the rework on staging for him to try
 
 This is slice 10. The Sinse's open questions stay his to answer: the เฮ้ง naming, the good-side relations, Goat meeting Goat, how months are judged, and the plain words shown to visitors. Until he answers, the agent drafts and the page keeps its draft label.
+
+## Revision 0.10 (owner, 2026-11-20)
+
+The Sinse tried staging and said the chart is right, but "อ่านไม่ค่อยรู้สึก น่าจะเป็นที่ design มันเยอะไป". He also asked for the knowledge of ฮะ: 午+未 makes fire, and 卯 with 未 (the wood vault) makes wood. The owner then made five decisions for slice 10:
+
+1. **Layout A.** He picked it from a playable sample ("เอา A นะ"). The answer comes first: one line for the year and one plain line per pillar. The 8-character chart folds under "ดูแบบซินแส".
+2. **ฮะ on the wheel.** It is drawn as a link from the goat to the reader's animal, and judged against the reader.
+3. **Plain Thai first.** "เน้นไปที่ภาษาคน … ไม่เอาภาษาซินแสเยอะเกินไป และถ้าไม่มีที่ลงให้เอาภาษาคนเป็นหลัก". The Sinse's terms stay inside the fold.
+4. **Engine first.** "ทุกอย่างที่เราทำในหน้านี้ ต้อง เชคก่อนอ่ะว่า มีใน engine ให้ใชหรือเปล่า แล้ว เราหยิบออกมาถูกหรือเปล่า". The audit is [design/ENGINE-AUDIT.md](design/ENGINE-AUDIT.md).
+5. **Fix through the engine, untouched.** He confirmed the fix only calls the engine correctly, with no engine or calculation change ("แค่นำมาใช้ให้ถูก"), and asked for it on staging ("เริ่มแก้ไข ได้ update workstream แล้ว push staging เลยครับ").
+
+The Sinse is shown where results change: ภาคี of 亥 with 未, good-or-careful by 用神, and which of the engine's two transform rules fits a year that comes in.
 
 ## Design kit (reusable)
 
