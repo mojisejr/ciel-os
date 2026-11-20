@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T080745_durianote_slice4_owner_accepted
+type: closeout
+recorded_at: "2026-11-20T08:07:45.326986+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Close the delivered PWA and record-linked appointment slice after owner Android acceptance.
+outcome:
+  status: ready-for-owner-merge
+  summary: Owner explicitly confirms appointment setting and notifications now work on Android and authorizes closeout. Close Slice4 for this accepted Android scope; no product fix or deployment occurred after the nonreceipt diagnosis, and no all-device reliability claim is made.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.55"
+  slice: "4"
+  repository:
+    head: 01e9ef1f0ca19b7114a122c9ac8bb064fe830dec
+    branch: hq/20261111
+  product_head: f58401b6ba89e0561ae654031e8e089f4c2e29d6
+  owner_acceptance: Owner said ตั้งเตือนได้ และทำงานละครับ closeout ได้เรย after the Android nonreceipt investigation. Earlier owner acceptance separately confirmed creating, editing time and cancelling appointments.
+  prior_delivery: memory/events/2026/11/20/20261120T000547_durianote_slice4c_deployed.yaml
+  prior_diagnosis: memory/events/2026/11/20/20261120T062910_durianote_push_android_diagnosis.yaml
+  checks:
+    - Wake succeeds; product main is clean at the delivered revision. No code changes or test reruns needed for this owner acceptance record.
+    - Prior delivery records142 passing tests, SQL owner/session isolation proof, actual scheduler200 and deployed settings. Those remain prior evidence, not tests rerun today.
+    - Acceptance is owner-reported Android behavior. Exact locked-screen conditions and original-node notification tap were not separately described in this latest response.
+unresolved:
+  - iPhone is untested; live account-switch and fresh Google/photo acceptance remain separate checks. Do not market guaranteed timely or all-device delivery.
+  - Cause of earlier201-without-visible-receipt and later410 invalid subscription remains undetermined; owner now reports working without a subsequent product change. Revisit if reproduced.
+  - 14 retained legacy pending rows, broader22 acceptance, earlier320px home overflow and HQ remote integration remain separate open items; this closes Slice4 only.
+next_action:
+  action: Discuss feature priorities and market validation with the owner before authorizing further implementation or marketing spend. HQ standing-branch integration remains owner-timed.
