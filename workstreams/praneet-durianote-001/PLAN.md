@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.58
+**Plan revision:** 0.59
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.58 · inline calendar details
+## Current decision · revision0.59 · compact date row
+
+Owner corrects date-view spacing: place the calendar button opposite the date on the same row, and remove the separate next-appointment cue entirely. Retain calendar markers, inline day details and pin appointment clocks. Implement and deploy this narrow presentation correction.
+
+## Prior decision · revision0.58 · inline calendar details
 
 Owner approves replacing the date row with calendar view rather than expanding below it. Calendar selection stays on Home, showing bounded scrollable day rows with two-line titles and distinct work/reminder semantics. Row tap opens original record detail; appointment detail leads with appointment controls. Close restores selected date and list scroll; timeline remains an explicit detail action. Remove the day-scoped History extension added in0.57. Implement and deliver through the existing UI deployment flow.
 
