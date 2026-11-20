@@ -3,8 +3,8 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.64
-**Execution phase:** 23
+**Plan revision:** 0.65
+**Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** none
 
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.64 · focused farmer feature stories
+## Current decision · revision0.65 · pricing and PromptPay review
+
+Owner confirms99THB/month and first20 co-development accounts49THB/month for12months after90-day trial. Authorizes application-wide research, Omise PromptPay/account/tracking plan and clickable flow/UI review before implementation. Use existing Google identity and journal; QR-first manual monthly renewal. No live payment, product billing code, analytics collection, merchant submission or deployment authorized at this checkpoint. Commercial policy gaps and merchant eligibility are recorded in slices/24.md.
+
+## Prior decision · revision0.64 · focused farmer feature stories
 
 Owner corrects the prior interpretation: retain orchard art and remove only its visible AI caption. Replace full-app frames with designed feature-scoped scenarios: seven previous spray items and interactive current group comparison, three Home-to-timeline garden states (unassigned, stress, three pollination cohorts), and pin/appointment/original-record return. Use concrete farmer speech and communicate usefulness across the year. Keep full sample as an optional link. Refine the live landing against the supplied visual reference; no production journal or reminder changes.
 
@@ -264,6 +268,7 @@ Owner requests a proposal and workstream update for seven browser comments, not 
 - [17. ปิดรอบและย้อนดูประวัติ](slices/17.md)
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
 - [23. Landing page และสถานการณ์สาธิตก่อนเริ่มใช้](slices/23.md)
+- [24. Pricing, account and Omise PromptPay review](slices/24.md)
 
 ## เกณฑ์จาก scenarios ที่เจ้าของรับรอง
 
