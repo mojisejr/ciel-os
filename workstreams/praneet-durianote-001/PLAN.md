@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.56
+**Plan revision:** 0.57
 **Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 เห็นอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.56 · mobile spray comparison
+## Current decision · revision0.57 · Home calendar and identity
+
+Owner requests Home refinement: toggle a compact calendar from the date, distinguish recorded work from active appointments, open a selected day as History list without calendar, collapse pins, show appointment clocks on pinned records, and replace the header mark with the existing Praneet owner-face identity. Remove the separate Home appointment list, retain a compact next-appointment cue so collapsed calendar does not hide due work. Preserve garden feed, record identities and notification delivery. Implement and verify as Slice22 refinement under the continuing UI delivery authorization.
+
+## Prior decision · revision0.56 · mobile spray comparison
 
 Owner approves the rendered HTML proposal and authorizes implementation, verification and deployment as a Slice22 refinement. Replace the narrow two-column comparison with full-width previous/current medicine-and-group rows. Replace native previous-record select with searchable newest-first history, showing date, own title and medicine preview. Preserve draft values, original snapshots, quantity form and explicit copy confirmation. See slices/22.md for acceptance.
 
