@@ -116,5 +116,5 @@ The words "เกิดผั่วกับปีมะแม" also name the wr
 
    Show at most three lines. If a pillar has more, the last line points to the card.
 2. **The flow line shows only when no stem reaction sits on that pillar's top.**
-3. **The ผั่ว sentence names the year character it really meets.** The same fix goes in the card's detail list, if its wording still says มะแม for a top-of-year ผั่ว.
+3. **The ผั่ว sentence names the year character it really meets.** The card's detail list already does (`whyOf`: "丁 ของปีมาเจอ 卯 ของคุณ"); only the caption's "เกิดผั่วกับปีมะแม" is wrong.
 4. **A test runs on facts shaped as bazi sends them**, including this 辛卯 month. Every reaction bazi sends for a pillar must appear in that pillar's caption.
