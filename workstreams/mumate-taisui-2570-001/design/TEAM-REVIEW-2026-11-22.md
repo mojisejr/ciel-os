@@ -64,3 +64,57 @@ The agent does not set any of these.
 ## Sample
 
 A playable sample on the real page code (private link, kept in agent memory, not in this public repo), checked at 360×640 and 390×844 with no errors and no sideways scroll.
+
+## Added 2026-11-23: the Sinse's check of the four-animal scene
+
+**Source.** The Sinse sent two staging screenshots of the four-animal scene for a chart with year pillar 辛酉 and month pillar 辛卯. His note, as the owner forwarded it:
+
+- "หลักเดือน ราศีบน ปะทะไฟปีราศีบน"
+- "ราศีล่าง ผั่ว ไฟปี ราศีบน"
+- "ราศีล่าง ฮะ ราศีล่าง ปี"
+
+The page showed one thing for that month: "เกิดผั่วกับปีมะแม มีรอยรั่วข้างใน อุดก่อนจะลาม · ไฟของปีคุมราศีบนของเสานี้".
+
+**What bazi sends (checked on `pdf-dev` `0d54694`).** All three reactions for the month pillar. Each comes from the engine's own tables:
+
+| Position | bazi reaction | Engine table | The Sinse |
+|---|---|---|---|
+| top 辛 against the year's top 丁 | `stemClash` 天干冲 | `STEM_CLASH_PAIRS` holds `丁\|辛` | ปะทะ |
+| bottom 卯 under the year's top 丁 | `phua` 破, pillar 丁卯, Sinse group `poison` | `STEM_BRANCH_DESTRUCTION_PAIRS` holds `丁\|卯` | ผั่ว with the year's top fire |
+| bottom 卯 against the year's bottom 未 | `half3` 半三合, wood, `detected` | `SAN_HE_GROUPS` 亥卯未 | ฮะ |
+
+The engine and the Sinse agree. Nothing in bazi needs changing.
+
+**Where the page loses them.** The four-animal caption and the small preview under each animal are built from the pillar's single strongest reaction, and in this chart that is ผั่ว. The other two reach only the member card's detail list and the ฮะ links on the wheel. The caption then adds the element-flow line, "ไฟของปีคุมราศีบน". That line is true, since fire controls metal, but where a stem reaction is present it describes the same top pair a second time and under another name.
+
+The words "เกิดผั่วกับปีมะแม" also name the wrong character. This ผั่ว is with the year's top, 丁, not with มะแม (未).
+
+**How often.** Across 1,104 sample births from 1960 to 2005 (two dates a month, 10:00), 823 charts (75%) have at least one pillar whose caption hides a reaction. Over all their pillars, the hidden reactions are:
+
+| Hidden reaction | Count |
+|---|---|
+| `stemClash` | 663 |
+| `half3` | 402 |
+| `stemCombine` | 217 |
+| `heng` | 158 |
+| `same` | 121 |
+| `phua` | 119 |
+| `samheng` | 80 |
+
+**Proposed fix.** This is page wording only. It goes in the same FE change as the team's asks.
+
+1. **The caption names every reaction on the pillar, by position.** Each one gets a short plain line:
+   - which character: ราศีบน or ราศีล่าง;
+   - which character of the year it meets: ไฟของปี for 丁, มะแม for 未, taken from the reaction's `year` field;
+   - the Sinse's word for it;
+   - what it means.
+
+   For this chart:
+   - ราศีบนปะทะไฟของปี: คิดก่อนพูด
+   - ราศีล่างผั่วกับไฟของปี: มีรอยรั่วข้างใน อุดก่อนจะลาม
+   - ราศีล่างฮะกับมะแม: มีคนรวมกลุ่ม ได้ธาตุไม้นิดหน่อย
+
+   Show at most three lines. If a pillar has more, the last line points to the card.
+2. **The flow line shows only when no stem reaction sits on that pillar's top.**
+3. **The ผั่ว sentence names the year character it really meets.** The same fix goes in the card's detail list, if its wording still says มะแม for a top-of-year ผั่ว.
+4. **A test runs on facts shaped as bazi sends them**, including this 辛卯 month. Every reaction bazi sends for a pillar must appear in that pillar's caption.
