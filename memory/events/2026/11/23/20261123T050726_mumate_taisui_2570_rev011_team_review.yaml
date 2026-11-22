@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T050726_mumate_taisui_2570_rev011_team_review
+type: decision
+recorded_at: "2026-11-23T05:07:26+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.11: the team's review (year then months, share and buy, a shop block) and the Sinse's four-animal check."
+  scope:
+    - "mootech-fe: page order and arrows, no wish lanterns, one LINE send, shorter fold, plain fire line, shop block, every reaction in the four-animal captions."
+    - "ciel-os: the plan revision and design/TEAM-REVIEW-2026-11-22.md."
+  out_of_scope:
+    - "Any change to bazi or the engine; the reactions it sends are already right."
+    - "Prices, discount codes and the Planner order channel; those are the owner's."
+    - "Production; that is slice 9 and the owner's call."
+
+outcome:
+  status: decided
+  slice: "10"
+  # carried unchanged from the revision 0.10 decision for the same lane and slice
+  parallelism: approved
+  decision: >-
+    The owner approved the team-review proposal and the fix for the Sinse's four-animal check,
+    and asked for it on staging. The shop block ships without prices until he sets them.
+  owner_statements:
+    - "โอเคผม อนุมัติ ครับ ลุยได้เลยครับ แล้วบอกผมเลยเรื่อง setup ที่ผมต้องทำ พร้อมอธิบาย ครับ แล้ว deploy ขึ้น staging เลยนะครับ"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.11"
+  slice: "10"
+  review: workstreams/mumate-taisui-2570-001/design/TEAM-REVIEW-2026-11-22.md
+  previous_decision: memory/events/2026/11/20/20261120T230857_mumate_taisui_2570_rev010_engine_first.yaml
+
+unresolved:
+  - "The owner sets the เสี่ยวมู่ discount (package, amount, code, who sees it) and the Planner (price, order channel, maker, format)."
+  - "The Sinse's open questions stay open: 亥 with 未, good-or-careful by 用神, the transform rule, the six เฮ้ง/ผั่ว pairs, the month rule."
+
+next_action:
+  action: "Build the revision 0.11 changes in one mootech-fe PR and verify them on staging."

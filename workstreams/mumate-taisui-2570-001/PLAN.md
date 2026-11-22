@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.10
+**Plan revision:** 0.11
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -107,6 +107,17 @@ The Sinse tried staging and said the chart is right, but "อ่านไม่�
 5. **Fix through the engine, untouched.** He confirmed the fix only calls the engine correctly, with no engine or calculation change ("แค่นำมาใช้ให้ถูก"), and asked for it on staging ("เริ่มแก้ไข ได้ update workstream แล้ว push staging เลยครับ").
 
 The Sinse is shown where results change: ภาคี of 亥 with 未, good-or-careful by 用神, and which of the engine's two transform rules fits a year that comes in.
+
+## Revision 0.11 (owner, 2026-11-23)
+
+The design team tried staging on a phone and the Sinse checked the four-animal scene. Both are recorded in [design/TEAM-REVIEW-2026-11-22.md](design/TEAM-REVIEW-2026-11-22.md). The owner approved the whole proposal there ("โอเคผม อนุมัติ ครับ ลุยได้เลยครับ … deploy ขึ้น staging เลยนะครับ"):
+
+1. **Year, then months.** The year is a page of its own and ends with a down arrow to the months. The months are a page of their own with ‹ › arrows as well as the swipe.
+2. **Share and buy.** The wish lanterns go. The LINE send lives only on the share card; the dock shows only before a reading and for a visitor's login.
+3. **A shop block** under the share card: a เสี่ยวมู่ discount and a personal Planner. Prices, codes and the Planner's order channel stay open until the owner sets them; until then the block shows no price.
+4. **A shorter fold.** "ดูแบบซินแส" keeps the chart and its caption only.
+5. **A plain fire line** worded from the role and 用神 that bazi sends.
+6. **Every reaction in the four-animal scene.** Each pillar's caption names every reaction bazi sends for it, by position, and the ผั่ว names the year character it really meets.
 
 ## Design kit (reusable)
 
