@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T053651_mumate_taisui_2570_slice10_team_review_staging
+type: closeout
+recorded_at: "2026-11-23T05:36:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.11: the team's review (year then months, share and buy, a shop block) and the Sinse's four-animal check."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the third staging round of slice 10, not its delivery. mootech-fe PR 964
+    (squash-merged as 158b4d0) puts the year before the months, adds ‹ › month arrows and a down cue,
+    removes the wish lanterns, keeps the LINE send on the share card only, trims the Sinse fold to
+    the chart, words the year's fire from bazi's role and 用神, adds a shop block with no price, and
+    makes each four-animal caption list every reaction bazi sends for its pillar. No bazi change.
+    Staging runs fe 158b4d0 with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.11"
+  slice: "10"
+  repository:
+    head: "f37709381a153fa1f43ecf8a67150d71b37b819a"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/23/20261123T050726_mumate_taisui_2570_rev011_team_review.yaml
+  review: workstreams/mumate-taisui-2570-001/design/TEAM-REVIEW-2026-11-22.md
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/964
+    head_sha: "41e12b360950da5fc50b2123e43de778fe32e7a6"
+    merge_commit: "158b4d0"
+    base: main
+  local_checks:
+    - "mootech-fe: npm test 324 files, 4,055 passed, 0 failed; scripts/taisui-2570.test.ts 31 passed; tsc and eslint clean."
+    - "The real page code run headless as a member at 360x640, 390x844 and 412x915: no page errors, no sideways scroll, month arrows and the down cue work, the 3-line caption clears the spotlit animal on the short phone."
+    - "Staging, typed birth 2524-03-15 10:00 female (the Sinse's 辛酉 / 辛卯 chart) as a visitor at 360 and 390 px: the month caption reads ราศีบนปะทะไฟของปี, ราศีล่างผั่วกับไฟของปี, ราศีล่างฮะกับมะแม; order cine > year > reads > footer; fold holds the chart only; no wish section; no page errors."
+
+unresolved:
+  - "The owner sets the shop block: the เสี่ยวมู่ discount (package, amount, code, who sees it) and the Planner (price, order channel, maker, format). Until then it shows เร็วๆ นี้ and the Planner button records interest only (event taisui_shop)."
+  - "The member-only sections (months, share, shop) were checked on the local run of the same code, not on staging, because staging cannot log in."
+  - "The Sinse's open questions: 亥 with 未, good-or-careful by 用神, the ฮะ transform rule, the six เฮ้ง/ผั่ว pairs, the month rule."
+  - "100 QI: the staging LINE Login channel needs MuMate as its linked Official Account (owner, LINE Developers console); whether production has the same gap needs a production env read on the owner's word."
+  - "The FE push used --no-verify on the owner's word ('Yes, --no-verify'); verify-architecture fails on main in four files the PR does not touch."
+  - "Every reading line is an agent draft; production stays closed (TAISUI_2570_LIVE = false)."
+
+next_action:
+  action: "The owner, the team and the Sinse try app.staging.mumate.co/taisui-2570; the owner sets the shop block's offers."
