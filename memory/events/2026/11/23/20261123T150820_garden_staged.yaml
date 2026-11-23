@@ -1,0 +1,17 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T150820_garden_staged
+type: closeout
+recorded_at: "2026-11-23T15:08:20.165924+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify active-garden access on staging.}
+outcome: {status: recorded, summary: Staging Preview serves the active-garden slice. Staging rollback fixture passed after qualifying the garden choice parameter.}
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.77"
+  slice: "25"
+  repository: {head: 30799c324b8314a8f89e924fffe023c503d9cda3, branch: hq/20261111}
+  product: 7a54157
+  preview: https://durianote-staging-mojisejr.vercel.app/
+  tests: 155 Bun tests and build passed. Staging supabase/tests/lite-garden.sql passed including storage metadata visibility and rolled back. Android camera upload not exercised.
+unresolved: [Google passkey and OAuth redirect pending., Permanent staging owner binding and Android acceptance pending., Billing and production promotion deferred.]
+next_action: {action: Complete staging Google OAuth and owner binding then verify the Android Ops and garden flow.}

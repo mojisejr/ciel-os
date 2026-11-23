@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.76
+**Plan revision:** 0.77
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.76 · deliver Ops Core on staging
+## Current decision · revision0.77 · active Lite garden on staging
+
+Use Ops to test one writable garden on Lite, multiple gardens on Pro and an explicit choice after downgrade. Preserve access to previous records and photos. See slice 25.
+
+## Prior decision · revision0.76 · deliver Ops Core on staging
 
 Continue member administration on staging while Google Cloud sign-in awaits owner passkey. Verify owner-only access, membership transitions and audit before mobile owner acceptance.
 
