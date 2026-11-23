@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.69
+**Plan revision:** 0.70
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.69 · one active garden on Lite
+## Current decision · revision0.70 · photo comparison UI review
+
+Review mobile visual comparison before implementation. Lite covers product identification and same-story tracking. Pro adds comparison across cohorts, seasons and gardens. Photo quotas remain under review.
+
+## Prior decision · revision0.69 · one active garden on Lite
 
 Lite includes work, trees, phases and flower cohorts in one active garden. Offer Pro before entry for a second garden. Returning Lite users choose the garden to continue and retain read access to other histories and photos.
 
