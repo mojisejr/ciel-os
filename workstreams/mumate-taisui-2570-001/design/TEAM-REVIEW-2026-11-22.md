@@ -118,3 +118,26 @@ The words "เกิดผั่วกับปีมะแม" also name the wr
 2. **The flow line shows only when no stem reaction sits on that pillar's top.**
 3. **The ผั่ว sentence names the year character it really meets.** The card's detail list already does (`whyOf`: "丁 ของปีมาเจอ 卯 ของคุณ"); only the caption's "เกิดผั่วกับปีมะแม" is wrong.
 4. **A test runs on facts shaped as bazi sends them**, including this 辛卯 month. Every reaction bazi sends for a pillar must appear in that pillar's caption.
+
+## Added 2026-11-23: the 100 QI moment and where it leads
+
+**Source.** After the LINE OA link was set on staging, the owner tried the claim and saw a small "+true" popup. That bug is fixed in mootech-fe PR 965. He then asked what the visitor should see after the claim and where they should go next. The agent built rendered samples on the real page code (a private link, kept in agent memory, not in this public repo). The owner chose the direction below. It is not yet authorized for build: that needs the owner's go, and the decision event that records it.
+
+**How the claim works today (in code).**
+1. A visitor logs in with LINE and comes back to `/taisui-2570` as a member.
+2. The page asks bazi `/api/qi/earn`.
+3. If the member is not yet a friend of the OA, a small bar offers "แอด LINE รับ 100 ชี่", which opens the OA in a new tab.
+4. When the tab becomes visible again, the page asks once more. bazi credits the QI before the page shows anything.
+
+There is no redirect back from LINE; the visitor switches tabs.
+
+**The owner's picks.**
+- **Celebration:** variant B, a bottom sheet with Mu above it. It has confetti, Qi coins, a +0→+100 count-up and the line on what QI is for. The primary button is "ส่งอั่งเปาให้เพื่อน" (the share card's LINE send). The secondary button is "อ่านคำทำนายเต็มของฉัน", which scrolls to the year. It replaces the small `showOa` paid toast and shows only on a real `paid`.
+- **The deeper reading goes to the chat, not the package page.** A visitor who just got QI should try เสี่ยวมู่ first. The app already sells when QI runs out: `features/v2-chat/components/ChatScreen.tsx` shows "เติม Qi" and "เติมชี่ / ดูแพ็คเกจ", both linking to `/v2/qi/buy`.
+  - In the sheet, a text link under the two buttons: "อยากรู้ลึกกว่านี้? ถามเสี่ยวมู่ด้วยชี่ที่เพิ่งได้ ›", opening `/v2/chat`.
+  - A strip at the end of the year page, before the cue to the months: "อยากรู้ลึกกว่านี้? ลองถามเสี่ยวมู่ต่อเรื่องปีนี้ของคุณ", opening `/v2/chat`.
+  - In the shop, the Mu card's main button becomes "ลองถามเสี่ยวมู่" to `/v2/chat`. "ดูแพ็กเกจ" stays as a small link to `/v2/shop` for people who already know MuMate.
+
+**To check before the build.**
+- How many questions 100 QI buys. The cost per question is set in bazi and has not been read. If it is one or two, a newcomer may run out before the chat wins them.
+- Whether a member who typed a birth on `/taisui-2570` reaches the chat with a profile that has a birth. Otherwise `ChatScreen` shows "ข้อมูลวันเกิดยังไม่ครบ".
