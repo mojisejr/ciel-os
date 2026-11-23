@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สวนมะขาม · เทียบรูปจากไทม์ไลน์</title>
+<style>
+@font-face{font-family:Garden;src:url(../payment-24/thai.woff2)}*{box-sizing:border-box}body{margin:0;color:#153e32;background:#f6f6ef;font:16px Garden,system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}body.spread{padding:22px;background:#e8ece2}.spread main{display:flex;justify-content:center;gap:24px}.spread iframe{width:386px;height:704px;border:1px solid #bccabb;border-radius:24px;background:white;box-shadow:0 8px 30px #263f2c14}header{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:bold;padding:15px 18px;border-bottom:1px solid #d9dfd3}header img{width:37px}.page{padding:16px}.eyebrow,small{color:#52675b;font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:28px}h2{font-size:22px}.tool{margin:16px 0 8px;font-weight:bold}.row{display:block;width:100%;text-align:left;border:1px solid #d8ded5;border-radius:12px;background:white;padding:11px 13px;margin:7px 0}.row[aria-pressed=true]{background:#edf4e8;border-color:#659b7c}.row strong,.row small{display:block}.check{float:right;font-weight:bold}.result{margin-top:14px;padding:12px 14px;background:white;border-radius:14px;border:1px solid #d5dfd3}.result b{display:block;font-size:21px}.primary{width:100%;background:#16664d;color:white;border:none;border-radius:10px;padding:10px;margin-top:7px;font-weight:bold}
+dialog{padding:10px 18px 20px;border:0;border-radius:22px 22px 0 0;width:min(100%,470px);max-width:100%;margin:auto auto 0;color:inherit;background:#fffefa;max-height:92dvh;overflow:auto}dialog::backdrop{background:#0d251d70}.grip{background:#bfcbc1;border-radius:5px;width:38px;height:4px;margin:0 auto 12px}.close{float:right;border:0;border-radius:50%;width:36px;height:36px;background:#eef1eb}.tabs{display:flex;gap:4px;background:#eff2e9;padding:4px;border-radius:12px;margin:14px 0}.tabs button{flex:1;border:0;border-radius:8px;padding:8px;background:none}.tabs button[aria-pressed=true]{background:#185d46;color:white}.photo svg{width:100%;display:block;border-radius:12px}.caption{padding:8px 0}.thumbs{display:flex;gap:8px}.thumbs button{padding:2px;background:white;border:2px solid transparent;border-radius:8px}.thumbs button[aria-pressed=true]{border-color:#207558}.thumbs svg{display:block;width:60px;border-radius:4px}
+</style>
+<body><main></main><script>
+function art(kind){const fruit=kind.startsWith('fruit'),later=['after','fruit2'].includes(kind);let details='';for(let i=0;i<5;i++){let x=60+i*44,y=107-i*10;details+=fruit?'<path d="M'+x+' '+y+'q-2 18 7 29" fill="none" stroke="#837851" stroke-width="3"/><ellipse cx="'+(x+7)+'" cy="'+(y+31)+'" rx="'+(later?8:5)+'" ry="'+(later?14:10)+'" fill="#a1b26b"/>':'<g transform="translate('+x+' '+y+') rotate('+(-32+i*10)+')"><path d="M0 0Q-18 -22 -9 -42Q6 -28 0 0" fill="#526e42"/><path d="M0 0Q14 2 28 23Q12 26 0 0" fill="#75915a"/></g>'}if(!fruit)details+='<g transform="translate(230 67)"><path d="M0 0Q8 -17 '+(later?44:14)+' -26Q24 -3 0 0" fill="#b1814e"/><path d="M0 0Q24 -6 '+(later?49:16)+' 4Q17 13 0 0" fill="#b99561"/></g>';return '<svg viewBox="0 0 320 170" role="img" aria-label="ภาพวาดตัวอย่างในสวน"><rect width="320" height="170" fill="#d7dfc5"/><circle cx="250" cy="3" r="96" fill="#e6e7c9"/><circle cx="6" cy="165" r="80" fill="#b2c3a0"/><path d="M-15 140 Q115 83 262 59" stroke="#76654a" stroke-width="8" fill="none"/>'+details+'</svg>'}
+const main=document.querySelector('main');
+if(!location.search && innerWidth>=820){
+ document.body.className='spread';
+ for(const [mode,title] of [['timeline','เลือกสองบันทึก'],['photos','ดูรูปเทียบกัน']]){
+  const f=document.createElement('iframe');f.src='?'+mode;f.title=title;main.append(f)
+ }
+}else{
+ const entries=[
+  {day:23,title:'เดินดูยอดหลังอัดน้ำ',pics:['after','fruit2']},
+  {day:18,title:'อัดน้ำทั้งแปลง',pics:[]},
+  {day:17,title:'ถ่ายปลายกิ่งไว้ก่อนอัดน้ำ',pics:['before']}
+ ];
+ let selected=[0,2],active=0,pic=0;
+ main.innerHTML='<header><img src="../payment-24/face.webp" alt="">Durianote</header><section class="page"><small>ไทม์ไลน์สวน</small><h1>สวนมะขาม</h1><div class="tool">วัดระยะห่าง</div><small>เลือก 2 บันทึกที่อยากเทียบ</small><div id="rows"></div><div class="result" aria-live="polite"></div></section><dialog aria-label="ดูรูปเทียบกัน"><div class="grip"></div><button class="close" aria-label="ปิด">×</button><small>สวนมะขาม</small><h2>ดูรูปเทียบกัน</h2><p id="gap"></p><div class="tabs"></div><div class="photo"></div><strong class="caption"></strong><div class="thumbs"></div><small>ภาพวาดสำหรับดูตัวอย่าง</small></dialog>';
+ const el=s=>main.querySelector(s),dlg=el('dialog');
+ function render(){
+  el('#rows').replaceChildren();
+  entries.forEach((e,i)=>{
+   const chosen=selected.includes(i),b=document.createElement('button');b.className='row';b.setAttribute('aria-pressed',chosen);
+   b.innerHTML='<span class="check">'+(chosen?'✓':'○')+'</span><small>'+e.day+' พ.ย. 2569</small><strong>'+e.title+'</strong>'+(e.pics.length?'<small>▧ '+e.pics.length+' รูป</small>':'');
+   b.onclick=()=>{selected=chosen?selected.filter(v=>v!==i):[...selected.slice(-1),i];render()};el('#rows').append(b)
+  });
+  const result=el('.result');result.textContent='เลือกอีก '+(2-selected.length)+' บันทึก';
+  if(selected.length!==2)return;
+  const pair=selected.map(i=>entries[i]).sort((a,b)=>a.day-b.day);
+  const distance='ห่างกัน '+(pair[1].day-pair[0].day)+' วัน';
+  result.innerHTML='<small>'+pair[0].day+' – '+pair[1].day+' พฤศจิกายน</small><b>'+distance+'</b>';
+  if(pair.every(e=>e.pics.length)){
+   const b=document.createElement('button');b.className='primary';b.textContent='ดูรูปเทียบกัน';b.onclick=()=>{active=1;pic=0;paint(pair,distance);dlg.showModal()};result.append(b)
+  }
+ }
+ function paint(pair,distance){
+  const entry=pair[active];el('#gap').textContent=distance;el('.tabs').replaceChildren();el('.thumbs').replaceChildren();
+  pair.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.day+' พ.ย.';b.setAttribute('aria-pressed',i===active);b.onclick=()=>{active=i;pic=0;paint(pair,distance)};el('.tabs').append(b)});
+  el('.photo').innerHTML=art(entry.pics[pic]);el('.caption').textContent=entry.title;
+  if(entry.pics.length>1)entry.pics.forEach((p,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','รูปที่ '+(i+1));b.setAttribute('aria-pressed',pic===i);b.innerHTML=art(p);b.onclick=()=>{pic=i;paint(pair,distance)};el('.thumbs').append(b)})
+ }
+ render();el('.close').onclick=()=>dlg.close();if(location.search==='?photos')el('.primary').click()
+}
+</script></body></html>

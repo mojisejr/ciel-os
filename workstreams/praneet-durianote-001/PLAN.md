@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.70
+**Plan revision:** 0.71
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.70 · photo comparison UI review
+## Current decision · revision0.71 · timeline photo comparison
+
+Lite includes 20 stored garden tracking images per account and one bottle photo per product outside that allowance. Extend the existing two-record interval selection with an optional photo viewer. See slice 25 and review/timeline-photos.
+
+## Prior decision · revision0.70 · photo comparison UI review
 
 Review mobile visual comparison before implementation. Lite covers product identification and same-story tracking. Pro adds comparison across cohorts, seasons and gardens. Photo quotas remain under review.
 
