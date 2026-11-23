@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.11
+**Plan revision:** 0.12
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -118,6 +118,13 @@ The design team tried staging on a phone and the Sinse checked the four-animal s
 4. **A shorter fold.** "ดูแบบซินแส" keeps the chart and its caption only.
 5. **A plain fire line** worded from the role and 用神 that bazi sends.
 6. **Every reaction in the four-animal scene.** Each pillar's caption names every reaction bazi sends for it, by position, and the ผั่ว names the year character it really meets.
+
+## Revision 0.12 (owner, 2026-11-23)
+
+The owner tried the 100 QI claim on staging and chose how it should feel and where it leads. The samples and the reasons are in [design/TEAM-REVIEW-2026-11-22.md](design/TEAM-REVIEW-2026-11-22.md), section "the 100 QI moment". He asked for it on staging ("update workstream แล้วทำลองของจริงเลยดีกว่า … ขึ้น staging ไปเลยครับผม"):
+
+1. **A celebration for the 100 QI.** A bottom sheet with เสี่ยวมู่ above it, confetti, Qi coins and a count-up to +100 replaces the small paid toast. It shows only when bazi has just paid. Its main button sends a red packet through the share card's LINE send, and its second button scrolls to the year.
+2. **The deeper reading goes to เสี่ยวมู่ first.** The sheet's text link, a strip at the end of the year page and the shop's เสี่ยวมู่ card open the chat. The chat already sells once the QI runs out. "ดูแพ็กเกจ" stays as a small link for people who know MuMate. A member whose chart was typed, not saved, goes to registration instead, because the chat needs a saved birth.
 
 ## Design kit (reusable)
 
