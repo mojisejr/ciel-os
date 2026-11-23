@@ -1,0 +1,21 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมาชิก · Durianote Ops</title>
+<style>
+@font-face{font-family:Garden;src:url(../payment-24/thai.woff2)}*{box-sizing:border-box}body{margin:0;background:#f5f5ed;color:#173d32;font:16px Garden,system-ui,sans-serif}main{max-width:800px;margin:auto;padding:22px}header,article,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #cbd7c8;padding-bottom:16px}header img{width:40px}header strong{font-size:22px}small{color:#54675d}h1{margin:26px 0 12px}.tools input{flex:1;min-width:140px}input,select,button{font:inherit;color:inherit;border:1px solid #aab9ae;border-radius:8px;padding:8px 12px;background:white}button{cursor:pointer}article{border-bottom:1px solid #ccdacb;padding:16px 0}article div{flex:1;min-width:140px}article small{display:block}.plan{font-weight:bold;color:#24694e}dialog{border:0;border-radius:16px;padding:22px;max-width:min(92vw,400px);color:inherit}dialog::backdrop{background:#143c305c}label,input#reason{display:block;width:100%}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.save{background:#185b45;color:white}li{margin:8px 0}
+</style><main><header><img src="../payment-24/face.webp" alt=""><strong>Durianote Ops</strong><small>ต้นแบบ · ข้อมูลทดสอบ</small></header>
+<h1>สมาชิก</h1><div class="tools"><input id="q" type="search" placeholder="ค้นชื่อหรืออีเมล" aria-label="ค้นชื่อหรืออีเมล"><select id="filter" aria-label="กรองตามสิทธิ์"><option value="">ทุกแพ็กเกจ</option><option>Lite</option><option>Pro</option></select></div><section id="rows"></section><h2>ประวัติการเปลี่ยนสิทธิ์</h2><p id="empty">ยังไม่มีการเปลี่ยนสิทธิ์</p><ul id="logs"></ul></main>
+<dialog><form id="edit"><h2 id="heading"></h2><p id="change"></p><label>เหตุผล<input id="reason" required maxlength="120" value="ทดสอบบน Android"></label><div class="actions"><button type="button" id="cancel">ยกเลิก</button><button class="save">บันทึกสิทธิ์</button></div></form></dialog>
+<script>
+const members=[{name:'สวนริมคลอง',email:'email-redacted.invalid',plan:'Lite'},{name:'สวนมะขาม',email:'email-redacted.invalid',plan:'Pro'},{name:'สวนบ้าน',email:'email-redacted.invalid',plan:'Lite'}];
+const find=id=>document.getElementById(id),dlg=document.querySelector('dialog');
+let chosen;
+function next(m){return m.plan==='Lite'?'Pro':'Lite'}
+function draw(){
+ const rows=find('rows');rows.replaceChildren();
+ for(const m of members.filter(m=>(!find('filter').value||m.plan===find('filter').value)&&(m.name+' '+m.email).includes(find('q').value.trim().toLowerCase()))){
+ const a=document.createElement('article');a.innerHTML='<div><b></b><small></small></div><span class="plan"></span><button>เปลี่ยนสิทธิ์</button>';a.querySelector('b').textContent=m.name;a.querySelector('small').textContent=m.email;a.querySelector('span').textContent=m.plan;
+ a.querySelector('button').onclick=()=>{chosen=m;find('heading').textContent=m.name;find('change').textContent=m.plan+' → '+next(m);dlg.showModal()};rows.append(a)}
+ if(!rows.children.length)rows.textContent='ไม่พบสมาชิกที่ตรงกับตัวกรอง';
+}
+find('q').oninput=draw;find('filter').onchange=draw;find('cancel').onclick=()=>dlg.close();find('edit').onsubmit=e=>{e.preventDefault();const why=find('reason').value.trim();if(!why)return;const item=document.createElement('li');item.textContent=chosen.name+' · '+chosen.plan+' → '+next(chosen)+' · '+why;chosen.plan=next(chosen);find('logs').prepend(item);find('empty').hidden=true;dlg.close();draw()};draw();
+</script></html>

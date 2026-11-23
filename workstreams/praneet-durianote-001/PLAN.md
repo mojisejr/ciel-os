@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.73
+**Plan revision:** 0.74
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.73 · compare photos from timeline records
+## Current decision · revision0.74 · preview and owner operations first
+
+Prepare an isolated mobile preview and owner-only member operations before Lite/Pro feature testing. Reuse Ops for marketing measurement. See slice 25.
+
+## Prior decision · revision0.73 · compare photos from timeline records
 
 Lite shows a photo pair directly in the existing interval result. Pro adds same-angle guided capture and an opacity overlay, alongside prior-season lookup from structured milestones. See slice 25 for the capture flow, fallback behavior and mobile acceptance.
 
