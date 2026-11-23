@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.87
+**Plan revision:** 0.88
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.87 · app-wide interaction consistency
+## Current decision · revision0.88 · shared comparison results
+
+Use one result sheet and photo layout for linked journal photos and timeline records. Preserve the date basis and return to the originating context.
+
+## Prior decision · revision0.87 · app-wide interaction consistency
 
 Audit shared navigation, dismissals, action labels and photo states across the grower app and check public and operator entry points. Use the mobile interaction rules in the product DESIGN.md for future changes.
 
