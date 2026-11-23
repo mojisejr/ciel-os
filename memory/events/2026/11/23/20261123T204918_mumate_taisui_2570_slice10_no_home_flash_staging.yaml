@@ -1,0 +1,65 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T204918_mumate_taisui_2570_slice10_no_home_flash_staging
+type: closeout
+recorded_at: "2026-11-23T20:49:18+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.13: no home page at all after a LINE login from the page."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the seventh staging round of slice 10, not its delivery. After PR 967 the owner still saw
+    home for a moment: /v2 draws its home skeleton as the first frame, before the localStorage marker can
+    be read. mootech-fe PR 968 (squash-merged as bd62326) adds a 30-minute Lax cookie beside the marker;
+    /v2 reads it on the server and draws a dark return screen from the first frame until the member is
+    sent back, and a login that does not finish clears it. On the owner's request, the already-claimed
+    sheet also links to the chat. The owner's staging LINE OA claim (20:15) was reset again so he can
+    retry. Staging runs fe bd62326 with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.13"
+  slice: "10"
+  repository:
+    head: "cc0bb30853753d0d68660116f6327add94e39f4c"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/23/20261123T195931_mumate_taisui_2570_rev013_login_return_and_already.yaml
+  owner_statements:
+    - "มันก็ยังเจอ home อยู่นิดนึงอยู่ดีอ่ะ มันมีแบบไม่เจอ home เลยป่ะ … กดแล้ว login แล้วเจอ loading แล้วกลับมา confetti หรือ บอกว่า ได้รับแล้ว แล้วกดกลับ app หรือ ดูคำทำนาย ฉบับเต็มและส่ง อั่งเปาอ่ะ"
+    - "Yes, --no-verify + reset"
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/968
+    head_sha: "018f1e055f0bc7d2cffa615dc6f8f5b34d6e43cc"
+    merge_commit: "bd62326"
+    base: main
+  local_checks:
+    - "mootech-fe: npm test 324 files, 4,066 passed, 0 failed; scripts/taisui-2570.test.ts 42 passed; tsc clean; lint 0 errors; guard-workflow-integrity and gitleaks green; verify-architecture lists only the four violations already on main."
+    - "Local next dev: /v2 SSR HTML with taisui_return=1 holds the return screen and returning:true, and without it holds neither; headless 390x844 with the cookie as an anonymous visitor paints the return screen first, then clears the cookie and shows onboarding, with no page errors."
+  staging:
+    - "mumate-2 runs mootech-fe bd6232610b0f7e936ca1218bb30af1abd42177e7-staging (healthy) with bazi 0d54694 (docker ps, 2026-11-23 20:48)."
+    - "app.staging.mumate.co/v2 served with taisui_return=1 holds the return screen in its HTML, and without the cookie does not; /taisui-2570 as a visitor at 390 px has no page errors and serves both sheets."
+    - "pgstaging, on the owner's request: the one line_oa_add claim row (the owner's, 20:15) was deleted in a transaction guarded to exactly one row, leaving zero. No row data left the host (runbook 05)."
+
+unresolved:
+  - "The full LINE login round trip on staging is the owner's to try; it cannot be automated."
+  - "The owner's staging wallet keeps the QI from his earlier claims, so it reads higher than a fresh member's."
+  - "Whether the red packet's sender should earn QI is open for the owner."
+  - "Registration asks for the birth again; it is not pre-filled from the one typed on the page."
+  - "Production's LINE Login channel may lack the Linked OA; checking it needs the owner's word or his own look."
+  - "The owner sets the shop block's offers (เสี่ยวมู่ package, discount and code; Planner price, channel, maker, format)."
+  - "The FE push used --no-verify on the owner's word; verify-architecture fails on main in four files the PR does not touch."
+  - "The private sample artifact is still published, waiting on the owner's word to delete it."
+  - "The Sinse's open questions stand, and every reading line is a draft; production stays closed (TAISUI_2570_LIVE = false)."
+
+next_action:
+  action: "The owner logs in from app.staging.mumate.co/taisui-2570: he should see the dark return screen, never home, then the +100 celebration."
