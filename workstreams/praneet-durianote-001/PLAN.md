@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.72
+**Plan revision:** 0.73
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.72 · prior-season garden milestones
+## Current decision · revision0.73 · compare photos from timeline records
+
+Lite shows a photo pair directly in the existing interval result. Pro adds same-angle guided capture and an opacity overlay, alongside prior-season lookup from structured milestones. See slice 25 for the capture flow, fallback behavior and mobile acceptance.
+
+## Prior decision · revision0.72 · prior-season garden milestones
 
 Prioritize a read-only same-garden seasonal comparison for Pro over cross-cohort photos. Reuse recorded milestones and existing cycle links. Where season boundaries are ambiguous, offer date-range lookup at review time. See slice 25.
 
