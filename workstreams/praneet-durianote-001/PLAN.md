@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.88
+**Plan revision:** 0.89
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.88 · shared comparison results
+## Current decision · revision0.89 · contextual actions
+
+Apply the owner-reviewed action placement contract in product DESIGN.md to journal views, linked records and contextual task bars. Verify rendered actions and return paths before staging.
+
+## Prior decision · revision0.88 · shared comparison results
 
 Use one result sheet and photo layout for linked journal photos and timeline records. Preserve the date basis and return to the originating context.
 
