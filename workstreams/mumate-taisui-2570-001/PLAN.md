@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.12
+**Plan revision:** 0.13
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -125,6 +125,25 @@ The owner tried the 100 QI claim on staging and chose how it should feel and whe
 
 1. **A celebration for the 100 QI.** A bottom sheet with เสี่ยวมู่ above it, confetti, Qi coins and a count-up to +100 replaces the small paid toast. It shows only when bazi has just paid. Its main button sends a red packet through the share card's LINE send, and its second button scrolls to the year.
 2. **The deeper reading goes to เสี่ยวมู่ first.** The sheet's text link, a strip at the end of the year page and the shop's เสี่ยวมู่ card open the chat. The chat already sells once the QI runs out. "ดูแพ็กเกจ" stays as a small link for people who know MuMate. A member whose chart was typed, not saved, goes to registration instead, because the chat needs a saved birth.
+
+## Revision 0.13 (owner, 2026-11-23)
+
+The owner tried the page on staging as a member who was not logged in ("ทำเลย"). Two things went wrong:
+
+- After LINE login he saw the home page and was then bounced back to the page. The login callback stays `/v2`, and home drew itself before it sent him back.
+- He had already claimed the 100 QI, so nothing was paid, and nothing told him so.
+
+He approved two fixes:
+
+1. **No bounce.** While the page's return marker is set, home shows a loading screen ("กำลังพากลับไปหน้าปีชง") instead of itself, and then sends the member back. A member without a chart still goes to registration.
+2. **Say it when the 100 QI was already claimed.** Right after a login started on the page, an "already" answer opens the same bottom sheet, without confetti:
+   - "คุณรับ 100 ชี่จากการแอด LINE ไปแล้ว"
+   - "สิทธิ์นี้ได้ครั้งเดียวต่อคน · ส่งอั่งเปาให้เพื่อน เพื่อนเปิดซองได้ชี่ 5–10 ชี่"
+   - the two buttons, "ส่งอั่งเปาให้เพื่อน" and "อ่านคำทำนายเต็มของฉัน"
+
+   It does not open on a later visit.
+
+The red packet pays only the friend who opens it (5 to 10 QI, bazi `features/taisui/rewards.ts`). The sender gets nothing, and the sheet promises the sender nothing. Whether to reward the sender is the owner's to decide later.
 
 ## Design kit (reusable)
 
