@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.81
+**Plan revision:** 0.82
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.81 · staging address and photo visibility
+## Current decision · revision0.82 · simplify garden capture before Pro acceptance
+
+Keep daily records quick, combine symptoms and care, and manage garden phases from the timeline. Verify on the existing staging alias before promotion. See slice 25.
+
+## Prior decision · revision0.81 · staging address and photo visibility
 
 Keep the existing Vercel staging alias. Hide the photo disclosure on unsupported records with no existing photos. See slice 25.
 
