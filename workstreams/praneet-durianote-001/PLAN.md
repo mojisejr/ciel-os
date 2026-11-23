@@ -3,8 +3,8 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.66
-**Execution phase:** 24
+**Plan revision:** 0.67
+**Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
 
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.66 · payment methods
+## Current decision · revision0.67 · launch preparation
+
+Review Lite/Pro boundaries with the owner one decision at a time, then sharing, measurement and payment readiness before promoting the app. See slices/25.md.
+
+## Prior decision · revision0.66 · payment methods
 
 Review one-month card and TrueMoney App Redirection alongside default PromptPay for the same 49/99 offers. Merchant capability governs live visibility. See slice24.
 
@@ -273,6 +277,7 @@ Owner requests a proposal and workstream update for seven browser comments, not 
 - [4. การเตือนที่ถึงมือถือและกลับเข้าบันทึก](slices/4.md)
 - [23. Landing page และสถานการณ์สาธิตก่อนเริ่มใช้](slices/23.md)
 - [24. Pricing, account and Omise PromptPay review](slices/24.md)
+- [25. Lite/Pro และความพร้อมก่อนปล่อยคลิป](slices/25.md)
 
 ## เกณฑ์จาก scenarios ที่เจ้าของรับรอง
 
