@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.82
+**Plan revision:** 0.83
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.82 · simplify garden capture before Pro acceptance
+## Current decision · revision0.83 · note-first capture and optional phase summaries
+
+Open a free-form record directly, offer explicit shortcuts for dated work, and show each garden summary from the facts available. See slice 25.
+
+## Prior decision · revision0.82 · simplify garden capture before Pro acceptance
 
 Keep daily records quick, combine symptoms and care, and manage garden phases from the timeline. Verify on the existing staging alias before promotion. See slice 25.
 
