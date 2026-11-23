@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T193301_mumate_taisui_2570_slice10_qi_celebration_staging
+type: closeout
+recorded_at: "2026-11-23T19:33:01+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.12: a celebration for the 100 QI, and a deeper reading that sends people to เสี่ยวมู่ first."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the fifth staging round of slice 10, not its delivery. mootech-fe PR 966
+    (squash-merged as 6674872) replaces the small paid toast with the owner's bottom-sheet celebration:
+    เสี่ยวมู่, confetti, Qi coins and a count-up to +100, shown once and only after bazi has paid. Its
+    buttons open the share card's LINE send and land on the year. The sheet's link, a strip at the end of
+    the year and the shop's เสี่ยวมู่ card ("ลองถามเสี่ยวมู่") open /v2/chat for a saved chart and
+    /v2/register for a typed one; "ดูแพ็กเกจ" stays a small link to /v2/shop. No bazi change. Staging
+    runs fe 6674872 with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.12"
+  slice: "10"
+  repository:
+    head: "7eb0b8fcbb697ca456449d92ee3ce1e9186d94fc"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/23/20261123T191229_mumate_taisui_2570_rev012_qi_celebration.yaml
+  review: workstreams/mumate-taisui-2570-001/design/TEAM-REVIEW-2026-11-22.md
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/966
+    head_sha: "512e3181765684c12ccfa10af9a61a2c4d35dfae"
+    merge_commit: "6674872"
+    base: main
+  local_checks:
+    - "mootech-fe: npm test 324 files, 4,061 passed, 0 failed; scripts/taisui-2570.test.ts 37 passed (6 new); tsc clean; lint 0 errors; guard-workflow-integrity and gitleaks green."
+    - "The real page code run headless as a member with a stub that pays, at 360x640, 390x844 and 412x915 (the last with reduced motion): no page errors, no sideways scroll, the sheet reads +100 and opens once, the second button lands on the year, the links point to /v2/register for a typed chart and /v2/chat for a saved one, and reduced motion shows no confetti."
+  staging:
+    - "mumate-2 runs mootech-fe 6674872cdafa058906c346118d7cafc0a2912ccd-staging (healthy) with bazi 0d546940080d42be96e3ce873386fedc81d4ecbb-staging (docker ps, 2026-11-23 19:32)."
+    - "app.staging.mumate.co/taisui-2570 as a visitor at 360 and 390 px: no page errors, no sideways scroll, the served bundle carries the celebration, the strip is hidden for visitors, and the เสี่ยวมู่ card reads ลองถามเสี่ยวมู่ to /v2/chat with the packages link to /v2/shop."
+
+unresolved:
+  - "The celebration itself was seen only on the local run of the same code. On staging it needs a member account that has not claimed the OA reward yet; the owner's account has."
+  - "Registration asks for the birth again; it is not pre-filled from the one typed on the page."
+  - "Production's LINE Login channel may lack the Linked OA. Checking it needs the owner's word for a production read, or his own look in LINE Developers."
+  - "The owner sets the shop block's offers (เสี่ยวมู่ package, discount and code; Planner price, channel, maker, format)."
+  - "The FE push used --no-verify on the owner's word ('Yes, --no-verify'); verify-architecture fails on main in four files the PR does not touch."
+  - "The private sample artifact is still published. It is to be deleted now that the celebration is on staging, on the owner's confirmation."
+  - "The Sinse's open questions stand (亥 with 未, good-or-careful by 用神, the ฮะ transform rule, the six เฮ้ง/ผั่ว pairs, the month rule), and every reading line is a draft; production stays closed (TAISUI_2570_LIVE = false)."
+
+next_action:
+  action: "The owner tries the 100 QI claim on app.staging.mumate.co/taisui-2570 with a fresh LINE account, and the team tries the page."
