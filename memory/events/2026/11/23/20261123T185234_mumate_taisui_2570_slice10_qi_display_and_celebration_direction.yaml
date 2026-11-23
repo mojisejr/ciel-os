@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T185234_mumate_taisui_2570_slice10_qi_display_and_celebration_direction
+type: closeout
+recorded_at: "2026-11-23T18:52:34+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.11: the 100 QI claim on the page works and reads right, and the owner's chosen next step after it."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the fourth staging round of slice 10, not its delivery. The owner linked MuMate as the
+    staging LINE Login channel's Official Account, and the 100 QI claim then paid. It showed "+true"
+    because the page read bazi's boolean `awarded` as the amount. mootech-fe PR 965 (squash-merged as
+    e2e9b40) reads `earnedQi` instead, and staging runs it. The owner then chose how the claim should
+    feel and where it leads: bottom-sheet celebration B, and a chat-first deeper reading (the sheet's
+    link, a strip at the end of the year page, and the shop's Mu card all open /v2/chat). That
+    direction is recorded in the team-review note. It is not built: the owner has not given the go, and
+    no decision event covers it.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.11"
+  slice: "10"
+  repository:
+    head: "f7a87a23d78806e16551b5a7f317118f1ece60f4"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/23/20261123T050726_mumate_taisui_2570_rev011_team_review.yaml
+  review: workstreams/mumate-taisui-2570-001/design/TEAM-REVIEW-2026-11-22.md
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/965
+    head_sha: "2e332892a876f79f149cd11b080675c2c8b90e09"
+    merge_commit: "e2e9b40"
+    base: main
+  staging:
+    - "mumate-2 runs mootech-fe e2e9b4021703ae4295ea93123f64943269c33566-staging with bazi 0d546940080d42be96e3ce873386fedc81d4ecbb-staging (docker ps, 2026-11-23 18:52)."
+    - "Staging logs after the owner's try showed no LINE friendship or QI earn errors. The owner then saw the paid popup, which read \"+true\" before PR 965."
+  local_checks:
+    - "mootech-fe: the OA claim test now uses bazi's real response shape { awarded: true, capped: false, earnedQi: 100 } and passed, along with the taisui suite."
+    - "The rendered sample of celebration B, the sheet's link, the year-page strip and the shop's Mu card ran headless at 360x640 and 390x844: no page errors, no sideways scroll, and each link reaches its target."
+
+unresolved:
+  - "The fixed +100 display was not re-tried on staging with a fresh account; the owner's account has already claimed."
+  - "Production's LINE Login channel may have the same missing Linked OA. Checking it needs the owner's word for a production read, or his own look in LINE Developers."
+  - "Before building the chat-first link: how many questions 100 QI buys (the cost is set in bazi, unread), and whether a member who typed a birth on the page reaches /v2/chat with a birth on the profile (otherwise the chat shows ข้อมูลวันเกิดยังไม่ครบ)."
+  - "The owner sets the shop block's offers (เสี่ยวมู่ package, discount and code; Planner price, channel, maker, format)."
+  - "The FE push used --no-verify on the owner's word ('Yes, --no-verify'); verify-architecture fails on main in four files the PR does not touch."
+  - "The sample artifact is private and is deleted after the celebration ships."
+  - "The Sinse's open questions stand (亥 with 未, good-or-careful by 用神, the ฮะ transform rule, the six เฮ้ง/ผั่ว pairs, the month rule), and every reading line is a draft; production stays closed (TAISUI_2570_LIVE = false)."
+
+next_action:
+  action: "The owner gives the go for celebration B with the chat-first links. The agent then checks the QI cost and the chat's birth guard, records the decision, and builds it in mootech-fe."
