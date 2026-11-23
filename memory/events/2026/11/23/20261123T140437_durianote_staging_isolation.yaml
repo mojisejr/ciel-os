@@ -1,0 +1,16 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T140437_durianote_staging_isolation
+type: closeout
+recorded_at: "2026-11-23T14:04:37.556782+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Install and verify isolated staging journals and photos.}
+outcome: {status: recorded, summary: Staging database and private storage passed database fixture and live two-account API checks.}
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.75"
+  slice: "25"
+  repository: {head: 1d97ee5557be6f6fe29047daaa56e3bbf1e1ea68, branch: hq/20261111}
+  product: "079ff88: installed first 13 migrations through 20261120010001; installed login trigger statement from supabase/admin/provision-owner.sql against the migrated verified-Google function"
+  tests: "public-trial.sql and 19-webp.sql passed; separate email/password QA sessions: A wrote a journal note, uploaded WebP and thumb and fetched identical bytes; B read own journal, saw zero A photo metadata, and Storage denied both file reads"
+unresolved: [Final cron migration embeds the production project URL and was intentionally deferred pending a staging-specific endpoint and function., Real Google redirect and Android push not tested., QA accounts and sample data retained on staging.]
+next_action: {action: Bind stable Vercel Preview to staging with Google OAuth redirect and verify mobile sign-in and recording.}
