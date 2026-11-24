@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.91
+**Plan revision:** 0.92
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.91 · feedback and Lite gardens
+## Current decision · revision0.92 · prior-season comparison
+
+Deliver the Pro garden timeline comparison with the same-garden, two-season example available to the owner on staging. Follow the milestone and source-record acceptance in slice 25.
+
+## Prior decision · revision0.91 · feedback and Lite gardens
 
 Use transient success feedback, persistent read-only context and a deferrable one-garden selection sheet. Remove garden write commands from read-only views while retaining the server checks.
 
