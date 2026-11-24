@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261125T003431_mumate_taisui_2570_slice10_visitor_login_first_staging
+type: closeout
+recorded_at: "2026-11-25T00:34:31+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.14: a visitor's last step is the login, then the shop."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. From the owner's try of PR 972, mootech-fe
+    PR 973 (squash-merged as cb6cb25) hides the shop's way to the share card from visitors, who cannot send
+    a red packet before logging in. At the end of the year, the way on under the login becomes a quiet text
+    link, "ไว้ทีหลัง · ดูของขวัญปีมะแม ›", that leads to the shop; members keep "ต่อไป: คำทำนายรายเสา".
+    Staging runs fe cb6cb25 with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.14"
+  slice: "10"
+  repository:
+    head: "0e7b6cac0daf47f174d1453694419ad22fd3f682"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/24/20261124T195201_mumate_taisui_2570_rev014_meeting_asks.yaml
+  owner_statements:
+    - "อันสุดท้ายอ่ะ ที่ว่าส่ง อั่งเปาให้เพื่อนอ่ะ ยังไม่ได้ login ก็ไ่มได้อยู่แล้วถูกป่ะ เอาอันนั้นอ่ะออกเลย"
+    - "ตรงปุ่ม ต่อ ไปด้านล่างของปุ่ม login รับชี่ … น่าจะเปลี่ยคำ แล้วก็ไม่ทำให้ปุ่มมัน มี ความเด่นเท่ากับ ปุ่ม ชวนล็อกอินดิ"
+    - "Yes, --no-verify"
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/973
+    head_sha: "194cc79294cdc8b33f9decdaaceb07be1f2cc87c"
+    merge_commit: "cb6cb25"
+    base: main
+  local_checks:
+    - "mootech-fe: npm test 324 files, 4,074 passed, 0 failed; scripts/taisui-2570.test.ts 50 passed; tsc clean; lint 0 errors; guard-workflow-integrity and gitleaks green; verify-architecture lists only the four violations already on main."
+    - "The real page code headless at 360x640 and 390x844: as a visitor the year ends with the login and the quiet link, the link lands on the shop, and the shop shows no red-packet way on; as a member the year leads to the pillars and the shop keeps the way on to the share card; no page errors."
+  staging:
+    - "mumate-2 runs mootech-fe cb6cb258d991fa910e2533e2e7b9c9227e851f90-staging (healthy) with bazi 0d54694."
+    - "app.staging.mumate.co/taisui-2570 as a visitor with a typed birth at 360 and 390 px: the year ends with เข้าสู่ระบบด้วย LINE · รับ 100 ชี่ (52 px) and the quiet link (44 px, no fill), the link lands on the shop, the red-packet way on is hidden, no page errors, no sideways scroll."
+
+unresolved:
+  - "Staging takes real payments, so a Pro purchase with the staging test code charges ฿795 for real; a refund is the owner's."
+  - "Checkout's quote with the code and the paid Pro grant are not yet exercised; they need a logged-in member and a payment."
+  - "A member who already holds Pro still sees the Pro offer."
+  - "Production needs the owner's real code in TAISUI_PRO_CODE; the release date, the Sinse's approval and production's LINE Login Linked OA remain open."
+  - "The FE push used --no-verify on the owner's word; verify-architecture fails on main in four files the PR does not touch."
+
+next_action:
+  action: "The owner looks at app.staging.mumate.co/taisui-2570 again and finishes his walk before showing the team."
