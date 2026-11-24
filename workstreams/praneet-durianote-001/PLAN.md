@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.94
+**Plan revision:** 0.95
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.94 · current production only
+## Current decision · revision0.95 · จากวันปัดดอกถึงมีดที่ตัดหมดรุ่น
+
+หน้าแรกติดตามรุ่นที่ยังมีผลอยู่บนต้นข้ามปีและข้ามระยะสวน จดปัดดอกครั้งเดียวแล้วผูกแต่ละมีดกับรุ่นนั้น เมื่อเจ้าของยืนยันว่าตัดหมดจึงนำเฉพาะรุ่นนั้นออกจากหน้าแรก ประวัติและการเทียบสองบันทึกยังอยู่ในไทม์ไลน์ พักการเทียบปีอัตโนมัติ ให้ทำเรื่องรุ่นที่ยังตัดอยู่ก่อนงานถัดไป ตามเกณฑ์ใน Slice 25
+
+## Prior decision · revision0.94 · current production only
 
 Pause automatic season comparison. Home shows current-year production in the current garden round. Historical records and manual date/photo comparison stay in the garden timeline.
 
