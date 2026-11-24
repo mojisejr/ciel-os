@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.13
+**Plan revision:** 0.14
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -144,6 +144,19 @@ He approved two fixes:
    It does not open on a later visit.
 
 The red packet pays only the friend who opens it (5 to 10 QI, bazi `features/taisui/rewards.ts`). The sender gets nothing, and the sheet promises the sender nothing. Whether to reward the sender is the owner's to decide later.
+
+## Revision 0.14 (owner, 2026-11-24)
+
+The team meeting of 2026-11-24 reviewed the staging page; [design/TEAM-MEETING-2026-11-24.md](design/TEAM-MEETING-2026-11-24.md) records what it asked. The owner answered the agent's questions: the 50% offer is the Pro package, the Sinse chart goes, and the release date will follow. He asked for samples before any change to the real page ("ทำตัวอย่างมาให้ดูยังไม่ต้องแก้จริง ขอดู artifact ก่อน").
+
+1. **Cut the Sinse chart** under the year answer.
+2. **Two ways on from the member count.** The count says the reader is one of the MuMate family, and offers **อ่านแบบย่อ**, which goes on through the page, and **อ่านแบบเต็ม · Pro ลด 50%**, which glides to the shop.
+3. **The shop sells Pro first.** Its first card is the Pro package at 50% off, linking to checkout with the package and the owner's code; the Planner stays below. เสี่ยวมู่ leaves the shop; the 100 QI sheet and the cards keep their links to the chat.
+4. **Every part ends with a way on**, and the months end with a way to the shop; a reader who does not buy goes on to the red packet.
+5. **A short page before LINE login**, saying why to log in.
+6. **A plainer page for older readers**: larger text, less on each screen.
+
+Nothing reaches the real page until the owner picks from the samples.
 
 ## Design kit (reusable)
 
