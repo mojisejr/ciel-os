@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261124T235900_mumate_taisui_2570_slice10_short_read_free_staging
+type: closeout
+recorded_at: "2026-11-24T23:59:00+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.14: the owner's first staging try of the meeting asks."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. Trying PR 971 as a visitor, the owner found
+    that อ่านแบบย่อ opened the login page although the short read (the year) needs no login, and that the
+    floating dock repeated the login button the lock box already shows. mootech-fe PR 972 (squash-merged
+    as e47544a) makes อ่านแบบย่อ glide to the year for everyone. It ends the year with the LINE login (+100
+    QI) for a visitor, then a way on to the pillars, and shows the dock only before a reading. Staging runs
+    fe e47544a with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.14"
+  slice: "10"
+  repository:
+    head: "6ae98487adeb5edbb8db558c484fff591ad5d35d"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/24/20261124T195201_mumate_taisui_2570_rev014_meeting_asks.yaml
+  owner_statements:
+    - "พอถึงตัวเลข กดที่ดูแบบย่อ ให้มันเลื่อนลงมา แล้วปุ่มอ่ะ บอกไปเลยว่าเข้าสู่ระบบ ด้วย Line รับ 100qi"
+    - "แล้วถ้าไม่ยอมกด มันจะต้องมีปุ่ม พาไปต่อได้ … ให้ motion ปุ่มด้านล่าง ออก แล้วให้เหลือแค่ ปุ่ม ในกล่องพอ (ไม่ซ้ำซ้อน)"
+    - "Yes, --no-verify"
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/972
+    head_sha: "b0eea53a98c70049594171e0df7d815d56f2e4c6"
+    merge_commit: "e47544a"
+    base: main
+  local_checks:
+    - "mootech-fe: npm test 324 files, 4,074 passed, 0 failed; scripts/taisui-2570.test.ts 50 passed; tsc clean; lint 0 errors; guard-workflow-integrity and gitleaks green; verify-architecture lists only the four violations already on main."
+  staging:
+    - "mumate-2 runs mootech-fe e47544a1166add20f85b25df3db2c5e4cf621d29-staging (healthy) with bazi 0d54694."
+    - "app.staging.mumate.co/taisui-2570 as a visitor with a typed birth at 360 and 390 px: อ่านแบบย่อ lands on the year with no login page; the year ends with เข้าสู่ระบบด้วย LINE · รับ 100 ชี่ and ต่อไป: คำทำนายรายเสา, which lands on the pillars; the dock stays off after the reading; the year's login opens the login page; no page errors, no sideways scroll; the fe log shows no errors."
+
+unresolved:
+  - "A visitor who scrolls past the lock box has no way on to the shop; the owner asked to keep this round to the change above."
+  - "Staging takes real payments, so a Pro purchase with the staging test code charges ฿795 for real; a refund is the owner's."
+  - "Checkout's quote with the code and the paid Pro grant are not yet exercised; they need a logged-in member and a payment."
+  - "A member who already holds Pro still sees the Pro offer."
+  - "Production needs the owner's real code in TAISUI_PRO_CODE; the release date, the Sinse's approval and production's LINE Login Linked OA remain open."
+  - "The FE push used --no-verify on the owner's word; verify-architecture fails on main in four files the PR does not touch."
+
+next_action:
+  action: "The owner finishes his walk through every path on app.staging.mumate.co/taisui-2570 before showing the team."
