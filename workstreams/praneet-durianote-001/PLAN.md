@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.93
+**Plan revision:** 0.94
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.93 · latest season on Home and full-page history
+## Current decision · revision0.94 · current production only
+
+Pause automatic season comparison. Home shows current-year production in the current garden round. Historical records and manual date/photo comparison stay in the garden timeline.
+
+## Prior decision · revision0.93 · latest season on Home and full-page history
 
 Keep older cohorts in the garden’s historical comparison. Use a full-page table anchored to the latest season, accessible from Home and the timeline heading.
 
