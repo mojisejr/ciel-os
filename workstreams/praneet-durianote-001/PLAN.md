@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.111
+**Plan revision:** 0.112
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.111 · ตรวจอัตลักษณ์ใน Showcase ก่อน
+## Current decision · revision0.112 · ทดลองเส้นทางข้อ 2–7 ร่วมกัน
+
+ให้ตรวจรับดีไซน์ทั้งหกส่วนด้วยข้อมูลสมมติใน Showcase เดียวบน staging ก่อนนำไปเชื่อมหน้าทำงาน [เกณฑ์ตรวจ](slices/25.md#connected-showcase)
+
+## Prior decision · revision0.111 · ตรวจอัตลักษณ์ใน Showcase ก่อน
 
 เริ่มช่วงแรกของ redesign ภายใน Slice 25 ให้เจ้าของดูโลโก้ทุเรียนพูทองและไอคอนงานสวนที่ขนาดใช้งานจริงบน staging ก่อนทบทวนการ์ดหน้าแรก [เกณฑ์ตรวจช่วงแรก](slices/25.md#brand-showcase)
 
