@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.119
+**Plan revision:** 0.120
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.119 · รูปและเมนูบนมือถือ
+## Current decision · revision0.120 · นำแบบจาก Showcase ไปใช้ในแอป
+
+ใช้ Showcase เป็นแบบอ้างอิงสำหรับงาน implementation และตรวจพฤติกรรมเดิมคู่กับหน้าตา [เกณฑ์รับงาน](slices/25.md#implementation-baseline)
+
+## Prior decision · revision0.119 · รูปและเมนูบนมือถือ
 
 [เกณฑ์ตรวจ](slices/25.md#mobile-photos)
 
