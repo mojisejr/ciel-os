@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.128
+**Plan revision:** 0.129
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.128 · เตรียมการตลาดก่อน broadcast
+## Current decision · revision0.129 · Durianote Office บนงบเดิม
+
+[ลำดับงาน เกณฑ์ตรวจรับ และเงื่อนไขค่าใช้จ่าย](slices/25.md#lean-office)
+
+## Prior decision · revision0.128 · เตรียมการตลาดก่อน broadcast
 
 [รายงานคลิป การแชร์ หน้าขาย และร้านผู้สนับสนุน](slices/25.md#pre-broadcast)
 
