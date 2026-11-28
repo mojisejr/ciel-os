@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.131
+**Plan revision:** 0.132
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.131 · ร่างโพสต์ SUAN50
+## Current decision · revision0.132 · ร่างส่วนกลางใน Ops staging
+
+[เกณฑ์ตรวจร่างส่วนกลาง](slices/25.md#shared-draft)
+
+## Prior decision · revision0.131 · ร่างโพสต์ SUAN50
 
 [ภาพโปรโมตและเกณฑ์ทดสอบร่าง](slices/25.md#promo-art)
 
