@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T052040_office_overview_ui_staged
+type: closeout
+recorded_at: "2026-11-29T05:20:40+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Rework 25A overview for owner UI review on staging.}
+outcome:
+  status: staging-ui-pending-owner-review
+  summary: Applied period and unique total lead the overview, with equal writer and reader columns and explicit overlap wording. Custom dates share one form and apply action. Activity coverage and signup-cohort qualifications are separated. Reusable Office grouping and spacing rules are recorded in product DESIGN.md.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.134"
+  slice: "25"
+  repository: {project: praneet-durianote, head: 686e70aa6ee5f921f0791909152ea5aa4bbb2d31}
+  base: d7bcae2fb2c49dd3ca790ab2ac7c98d34f9c01ef
+  deployment: {environment: preview, id: dpl_6Vox1uwsVBCcCY8vttLkEF8uM8Qb, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html'}
+  checks:
+    - 168 tests pass; preview build passes; product working tree clean after commit and deployment.
+    - Chrome simulated viewports 320, 390 and 1280 CSS px; default and custom-date rendered screenshots inspected directly. Narrow 200 percent text verified at computed 34px root size.
+    - Staging HTML and assets fetched through authenticated Vercel CLI into the browser because preview has deployment protection. Owner panel HTML and report RPC replaced only in the browser with the current panel and known fixture; no member or journal data changed.
+    - Fixture 5 active, 4 writers and 3 readers displays as expected. Custom selection retains applied report until submit; invalid range sends no request; zero, five-digit counts and RPC failure checked. Apply button center hit test passes.
+    - Unauthenticated deployed ops-panel endpoint returns 401. Prior counting evidence remains in the preceding 25A closeout; counting SQL was not changed or rerun.
+  images:
+    - workstreams/praneet-durianote-001/review/ops-25a-ui-mobile-default-390.png
+    - workstreams/praneet-durianote-001/review/ops-25a-ui-mobile-custom-390.png
+  prior_counting: memory/events/2026/11/28/20261128T210403_ops_usage_staging.yaml
+unresolved:
+  - Owner visual acceptance with the real account and physical phone remains pending. Browser fixtures are not live owner counts or physical-device proof.
+  - 25B and production remain outside this round; product topic branch has not been merged.
+  - Unrelated landing.css work remains on codex/profile-layout, untouched.
+  - Deferred to later slices — SUAN50 terms and eligibility, approved merchant channels, native mobile attribution.
+next_action:
+  action: Owner opens staging overview and reviews default and custom-date UI for 25A before any 25B or production decision.
