@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.134
+**Plan revision:** 0.135
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.134 · จากการจดสวนถึงผลของโปรโมชัน
+## Current decision · revision0.135 · กราฟการกลับมาใช้ 25B
+
+[ขอบเขตกราฟและฐานเปรียบเทียบ](slices/25.md#retention-chart)
+
+## Prior decision · revision0.134 · จากการจดสวนถึงผลของโปรโมชัน
 
 [ลำดับงาน 25A–25F และเกณฑ์ตรวจรับ](slices/25.md#marketing-measurement) · [หน้าจอ เส้นทางกด และเกณฑ์ตรวจ UI บน staging](slices/25.md#office-ui-acceptance)
 
