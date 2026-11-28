@@ -1,0 +1,64 @@
+schema_version: ciel.event.v0.1
+id: evt_20261128T155801_mumate_taisui_2570_slice10_birth_wall_staging
+type: closeout
+recorded_at: "2026-11-28T15:58:01+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.14: a visitor with no birth stops at a birth wall before going on."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. Trying the page as a visitor who had not typed
+    a birth, the owner asked for a stop that makes them fill it in first, and picked variant B (a form over
+    a blurred preview) from rendered samples. mootech-fe PR 974 (squash-merged as 901dee1) shows that wall
+    after the opening when the first load finds no saved or typed chart, and hides everything below,
+    the dock included, until a birth is given. The wall and the birth sheet share one submit; any reading
+    lifts the wall and the page plays the four animals as before. Members never see it. Staging runs fe
+    901dee1 with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.14"
+  slice: "10"
+  repository:
+    head: "0228eabd4f30ce71986a4bf8f959b02ba6248fb9"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/24/20261124T195201_mumate_taisui_2570_rev014_meeting_asks.yaml
+  owner_statements:
+    - "คนที่ไม่สมัครแล้ว ยังไม่ได้ กรอกวันที่พื้นดวงอ่ะ ไม่น่าจะเลื่อนไปถึงแล้วดูดวงแบบย่อได้อ่ะ มันควรจะไปติดตรงไหนสักที่ แล้ว ให้กรอกวันที่อีกที"
+    - "B เบลอ + ฟอร์ม"
+    - "Yes, --no-verify"
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/974
+    head_sha: "5f10d110dd8f1844685fc27955b6535c4756dfd6"
+    merge_commit: "901dee1"
+    base: main
+  local_checks:
+    - "mootech-fe: scripts/taisui-2570.test.ts 54 passed (4 new); tsc clean; lint 0 errors; guard-workflow-integrity and gitleaks green; verify-architecture lists only the four violations already on main."
+    - "The full npm test ran while another session's video render held load near 37: 30 timeouts on the first run, 1 on the rerun (scripts/v1-header-upgrade-closed.test.tsx), which passes 5/5 alone; the PR touches only the four taisui files."
+    - "The real page code headless at 360x640 and 390x844: a visitor with no birth sees only the opening and the wall, the dock hidden; the button stays disabled until every field is filled; after submitting, the wall lifts and every section returns; a member sees no wall; no page errors, no sideways scroll."
+  staging:
+    - "mumate-2 runs mootech-fe 901dee142ca96ab10039b21b056a3bd8eb5f9d78-staging (healthy) with bazi 0d54694."
+    - "app.staging.mumate.co/taisui-2570 as a new visitor at 360 and 390 px: only the opening and the wall show; ไม่รู้เวลา opens the ยาม choice; the button stays disabled until all fields are filled; the staging engine computed the reading, the wall lifted and every section returned; no page errors; the fe log shows no errors."
+
+unresolved:
+  - "Staging takes real payments, so a Pro purchase with the staging test code charges ฿795 for real; a refund is the owner's."
+  - "Checkout's quote with the code and the paid Pro grant are not yet exercised; they need a logged-in member and a payment."
+  - "A member who already holds Pro still sees the Pro offer."
+  - "Production needs the owner's real code in TAISUI_PRO_CODE; the release date, the Sinse's approval and production's LINE Login Linked OA remain open."
+  - "A friend's cross-check update was asked about on 2026-11-28; no new MuMate commits, branches or PRs were found on GitHub, staging or production."
+  - "The FE push used --no-verify on the owner's word; verify-architecture fails on main in four files the PR does not touch."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner walks every path on app.staging.mumate.co/taisui-2570 (new visitor at the wall, visitor with a birth, member, Pro with the test code) before showing the team."
