@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261128T163019_mumate_taisui_2570_rev015_fit_the_reader
+type: decision
+recorded_at: "2026-11-28T16:30:19+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.15: fit the ปีชง page to who reads it, as samples first."
+  scope:
+    - "Samples on the real page code: login first for a red-packet visitor, the birth saved to the account, offers by member level, the Google-to-LINE link step, and the packet answers."
+    - "ciel-os: the plan revision and slice 10 acceptance."
+  out_of_scope:
+    - "Any change to the real page before the owner picks from the samples."
+    - "Prices and the discount code; those are the owner's."
+    - "Production; the page stays closed (TAISUI_2570_LIVE = false)."
+
+outcome:
+  status: decided
+  slice: "10"
+  # carried unchanged from the revision 0.14 decision for the same lane and slice
+  parallelism: approved
+  decision: >-
+    The owner set a flow for each kind of reader and accepted the agent's recommendations:
+    a red-packet visitor logs in with LINE first with a quiet way to skip, login from the page
+    asks for the full add-friend screen, a Plus member sees Pro at 50% off as an upgrade,
+    a Google member links LINE before the LINE login, and registration's surname and @name
+    are skipped. The aim is more new members and more paying ones.
+  owner_statements:
+    - "อันไหนไม่ต้องขายก็ไม่ต้องขึ้นมา ปรับให้ตรงกับ user"
+    - "1. เอาตามคุน"
+    - "2. ผมผูกแล้วนะ ลองอาจจะลองเชค เอาตามคุน"
+    - "3. เห็นด้วยก็จะเยี่ยมเลย คุนเชคต่อเลยว่าทำได้หรือเปล่าเรื่อง upgrade ผมเข้าใจว่าทำได้"
+    - "4. ตามนั้นเลย ถ้าปลอดภัย"
+    - "5. เดี๋ยวไปตั้งทีหลัง ข้ามได้เลย ผมว่า อันนี้ไม่สำคัญสำคัยคือได้ สมาชิกใหม่มา กับ คนจ่ายเงินมากขึ้น"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  previous_decision: memory/events/2026/11/24/20261124T195201_mumate_taisui_2570_rev014_meeting_asks.yaml
+  checked:
+    - "mootech-fe origin/main 901dee1: registration saves through POST /api/v2/birth-chart, and a profile counts as complete with a birth date and a gender (lib/bazi-bridge/input.ts isBirthProfileComplete); registration has no consent box."
+    - "lib/auth/oauth-redirect.ts startOAuthRedirect forwards authorization params per login, so bot_prompt can change for this page alone."
+    - "lib/payment/purchase-gate.ts allows Plus to Pro with no days carried, and checkout says so; lib/discount/rules.ts checks status, window and package only, not the member's level."
+    - "/api/v2/line-oa-claim needs a LINE session token; /api/auth/link/start/line links LINE to the signed-in account and accepts a return path on this site, with a merge step when the LINE identity belongs to another account."
+    - "Staging and production use different LINE Login channels (compared by hash). The staging one paid the claim; the owner says the production one is linked to the OA, which no local check can confirm."
+
+unresolved:
+  - "Production's LINE Login link to the OA is the owner's statement; confirm with one real login once the page opens there."
+  - "Checkout lets a Pro member renew with the same code if they reach it directly; the page will not offer it to them."
+  - "Whether ask-before-create is on in production is not checked; the Google flow does not depend on it."
+
+next_action:
+  action: "Build the revision 0.15 samples on the real page code and show them to the owner."

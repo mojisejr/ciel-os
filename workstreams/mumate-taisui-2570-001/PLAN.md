@@ -3,7 +3,7 @@
 **Workstream:** `mumate-taisui-2570-001`
 **State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.14
+**Plan revision:** 0.15
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -155,6 +155,19 @@ The team meeting of 2026-11-24 reviewed the staging page; [design/TEAM-MEETING-2
 4. **Every part ends with a way on**, and the months end with a way to the shop; a reader who does not buy goes on to the red packet.
 5. **A short page before LINE login**, saying why to log in.
 6. **A plainer page for older readers**: larger text, less on each screen.
+
+Nothing reaches the real page until the owner picks from the samples.
+
+## Revision 0.15 (owner, 2026-11-28)
+
+The owner listed who reaches the page and set a flow for each. The goal is more new members and more paying ones ("สำคัญคือได้ สมาชิกใหม่มา กับ คนจ่ายเงินมากขึ้น"). The page fits what it shows to the reader: "อันไหนไม่ต้องขายก็ไม่ต้องขึ้นมา ปรับให้ตรงกับ user".
+
+1. **A visitor from a red-packet link logs in first.** The opening asks for LINE login to open the packet and get 100 QI, with a quiet "later" that keeps today's free path. Login from this page asks LINE to show the add-friend screen in full (`bot_prompt=aggressive`, for this login only). The visitor comes back to the page, not to registration: the page takes the birth and saves it to the account through the same write registration uses (`/api/v2/birth-chart`). Surname and @name are skipped; the member sets them later. Every login button on the page goes this way.
+2. **The page knows the member's level.** A Pro member sees no Pro offer: the claim, the red packet, the share card and the Planner. A Plus member sees Pro at 50% off as an upgrade; checkout already says that the Plus time left ends. A free member sees the Pro offer as today.
+3. **A member whose profile has no birth** enters it on the page, and it is saved to the account. The page never overwrites a saved birth.
+4. **A member logged in with Google** is told so, and is asked to link LINE to the same account first (`/api/auth/link/start/line`, back to this page), then to log in with LINE to claim. A LINE login before the link could make a second account.
+5. **A packet that cannot pay** says why and offers a way on: the reader's own packet, one already opened, or today's limit reached.
+6. A visitor's typed birth stays in the tab. A member's lives in the account.
 
 Nothing reaches the real page until the owner picks from the samples.
 
