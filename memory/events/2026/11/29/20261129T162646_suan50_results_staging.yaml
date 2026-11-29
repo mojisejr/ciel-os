@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T162646_suan50_results_staging
+type: closeout
+recorded_at: "2026-11-29T16:26:46+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver 25F on staging for owner review.}
+outcome:
+  status: suan50-results-staged-for-owner-review
+  summary: Office Promotions → SUAN50 → Results shows distinct buyers, settled orders and gross, return usage on Bangkok days 1–7, and 99-baht renewals among buyers who have reached their stored expiry. Signup channel and purchase post are reported independently.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.140"
+  slice: "25"
+  repository: {project: praneet-durianote, head: 3368d4eab0d1fcc2e3ff8f8e8b50bab386a25b45}
+  deployment: {environment: preview, id: dpl_FN5FKMaBg5M2Tk5UsFns745E8s26, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html#results-SUAN50'}
+  database:
+    project: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261129091731_office_suan50_results.sql
+    method: Staging Dashboard SQL Editor. CLI migration history was not changed.
+    proof: supabase/tests/office-suan50-results.sql
+  checks:
+    - Hosted Chrome opened from the Office promotions menu. Ordinary accounts showed zero settled SUAN50 orders. The QA and owner group showed one settled order, 49 baht gross and 50 baht discount, consistent with the existing PromptPay Test payment in Payments. One buyer was still being followed and one was not yet due for renewal. The owner RPC matched and rejected non-owners and anonymous execution.
+    - The rollback SQL proof reconciled ten paid orders and buyers at 490 baht gross, 500 baht discount, two of four due buyers renewing at 99 baht, and two of seven measured buyers returning. Same-day use, duplicate read and write, pending orders, manual Pro and missing measurement history were handled. Signup and purchase attribution and Bangkok date boundaries passed.
+    - Browser fixtures and hosted Chrome covered 320, 390 and 1280 CSS px. Fixtures also covered enlarged text at 320. Date fields stayed grouped with their apply button. Payments return preserved the custom dates, QA group and open source disclosure. All 179 application tests and the design contract audits passed.
+    - The Ready Preview owns the staging alias. Production checkout still returns HTTP 404 and production Welcome kept its previous content hash. The unrelated product landing.css edit was preserved.
+  images:
+    - workstreams/praneet-durianote-001/review/ops-25f-suan50-390.png
+unresolved:
+  - The live staging cohort has not reached renewal, and natural retention is still unverified. The 2-of-4 result used a rollback fixture. Office has no verified fee, external refund or bank transfer data. Omise PromptPay cannot be refunded through Omise, so provider refund reconciliation was unavailable for this rail.
+  - Native social handoff, physical bank scan, reserved roster, Omise Live and production remain separate.
+next_action:
+  action: Review the staging report on mobile. Choose QA and owner accounts to see the existing 49-baht Test payment, and compare the two follow-up counts and sources before accepting 25F.
