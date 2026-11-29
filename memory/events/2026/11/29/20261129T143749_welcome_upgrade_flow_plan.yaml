@@ -1,0 +1,23 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T143749_welcome_upgrade_flow_plan
+type: closeout
+recorded_at: "2026-11-29T14:37:49+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Record the agreed two-plan Welcome and account purchase journeys.}
+outcome:
+  status: recorded
+  summary: Revision 0.140 records the Welcome, signed-in Lite, and campaign entry paths into the existing checkout and Office. It proposes one optional checkout code field alongside automatically applied post links. This checkpoint covers planning and local source review.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.140"
+  slice: "25"
+  repository: {project: praneet-durianote, head: aeb4144731890e319ea5dc7d45df20f79ea87fa6}
+  checks:
+    - Local product source confirms the staging offer already accepts SUAN50 by link or input and keeps post context on the offer Google return. The existing server quote and order creation enforce eligibility, amount and order reuse.
+    - The product design contract is machine-checkable. The plan references the existing Welcome, account, checkout and Office patterns and adds rendered acceptance and per-order reconciliation criteria.
+unresolved:
+  - The proposed entry points, account return, and the campaign-to-Lite Google flow have not been implemented or browser-tested in this checkpoint. Confirm the checkout code placement when approving the staging build.
+  - Native social handoff, physical device and bank scan, new Google buyer payment, natural retention and the reserved roster remain unverified. The event-based webhook remains in use in the shared Test account.
+  - Provider net and bank transfers remain unavailable. Office staging review, Omise Live approval, production, live reconciliation and 25F remain separate.
+next_action:
+  action: Review the 0.140 plan and approve the staging build of the three entry paths using the existing 25E Test checkout as the shared destination.
