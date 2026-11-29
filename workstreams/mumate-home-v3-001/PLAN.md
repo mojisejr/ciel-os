@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.4
+**Plan revision:** 0.5
 **Execution phase:** 1
 **Execution state:** executing
 **Parallelism:** proposed
@@ -41,17 +41,24 @@ A promote carries all of mootech-fe main, including other people's unfinished wo
 
 Revision 0.2 sent each slice to production on its own. That misread the owner. He corrected it: "เราจะไม่จบที่ prod ที่ละอย่างนะ แต่เราจะ ทุกอย่าง ให้เสร็๗บน staging ก่อนแล้ว prod ที่เดียวถ้าเป้นไปได้ มันจะต้องเป็ฯแบบนั้น".
 
-Each slice is still vertical: one component built end to end (screen, data, tests) and checked by the owner on staging. Production waits until every slice is done on staging. Then home is released in one promote (slice 5). The rule from revision 0.2 for that promote stands: anything not ready is switched off, avoided or kept at its old version, as the owner decides then. Revision 0.2's slice cut also stands: the fortune card is one slice, and the FOMO items are split by data source.
+Each slice is still vertical: one component built end to end (screen, data, tests) and checked by the owner on staging. Production waits until every slice is done on staging. Then home is released in one promote (the last slice). The rule from revision 0.2 for that promote stands: anything not ready is switched off, avoided or kept at its old version, as the owner decides then. Revision 0.2's slice cut also stands: the fortune card is one slice, and the FOMO items are split by data source.
 
 ## Revision 0.4 (owner, 2026-11-29)
 
 The owner settled slice 1's open points and told the agent to start it: "ใต้กล่อง เริ่มเลย". New members see empty slots. The pin list is the design's seven features, followed by the older shortcut items so nobody loses what they pinned. Pinning happens only on home and only from that list; feature pages get no pin button. The ใหม่ tag and the slots stay as designed. Icons are exported from the Figma file. เสี่ยงเซียมซี opens เซียมซีโป๊ยเซียน. The newcomer guide card stays and moves below the favourites box. He added reordering by drag, as he described it: a long press lifts the icon over an overlay, the other icons move aside as it is dragged, and releasing drops it into that slot.
 
+## Revision 0.5 (owner, 2026-11-30)
+
+Slice 1 was accepted on staging. Before slice 2 the owner asked whether the card's แชร์ให้เพื่อน button would work yet and how the date strip at the top of the card changes the card. Neither is in slice 2. The owner took the agent's proposal: "เอาตามนั้น".
+
+- Slice 2 leaves out แชร์ให้เพื่อน until sharing is built, and ดูดวงฉันแบบเต็ม spans the row.
+- The seven-day strip becomes slice 5. Paid members tap a day to switch the card. Free members see the strip with only today open and the other six days locked. The change of day uses framer-motion.
+- The release becomes slice 6.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
-- Seven-day strip: the per-day data is the paid calendar's; whether free members see it is the owner's call.
 - อัพเกรด pill with -50%: needs the offer's package and code.
 - แชร์ให้เพื่อน: needs a share image and a landing page for the friend.
 - FOMO 03 and friends who opened today: no such count exists yet.
@@ -65,4 +72,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [2. The fortune card as designed](slices/2.md)
 - [3. FOMO from QI and check-in](slices/3.md)
 - [4. FOMO from free uses](slices/4.md)
-- [5. Release home v3 to production in one promote](slices/5.md)
+- [5. The seven-day strip on the fortune card](slices/5.md)
+- [6. Release home v3 to production in one promote](slices/6.md)
