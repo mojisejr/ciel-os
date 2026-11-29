@@ -1,0 +1,54 @@
+{
+  "schema_version": "ciel.event.v0.1",
+  "id": "evt_20261129T160509_praneet_nolife_canvas_motion_study",
+  "type": "closeout",
+  "recorded_at": "2026-11-29T16:05:09.599808+07:00",
+  "recorded_by": {
+    "human": "owner",
+    "agent": "codex"
+  },
+  "workstream": {
+    "id": "praneet-video-posts-001",
+    "lane": "single",
+    "objective": "Study NoLife Animation's café poses and cuts, build a code-only motion sample, and compare reusable 2D rig approaches."
+  },
+  "outcome": {
+    "status": "recorded",
+    "summary": "Delivered a local 7.5-second café reconstruction from sampled poses. JavaScript Canvas draws the scene and characters, interpolates their poses and transforms the grip with the cup. Chromium via Playwright renders frames and FFmpeg encodes the MP4. Vdo-learn records which visual beats can transfer to a Durianote spot."
+  },
+  "evidence": {
+    "repository": {
+      "head": "bbf2e0c4b7e9c4edd37ea4298cdf87e128a4479f"
+    },
+    "reference": "https://www.tiktok.com/@nolife_animation/video/7680276450016120084",
+    "observation": "N2 sampled the picture at about 5.77, 6.99, 7.92, 8.61 and 9.87 seconds. TikTok displayed a creator-applied AI-generated label.",
+    "lesson": "checkouts/praneet-office/studio/library/tiktok-stickman-orchard/lesson.md",
+    "artifact": "checkouts/praneet-office/.local/studio/vdo-learn/nolife-cafe-motion-20261129/cafe-stickman-motion-study.mp4",
+    "sha256": "a3271898cd9f19dc25b3981bc8e978a0afc65d39a322c3bcb3d1e429786adc44",
+    "source": "checkouts/praneet-office/.local/studio/vdo-learn/nolife-cafe-motion-20261129/scene.js",
+    "render": "checkouts/praneet-office/.local/studio/vdo-learn/nolife-cafe-motion-20261129/render.cjs",
+    "verification": "Full MP4 decode passed. H.264/AAC, 1080 x 1920, 225 video frames at 30 fps, 7.5 s. Inspected eight samples from the encoded video including the cut to the cup and the lip contact. Validated the lesson evidence sample bounds.",
+    "research": [
+      {
+        "source": "https://github.com/4mJ0k3r/animation-skill",
+        "finding": "Documents vanilla Canvas, analytic two-bone IK and frame capture."
+      },
+      {
+        "source": "https://github.com/loktar00/sprite-stack-animation",
+        "finding": "Demonstrates canvas-based locomotion with planted feet and two-bone leg IK."
+      },
+      {
+        "source": "https://opentoonz.readthedocs.io/en/latest/create_animations_using_plastic_tool.html",
+        "finding": "Documents mesh deformation from a 2D skeleton authored on a timeline."
+      }
+    ],
+    "previous": "memory/events/2026/11/29/20261129T153544_praneet_stickman_blender_limb_proof.yaml"
+  },
+  "unresolved": [
+    "The NoLife creator's authoring tools and model are unconfirmed. This was a visual approximation from sampled frames with synthesized foley and no original dialogue.",
+    "The motion study uses scene-specific poses. Transfer to a recurring orchard character, audience response, prior billing reconciliation and the overlap between praneet-office and praneet-web workstreams remain open."
+  ],
+  "next_action": {
+    "action": "Review the café study and, if selected for Durianote, transfer the look, anticipation and hand-contact timing to the original orchard character using the existing rig."
+  }
+}
