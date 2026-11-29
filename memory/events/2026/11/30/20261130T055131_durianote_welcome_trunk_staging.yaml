@@ -1,0 +1,34 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T055131_durianote_welcome_trunk_staging
+type: closeout
+recorded_at: "2026-11-30T05:51:31+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver the shared Welcome timeline and linked pin with the same-trunk observation case on staging.}
+outcome:
+  status: welcome-trunk-staged-for-owner-review
+  summary: Welcome 01 shows three medicines on each date and recomputes repeated groups when the prior record changes. Welcome 02 uses the notebook story timeline, with a labelled simulated pair of the same trunk and the shared before and after photo review. Welcome 03 opens the later source record and its example appointment from the pinned card.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.144"
+  slice: "26"
+  repository: {project: praneet-durianote, head: 21126ed956da0cfe34fd6f86b21f4d8aad74852b, branch: codex/welcome-flower-26}
+  deployment: {environment: preview, id: dpl_ASoYzeKxYuadhsfiU9tz9UejBwuA, url: 'https://durianote-staging-mojisejr.vercel.app/welcome.html#present'}
+  checks:
+    - Rendered the actual notebook at 390 CSS px with two fixture photos in the public sample. Compared its story rows, selection markers, action labels and comparison sheet with Welcome. Both use the shared timeline renderer, row and review styles, and photo review. The second selected record opens the comparison immediately.
+    - Exercised 01 through 03 locally in Chrome at 320, 390 and 1280 CSS px and 320 at 170 percent text size. Repeated the journey in Chrome at 390 using staging assets loaded through authorized Vercel access. Verified the direct comparison and the two-record selection with the later record chosen first. Checked the five-day interval, both dates and notes, the same later record and appointment from the pin, FAQ, Lite link and the older flower anchor. Demo interactions made no write requests and stored no local data.
+    - Preview build, design token, accessibility, spacing, typography and touch audits, and all 179 product tests passed. The staging alias resolves to the Ready Preview. Production Welcome bytes matched before and after and production checkout returned HTTP 404. The other checkout still has its existing landing.css edit.
+  images:
+    - workstreams/praneet-durianote-001/review/welcome-26-trunk-01-390.png
+    - workstreams/praneet-durianote-001/review/welcome-26-trunk-timeline-390.png
+    - workstreams/praneet-durianote-001/review/welcome-26-trunk-timeline-selection-390.png
+    - workstreams/praneet-durianote-001/review/welcome-26-trunk-compare-before-390.png
+    - workstreams/praneet-durianote-001/review/welcome-26-trunk-compare-after-390.png
+    - workstreams/praneet-durianote-001/review/welcome-26-trunk-pin-390.png
+    - workstreams/praneet-durianote-001/review/welcome-26-trunk-pin-record-390.png
+  asset_provenance: web/public/landing/ASSETS.md
+  prior_lite_save: memory/events/2026/11/29/20261129T200529_durianote_flower_welcome_staging.yaml
+unresolved:
+  - Physical-phone owner review and approved real photographs of the same trunk on two dates remain pending. The example date does not send a reminder. Google sign-in through first Lite save was verified in the prior Slice 26 closeout. This revision rechecked the link and public scenes.
+  - Cross-season tracking, sharing, Omise Live and production release remain separate decisions.
+next_action:
+  action: Owner opens 02 on a phone, selects two records and toggles the same trunk before and after, then opens the later observation from the 03 pin. Slice 27 starts on a separate owner instruction.
