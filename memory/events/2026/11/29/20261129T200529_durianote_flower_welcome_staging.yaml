@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T200529_durianote_flower_welcome_staging
+type: closeout
+recorded_at: "2026-11-29T20:05:29+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Stage the Welcome flower case and verify the first Lite save.}
+outcome:
+  status: flower-welcome-staged-for-owner-review
+  summary: Welcome can open the 20 November one-time watering note, distinguish two branches observed on 25 November and open the planned 27 November recheck for branch B. Start free follows the existing Google and Lite onboarding flow. The case ends before a follow-up result and uses images visibly labelled ภาพจำลอง.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.141"
+  slice: "26"
+  repository: {project: praneet-durianote, head: bcbb2e2382d8744aa55d81a7245564dca92fe6c1, branch: codex/welcome-flower-26}
+  deployment: {environment: preview, id: dpl_2PEMvt4YMvGtitSRgE1xR6uZWSiG, url: 'https://durianote-staging-mojisejr.vercel.app/welcome.html#flower-case'}
+  checks:
+    - Hosted Chrome loaded the two pictures and opened both date disclosures. From the case CTA while signed out, Google returned to a Lite QA account with no gardens. The test added สวนทดสอบ Slice 26 and confirmed one watering record. After reload, History showed one record and opened its details.
+    - Local Chrome rendered 320, 390 and 1280 CSS px and 320 at 170 percent text size. Both pictures loaded, the native disclosures worked by keyboard and pointer, dates matched the story, and the CTA remained visible with no overflow. The case sent no write requests and created no local storage entries before sign-in. The design token, accessibility, spacing, type and touch audits passed. All 179 product tests and the Preview build passed.
+    - The branch was copied into the bound product repository without changing its checkout or existing landing.css edit. The staging alias points to the Ready Preview. The production Welcome bytes matched before and after, and production checkout stayed HTTP 404.
+  images:
+    - workstreams/praneet-durianote-001/review/welcome-flower-26-390.png
+    - workstreams/praneet-durianote-001/review/welcome-flower-26-lite-save-390.png
+  asset_provenance: web/public/landing/ASSETS.md
+unresolved:
+  - Owner acceptance on a physical phone and permission for a real same-branch photo sequence remain pending. No later observation is available for branch B. The 390-pixel hosted pictures use Chrome device emulation.
+  - Disease follow-up, cross-season example, sharing and native social handoff belong to later work. Rewards, real willingness to pay and renewal, physical bank scan, fees and payouts, reserved roster, Omise Live and production remain separate.
+next_action:
+  action: Owner opens the staged flower case and checks whether the watering date, two branch observations and next visit are clear on a phone. Start Slice 27 only after a separate owner instruction.
