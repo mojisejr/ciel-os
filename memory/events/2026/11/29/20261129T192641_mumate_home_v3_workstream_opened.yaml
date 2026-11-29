@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T192641_mumate_home_v3_workstream_opened
+type: decision
+recorded_at: "2026-11-29T19:26:41+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Open a workstream for home v3 so its components are built and recorded one at a time, apart from the ปีชง lane."
+  scope:
+    - "Plan revision 0.1 with five slices: favourites box and pin sheet, fortune card look and the full-reading button, today's lucky colours and the chart's colours, FOMO lines from existing data, and the production release."
+  out_of_scope:
+    - "Starting any slice. This record names none, so it authorizes none."
+    - "The parts that wait on other work or an owner decision, listed in the plan under Not yet sliced."
+
+outcome:
+  status: workstream-opened
+  decision: >-
+    The owner asked for a workstream so home's progress is tracked, and left the choice between a new one
+    and the ปีชง lane to the agent. The agent chose a new one: home is a different outcome from the ปีชง page,
+    whose slice 10 waits only on release inputs, and mixing them would make Wake report one lane's state for
+    the other. The review and the component map recorded under mumate-taisui-2570-001 today are this
+    workstream's basis and stay where they are.
+  owner_statements:
+    - "ผมว่าเราต้องเปิด workstream จะได้ตามงานและ บันทึกความคืบหน้าได้ต่เนื่องหน่อย คุนคิดว่าไง ถ้าโอเคเปิด workstream ใหม่เลย ดีมั๊ยหรือ ต่อ workstream เดิมได้ก็โอเค แล้วแต่คุนถนัด"
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.1"
+  repository:
+    head: "663774e61fc58927cdc63551ce8a38f462d2aa0b"
+    branch: hq/20261111
+  basis:
+    - memory/events/2026/11/29/20261129T163645_mumate_taisui_2570_home_v3_gap_review.yaml
+    - memory/events/2026/11/29/20261129T192347_mumate_taisui_2570_home_v3_component_map.yaml
+  code: "mootech-fe origin/main bb1a82d; round 1 is PR 980 (d7df7cf) by a teammate."
+
+unresolved:
+  - "Slice 1 needs the owner's go and one decision: empty favourite slots for a new member, as the design shows, or today's four defaults."
+  - "The plan's Parallelism is proposed: the ปีชง lane and the teammate also work in mootech-fe. Home files are separate from the ปีชง page; the slice-1 decision should say whether the lanes may run together."
+  - "Whether the teammate who built round 1 continues any of these slices is the owner's call."
+
+next_action:
+  action: "The owner gives the go for slice 1 and picks empty slots or defaults; the agent then records the slice decision and builds it."
