@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.137
+**Plan revision:** 0.138
 **Execution phase:** 25
 **Execution state:** executing
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current decision · revision0.137 · ข้อเสนอ SUAN50 และคำสั่งซื้อ 25D
+## Current decision · revision0.138 · ชำระ PromptPay ในระบบทดสอบ 25E
+
+[ขอบเขต staging และเกณฑ์ยืนยันเงินกับสิทธิ์ Pro](slices/25.md#promptpay-sandbox)
+
+## Prior decision · revision0.137 · ข้อเสนอ SUAN50 และคำสั่งซื้อ 25D
 
 [กติกา SUAN50 และเกณฑ์ทดสอบบน staging](slices/25.md#suan50-order)
 
