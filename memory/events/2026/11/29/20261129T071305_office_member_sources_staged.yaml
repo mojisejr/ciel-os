@@ -1,0 +1,41 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T071305_office_member_sources_staged
+type: closeout
+recorded_at: "2026-11-29T07:13:05+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver 25C member sources on staging for owner review.}
+outcome:
+  status: staging-member-sources-pending-owner-review
+  summary: Marketing and Overview share one applied Bangkok date range and pending custom date fields. The report splits signups and first writers by signup source, including unknown. Channel drilldown retains the range and shows links. Confirmed existing-account opens and lifetime campaign totals have separate labels and sections.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.136"
+  slice: "25"
+  repository: {project: praneet-durianote, head: 7bccb386741002093d4bbc3b4c399c6fea540a7e}
+  base: 0ac4fcdfcb6e418bb394d3c9661da8176164dadf
+  deployment: {environment: preview, id: dpl_5iBLW2pwam8vssgA1oFCPpsLwi11, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html#marketing'}
+  database:
+    project: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261129000252_office_campaign_sources.sql
+    proof: supabase/tests/office-campaign-sources.sql
+    result: Applied in the staging SQL editor. Rollback fixture proved 5 starters = 3 Facebook link + 2 unknown, exact Overview parity, a repeat existing-account open adds one visit and zero signups, missing visit stays unknown, legacy totals remain, owner guard denies members and anonymous requests.
+  checks:
+    - 171 tests pass, including cross-tab callback, RPC retry and already-signed-in campaign entry. Preview build and DESIGN validator pass.
+    - Signed-in live staging showed 3 signups, split Facebook 1 and unknown 2, with 0 starters in the measured signup group. Marketing showed the Facebook links and lifetime totals. The selected 14-day range survived drilldown and return to Overview, which showed the same 3 signups and 0 first writes.
+    - Unauthenticated deployed owner panel returns 401. Verified staging alias targets the new preview and production alias still targets its earlier deployment.
+    - Local Chrome rendered the real Office route with in-browser owner panel and RPC fixtures at 320, 390 and 1280 CSS px and 320 with 200 percent text. Checked expected counts, long Thai titles, large numbers, overflow, retry and applied vs pending date state. Visual review put nonzero channels and unknown ahead of zero channels in the sample. Images below use synthetic data.
+    - Browser design token, axe and touch-target audits passed. Generic spacing and typography checks flag the shared mobile nav's 2px icon gap and treat intentional 14px labels and notes as body copy. Visual and overflow checks passed.
+  images:
+    - workstreams/praneet-durianote-001/review/ops-25c-mobile-marketing-390.png
+    - workstreams/praneet-durianote-001/review/ops-25c-mobile-link-390.png
+    - workstreams/praneet-durianote-001/review/ops-25c-custom-320.png
+    - workstreams/praneet-durianote-001/review/ops-25c-large-text-320.png
+    - workstreams/praneet-durianote-001/review/ops-25c-marketing-1280.png
+unresolved:
+  - Owner accepted 25B chart UI on a physical phone. Natural 7/30-day retention cohorts remain unobserved.
+  - 25C physical-phone UI and real Facebook/TikTok app handoff into an external browser and Google still need verification. Prior desktop Facebook OAuth evidence remains in memory/events/2026/11/27/20261127T224454_facebook_signup_verified.yaml.
+  - The new later-open metric counts visits with a confirmed existing account from the 25C measurement start. Earlier or anonymous opens are available only as undifferentiated opens in lifetime totals.
+  - Staging advisor security refresh was not confirmed. Owner-only access was verified by SQL and deployed unauthenticated API checks.
+  - Product branch codex/office-attribution-25c remains unmerged. Production and 25D–25F await separate owner decisions. SUAN50 terms and eligibility and merchant channels remain deferred. Unrelated landing.css changes on codex/profile-layout are preserved.
+next_action:
+  action: Owner reviews Marketing and campaign drilldown on staging. Verify native social to Google handoff before any production release decision.
