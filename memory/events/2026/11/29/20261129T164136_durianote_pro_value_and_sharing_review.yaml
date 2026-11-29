@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T164136_durianote_pro_value_and_sharing_review
+type: closeout
+recorded_at: "2026-11-29T16:41:36+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Review Lite and Pro value, Welcome accuracy, and sharing before public promotion.}
+outcome:
+  status: recorded
+  summary: The review found enough distinct Pro value to test with growers who manage several gardens or take follow-up photos. The 99-baht price has no real purchase or renewal proof. Welcome can explain the existing workflow with the current journal UI before Pro gains another feature.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.140"
+  slice: "25"
+  repository: {project: praneet-durianote, head: 3368d4eab0d1fcc2e3ff8f8e8b50bab386a25b45}
+  sources:
+    - web/welcome.html
+    - web/journal.js
+    - web/catalog.js
+    - supabase/migrations/20261129025936_office_promptpay_sandbox.sql
+    - workstreams/praneet-durianote-001/review/25e-welcome-packages-390.png
+    - workstreams/praneet-durianote-001/review/connected-home-390.png
+    - workstreams/praneet-durianote-001/review/connected-compare-390.png
+  findings:
+    - Lite can write in one garden, read prior records, keep 20 tracking photos, compare sprays in the spray composer and compare photos from a linked story in a basic view. The planned one-use spray comparison counter is still deferred.
+    - Pro adds writing in multiple gardens, 1,000 tracking photos total, guided same-angle capture and advanced photo review. Automatic seasonal comparison was paused and removed in product commit 9767421. Welcome uses bespoke teaching scenes and its package card has no preview of the Pro follow-up workflow.
+    - The Office campaign and Test checkout proofs remain distinct from a member sharing a selected garden item. The existing launch gates in Slice 25 already require limited, revocable sharing and measurement before rewards.
+  proposals_for_owner_review:
+    welcome: Keep the two plans and the 99-baht price for a small pilot. Keep the three orchard questions, refresh the scenes to match the current journal and demonstrate a real follow-up from an original record to two dated photos and notes. Label each example by plan and keep the demo accessible before login. Reuse the same shareable example in social content and in the contextual upgrade entry.
+    sharing: Start with one flower-cohort card available from either plan. Show an owner-approved preview before issuing a revocable, read-only link. Open the card before signup, offer Start free, and record source across Google and first save. Keep names, precise location, private notes and images out of the first card, and keep the social link preview generic. Give share and copy-link actions plus a useful closed-link page. Test forwarding, revocation and native mobile handoff. Use Office to measure human link opens, first saves and later use separately from campaign origin and QA traffic.
+    rewards: Test unpaid sharing first. If invited growers start recording, pilot one capped, non-stackable reward per eligible invitee after their first saved garden activity and return on a later day. A proposed reward is seven days of Pro for each party, extending the referrer's active Pro. Show the qualification and expiry before granting, and preserve existing records when the trial ends. Keep the test distinct from SUAN50 and the reserved co-development offer.
+unresolved:
+  - Grower willingness to pay 99 baht, real return and renewal, demand for sharing, and reward eligibility and limits await evidence or owner decisions. The actual staging SUAN50 cohort has yet to mature. Historical reporting uses a rollback fixture for renewals.
+  - Native social handoff, physical bank QR scan, provider fees and payouts in Office, reserved roster, Omise Live approval and production remain open. Wake flags the bound product checkout with unrelated landing.css work, so this review used the clean recorded staging branch in a separate checkout.
+next_action:
+  action: Review the proposed Welcome follow-up example and flower-cohort share card with the owner. After scope approval, verify Welcome and the in-app upgrade on staging with sample data, then measure no-reward sharing before deciding whether to pilot rewards.
