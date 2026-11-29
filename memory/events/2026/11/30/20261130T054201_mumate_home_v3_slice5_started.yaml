@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T054201_mumate_home_v3_slice5_started
+type: decision
+recorded_at: "2026-11-30T05:42:01+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 5 of plan revision 0.6: the seven-day strip on home's fortune card, open to every member, on staging."
+  scope:
+    - "mootech-fe: the strip of today and the next six days, with grade-coloured dots, on HomeFortuneCard. Tapping a day switches the card to that day, with framer-motion; the header becomes month-only; ดูดวงฉันแบบเต็ม follows the selected day. Tests come with it."
+    - "A rendered sample for the owner before the pull request; a pull request to main, which staging deploys."
+  out_of_scope:
+    - "Swiping the card to change day, any locked day, and any change to the calendar's routes or pages."
+    - "Production; it waits for slice 6."
+
+outcome:
+  status: decided
+  slice: "5"
+  parallelism: approved
+  decision: >-
+    The owner chose slice 5 after slice 2 was accepted. The agent then corrected its own earlier claim. The
+    calendar's per-day data is not paid-only: since 2026-10-20 the month and day routes open today and the
+    next six days to free members (FREE_CALENDAR_WINDOW_DAYS = 7), and they refuse other days on the server.
+    So revision 0.5's six locked days would have closed days the calendar already gives away. The owner
+    opened the whole strip to every member. Running beside other mootech-fe work keeps the approval given
+    for slices 1 and 2, because this slice touches only home's own files.
+  owner_statements:
+    - "ชิ้น 5 แถบ 7 วัน"
+    - "เปิดครบทุกคน"
+  conditions:
+    - "Stop and ask when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "5"
+  repository:
+    head: "953f322186aeea6ea431624f15bb1d16042f00ec"
+    branch: hq/20261111
+  supersedes: memory/events/2026/11/30/20261130T045549_mumate_home_v3_rev05_strip_slice.yaml
+  code: "mootech-fe origin/main 5650f6f"
+  code_read:
+    - "lib/v2/entitlement.ts: FREE_CALENDAR_WINDOW_DAYS = 7; calendarDateOpen opens every date for paid tiers and freeWindowDates(today) for FREE; calendarMonthReachable lets FREE reach the months that window covers."
+    - "pages/api/v2/calendar-month.ts serves FREE the covered months with days outside the window locked (no percent or grade); pages/api/v2/day-detail.ts answers outOfSpan for a FREE date outside the window."
+    - "The component map (20261129T192347) called the month route paid-only from a stale comment in features/v2-calendar/hooks/fetch-month.ts; the route itself changed in #358 phase 3."
+
+unresolved:
+  - "The parallelism approval carries forward from the owner's go for slices 1 and 2 rather than a new statement for slice 5."
+  - "A member who never opened the calendar will now trigger the month compute from home, about 6.8 s upstream the first time per month; the strip fills in after today's card."
+
+next_action:
+  action: "Branch mootech-fe from origin/main, build slice 5 with tests, and show the owner a rendered sample before opening the pull request."

@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.5
-**Execution phase:** 2
+**Plan revision:** 0.6
+**Execution phase:** 5
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -54,6 +54,13 @@ Slice 1 was accepted on staging. Before slice 2 the owner asked whether the card
 - Slice 2 leaves out แชร์ให้เพื่อน until sharing is built, and ดูดวงฉันแบบเต็ม spans the row.
 - The seven-day strip becomes slice 5. Paid members tap a day to switch the card. Free members see the strip with only today open and the other six days locked. The change of day uses framer-motion.
 - The release becomes slice 6.
+
+## Revision 0.6 (owner, 2026-11-30)
+
+Slice 2 was accepted on staging, and the owner chose slice 5 next. Before building it, the agent found that revision 0.5 rested on a wrong statement of its own. It had said the calendar's per-day data was paid-only. It is not: since 2026-10-20 the calendar opens today and the next six days to free members (`lib/v2/entitlement.ts`, `FREE_CALENDAR_WINDOW_DAYS = 7`), through both its month and its day routes. Locking six days on home would have closed days the calendar gives away. The owner chose to open the whole strip to every member: "เปิดครบทุกคน".
+
+- The strip shows today and the next six days, open to every member. No day is locked, so no lock destination is needed.
+- The card's header becomes month-only, as designed, once the strip carries the day numbers.
 
 ## Not yet sliced
 
