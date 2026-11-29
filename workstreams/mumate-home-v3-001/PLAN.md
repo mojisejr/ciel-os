@@ -4,7 +4,7 @@
 **State:** active
 **Execution lane:** home-v3
 **Plan revision:** 0.5
-**Execution phase:** 1
+**Execution phase:** 2
 **Execution state:** executing
 **Parallelism:** proposed
 
