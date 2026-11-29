@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T073533_suan50_order_staged
+type: closeout
+recorded_at: "2026-11-29T07:35:33+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Prove 25D from SUAN50 offer to a test order on staging.}
+outcome:
+  status: staging-suan50-order-verified
+  summary: Offer and order are live on staging. The first test campaign link was issued through the authorized owner account from draft revision 5. An eligible Lite test buyer confirmed a 49-baht order and reopened the same reference, with test totals separated in Office.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.137"
+  slice: "25"
+  repository: {project: praneet-durianote, head: 38d327fe3ed64be5737b1e1a9a2ca481118b16df}
+  base: 7bccb386741002093d4bbc3b4c399c6fea540a7e
+  deployment: {environment: preview, id: dpl_BnPGByZ2AXHCRG9ZXAeEFFMfxPoS, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html#offer-SUAN50'}
+  buyer: 'https://durianote-staging-mojisejr.vercel.app/offer.html?post=d4106579-ee8b-4370-ab54-ff9ecff102fb'
+  database:
+    project: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261129002030_office_suan50_offer.sql
+    proof: supabase/tests/office-suan50-offer.sql
+    result: Passed locally and in a staging rollback transaction. Verified new and existing Lite, active Pro and reserved group, previously paid account, expiry at 336 hours, pause, tampered client price, duplicate confirmation, private order and owner-only access, and immutable campaign creative and order amount.
+  computer_use:
+    - In signed-in Office on staging, opened Promotions and SUAN50, issued the Facebook mobile-test offer from revision 5 and read the expiry of 13 December 2026 at 07:28 Bangkok time. The owner buyer saw active Pro and no purchase action.
+    - Signed a synthetic Lite account into an isolated protected preview connected to the staging database. Direct price was 99 baht. Applying the code or following the issued post showed 49 baht, 50-baht discount and 99-baht next price.
+    - Paused in Office with the 49-baht quote still open. Confirmation returned a 99-baht quote and asked for confirmation again. Reopened the original window and confirmed a 49-baht test order. Reload returned the same order reference with state awaiting payment and no entitlement or payment change.
+    - Reloaded the final alias in Office and observed regular totals 0 opens and 0 orders. Test and owner traffic showed 3 opens and 1 order, of which the post showed 2 opens and 1 order. The synthetic buyer login was retired and the exercise sign-in page was kept off the main staging alias.
+    - Staging Auth URL configuration lists the exact offer route and its query pattern. The staging authorize endpoint returned a redirect to Google; a new Google account completing this offer round trip was not exercised.
+  checks:
+    - 171 automated tests pass, preview build and DESIGN validator pass and product tree is clean. Deployed anonymous owner panel returns 401. Preview alias was set separately from production.
+    - Rendered buyer, receipt and Office using synthetic values at 320, 390 and 1280 CSS px and 320 with text doubled. Reviewed price order, single confirm action, wrapping and Thai names. Browser checks covered stale quote, reload, navigation, no overflow or page errors. Axe on the buyer and Office fixture pages found zero violations.
+  images:
+    - workstreams/praneet-durianote-001/review/local-review-image-omitted
+    - workstreams/praneet-durianote-001/review/ops-25d-receipt-390.png
+    - workstreams/praneet-durianote-001/review/local-review-image-omitted
+    - workstreams/praneet-durianote-001/review/ops-25d-ops-390.png
+    - workstreams/praneet-durianote-001/review/local-review-image-omitted
+    - workstreams/praneet-durianote-001/review/ops-25d-ops-large-320.png
+unresolved:
+  - Physical-device review and a real new-account Google sign-in through the offer, including Facebook and TikTok native handoff, remain unverified. Natural 7/30-day retention remains unobserved.
+  - Reserved co-development eligibility is separate and tested with a fixture; no real roster or trial migration was applied.
+  - No payment provider or entitlement activation is connected in 25D. PromptPay sandbox and verified settlement belong to 25E. Actual merchant channels and production still require a separate decision.
+  - Product branch remains unmerged. Unrelated landing.css changes on codex/profile-layout are preserved.
+next_action:
+  action: Owner checks the staged quote and Office, then separately decides whether to start 25E PromptPay sandbox settlement.
