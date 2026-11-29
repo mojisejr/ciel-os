@@ -1,0 +1,64 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T044522_mumate_home_v3_slice1_staging_accepted
+type: closeout
+recorded_at: "2026-11-30T04:45:22+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 1 of plan revision 0.4: the favourites box, the pin sheet and long-press drag on home, checked on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "1"
+  summary: >-
+    Slice 1 is on staging and the owner accepted it there ("ผ่านแล้ว") after
+    checking it on a phone. The owner merged mootech-fe PR 984 into main as
+    e6b20a2, whose tree matches the PR head 74dd041 exactly. Staging rebuilt
+    on its own; about eight minutes after the merge its /api/health answered
+    with that revision and status ok. Production is unchanged: home v3 goes to
+    production in one promote at slice 5.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "1"
+  repository:
+    head: "ffea669d29373a656d626797c6abd01c5ee7b3e4"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/29/20261129T195139_mumate_home_v3_slice1_started.yaml
+  pr_record: memory/events/2026/11/29/20261129T204504_mumate_home_v3_slice1_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/984
+    head_sha: 74dd04189d7d1fe1da59ff2b281abe0c59df65e2
+    merge_commit: e6b20a2cf0c78c5487cb8bcbacd01c037e59baa0
+    base: main
+  staging:
+    health_sha: e6b20a2cf0c78c5487cb8bcbacd01c037e59baa0
+    health_status: ok
+  owner_statements:
+    - "Merged แล้ว"
+    - "ผ่านแล้ว"
+  local_checks:
+    - "git fetch origin main in the fe worktree: e6b20a2 is the tip of origin/main, and git diff 74dd041 e6b20a2 is empty."
+    - "app.staging.mumate.co/api/health returned sha e6b20a2cf0c78c5487cb8bcbacd01c037e59baa0, env staging, status ok."
+    - "Three of the new icons (siamsi, love, qi) answer 200 on staging, 5 to 7 KB each."
+    - "The agent did not open the signed-in home page itself; the phone check is the owner's."
+
+unresolved:
+  - "The owner's acceptance gave no detail on the long press inside LINE's iOS in-app browser; if it misbehaves for members, it is a fix inside this lane before slice 5."
+  - "The sheet's hint line, the ทางลัดอื่น ๆ heading, the round-1 shortcuts' sub-lines and the short names เบอร์มงคล and แมนิเฟสต์ remain the agent's draft wording; the owner may change them before slice 5."
+  - "เสี่ยงเซียมซี carries the design's sub-line ฟรีวันละครั้ง; whether เซียมซีโป๊ยเซียน is free once a day for every level was not checked."
+  - "Five round-1 shortcuts still use emoji icons; no drawn icon exists for them."
+  - "The private playable sample for this slice can now be deleted, on the owner's word."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner decides whether to start slice 2 (the fortune card as designed) and where ดูดวงฉันแบบเต็ม leads; the agent records that decision before any slice 2 code."
