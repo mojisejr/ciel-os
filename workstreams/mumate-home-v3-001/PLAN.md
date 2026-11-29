@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** proposed
@@ -28,12 +28,18 @@ What is done and what is missing is recorded in `memory/events/2026/11/29/202611
 - Work stays on home. Another page is read from, never changed. The one shared part is `DailyFortuneCard`, which ปฏิทินดวง also uses: home changes stay in its `home` variant, and each slice that touches it checks that the calendar is unchanged.
 - Prices, offer codes, packages, member-facing copy and who sees paid data are the owner's decisions.
 - UI is shown as a rendered sample on the real page before its pull request; samples are never committed.
-- Production releases are pressed by the owner.
+- Production releases are pressed by the owner, once per slice.
 - The teammate's round-1 work stays as built unless a slice names the change.
+
+## Revision 0.2 (owner, 2026-11-29)
+
+The owner asked whether the plan was cut as vertical slices. It was not fully: slices 1–4 of revision 0.1 stopped at staging and waited for a release slice at the end, the fortune card was split by layer into its look and its colours, and four FOMO items with different data sources shared one slice. He told the agent to recut it: "ปรับเป็ฯ vertical slice แล้ว สรุปอีกรอบ".
+
+Each slice now ends on production: built, tested, checked by the owner on staging, then released by the owner's promote and checked on production. A promote carries all of mootech-fe main, including other people's unfinished work. The owner settled how that is handled: "การ promote production เราจะ ทำแบบนั้นแหละ แต่ถ้าเราไม่พร้อมจริงๆ เราค่อยมาปิด อันที่ไม่พร้อม หรือ เลี่ยง หรือใช้อันเดิมอะไรก็ว่าไปที่หลังครับ". So before each promote the agent lists what else it carries, and anything not ready is switched off, avoided or kept at its old version, chosen by the owner at that time.
 
 ## Not yet sliced
 
-These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the release slice.
+These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
 - Seven-day strip: the per-day data is the paid calendar's; whether free members see it is the owner's call.
 - อัพเกรด pill with -50%: needs the offer's package and code.
@@ -45,8 +51,7 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 
 ## Slices
 
-- [1. Favourites box and the pin sheet](slices/1.md)
-- [2. Fortune card look and the full-reading button](slices/2.md)
-- [3. Today's lucky colours and the chart's colours](slices/3.md)
-- [4. FOMO lines from data that already exists](slices/4.md)
-- [5. Release home v3 to production](slices/5.md)
+- [1. Favourites box and the pin sheet, on production](slices/1.md)
+- [2. The fortune card as designed, on production](slices/2.md)
+- [3. FOMO from QI and check-in, on production](slices/3.md)
+- [4. FOMO from free uses, on production](slices/4.md)
