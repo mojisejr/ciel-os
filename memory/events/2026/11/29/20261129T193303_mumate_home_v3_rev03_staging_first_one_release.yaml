@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T193303_mumate_home_v3_rev03_staging_first_one_release
+type: decision
+recorded_at: "2026-11-29T19:33:03+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Correct the plan: every slice finishes on staging, then home goes to production in one promote."
+  scope:
+    - "Plan revision 0.3: slices 1–4 are each one component built end to end and checked by the owner on staging; slice 5 releases all of home in one promote."
+  out_of_scope:
+    - "Starting any slice. This record names none, so it authorizes none."
+
+outcome:
+  status: plan-revised
+  decision: >-
+    Revision 0.2 sent each slice to production on its own; the agent had misread the owner's answer about the
+    promote. The owner corrected it: all of home is finished on staging first, then released to production
+    once, if possible. The rule for that one promote stays as he set it: anything not ready is switched off,
+    avoided or kept at its old version, decided then. Revision 0.2's slice cut stands.
+  owner_statements:
+    - "เดี๋ยวนะ เราจะไม่จบที่ prod ที่ละอย่างนะ แต่เราจะ ทุกอย่าง ให้เสร็๗บน staging ก่อนแล้ว prod ที่เดียวถ้าเป้นไปได้ มันจะต้องเป็ฯแบบนั้น แผนเป็นแบบนั้นหรือเปล่า ?"
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.3"
+  repository:
+    head: "42815c53f0b93bd9a8a08d9b575cb82fd16a0663"
+    branch: hq/20261111
+  supersedes: memory/events/2026/11/29/20261129T193114_mumate_home_v3_rev02_vertical_slices.yaml
+
+unresolved:
+  - "Slice 1 needs the owner's go and one decision: empty favourite slots for a new member, as the design shows, or today's four defaults."
+  - "Parallelism stays proposed: the ปีชง lane and the teammate also work in mootech-fe; the slice-1 decision should say whether the lanes may run together."
+  - "Staging deploys mootech-fe main on every merge, so each finished slice is on staging at once; production keeps the old home until slice 5."
+  - "The one promote will also carry whatever else is on main by then, such as the teammate's friend reading (PR 976); per the owner, that is handled at the promote."
+
+next_action:
+  action: "The owner gives the go for slice 1 and picks empty slots or defaults; the agent then records the slice decision and builds it."
