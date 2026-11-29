@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T052418_mumate_home_v3_slice2_pr_opened
+type: closeout
+recorded_at: "2026-11-30T05:24:18+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 2 of plan revision 0.5: the fortune card as designed, on home."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  slice: "2"
+  summary: >-
+    This records the pull request, not the slice's delivery; the slice is accepted only after the owner checks
+    it on staging, which comes after he merges. mootech-fe PR 985 gives home its own HomeFortuneCard,
+    following the design: a sapphire card, a grade box and bar in the grade-scale colour, a glass panel with
+    the suitable and avoid lines, and two colour rows. Below them, ดูดวงฉันแบบเต็ม spans the row and opens the
+    calendar's page for the day. สีมงคลวันนี้ comes from the almanac through a new ungated read-only route.
+    สีตามพื้นดวง comes from engine life-path, fetched inside home-fortune and stored in home's own cache
+    row, never in the destiny cache. The shared DailyFortuneCard, the calendar and ดวงของฉัน are unchanged.
+    There is no share button and no seven-day strip. The owner approved a playable sample built from the
+    branch's real code ("ผ่าน เปิด PR ได้ --no-verify").
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "2"
+  repository:
+    head: "85aeb62ef798be58899ba4142730ffbd675a2cb3"
+    branch: hq/20261111
+  decision: memory/events/2026/11/30/20261130T045839_mumate_home_v3_slice2_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/985
+    head_sha: c909249709ad96d31733f3f202188ea8eb44d20f
+    base: main
+    branched_from: e6b20a2
+  owner_statements:
+    - "ผ่าน เปิด PR ได้ --no-verify"
+  local_checks:
+    - "scripts/home-v3-fortune-card.test.tsx: 16 passed. Together with the home, calendar-tap, header, home-fortune, member-route, grade-scale and include-drift suites, 330 passed."
+    - "Full npm test: 334 files passed, 25 skipped; 4,309 tests passed, 0 failed. tsc --noEmit clean. npm run build green with the VAPID gate line."
+    - "git diff origin/main is empty for DailyFortuneCard.tsx, pages/v2/calendar*, features/v2-calendar, lib/v2-calendar, features/v2-destiny and pages/api/destiny.ts."
+    - "Headless Chromium at 390 px on the bundled real component, five grade states and the current card: no page errors, no horizontal scroll; ดูดวงฉันแบบเต็ม resolved to /v2/calendar/2026-11-30."
+    - "Pushed with --no-verify on the owner's word; verify-architecture fails on the same four files outside this lane as PRs 982 to 984."
+
+unresolved:
+  - "The owner merges PR 985, then checks slice 2 on staging on a phone, with real almanac colours and a real member's favourable elements; neither was seen in this round."
+  - "The words under the chart swatches (ไม้ เขียวเข้ม, ไฟ แดง, ดิน ส้ม, ทอง เทา, น้ำ น้ำเงิน) are the agent's draft; the owner may change them."
+  - "The header shows the full date until slice 5's seven-day strip; the design's month-only header comes with the strip."
+  - "home-fortune now makes one more engine call (life-path) per member per day, and the cache version bump makes every member recompute once on the first day after deploy."
+  - "DailyFortuneCard's home variant is now unused and left in place, because the calendar's shared file was kept unchanged."
+  - "The private playable samples for slices 1 and 2 are kept outside the repository; the owner deletes them after the slices ship."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner merges mootech-fe PR 985; staging deploys main on its own, then the owner checks the fortune card on a phone."
