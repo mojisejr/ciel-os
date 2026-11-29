@@ -1,0 +1,64 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T143338_mumate_taisui_2570_destiny_cache_growth_evidence
+type: closeout
+recorded_at: "2026-11-29T14:33:38+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Record why the production database and its backups grow fast, found while refreshing staging for the ปีชง walk."
+
+outcome:
+  status: evidence-recorded-fix-deferred
+  slice: "10"
+  summary: >-
+    A record of evidence, not the slice's delivery, and not a change. The owner asked what makes the
+    production database grow so fast, why it was built, and who built it. The growth comes from
+    bazi_destiny_cache, the per-member cache behind ดวงของฉัน, which a teammate's code wrote in September.
+    Each row stores the engine's whole calculatedState, about 1.9 MB, of which about 92% no fe code reads.
+    The rows rose sharply with the sign-up wave from 2026-11-17. This lane's code does not touch the table.
+    The owner deferred any fix: he does not want to change the teammate's work now.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "81457ab5a23ab37702cbfacff4f7da43e3e97ed1"
+    branch: hq/20261111
+  owner_statements:
+    - "ขนาดฐานข้อมูล production โตเร็วมากจริงๆ มันเกิดจากอะไร แล้วเราทำ ตรงนั้นไปทำไม เราทำ หรือ เพื่อนผมทำไว้กันแน่"
+    - "ยังไม่ต้องทำอะไรคุนแค่ closeout เก็ฐ evident เอาไว้ก่อน เพราะผมยังไม่ยากแก้งาของเขาตอนนี้"
+  sources:
+    - "mootech-fe origin/main bb1a82d: lib/db/0021_destiny_cache.sql and the cache in pages/api/destiny.ts came in 9903056 (2026-09-09); lib/db/0026_day_detail_cache.sql and its use in pages/api/v2/day-detail.ts came in 5a2ef81 (2026-09-12). Both commits are by the teammate (git author Jaroensak), who wrote most of features/v2-destiny."
+    - "The staging database, restored from the production backup of 2026-11-29 02:02 UTC, read for sizes and counts only (runbook 05); no row content was printed or copied off the host."
+    - "The backups of 2026-11-15 and 2026-11-29, streamed on mumate-2 and summed per table (recorded at 20261129T135217)."
+    - "No production read."
+  purpose: >-
+    /api/destiny calls nine engine lanes in parallel, which takes seconds. The cache keeps one row per member,
+    keyed by cache version, birth fields and the current month, so a repeat visit answers at once. The
+    day-detail cache keeps one row per member, birth and date, so the calendar does not wait about 5 s.
+  findings:
+    - "Per row, calculatedState is about 1,871 KB of the payload. Inside it, compatibilityMatrixProfiles is about 1,592 KB and baseChartReading about 127 KB. git grep finds no fe code that reads either. DestinyScreen reads fourPillars, mingGong, elementAnalysis, daYun, sixtyJiaziCorePersona and dayMasterStrengthProfile."
+    - "On a cache hit the route returns the whole payload, so each visit to ดวงของฉัน sends about 1.9 MB of JSON to the phone."
+    - "Row writes by week stayed in the tens to low hundreds until the week of 2026-11-16, then jumped about thirtyfold. The writes spread across every hour of the day, and new sign-ups rose the same way from 2026-11-17. The callers of /api/destiny are the same two screens before and after (DestinyScreen and SacredMapScreen), so the growth is members, not new code."
+    - "The per-row size is the same in both backups (about 1.9 MB), so the engine's output did not grow; the row count did."
+    - "Sizes: in the latest backup the table is about 8.0 GB of the dump's 10.1 GB of SQL. On disk in the restored copy it is 518 MB; bazi_day_detail_cache is 246 MB; the whole database is 1.2 GB. Production's own size was not read and is likely similar."
+    - "bazi_day_detail_cache keeps one row per member and date viewed, with no expiry and no cleanup job."
+    - "The ปีชง lane's code (features/v2-taisui, lib/taisui) reads and writes neither table."
+  options_not_taken:
+    - "Store and return only the calculatedState keys DestinyScreen reads, and raise CACHE_VERSION so rows shrink as members return (pages/api/destiny.ts)."
+    - "Remove day-detail rows for dates long past, after the team agrees how far back to keep."
+    - "Delete or shrink the existing production rows at once: a production write, the owner's call."
+
+unresolved:
+  - "Deferred by the owner: the destiny cache stores about 92% data no screen reads and sends it to phones; the day-detail cache never expires. Safe workaround: none needed now; the database is about 1.2 GB on disk and the backup and restore still fit. Each new member who opens ดวงของฉัน adds about 1.9 MB of backup SQL."
+  - "Carried from 20261129T141450: the production discount code (TAISUI_PRO_CODE), the release day, the teammate's friend reading and migrations 0041 and 0042 before the next promote, and the owner's four-path staging walk."
+  - "bin/staging-db.sh asks for 5.2 GB free while the newest dump is about 10 GB of SQL."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner walks the four paths on app.staging.mumate.co/taisui-2570 with his one account, in the order recorded at 20261129T101433, and names the release day and the production discount code."
