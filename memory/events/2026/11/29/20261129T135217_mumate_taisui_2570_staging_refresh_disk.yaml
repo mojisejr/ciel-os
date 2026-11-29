@@ -1,0 +1,65 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T135217_mumate_taisui_2570_staging_refresh_disk
+type: closeout
+recorded_at: "2026-11-29T13:52:17+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.15: give the owner's staging walk fresh data, and find why the staging disk filled."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. The owner chose to refresh the staging
+    database before the team tries the ปีชง page. The first dry run stopped before touching anything,
+    because the staging host had 2 GB free and the restore asked for 5 GB. On the owner's word ("Delete,
+    then refresh") the unused app images older than seven days were removed, and the disk went from 98%
+    to 22% used. The staging database was then reloaded from the backup of 2026-11-29 02:02 UTC, fe and
+    bazi were recreated, and the page works on the new data. The owner also asked why the disk filled and
+    whether the backups are safe; both answers are below.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "d6808ee64069344a7b38caef9439196c756b8f13"
+    branch: hq/20261111
+  owner_statements:
+    - "Refresh first"
+    - "Delete, then refresh"
+    - "เรื่อง disk ในเครื่องเต็มอ่ะ ช่วยดูสาเหตุ หลักๆ ทั้งหมดด้วยว่า เกิดจากอะไร และเราสามารถ เอา disk กลับมาได้ แค่ไหน และ backup เราตอนนี้ใหญ่มาก ... มันอยู่ในไหน ยังปลอดภัยอยู่หรือเปล่า"
+  staging_disk:
+    - "Before: mumate-2 root disk 77 GB, 75 GB used, 2.1 GB free. Docker images held 72 GB across 212 images, of which 6 were in use; 121 were mootech-fe and 70 bazi-sft-dataset tags."
+    - "Cause, read from mumate-infra bin/deploy.sh: after a healthy deploy it runs `docker image prune -f`, which removes only untagged images. Every deploy pulls a new tagged fe or bazi image, so each one stays on disk."
+    - "Removed: 184 unused ghcr.io/mojisejr images created more than seven days ago, with docker rmi, 0 failures. Images used by any container, and the utility images the scripts run (aws-cli, postgres, caddy), were kept. Every removed tag can be pulled again from GHCR."
+    - "After: 17 GB used, 60 GB free (22%); all six containers stayed up. After the restore: 19 GB used, 59 GB free."
+    - "Left in place: /tmp/mumate-fe-resilience-5bc0980 (1.1 GB, a proof from 2026-11-16 by another lane) and the system journal (540 MB)."
+  staging_refresh:
+    - "bin/staging-db.sh up from pg/mumate-2-20261129T020256Z.sql.gz: 2 psql error lines (the expected role, extension and vault noise), 197 public tables, ready; it expires on 2026-12-13."
+    - "docker compose --profile full up -d --force-recreate fe bazi: both healthy; /api/health reports db ok and sha bb1a82dd; no fe errors since the restart."
+    - "app.staging.mumate.co/taisui-2570 at 390x844: 200, the count shows a number under the new kick line, no draft label, no page errors; /api/taisui/me answers {member:false} without a session."
+  backups:
+    - "Where: DigitalOcean Spaces, region sgp1, bucket mumate-backups, prefix pg/. bin/backup.sh runs nightly at 02:02 UTC on mumate-2 (mumate-backup.timer), dumps the production Supabase database read-only, gzips it on the host and keeps 14 days (BACKUP_KEEP_DAYS=14)."
+    - "What is there: 15 nightly dumps, 2026-11-15 to 2026-11-29, 6.0 GB together. The newest is 549 MB compressed and about 10 GB of SQL."
+    - "Access: an anonymous list and an anonymous download both answer 403. The newest object grants full control to its owner only. The key on staging cannot read the bucket ACL or policy, so the bucket's own settings were not read."
+    - "The dumps are gzip only; backup.sh adds no encryption of its own. They hold the full production database, member data included. The key that reads production and writes the bucket sits on the staging host in env/backup.env."
+    - "Growth, measured by streaming the oldest and newest dumps on the host and summing bytes per table (no rows printed or copied off): the dump grew from 2.4 GB to 10.1 GB of SQL in two weeks. bazi_destiny_cache grew from 0.9 GB to 8.0 GB, about 1.9 MB per row, one row per member who opens ดวงของฉัน (lib/db/0021_destiny_cache.sql). bazi_day_detail_cache grew from 60 MB to 546 MB. The other large tables barely moved."
+  production_reads: "None. The production database's own size and its disk billing were not read."
+
+unresolved:
+  - "The staging disk will fill again: deploy.sh keeps every tagged image. Workaround: remove unused images older than a week by hand, as done here. A fix belongs in mumate-infra (keep the last few tags per app) and is the owner's to authorize."
+  - "bin/staging-db.sh asks for at least 5.2 GB free, but the newest dump is about 10 GB of SQL, so the check can pass when the restore cannot fit. Workaround: keep the staging disk mostly free."
+  - "bazi_destiny_cache is the bulk of the production database and grows with every member who opens ดวงของฉัน. The production database's disk use on Supabase was not read; checking it needs the owner's word or his dashboard."
+  - "The refresh replaced the staging database, so test data other lanes wrote there earlier today is gone, including the PromptPay staging proofs recorded at 20261129T114712 and the Office staging work."
+  - "Carried from 20261129T101433: TAISUI_PRO_CODE missing on production; the teammate's friend reading (no switch, missing 0041 and the friend_reading engine line) and 0042 for the daily-fortune time would break on the next promote; the release day; \"ไม่จำกัด\" if Pro chat is capped (Q15)."
+  - "Not yet walked on staging with a real LINE login; the owner will walk the four paths himself with one account."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner walks the four paths on app.staging.mumate.co/taisui-2570 with his one account, in the order recorded at 20261129T101433, and names the release day and the production discount code."
