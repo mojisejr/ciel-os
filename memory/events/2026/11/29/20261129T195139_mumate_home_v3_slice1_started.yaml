@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T195139_mumate_home_v3_slice1_started
+type: decision
+recorded_at: "2026-11-29T19:51:39+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 1 of plan revision 0.4: the favourites box, the pin sheet and drag to reorder, on staging."
+  scope:
+    - "mootech-fe: home's favourites box, the pin sheet, drag to reorder, the icons exported from Figma, the box placed below the fortune card with the guide card after it, and tests."
+    - "A rendered sample for the owner before the pull request; a pull request to main, which staging deploys."
+  out_of_scope:
+    - "Pin buttons on feature pages, syncing across devices, removing the guide card, and any other home component."
+    - "Production; it waits for slice 5."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  decision: >-
+    The owner answered slice 1's open points and told the agent to start. New members see empty slots; the
+    pin list is the design's seven features followed by the older items; pinning happens only on home;
+    icons come from Figma; เสี่ยงเซียมซี opens เซียมซีโป๊ยเซียน; the guide card moves below the box. He added
+    drag to reorder as he described it. Running beside the ปีชง lane and the teammate in mootech-fe is
+    approved because this slice touches only home's own files; the ปีชง lane is waiting on release inputs
+    and changes no home file.
+  owner_statements:
+    - "1. คนใหม่เห็นช่องว่าง"
+    - "เรากด + แล้วมันจะปักได้แค่ ที่เรามีให้ปักถุกป่ะไม่ใช่ปักได้ทุกอย่าง  และเราจะยังไม่ทำในหน้า ที่เป็นหน้าของ feature นั้นว่าให้ปักมา"
+    - "ลากคิดว่า น่าจะเป็น กดค้างแล้ว icon ลอยขึ้น และมี overlay จากนั้น พอเราลากไปไหน มันก็จะเลื่อนอันอื่นหนีออกไป เติมช่องว่าง ... ถ้า ปล่อยการคลิกค้าง ก็จะ drop ลงไปในช่องนั้น"
+    - "4. export มาเลย"
+    - "5. ไปโป๊ยเซียนนั่นแหละ"
+    - "ใต้กล่อง เริ่มเลย"
+  conditions:
+    - "The wording of the sheet's hint about dragging is the owner's pick from the sample."
+    - "Stop and ask when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "1"
+  repository:
+    head: "1774c53964c8605abb55ccdbd0028c89112797f2"
+    branch: hq/20261111
+  code: "mootech-fe origin/main bb1a82d"
+
+unresolved:
+  - "The parallelism approval is the agent's reading of the owner's go for a slice that touches only home; the owner may narrow it."
+
+next_action:
+  action: "Branch mootech-fe from origin/main, build slice 1 with tests, and show the owner a rendered sample before opening the pull request."

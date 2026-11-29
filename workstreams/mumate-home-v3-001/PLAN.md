@@ -3,9 +3,9 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.3
-**Execution phase:** none
-**Execution state:** idle
+**Plan revision:** 0.4
+**Execution phase:** 1
+**Execution state:** executing
 **Parallelism:** proposed
 
 ## Goal and owner agreement
@@ -42,6 +42,10 @@ A promote carries all of mootech-fe main, including other people's unfinished wo
 Revision 0.2 sent each slice to production on its own. That misread the owner. He corrected it: "เราจะไม่จบที่ prod ที่ละอย่างนะ แต่เราจะ ทุกอย่าง ให้เสร็๗บน staging ก่อนแล้ว prod ที่เดียวถ้าเป้นไปได้ มันจะต้องเป็ฯแบบนั้น".
 
 Each slice is still vertical: one component built end to end (screen, data, tests) and checked by the owner on staging. Production waits until every slice is done on staging. Then home is released in one promote (slice 5). The rule from revision 0.2 for that promote stands: anything not ready is switched off, avoided or kept at its old version, as the owner decides then. Revision 0.2's slice cut also stands: the fortune card is one slice, and the FOMO items are split by data source.
+
+## Revision 0.4 (owner, 2026-11-29)
+
+The owner settled slice 1's open points and told the agent to start it: "ใต้กล่อง เริ่มเลย". New members see empty slots. The pin list is the design's seven features, followed by the older shortcut items so nobody loses what they pinned. Pinning happens only on home and only from that list; feature pages get no pin button. The ใหม่ tag and the slots stay as designed. Icons are exported from the Figma file. เสี่ยงเซียมซี opens เซียมซีโป๊ยเซียน. The newcomer guide card stays and moves below the favourites box. He added reordering by drag, as he described it: a long press lifts the icon over an overlay, the other icons move aside as it is dragged, and releasing drops it into that slot.
 
 ## Not yet sliced
 
