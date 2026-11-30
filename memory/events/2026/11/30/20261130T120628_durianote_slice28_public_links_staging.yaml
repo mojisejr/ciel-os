@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T120628_durianote_slice28_public_links_staging
+type: closeout
+recorded_at: "2026-11-30T12:06:28+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Share selected orchard records as public read-only links on staging.}
+outcome:
+  status: public-story-links-staged-for-owner-review
+  summary: The owner can share from a story timeline or a standalone record, choose exactly what friends see, and close a read-only link before its 30-day expiry.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.147"
+  slice: "28"
+  repository: {project: praneet-durianote, head: fa8215276e25fb21398847022e43a0c8be9f0847, branch: codex/public-story-share-28}
+  deployment: {environment: preview, id: dpl_79VGZzoPEVb1ydC9oFtb6fm71geg, url: 'https://durianote-staging-mojisejr.vercel.app/?login=1'}
+  public_reader: {environment: preview, id: dpl_696LepoqpVhYPJko4LxiWBg3JQ44, url: 'https://durianote-share-staging.vercel.app/share.html?s=6ab6bbda-02c5-4638-a230-b752be482eff'}
+  staging_database: {project: uzvbkklvfaqjoulsvzku, migrations: ['20261130040900', '20261130044200']}
+  checks:
+    - Signed-in Chrome created and copied a share from a staging QA Lite record. An incognito browser saw the same record and caption. Revocation from the owner interface removed access on the public reader.
+    - A rendered journal with fixture data exercised both publisher entry points, full-month inclusive selection, an omitted record, photo preparation and preview at 320, 390 and 1280 CSS pixels and 320 pixels with 170 percent text. The final date controls stack at narrow widths, and the selection count and preview button remain visible.
+    - The public staging reader was checked at the same widths with a synthetic flower case and its copied photo. Active, revoked, expired and unknown links, the neutral Open Graph cover, and the absence of Office and checkout routes were verified.
+    - The SQL rollback proof checked ownership, same-garden and story scope, frozen content, deduplicated opens, revoked image access, 30-day expiry and QA classification. Staging database results confirmed separate member-share and QA count rows.
+    - The owner approved the two callback entries for the staging reader origin. A real click from the shared link reached Google and returned the known staging test account to its existing Lite journal on that origin.
+    - All 179 product tests passed. The reader design audit at 390 CSS pixels passed its six tokens, axe, spacing, typography and touch checks. The production Welcome response matched its prior baseline.
+  images:
+    - workstreams/praneet-durianote-001/review/share-28-sender-390.png
+    - workstreams/praneet-durianote-001/review/share-28-preview-390.png
+    - workstreams/praneet-durianote-001/review/share-28-sender-320-large.png
+    - workstreams/praneet-durianote-001/review/share-28-recipient-390.png
+    - workstreams/praneet-durianote-001/review/share-28-recipient-closed-390.png
+unresolved:
+  - A fresh Google signup from the share through the first saved record and the subsequent Office tally remain unverified. The existing test account proved the live Google return. The staging SQL editor did not produce a final result for the separate synthetic signup and next-day return check before closeout.
+  - Native LINE send and forward on a physical phone, LINE and Facebook preview appearance, and other social clients remain unverified. Browser checks verified the Open Graph response and image.
+  - Staging used the SQL dashboard for both migrations. CLI migration history was not updated by that method.
+next_action:
+  action: Review the compact sharing flow on the owner's phone, then use a fresh Google test account with this synthetic share to verify the first record, Office attribution and a second-day return. Verify the link preview in LINE and Facebook on the phone.
