@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T205141_mumate_home_v3_order_home_before_ga
+type: closeout
+recorded_at: "2026-11-30T20:51:41+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Handoff for the next session: the owner's order of work after today's summary."
+
+outcome:
+  status: handoff-recorded
+  summary: >-
+    A record about the workstream, not a delivery. The owner chose to finish home first and take the analytics
+    work after it ("งั้นเราเก็บหน้าแรกให้เสร็จก่อน แล้วค่อยทำ GA"), against the agent's lean to take GA first.
+    The owner will return tomorrow and pick up from here. Because GA4 receives only login, sign_up and
+    consent_update under the recorded GTM export, the agent proposes to take the home items that do not depend
+    on GA first (header differences, strip colours, the -50% tag) and fold home's tap events into the GA work,
+    so nothing is built that cannot yet be measured; that ordering is the owner's to confirm.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "42b8e8bc2bd5a634208919f8309cf11130e34acd"
+    branch: hq/20261111
+  day_summary: memory/events/2026/11/30/20261130T204856_mumate_home_v3_day_summary_and_ga_gap.yaml
+  owner_statements:
+    - "งั้นเราเก็ฐหน้าแรกให้เสร็จก่อน แล้วค่อยทำ GA ถูกป่ะ ควรจะเป็นแบบนั้น งั้น คุนสรุปไว้นะ เด๊่ยวพรุ่งนี้ผมมาตามต่อ"
+
+unresolved:
+  - "Order inside home to confirm with the owner: the agent proposes header differences from Figma, then the green and light-blue strip colours (needs a Figma read), then the -50% tag (needs the owner's offer package and code), with home's tap events moved into the GA work."
+  - "After home: slice 8, the one production promote (owner checks all of home on staging, the agent lists what main carries, the owner presses promote; watch the image pull time)."
+  - "After slice 8: the meeting's analytics task (GTM forwards only three events if the live container matches v4; pages GA shows as (not set)); needs the owner's GTM and GA read access and a home workstream for it."
+  - "The element line has been seen only in the private sample."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Brief the owner on the header differences from Figma: what differs, what exists, what must be built, his decisions, DoD and next action."
