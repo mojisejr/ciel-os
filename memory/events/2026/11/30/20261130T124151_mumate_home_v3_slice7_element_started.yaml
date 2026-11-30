@@ -1,0 +1,54 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T124151_mumate_home_v3_slice7_element_started
+type: decision
+recorded_at: "2026-11-30T12:41:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 7 of plan revision 0.9: FOMO 01's five-element goal message on the strip under the greeting, on staging."
+  scope:
+    - "mootech-fe: read /api/missions on home; while goals.element.collected is 1 to 4 and the bonus is not yet received, show the green strip อีกแค่ N ธาตุก็ครบ 5 (or ขาดอีกแค่ธาตุ<name> ก็ครบ 5 with one missing) with the pill รับ <bonusQi> QI, opening /v2/qi/missions, after the orange and the check-in messages."
+    - "Tests, and a rendered sample for the owner before the pull request; a pull request to main, which staging deploys."
+  out_of_scope:
+    - "Any change to the engine's missions board, the missions screen or the referral flow."
+    - "Production; it waits for slice 8."
+
+outcome:
+  status: decided
+  slice: "7"
+  parallelism: approved
+  decision: >-
+    After slice 6 was accepted, the owner took up the second remaining item, FOMO 01's five-element goal
+    message. The agent found the data in the engine's missions board (bazi-sft-dataset origin/pdf-dev
+    src/app/api/missions/route.ts: goals.element target 5, collected, bonusQi 1000, elements by key; friends are
+    referral redemptions, each counted by their own day-master element; wuxing_matrix pays once at five). The
+    owner took the agent's four points ("เอาตามนั้น"). Running beside other mootech-fe work keeps the approval
+    recorded for slice 4, because this slice touches only home's own files.
+  owner_statements:
+    - "เอาตามนั้น"
+  conditions:
+    - "Stop and ask when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  slice: "7"
+  repository:
+    head: "014aebf3d55d85dbb75ea1877449eae00a74e00c"
+    branch: hq/20261111
+  previous_slice_closeout: memory/events/2026/11/30/20261130T123511_mumate_home_v3_slice6_share_staging_accepted.yaml
+  code: "mootech-fe origin/main b49b67a"
+  code_read:
+    - "pages/api/missions.ts proxies the engine's /api/missions for the signed-in member."
+    - "features/v2-qi/components/MissionsScreen.tsx draws the same goal as five element tiles with +bonusQi."
+
+unresolved:
+  - "/api/missions resolves each invited friend's element through the engine, with an in-process and a database cache; home adds one read per load and must not wait on it."
+  - "Whether the bonus was already received is read from the wallet history (qi:earn:wuxing_matrix); collected at 5 also hides the message."
+
+next_action:
+  action: "Build slice 7 on a mootech-fe branch from origin/main with tests, and show the owner a playable sample before opening the pull request."
