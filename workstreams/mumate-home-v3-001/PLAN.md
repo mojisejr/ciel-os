@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.7
-**Execution phase:** 4
+**Plan revision:** 0.8
+**Execution phase:** 6
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -70,12 +70,18 @@ Slices 1, 2, 3 and 5 were accepted on staging. Before slice 4 the agent found th
 - The strip shows one message at a time: the orange time-limited one before the green check-in one, as the design ranks them. It does not rotate.
 - FOMO 02 leaves slice 4 and joins FOMO 03 below, waiting on a count of today's opens.
 
+## Revision 0.8 (owner, 2026-11-30)
+
+Slices 1 to 5 were accepted on staging. The owner chose not to release yet: home is finished first and then released once ("ยังยังไม่ไป prod , เราจะทำให้เสร็จก่อนแล้วค่อยไปทีเดียวครับ"). What home still lacks is recorded in `memory/events/2026/11/30/20261130T115234_mumate_home_v3_remaining_scope.yaml`. The owner took the agent's proposal to go through four of those items one at a time, starting with แชร์ให้เพื่อน. The agent found that the app already has the share card, the friend's page and the referral link. The entry under "Not yet sliced" was wrong to say they were missing. The owner took the agent's five points for the share ("เอาตามนั้น").
+
+- Slice 6 puts แชร์ให้เพื่อน on the fortune card with the existing share system.
+- The release becomes slice 7.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
 - อัพเกรด pill with -50%: needs the offer's package and code.
-- แชร์ให้เพื่อน: needs a share image and a landing page for the friend.
 - FOMO 02 and 03, today's open count and friends who opened today: no such count exists yet.
 - FOMO 04, a friend's compatibility result: waits on the teammate's friend reading.
 - Limited time popup: waits on the artwork, its timing (meeting Q8) and a source on its checkout link.
@@ -88,4 +94,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [3. FOMO from QI and check-in](slices/3.md)
 - [4. FOMO from the free daily use](slices/4.md)
 - [5. The seven-day strip on the fortune card](slices/5.md)
-- [6. Release home v3 to production in one promote](slices/6.md)
+- [6. แชร์ให้เพื่อน on the fortune card](slices/6.md)
+- [7. Release home v3 to production in one promote](slices/7.md)
