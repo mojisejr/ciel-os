@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.6
-**Execution phase:** 5
+**Plan revision:** 0.7
+**Execution phase:** 4
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -62,13 +62,21 @@ Slice 2 was accepted on staging, and the owner chose slice 5 next. Before buildi
 - The strip shows today and the next six days, open to every member. No day is locked, so no lock destination is needed.
 - The card's header becomes month-only, as designed, once the strip carries the day numbers.
 
+## Revision 0.7 (owner, 2026-11-30)
+
+Slices 1, 2, 3 and 5 were accepted on staging. Before slice 4 the agent found that revision 0.6's slice 4 misnamed one design item. The design's FOMO 02 is a count of today's opens ("วันนี้มี 12,450 คนเปิดดวงแล้ว"), for which no data exists. The free-use message belongs to FOMO 01's strip under the greeting, whose main text is "เซียมซีฟรีของวันนี้ยังไม่ได้เสี่ยง · หมดเที่ยงคืน". The engine's free daily use is one pool for a FREE member: one use a day across the cards, เซียมซี and the phone reading, reset on the Thai day. PLUS has ten a day and PRO no limit. The owner took the agent's proposal: "โอเค เอาตาม ก ข ค เริ่มเลย".
+
+- Slice 4 builds the orange เซียมซี message on FOMO 01's strip and FOMO 12's ฟรีวันนี้ badge, both from the free-use pool, for FREE members only.
+- The strip shows one message at a time: the orange time-limited one before the green check-in one, as the design ranks them. It does not rotate.
+- FOMO 02 leaves slice 4 and joins FOMO 03 below, waiting on a count of today's opens.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
 - อัพเกรด pill with -50%: needs the offer's package and code.
 - แชร์ให้เพื่อน: needs a share image and a landing page for the friend.
-- FOMO 03 and friends who opened today: no such count exists yet.
+- FOMO 02 and 03, today's open count and friends who opened today: no such count exists yet.
 - FOMO 04, a friend's compatibility result: waits on the teammate's friend reading.
 - Limited time popup: waits on the artwork, its timing (meeting Q8) and a source on its checkout link.
 - Favourites synced across devices, and โหมดเซียน with the Sinse blocks.
@@ -78,6 +86,6 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [1. Favourites box and the pin sheet](slices/1.md)
 - [2. The fortune card as designed](slices/2.md)
 - [3. FOMO from QI and check-in](slices/3.md)
-- [4. FOMO from free uses](slices/4.md)
+- [4. FOMO from the free daily use](slices/4.md)
 - [5. The seven-day strip on the fortune card](slices/5.md)
 - [6. Release home v3 to production in one promote](slices/6.md)
