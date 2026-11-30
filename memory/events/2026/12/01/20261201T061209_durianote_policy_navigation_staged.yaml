@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T061209_durianote_policy_navigation_staged
+type: closeout
+recorded_at: "2026-12-01T06:12:09+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Match navigation and controls across the privacy notice and terms on staging.}
+outcome:
+  status: policy-navigation-staged-for-owner-review
+  summary: "Both policy pages use the same Durianote header, Back control and footer buttons. Opening either page from Account and access returns to that screen even when Chrome reloads the journal."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.153"
+  slice: "28"
+  checkpoint: "28A"
+  repository: {project: praneet-durianote, head: 780cbcc4d9d0e5b1acca68b9dc81e798600c0059, branch: codex/lite-production-28}
+  previous_checkpoint: memory/events/2026/12/01/20261201T060348_durianote_account_request_navigation_staged.yaml
+  staging:
+    journal: {url: "https://durianote-staging-mojisejr.vercel.app/", deployment: dpl_759ZY859L4hMuweiBH5D8qgsShUv}
+    public: {url: "https://durianote-share-staging.vercel.app/", deployment: dpl_6zM1Aia9igc3Y9ZyrVjRzZvFSb8g}
+  checks:
+    - "Computer Use with a signed-in Lite staging session opened both pages from Account and access, pressed each Back button, and observed Account and access again. Closed the test tab."
+    - "Hosted public pages passed cross-page navigation and Welcome fallback at 320, 390 and 1280px and at 320px with 170% text. Checked the deletion email subject from the deep link."
+    - "Both pages passed the DESIGN.md token, accessibility, spacing, typography and touch audits. All 179 Bun tests passed. Both deployments are Ready Preview targets and the production Welcome response hash matched."
+unresolved:
+  - "The policy text remains a staging draft. Native mail handoff, controller and contact location, optional LINE URL, native share previews, migrations, recovery point and installed PWA proof remain at their previous checkpoints."
+next_action:
+  action: "The owner can open either staging policy and verify the matching controls, then confirm when to proceed with 28C."
