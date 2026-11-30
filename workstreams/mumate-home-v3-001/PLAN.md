@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.8
-**Execution phase:** 6
+**Plan revision:** 0.9
+**Execution phase:** 7
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -77,6 +77,13 @@ Slices 1 to 5 were accepted on staging. The owner chose not to release yet: home
 - Slice 6 puts แชร์ให้เพื่อน on the fortune card with the existing share system.
 - The release becomes slice 7.
 
+## Revision 0.9 (owner, 2026-11-30)
+
+Slice 6 was accepted on staging. The next item the owner took up was FOMO 01's five-element goal message ("อีกแค่ 1 ธาตุก็ครบ 5 รับ 1,000 QI"). The agent found that the engine's missions board already carries the goal (`/api/missions` `goals.element`). It counts friends who signed up through the member's invite, by each friend's own element, and pays +1,000 QI once at five. The owner took the agent's four points: when it shows, the wording, its colour and place in the strip, and where it leads ("เอาตามนั้น").
+
+- Slice 7 adds the goal message to FOMO 01's strip.
+- The release becomes slice 8.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -95,4 +102,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [4. FOMO from the free daily use](slices/4.md)
 - [5. The seven-day strip on the fortune card](slices/5.md)
 - [6. แชร์ให้เพื่อน on the fortune card](slices/6.md)
-- [7. Release home v3 to production in one promote](slices/7.md)
+- [7. FOMO 01's five-element goal message](slices/7.md)
+- [8. Release home v3 to production in one promote](slices/8.md)
