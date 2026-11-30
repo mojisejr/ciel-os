@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T115234_mumate_home_v3_remaining_scope
+type: closeout
+recorded_at: "2026-11-30T11:52:34+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record what home still lacks against the design after slices 1 to 5, so nothing is forgotten before the one production promote."
+
+outcome:
+  status: remaining-scope-recorded
+  summary: >-
+    A record about the workstream, not a delivery. Slices 1 to 5 are accepted on staging. The owner asked whether
+    home is now complete and chose not to promote yet: home is finished first, then released once ("ยังยังไม่ไป prod
+    , เราจะทำให้เสร็จก่อนแล้วค่อยไปทีเดียวครับ"). Against the Figma file home still lacks the items below. The
+    owner asked to record them ("เรา closeout สิ่งที่เราเจอนี้เอาไว้จะได้ไม่ลืม") and to discuss the agent's first
+    four one at a time, starting with แชร์ให้เพื่อน. None is a slice yet; each becomes one only on an owner
+    decision, placed before slice 6.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.7"
+  repository:
+    head: "8fd92b9496653b97d96b3e2d5ab43836cabbc7e1"
+    branch: hq/20261111
+  slice_closeouts:
+    - memory/events/2026/11/30/20261130T044522_mumate_home_v3_slice1_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T053907_mumate_home_v3_slice2_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T105500_mumate_home_v3_slice3_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T113736_mumate_home_v3_slice4_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T082706_mumate_home_v3_slice5_staging_accepted.yaml
+  gap_review: memory/events/2026/11/29/20261129T163645_mumate_taisui_2570_home_v3_gap_review.yaml
+  component_map: memory/events/2026/11/29/20261129T192347_mumate_taisui_2570_home_v3_component_map.yaml
+  owner_statements:
+    - "ยังยังไม่ไป prod , เราจะทำให้เสร็จก่อนแล้วค่อยไปทีเดียวครับ ทีนี้ หมายความว่า หน้า main เราทำครบถ้วนแล้วถูกป่ะ ?"
+    - "โอเค งั้นเรา closeout สิ่งที่เราเจอนี้เอาไว้จะได้ไม่ลืม แล้ว เรามาคุยกันเรื่อง. 1 2 3 4 ทีละเรื่องครับเริ่มจาก แชร์ให้เพื่อนก่อน"
+  agent_proposed_order:
+    - "1. แชร์ให้เพื่อน on the fortune card: needs a share image and a landing for the friend, and a decision on whether it counts as a referral."
+    - "2. FOMO 01's element message (อีกแค่ 1 ธาตุก็ครบ 5 รับ 1,000 QI): the mission board's goals.element may already carry the data; to be checked."
+    - "3. Small items: the pin sheet's ฟรีวันละครั้ง (true only for FREE), analytics events for FOMO taps, and the header's remaining differences from Figma (the white QI chip); the green and light-blue strip colours wait on a Figma read."
+    - "4. The -50% tag on the upgrade pill: built in round 1, shown only once the owner sets the offer's package and code."
+  waiting_on_others:
+    - "FOMO 02 and 03 (today's open counts and friends who opened): no count exists; new tracking and an API."
+    - "FOMO 04 (a friend's compatibility result): waits on the teammate's friend reading (PR 976)."
+    - "The Limited time popup: waits on the artwork, its timing (meeting Q8) and a source on its checkout link."
+    - "Favourites synced across devices: needs server-side storage."
+    - "โหมดเซียน and the Sinse blocks: hidden by the team on 2026-11-09; whether v3 brings them back is open."
+
+unresolved:
+  - "Which of the items above count toward home being finished before slice 6 is the owner's decision; the agent proposed items 1 to 4 and leaving the rest for after the release."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Discuss แชร์ให้เพื่อน with the owner: its mechanism, what exists, what must be built, his decisions, DoD and next action."
