@@ -1,0 +1,24 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T142734_durianote_privacy_account_deletion_plan
+type: closeout
+recorded_at: "2026-11-30T14:27:34+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Specify the privacy contact and account-deletion request path for the Lite release.}
+outcome:
+  status: privacy-account-deletion-plan-updated
+  summary: "Recorded the owner's contact choice and a staging proposal for the privacy notice, terms, and a verified account-deletion request. Product code and deployments were unchanged."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.151"
+  slice: "28"
+  repository: {project: praneet-durianote, head: d2aa6a111d73a8ef5971546c6255a57cdcf03d9e, branch: codex/lite-production-28}
+  prior_manual_staging_reset: memory/events/2026/11/29/20261129T161445_welcome_google_and_lite_verified.yaml
+  checks:
+    - "Inspected the live revision and local Lite candidate. The Settings and Account views support sign-out, and there is no customer-facing account-deletion request or self-service delete path in those revisions."
+    - "The previous reset of two disposable staging accounts used authorized administrator SQL. Production account deletion needs its own scoped procedure and staging verification across Auth, journal contents, Storage, shares and reminders."
+unresolved:
+  - "Confirm the data controller's identity and contact location for the public notice. The owner-approved display name and main email are in the slice. The official LINE link is unverified."
+  - "The owner has not chosen the depth of account-linked analytics or the retention of copies after links close or expire. Approval to implement the staging proposal is pending."
+  - "The production recovery point, release-deployment fresh Google-to-Lite proof, native LINE/Facebook previews, real next-day return if tracked, installed PWA update behavior, and staging migration history reconciliation remain open from the preflight."
+next_action:
+  action: "Confirm the remaining privacy choices, then implement and rehearse the notice and deletion request using a disposable staging account before deciding on production release."
