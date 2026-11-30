@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T110948_mumate_home_v3_slice4_pr_opened
+type: closeout
+recorded_at: "2026-11-30T11:09:48+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 4 of plan revision 0.7: FOMO 01's orange เซียมซี message and FOMO 12's ฟรีวันนี้ badge from the free daily use."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  slice: "4"
+  summary: >-
+    This records the pull request, not the slice's delivery; the slice is accepted only after the owner checks
+    it on staging. mootech-fe PR 989 shows a FREE member with today's free use unspent the orange strip
+    เซียมซีฟรีของวันนี้ยังไม่ได้เสี่ยง · หมดเที่ยงคืน under the greeting, ahead of the green check-in message,
+    and ฟรีวันนี้ on pinned favourites that share the pool, never on เซียมซี while the strip says it. It reads
+    /api/qi-entitlements as the account screen does; PLUS, PRO, a spent use and any unknown show none. The
+    owner approved a sample built from the branch's real home screen ("ผ่าน เปิด PR").
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  repository:
+    head: "ff9040d82b3a5c82e242dad6edc479bf8df6e83d"
+    branch: hq/20261111
+  decision: memory/events/2026/11/30/20261130T110114_mumate_home_v3_slice4_started.yaml
+  parallelism: memory/events/2026/11/30/20261130T110836_mumate_home_v3_slice4_parallelism_confirmed.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/989
+    head_sha: e8fa58fb84ad76faeae77f6efc1901310979eb35
+    base: main
+    branched_from: 54000c6
+  owner_statements:
+    - "โอเค เอาตาม ก ข ค เริ่มเลย"
+    - "ผ่าน เปิด PR"
+  local_checks:
+    - "scripts/home-v3-fomo-free.test.tsx: 13 tests; with the other four home v3 test files, 89 passed."
+    - "Full npm test: 337 files passed, 25 skipped; 4,354 tests passed, 0 failed. tsc --noEmit clean; lint 0 errors on the touched files; npm run build green with the VAPID gate line; /v2 First Load JS 232 kB to 233 kB."
+    - "Headless Chromium on the real V2HomeScreen at 390 px in four states (FREE unspent, FREE spent, PLUS, unreadable): orange strip and badges only in the first, on ไพ่ออราเคิล and เบอร์มงคล; no page errors, no horizontal scroll."
+    - "verify-architecture fails on the same four files outside this lane; pushed with --no-verify on the owner's word."
+
+unresolved:
+  - "The owner merges PR 989, then checks it on staging on a phone, ideally with a FREE account whose free use is unspent."
+  - "The pin sheet's sub-line ฟรีวันละครั้ง under เสี่ยงเซียมซี shows to every member but is true only for FREE; a wording decision for the owner."
+  - "An admin can make one feature unlimited for one member; that member may still see the strip. Noted, not handled."
+  - "No analytics event counts taps on the strip or the badges; the event list was not extended without a decision."
+  - "The private samples for slices 1 to 5 and the greeting review page are kept outside the repository; the owner deletes them after the slices ship."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner merges mootech-fe PR 989; staging deploys main on its own, then the owner checks slice 4 on a phone."
