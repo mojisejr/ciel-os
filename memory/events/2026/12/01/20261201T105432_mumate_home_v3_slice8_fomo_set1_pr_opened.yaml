@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T105432_mumate_home_v3_slice8_fomo_set1_pr_opened
+type: closeout
+recorded_at: "2026-12-01T10:54:32+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 8 of plan revision 1.0, FOMO set 1: the check-in card header and the เซียมซี buttons, pull request opened."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    FOMO 08: the check-in card header on the account and QI check-in screens reads "เช็คอิน N วันติด
+    อย่าให้ขาดวันนี้" while a streak of two or more days is alive and today is unclaimed, from the same qi-model
+    helpers home uses. FOMO 07: the เซียมซี page reads the card quota when the intro or the result shows; the
+    buttons say "เสี่ยงฟรีวันนี้" while today's limited free pool has a draw, the real price once the draw costs
+    QI, and keep the plain labels for PRO, a credit or an unreadable quota. The result button no longer says
+    "· 10 QI" to everyone. The owner approved rendered samples ("ผ่าน เปิด PR"). mootech-fe PR 995 is open for his
+    merge, pushed with --no-verify on his word.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.0"
+  slice: "8"
+  repository:
+    head: "a8e4e279f7d3c82c81bbf5fe7bb313b2ea4799d1"
+    branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T104543_mumate_home_v3_rev10_fomo_sets_slice8_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/995
+    branch: feat/fomo-set1-checkin-siamsi
+    head_sha: 245bf2ba279e9f0feb27fc359a3e14c3f09db861
+    base: main
+  owner_statements:
+    - "ผ่าน เปิด PR"
+  local_checks:
+    - "npx tsc --noEmit passes; eslint on the touched files reports nothing."
+    - "npm run build compiles; /v2/fortune/sage 162 kB, /v2/account 173 kB, /v2/qi/checkin 150 kB First Load JS; the VAPID gate passes."
+    - "16 test files, 189 tests passed, including the new scripts/fomo-set1.test.tsx (registered in vitest.config.mts). The full suite was not run."
+    - "verify-architecture's report is identical with and without this change (sage.tsx's existing useCurrentUser import is one of the four known failures)."
+
+unresolved:
+  - "On staging the owner checks with his own account: the header needs a live streak of 2+ days with today unclaimed, and เสี่ยงฟรีวันนี้ needs today's free draw unused on a FREE or PLUS account."
+  - "Sets 2 to 5 (slices 9 to 12) start on their own decisions; 09 and 14 are parked."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges PR 995, confirm staging serves the merge commit and ask him to check both screens with his own account."
