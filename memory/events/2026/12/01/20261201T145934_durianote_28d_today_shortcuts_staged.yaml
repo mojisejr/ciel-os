@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T145934_durianote_28d_today_shortcuts_staged
+type: closeout
+recorded_at: "2026-12-01T14:59:34+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver the four Today shortcut slots for owner review on staging.}
+outcome:
+  status: today-shortcut-order-ready-for-owner-review
+  summary: "A stationary long press lifts an assigned shortcut and highlights the destination. Dropping swaps two assigned shortcuts or moves one into a blank slot. Tapping opens the shortcut and Edit provides a keyboard-accessible destination picker. The existing journal meta write preserves pins."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.162"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: 27c7e4971cdf5edb1c18447e21109fa3cc824370, branch: codex/timeline-phase-move-28d}
+  previous: memory/events/2026/12/01/20261201T143250_durianote_28d_phase_timeline_accepted.yaml
+  decision: memory/events/2026/12/01/20261201T145015_durianote_28d_shortcuts_decision.yaml
+  staging:
+    journal: {deployment: dpl_9PDSnhCmQvUNgVcNPzCRYnxrQWSB, origin: "https://durianote-staging-mojisejr.vercel.app"}
+    public: {deployment: dpl_5LeMxJjza4qDqGkh3DhLaq1ADs7Z, origin: "https://durianote-share-staging.vercel.app"}
+  rollback: {product_head: b57d7c419625342d7cbaaf8797cfc7afbd85ff82, journal: dpl_4XsoXAPRpSXG6os5zUskDCEsEaPD, public: dpl_6TYRm6tE7e6CSAKUkKW3nSmp9Trg}
+  checks:
+    - "184 Bun tests passed. There is no new dependency or database migration. The production Welcome content hash matched the earlier checkpoint."
+    - "Opened screenshots of the hosted Today page and dragging at 320, 390, 1280 px and 320 px with 200% text. Four slots remain legible, using two columns at 200%. The shortcut sheet and the empty-slot target were also inspected. The Today audit at 390 px passed tokens, spacing, typography, touch targets, and blocking axe checks. Axe reported a moderate warning about the page heading."
+    - "Chrome CDP touch with an emulated journal API covered short tap, early native scrolling, stationary lift, cancel, invalid drop, one submitted write per valid drop, saved order on reload, adding to a blank slot and moving via the keyboard picker. An offline drop sent zero writes. A revision conflict refreshed without overwriting pins. Lite ran at all four sizes and Pro at 390 px. This proof used test data and an emulated session."
+    - "Hosted share comparison and range sender with a fixture passed at all four sizes. The public staging alias served Welcome and did not serve Office, offer or checkout routes."
+unresolved:
+  - "Owner review of the shortcuts, native iOS/Android long-press feel, and persistence against a real staging account remain open. A second, read-only garden with a long helper label wrapped tightly in the narrow synthetic Lite fixture outside the shortcut row."
+  - "On the combined build, verify fresh Google login, a first persisted Lite entry, creating and reading a share, existing notebooks and Pro rights, Office scope and anonymous attribution boundaries. LINE and Facebook, installed-PWA update, email handoff, and the full local sharing SQL suite remain open."
+  - "Confirm final policy facts covering the controller, contact location, retention and email requests. The primary email is already recorded and LINE is optional. 28C pauses linking shared-link attribution to recipient accounts."
+  - "Verify production OAuth and consent, the actual migration ledger and schema, access to a recovery point and the rollback rehearsal. Confirm closed orders and payment routes and existing Pro rights in Lite release mode. 28E requires separate owner approval for the first group."
+next_action:
+  action: "Have the owner try a swap and a drop into a blank slot on a real phone. Verify that the order survives reopening. Run the combined Lite release checks, then bring the final readiness and policy decisions back before 28E."
