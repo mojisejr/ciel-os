@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T092046_mumate_home_v3_header_colours_staging_accepted
+type: closeout
+recorded_at: "2026-12-01T09:20:46+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Home items before the release slice: the header colours matched to Figma, checked on staging."
+
+outcome:
+  status: staging-accepted
+  summary: >-
+    A record about the workstream, not a slice delivery. The owner merged mootech-fe PR 993 as 021b936, whose
+    tree matches the PR head eb96bf0. Staging followed main on its own in about four and a half minutes, with
+    no hung pull. The owner checked the header on staging and accepted it ("ผ่านแล้ว"): the QI chip on home in
+    the design's white with brown figures, and the lime solid bell on every page. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "3d89a9f5fdefe8f6b6ffcb4b75c69060673fab8a"
+    branch: hq/20261111
+  pr_record: memory/events/2026/12/01/20261201T084410_mumate_home_v3_header_colours_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/993
+    head_sha: eb96bf0a4fac314b795f6047bbb20ffe6b4e3709
+    merge_commit: 021b9367ef7cfe99876a5f59e4954a664007cc0c
+    base: main
+  staging:
+    health_sha: 021b9367ef7cfe99876a5f59e4954a664007cc0c
+    deploy_history:
+      - "2026-12-01T02:19:41Z ok FE_TAG 021b936 BAZI_TAG 0d54694 by=staging-follow"
+  owner_statements:
+    - "Merged แล้ว"
+    - "ผ่านแล้ว"
+
+unresolved:
+  - "Strip colours: green and light blue follow the orange recipe. The Figma MCP refuses calls (View seat limit), so the agent needs the owner's screenshot of any green or light-blue strip on the FOMO page, or his word that the design has none."
+  - "Slice 8 acceptance must add the owner's condition that the team has reviewed home before the promote; record it with the plan revision that the slice 8 decision raises."
+  - "The -50% tag and the design's lime upgrade tag on the avatar wait for the team's decision."
+  - "Home's analytics events are in the GA work, after the release."
+  - "The staging-follow state file still holds failed= for the 98b7f80 pair from 2026-11-30; harmless while the tags move on."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Settle the green and light-blue strip colours from the owner's Figma screenshot, or keep the current ones on his word; then the team review and slice 8."
