@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T110717_durianote_first_work_and_reflow_staged
+type: closeout
+recorded_at: "2026-12-01T11:07:17+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Stage first-garden onboarding and narrow-screen reflow, including the note field.}
+outcome:
+  status: first-work-staged-real-google-account-needed
+  summary: "Both Lite staging aliases carry the revised first-garden flow and responsive fixes. The staged application completed the Welcome-to-first-record walkthrough with synthetic session and writes. The real Google start and public reader passed independently."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.158"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: 1151069500530775db645d7c401acb21e64d8bbe, branch: codex/lite-production-28}
+  previous: memory/events/2026/12/01/20261201T103527_durianote_login_and_lite_visual_review.yaml
+  staging:
+    app: {deployment: dpl_FjCWGKKLjquYE4QKYLQzdxG97dCQ, url: "https://durianote-share-staging.vercel.app/welcome.html"}
+    office: {deployment: dpl_3uLbXavkBxY7k35iNeaiSDQBm9dn, url: "https://durianote-staging-mojisejr.vercel.app/ops.html"}
+  checks:
+    - "Walked the deployed application from Welcome to the expected staging Google authorization destination. Synthetic Lite session and in-memory RPC responses then exercised add garden, reload while empty, first work chooser with correct garden, confirmation, saved record and reopening it from History. The browser emitted one garden write and one entry write and kept the note."
+    - "Checked the journal fixtures and hosted sample and active public reader at 320, 390 and 1280 CSS px and 320 with 200 percent root text. Public comparison remained usable without horizontal overflow. Journal fixtures covered empty and populated Today, timeline, chooser, entry, record detail, share compose and preview, History, account and deletion."
+    - "At the same sizes the optional notes textarea fit symmetrically inside its section, resized vertically, accepted long input and saved the final value. At enlarged text the open heading stayed on one line."
+    - "All 179 Bun tests passed. The 390 px empty journal fixture passed the design token, axe, typography, spacing and touch-target audits. Staging service-worker manifest passed. No database write or production deployment was made. The production Welcome hash matched the baseline."
+unresolved:
+  - "A fresh owner-controlled Google test account still needs to complete the provider callback and real staging write. The owner indicated they can sign in. The browser fixture is evidence for application behavior, not an authenticated hosted write."
+  - "Native LINE and Facebook, an update on an existing installed mobile PWA, and the native email request handoff remain to verify. Production privacy controller and contact details, retention text, OAuth consent and redirects, migration ledger and recovery point remain open."
+  - "28E remains held for separate owner approval. Omise Live and purchase release remain separate."
+next_action:
+  action: "Use the fresh Google test journal once the owner confirms it is open and verify the staged first garden and note persist after reload. Complete the remaining 28D checks before 28E."
