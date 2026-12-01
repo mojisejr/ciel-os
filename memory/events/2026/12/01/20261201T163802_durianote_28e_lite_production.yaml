@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T163802_durianote_28e_lite_production
+type: closeout
+recorded_at: "2026-12-01T16:38:02+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release Lite and public story links to the first group on production.}
+outcome:
+  status: lite-production-live-for-first-group
+  summary: "The authorized 28E release is live on the canonical domain. Welcome, the sample journal, Lite, public story links and usage Office are available. Existing Pro rights and production journals are preserved. Checkout, payment order creation and commerce migrations remain outside this release."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.164"
+  slice: "28"
+  checkpoint: "28E"
+  repository: {project: praneet-durianote, head: 3398e5c650e6fd9abf2837bcfdbc89f9646b187b, branch: codex/timeline-phase-move-28d}
+  previous: memory/events/2026/12/01/20261201T162328_durianote_28e_storage_backup.yaml
+  decision: memory/events/2026/12/01/20261201T161131_durianote_28e_confirmed_contact.yaml
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_FDJdgpDSTbZ4SdSWx1E5EQoPMQEK, prior_deployment: dpl_5BAAyQS7YxWKHP5629CwLb55CUg1}
+  database:
+    migrations: ["20261127000200", "20261127000300", "20261128132000", "20261128141500", "20261128224250", "20261129000252", "20261130040900", "20261130044200", "20261130232417", "20261201054011"]
+    recovery: "Logical database archive and 34 separately verified original Storage objects are in owner-controlled FileVault storage. Restored in network-isolated PostgreSQL 17.11, then rehearsed the exact ten migrations on a second restore. Both retained 3 journals, 340 notebook rows, 3 accounts and 1 Pro grant. All 34 Storage paths matched the files."
+  checks:
+    - "184 Bun tests passed on the release source. The production build verified all 37 precache URLs. The protected unassigned production deployment served Welcome, share, privacy, terms and Office and denied anonymous Office API access. Both direct checkout routes returned 404."
+    - "After promotion the canonical domain matched the candidate Welcome hash and served the reader, social cover, Office shell, policy, manifest and service worker. Anonymous Office API returned 401 and direct offer and payment URLs returned 404."
+    - "Read-only production SQL verified the exact ten ledger entries, no order table or order-creation RPC, restricted anonymous reporting, an active retention job with successful runs, and legacy journal and Pro counts matching the recovery snapshot."
+    - "Chrome owner session opened the existing journal and history, decoded two images from a stored record, displayed 1,000-photo Pro rights, opened Office usage and made a two-endpoint share preview without publishing. Signed-out Chromium at 390 px opened Welcome and the sample without Google, received the production missing-link state, and requested Google's OAuth provider with the canonical return and no linked visit parameter."
+unresolved:
+  - "Non and the approved email are the published contact. Controller identity and contact location are still unspecified. The notice does not establish legal completeness."
+  - "A new real-account Google to first-write round trip and a newly published public link were not created on production in this verification. Native LINE/Facebook previews, already-installed PWA update, notification delivery, and real email handoff remain open."
+  - "Owner starts limited sharing with friends and instructors. Public promotion and Omise Live are separate decisions. The previous web deployment remains available for rollback. Any database restore requires choosing an appropriate recovery point and preserving subsequent user writes."
+next_action:
+  action: "Give the owner the live Welcome and sample links and the confirmed Lite feature list. Have the owner share with the first group, then review signup, first work and return metrics in Office and investigate reported failures."
