@@ -1,0 +1,54 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T093414_mumate_home_v3_strip_colours_pr_opened
+type: closeout
+recorded_at: "2026-12-01T09:34:14+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Home items before the release slice: the FOMO strip colours matched to the design's legend."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    The Figma MCP refuses calls, so the owner sent a screenshot of the design's FOMO colour legend: ส้มอ่อน
+    = something runs out, ฟ้าอ่อน = about a friend, เขียวมะนาว = a reward or nearly at a goal. The agent sampled
+    it; the orange matches the values already in the code exactly. Light blue becomes #EAF3FF / #C4D8F5 /
+    #1455A4 and green becomes lime #F6FFC4 / #D6F05A / #789600, replacing the guessed emerald and bright blue.
+    On home the check-in streak and five-element goal lines turn lime; no home line uses light blue yet. The
+    owner checked a before/after render of the real home screen ("ผ่าน เปิด PR"). mootech-fe PR 994 is open
+    for his merge, pushed with --no-verify on his word.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "0ff8a6e636f1a0d814a5b37b0f037b59824229cb"
+    branch: hq/20261111
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/994
+    branch: feat/home-v3-strip-colours
+    head_sha: 1fd30646cc7a28e109de33f82b2550b849e92805
+    base: main
+  owner_statements:
+    - "นี่ๆ แถบสีเป็นแบบนี้"
+    - "ผ่าน เปิด PR"
+  local_checks:
+    - "npx tsc --noEmit passes; eslint on the touched file reports nothing."
+    - "npm run build compiles; /v2 First Load JS 237 kB; the VAPID gate passes."
+    - "The seven scripts/home-v3-*.test.tsx files: 107 tests passed. The full suite was not run."
+    - "Real V2HomeScreen render at 390 px: the check-in strip computes to rgb(246,255,196)."
+
+unresolved:
+  - "The design legend also says to place each message next to what it talks about, show at most three at once, and rank them friend > running out > check-in streak > user counts. Home shows one strip message at a time under the greeting, as the owner decided at revision 0.7, plus the ฟรีวันนี้ badge on the shortcut slot; no change without his word."
+  - "Slice 8 acceptance must add the owner's condition that the team has reviewed home before the promote; record it with the plan revision that the slice 8 decision raises."
+  - "The -50% tag and the design's lime upgrade tag on the avatar wait for the team's decision."
+  - "Home's analytics events are in the GA work, after the release."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges PR 994, confirm staging serves the merge commit and ask him to check the check-in strip on home."
