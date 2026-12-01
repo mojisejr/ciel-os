@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T103529_mumate_home_v3_fomo_inventory
+type: closeout
+recorded_at: "2026-12-01T10:35:29+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Inventory of every FOMO position in the design against the code, before deciding how FOMO extends past home."
+
+outcome:
+  status: inventory-recorded
+  summary: >-
+    A record, not a delivery. The owner held production ("ยังขึ้น prod ไม่ได้") until every FOMO position is
+    looked at, since FOMO messages sit on pages besides home, and asked what the design names, what the code
+    has, what must be built and what he must decide. The Figma connector was on a teammate's View seat (20 calls
+    a month, used up); the owner reconnected it with his own account on a Full seat. The agent read the FOMO page
+    55755:7253: sixteen positions on ten screens, set A to test first (01-10) and set B after A is measured
+    (11-16). Home's built items 11 and 12 are in set B; set A's home items 02-04 are not built. Of the ten
+    positions outside home none exists in the code; 07 and 08 can be built from data the app already loads, 10
+    adjusts an existing push, 05 and 15 need new backend reads, and 02-04, 06, 09, 13, 14 and 16 need new
+    systems or a product decision.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "7a79bd757079adbee1ad685cde02d8942bdbb730"
+    branch: hq/20261111
+  inventory: workstreams/mumate-home-v3-001/design/FOMO-INVENTORY.md
+  figma: "file g2tyfcBQNU7CNlHBxQr3PL, page 55755:7253 (metadata and the sixteen note frames)"
+  code_refs: "fe origin/main ee88ad3; bazi origin/pdf-dev (quota, siamsi_history and notification prefs exist only there)"
+  owner_statements:
+    - "ยังขึ้น prod ไม่ได้หรอก ครับ หมันจะต้อง ดูทุกตำแหน่งเลยครับเรามี ข้อความ FOMO หลายตำแหน่ง นอกจาก หน้าแรก"
+    - "เปลี่ยนแล้ว"
+
+unresolved:
+  - "Owner decision: whether FOMO beyond home joins this workstream as new slices before the release slice (a plan revision), and in what order."
+  - "Owner decision: where the release line falls, all sixteen positions or the ones with data, given 09 and 14 assume products MuMate does not have (stock, timed chat sessions) and 03, 04, 06, 13 wait on friend-to-member linking."
+  - "Owner decisions on copy and reach for 10 (the morning push goes to real members; today it is opt-out and at the member's chosen time) and 02 (shows the real daily open count)."
+  - "05: the month calendar's grades are paid-only and reminders are per ยาม and paid-only; whether free members see the row and whether a whole-day reminder is added are open."
+  - "Production holds until the owner's FOMO line is met and the team has reviewed; the slice 8 list (fe main carries other lanes' work, the daily-fortune cron) stands."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Owner settles scope, order and the release line for FOMO beyond home; the agent then records the plan revision and starts the first new slice."
