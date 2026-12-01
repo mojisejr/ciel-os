@@ -1,0 +1,48 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T053830_mumate_home_v3_slice11_set4a_staging_04_lookback
+type: closeout
+recorded_at: "2026-12-02T05:38:30+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 11 of plan revision 1.3: finish the staging check of FOMO set 4 part 1 (04 on home and the look-back)."
+
+outcome:
+  status: staging-checked-awaiting-pr-999
+  summary: >-
+    A record, not the slice's delivery. On the owner's word ("กดยอมรับได้") the agent accepted the PDPA consent
+    for the first test account on staging (scrolled to the end, ticked, accepted) and finished first-run. On home
+    04 read "ธนาวริทธิ์ดูดวงคู่กับคุณแล้ว ได้ 43% / คุณยังไม่ได้เปิดดู" in place of the ดวงสมพงศ์ description, with
+    the score in blue. The cards showed the new sky, circles and mascots. Tapping 04 opened the love screen with
+    ?with=<pair id> and the friend filled in as เพื่อนในแอป. Running it back linked the friend (linked true) and
+    emptied ranWithMe. 04 then left home (the description came back) and 06 left the love screen. The look-back
+    result still printed the friend's test birth, as expected until mootech-fe PR 999 merges.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "11"
+  repository:
+    head: "19a3a3d9c3ab15cf8ca82e884b5e13bd16779f3b"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T053503_mumate_home_v3_slice11_inapp_hide_birth_pr_opened.yaml
+  staging: "app.staging.mumate.co, fe a20ee48"
+  checks:
+    - "04 present with the friend's first name, 43% in accent colour, second line คุณยังไม่ได้เปิดดู; description absent."
+    - "04 tap → /v2/service/compatibility/love?with=<36-character pair id>, partner row เพื่อนในแอป."
+    - "Look-back run → /api/v2/friends/in-app friends[0].linked true, ranWithMe 0; home-ran-with-me absent and description present; compat-lookback absent."
+    - "The look-back result still contains the friend's test birth (22 ส.ค. 2535): PR 999 open."
+  owner_statements:
+    - "กดยอมรับได้"
+
+unresolved:
+  - "mootech-fe PR 999 (hide an in-app friend's birth, time, pillars and chart on results) waits for the owner's merge; then the two results made today are reopened on staging to confirm."
+  - "Two test members and their referral QI stay on staging unless the owner asks to remove them; the first has accepted PDPA."
+  - "Carried: set 4 part 2 (13 and 03 with migration 0043), set 5, slice 13's release list, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges PR 999, confirm staging serves it and reopen both test results to confirm the birth lines read เพื่อนในแอป; then close slice 11 part 1."
