@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T141122_durianote_28d_phase_ui_polish_staged
+type: closeout
+recorded_at: "2026-12-01T14:11:22+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Refine the timeline layout and drag styling for staging review.}
+outcome:
+  status: timeline-layout-and-drag-staging-ready-for-owner-review
+  summary: "The owner requested a more balanced phase header, a slightly larger current phase emblem, fewer permanently visible editing controls, and a review of the white drag preview. The final staging build uses a balanced read view and a dedicated organization mode, with a themed drag preview and stable space above the toolbar."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.161"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: 88fe5a1695ffba412aed5371e47fa0cb31ddacc9, branch: codex/timeline-phase-move-28d}
+  previous: memory/events/2026/12/01/20261201T134414_durianote_28d_phase_move_staged.yaml
+  staging:
+    journal: {deployment: dpl_AQAesQCuLkNRHde5YzKGUQUYFNj5, origin: "https://durianote-staging-mojisejr.vercel.app"}
+    public: {deployment: dpl_4Wv25xYbtWZNYXJEdHYBCmjWCyTQ, origin: "https://durianote-share-staging.vercel.app"}
+  checks:
+    - "Measured symmetric header gutters and a centered phase rail. The current marker is 44 px with a 22 px glyph, older markers are 38 px with 19 px glyphs. The rail stays continuous through collapsed chapters."
+    - "The normal view keeps disclosure and recording controls. The owner can enter จัดไทม์ไลน์ via ตัวเลือก to reveal rename and movement controls. The detail menu also supports moving one record. Done clears temporary mode. Read-only Lite gardens omit organization controls."
+    - "On the final staging build, Chrome touch simulation exercised hold, lift, auto-scroll, moving above a folded phase, release, confirmation, undo, back, keyboard focus, offline and conflicting revisions. Measured the green drag preview inside the viewport and clear of the target and the toolbar. The toolbar stays topmost at 200% text. Opened the screenshots for reading, editing, lift, drop and post-move at 320, 390, 1280 px and 320 px with 200% text."
+    - "184 Bun tests passed. The prior sharing flow and signed-out public reader passed at all four layouts. Design audit found no axe or touch-size violations and matched all six tokens. The full-page audit still flags inherited text sizes and computed fixed-footer padding as in the previous closeout."
+    - "Both aliases point to Preview deploys, and the original production Welcome hash was rechecked. No schema or dependency changes. The earlier round-two preview and original accepted share preview remain rollback points."
+unresolved:
+  - "Staging sender and write scenarios use synthetic authenticated transport fixtures. Native touch feel and real account writes remain open, along with the prior share publish and release checks referenced in the previous closeout."
+  - "Owner review of the revised reading and organization layout precedes ordering the four Today shortcuts. 28E remains a separate release decision."
+next_action:
+  action: "Review the revised normal and drag states with the owner on staging before proceeding to the shortcut ordering round."
