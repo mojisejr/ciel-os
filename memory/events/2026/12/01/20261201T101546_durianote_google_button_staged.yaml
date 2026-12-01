@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T101546_durianote_google_button_staged
+type: closeout
+recorded_at: "2026-12-01T10:15:46+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Stage and verify the shared Google sign-in button.}
+outcome:
+  status: google-buttons-staged-for-owner-review
+  summary: "The signed-out Lite journal and Office use the same Google light button. Both staging aliases serve the verified preview builds. The owner can review the button and the Lite release gates remain open."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.155"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: dd441a0c0e2f56550a6e66024377469ba6b71724, branch: codex/lite-production-28}
+  prior_release_rehearsal: memory/events/2026/12/01/20261201T093138_durianote_28c_28d_live_staging.yaml
+  staging:
+    journal: {deployment: dpl_EkhhqLBX6qZ563sVaxTG81aECQ2e, url: "https://durianote-share-staging.vercel.app/?login=1"}
+    office: {deployment: dpl_BTn5rTWAFp93taoLXG7eYyCPP6qJ, url: "https://durianote-staging-mojisejr.vercel.app/ops.html"}
+  checks:
+    - "Chrome rendered both hosted pages at 320, 390 and 1280 CSS pixels and 320 pixels with 200% root text size. Neither page overflowed horizontally. The journal wordmark stayed on one line. Office used the Vercel authenticated fetch path with its app session signed out."
+    - "Both hosted pages started Google OAuth through staging Supabase with their original return destinations for the base routes. Stopped at Google's account selection request. Browser fixtures verified the progress label, blocked repeat activation, stable button height and retry after failed requests."
+    - "179 Bun tests passed. The rendered design audit passed tokens, axe, typography and touch targets on both routes. Its spacing gate flagged only the documented 10 px Google logo gap, which follows the provider's branding guidance."
+    - "Public staging cached 30 shell URLs including the Google logo and font, served both policy pages, and returned 404 for Office, Offer and Payment. The production Welcome hash matched the baseline. No database or production rollout was performed."
+unresolved:
+  - "Real signup and first journal write with a fresh account, the native LINE and Facebook flows, an update on an existing installed mobile PWA, and the native email request handoff remain to be confirmed."
+  - "Confirm final policy controller and contact details, retention text, production OAuth consent and redirects, the production migration ledger and a verified recovery point."
+  - "Office subsection return, cancelled consent messaging, social browser help, the larger sign-in page design and the checkout button were deferred. Omise Live and billing remain separate from 28E."
+next_action:
+  action: "Get owner acceptance of the staging button, complete the 28D release evidence, then request owner approval for 28E and invite the first Lite group on the production domain."
