@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.2
-**Execution phase:** 10
+**Plan revision:** 1.3
+**Execution phase:** 11
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -100,6 +100,10 @@ Slice 8 was accepted on staging. The owner took the agent's four points for slic
 ## Revision 1.2 (owner, 2026-12-01)
 
 Slice 9 was accepted on staging. The owner took the agent's five points for slice 10 and chose which days get the push's avoid line, now in its file ("เอาตามนั้น เริ่มเลย").
+
+## Revision 1.3 (owner, 2026-12-01)
+
+The owner gave the friend link to the agent and took its four points for slice 11, now in its file ("เอาตามนั้น เริ่มเลย").
 
 ## Not yet sliced
 
