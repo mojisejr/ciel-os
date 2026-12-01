@@ -1,0 +1,66 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T143045_mumate_home_v3_slice9_fomo_set2_staging_accepted
+type: closeout
+recorded_at: "2026-12-01T14:30:45+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 9 of plan revision 1.1, FOMO set 2, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "9"
+  summary: >-
+    Slice 9 is on staging. The owner merged bazi-sft-dataset PR 86 into pdf-dev as 782d76a (containing the PR
+    head 152e794) and mootech-fe PR 996 into main as 7e2d168 (tree matching the PR head 253cdc4). Staging deployed
+    both in one follow run: the pull step took 24 s and both answered healthy with no errors in the logs. The new
+    engine count answered 200 through the fe container; staging had 0 draws on 2026-12-01, so the rare-stick
+    badge cannot show there and the rendered sample stands for its look. The owner checked the calendar's golden
+    day and the reminder sheet with his own account and accepted the set ("ผ่านแล้ว"). Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.1"
+  slice: "9"
+  repository:
+    head: "d7c2bfeb28c4195663ba646202f136355a4f8340"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T133934_mumate_home_v3_slice9_fomo_set2_started.yaml
+  pr_record: memory/events/2026/12/01/20261201T140322_mumate_home_v3_slice9_fomo_set2_prs_opened.yaml
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/86
+    head_sha: 152e794533a9b20a001c0c98975bb43e8f5c6ea4
+    merge_commit: 782d76a6f507a5f3806b5121c48931d0e62cdfca
+    base: pdf-dev
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/996
+    head_sha: 253cdc4594a1726be0b49cd264d214f8bf6ed8e6
+    merge_commit: 7e2d16898e0273f1b9c75116e162300a5273135f
+    base: main
+  staging:
+    fe_health_sha: 7e2d16898e0273f1b9c75116e162300a5273135f
+    bazi_health_sha: 782d76a6f507a5f3806b5121c48931d0e62cdfca
+    deploy_history:
+      - "2026-12-01T07:18:52Z ok FE_TAG 7e2d168 BAZI_TAG 782d76a by=staging-follow"
+    siamsi_today: "200, day 2026-12-01, total 0 (aggregate count only, read through the fe container)"
+  owner_statements:
+    - "Merged แล้ว"
+    - "ผ่านแล้ว"
+
+unresolved:
+  - "15 has not been seen live: staging has too few draws a day to reach 50; production will be the first place it can show."
+  - "05 near a month end: a golden day in the next month does not show."
+  - "Next: FOMO set 3 (slice 10: today's open count and the morning push) needs the owner's word on the push's time window and default reach before it starts."
+  - "Slice 13 (release) waits for the team's test on staging; bazi pdf-dev now carries PR 86 too."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Brief the owner on FOMO set 3 (02 today's open count, 10 the morning push): what exists, what must be built, the push's time window and reach for his decision, DoD; start slice 10 on his word."
