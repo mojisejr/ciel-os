@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.155
+**Plan revision:** 0.156
 **Execution phase:** 28
 **Execution state:** idle
 **Parallelism:** none
@@ -12,7 +12,11 @@
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current agreement · revision 0.155 · ปุ่ม Google ก่อนตรวจรับ Lite
+## Current agreement · revision 0.156 · หน้าเปิดสมุดและตรวจ UI ก่อนเปิด Lite
+
+เจ้าของให้ปรับ [หน้าเปิดสมุดบน staging](slices/28.md#lite-login-composition) ให้เข้ากับ Welcome และเอาป้ายบนภาพออก พร้อมสำรวจจุดที่ยังดูดิบในหน้าหลักแล้วสรุปข้อเสนอให้พิจารณา งานแก้หน้าอื่นและการปล่อย 28E รอการตัดสินใจถัดไป
+
+## Prior agreement · revision 0.155 · ปุ่ม Google ก่อนตรวจรับ Lite
 
 เจ้าของให้ปรับปุ่ม Google ของหน้าสมุดและ Office ให้ใช้แบบเดียวกันตาม [เกณฑ์ปุ่ม 28D](slices/28.md#lite-google-button) ตรวจ responsive และส่งขึ้น staging ให้ลองก่อนสรุปทางไปเปิด Lite ส่วน 28E รอการอนุมัติปล่อย
 

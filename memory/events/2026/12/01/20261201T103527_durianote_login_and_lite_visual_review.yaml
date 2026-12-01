@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T103527_durianote_login_and_lite_visual_review
+type: closeout
+recorded_at: "2026-12-01T10:35:27+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Stage the redesigned sign-in and report the remaining rough UI on the Lite path.}
+outcome:
+  status: lite-sign-in-staged-with-visual-review
+  summary: "The redesigned journal entry and requested removal of the on-image label are staged. The visual survey found narrow enlarged-text overflow in the signed-in journal, sample and active reader, and opportunities to make the first-garden step and share status clearer."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.156"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: fcdd378f9ae3ab3149a654d7484f8e3a0ec9eefb, branch: codex/lite-production-28}
+  previous: memory/events/2026/12/01/20261201T101546_durianote_google_button_staged.yaml
+  staging:
+    journal: {deployment: dpl_HnoB8acQzyjWTjwpjQVquW9EkHJh, url: "https://durianote-share-staging.vercel.app/?login=1"}
+    office: {deployment: dpl_C5TCjYi6oVEXjkTM6D9dLK9hvFCt, url: "https://durianote-staging-mojisejr.vercel.app/ops.html"}
+  checks:
+    - "Opened hosted sign-in at 320, 390, 768 and 1280 px, and 320 at 200 percent root type. Verified no overlay label, no horizontal overflow, a stable Google action during the one-shot 700 ms light, no animation under reduced motion, and working Welcome and policy links."
+    - "Both hosted sign-in paths requested Google through staging Supabase. Public shell cached 30 asset URLs and excluded paid routes. All 179 application tests passed. Token, accessibility, typography and touch checks passed. Design spacing audit flagged only the Google logo gap documented at 10 px. No database operations or production rollout. Production Welcome hash matched."
+    - "Public staging audit covered Welcome, installation instructions, sample, policy pages, active, expired and unavailable share views. Local browser fixtures covered the empty and populated journal, add garden, work chooser, entry, history, timeline, record detail, share compose and preview, account, deletion and four Office sections. 25E and 25F were reviewed from prior screenshots."
+    - "Normal-size views did not overflow at the tested widths. At 320 with 200 percent root type, the signed-in journal header pushed content up to 149 px out of the viewport, the public sample by 59 px, the active reader by 25 px and the account-deletion fixture by 22 px. Shared test photo eventually loaded after temporarily showing an empty image slot."
+    - "A simulated cancelled Google callback showed generic sign-in copy. The empty journal shows search, shortcut tiles and filters before Add Garden. Share action copy, expired link recovery, Office marketing and member search provide additional polish opportunities."
+unresolved:
+  - "The visual audit covers the main routes and selected states. Browser fixtures do not prove every record type, real mobile text settings, camera, native share or installed app update."
+  - "Owner decision on which visual follow-ups to take remains open. 28D release evidence and policy, OAuth, production recovery and migration gates from the previous closeout remain open. 28E was held."
+next_action:
+  action: "Review the staging sign-in and choose scope for the narrow-screen fix and first-garden flow before the 28D release decision."
