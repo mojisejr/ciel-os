@@ -1,0 +1,69 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T165352_mumate_home_v3_slice10_fomo_set3_staging_accepted
+type: closeout
+recorded_at: "2026-12-01T16:53:52+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 10 of plan revision 1.2, FOMO set 3, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "10"
+  summary: >-
+    Slice 10 is on staging. The owner merged mootech-fe PR 997 as 1cb7436 (tree matching the PR head 0c51569);
+    staging followed main on its own (pull step 19 s). Staging's database had never received the notifications
+    lane's migration 0042, so the daily push could not run there. On the owner's word ("รันบน staging ได้") the
+    agent applied 0042 on the staging database (105 reminder rows at 07:00, none sent) and set the staging-only
+    DAILY_FORTUNE_TEST_ONLY_USER_IDS in env/fe.env to the owner's account alone. A first send claimed 1 member but
+    FCM refused his only device with 403: that subscription came with the copied data and was made under other
+    push keys, so staging cannot reach devices registered elsewhere. After he registered his phone on staging, a
+    second send claimed 1 and delivered 1, with the avoid-day title. He accepted the push and the card ("ผ่านแล้ว").
+    Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.2"
+  slice: "10"
+  repository:
+    head: "c3d867d936a4afd6761909a4734e87350325da99"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T154429_mumate_home_v3_slice10_fomo_set3_started.yaml
+  pr_record: memory/events/2026/12/01/20261201T162112_mumate_home_v3_slice10_fomo_set3_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/997
+    head_sha: 0c515698ee2ac9e99dfa48c589c0154a5bd22dfa
+    merge_commit: 1cb7436e932e619d63e6eeb199a3d826a6dd7dd8
+    base: main
+  staging:
+    health_sha: 1cb7436e932e619d63e6eeb199a3d826a6dd7dd8
+    changes:
+      - "Migration 0042 (daily_fortune_reminder) applied on mumate_staging: table, index, backfill of 105 rows at 07:00."
+      - "env/fe.env: DAILY_FORTUNE_TEST_ONLY_USER_IDS added with the owner's id (36 characters, value never printed); backup fe.env.bak-20261201T093221Z; fe recreated by the 09:35 deploy."
+    sends:
+      - "any_time=1 #1: claimed 1, sent 0, avoidDays 1 (FCM 403 on a subscription from 2026-09-01)."
+      - "any_time=1 #2: claimed 1, sent 1, avoidDays 1 (device registered on staging at 16:48)."
+    rows_marked_sent_today: "1 of 105"
+  owner_statements:
+    - "Merged แล้ว"
+    - "รันบน staging ได้"
+    - "ลงทะเบียนแล้ว"
+    - "ผ่านแล้ว"
+
+unresolved:
+  - "Slice 13 must run migration 0042 on production before the promote; production also needs its own decision on the daily-fortune cron schedule."
+  - "Staging keeps DAILY_FORTUNE_TEST_ONLY_USER_IDS with the owner alone; anyone else testing the push on staging needs their id added."
+  - "The open-count line has not been seen live on staging: only the owner opened today, and the line waits for two."
+  - "Next: FOMO set 4 (slice 11, friends in the app) needs the owner's word on who builds the friend-to-member link."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Brief the owner on FOMO set 4 (friends in the app: 04, 06, 13, 03) and ask who builds the friend-to-member link; start slice 11 on his word."
