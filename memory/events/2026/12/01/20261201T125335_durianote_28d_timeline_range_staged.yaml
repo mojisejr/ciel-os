@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T125335_durianote_28d_timeline_range_staged
+type: closeout
+recorded_at: "2026-12-01T12:53:35+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Stage timeline range sharing for owner review.}
+outcome:
+  status: timeline-range-staging-ready-for-owner-review
+  summary: "The first 28D round is on both staging aliases. Owners can choose two records directly on the garden or story timeline, see the included range, preview the public copy, and manage active links from the timeline menu."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.160"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: 28e3849dab973bc02d0e1f536bda8c18967c3940, branch: codex/lite-production-28}
+  staging:
+    database: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261201054011_timeline_share_links_by_garden.sql
+    journal: {deployment: dpl_G4GGXbKtTTrCaYzmtCKXzRn6pXQV, origin: "https://durianote-staging-mojisejr.vercel.app"}
+    public: {deployment: dpl_BNknmTmB6NADQw66fr7aQKbt44LV, origin: "https://durianote-share-staging.vercel.app"}
+  checks:
+    - "181 Bun tests passed. The range cases cover same-day ties, either tap order, a 42-record range and intersecting phase, query, date, work type and story filters."
+    - "Chrome rendered the sender on the actual public staging bundle with synthetic login/RPC fixtures at 320, 390 and 1280 px and 320 px with 200% root type. Verified the menu, the choice of both ends across phases, the highlighted records, preview, stored request shape, closing, filter and chapter restoration, and the Lite read-only garden menu. Local story flow also exercised excluding a record and toggling an attached photo off again. Menu and preview had zero serious or critical axe findings."
+    - "Installed the owner-scoped list RPC and recorded the version on Supabase staging. Authenticated can call it and anonymous cannot. A dedicated staging fixture proved active link dates and count, separation by story, garden and account, ability to find a link after the anchor is soft-removed, revocation and a 720-hour lifetime. The temporary close and removal tests were rolled back. The public demonstration snapshot contains three synthetic records."
+    - "The real signed-out reader opened the staging demonstration and compared its endpoints at five days. A previously closed staging link stayed closed. Reader design tokens, axe and computed gates passed. Owner screenshots were opened and checked for visible controls, content and reflow."
+    - "Both deployments are Preview. Public staging Welcome and Sample returned 200 and Office, offer and payment routes returned 404. Verified both PWA precache lists and the existing production Welcome hash. Preserved the unrelated landing.css diff in the alternate product checkout."
+unresolved:
+  - "Browser sender coverage used synthetic RPCs. Actual staging database and reader checks were separate from clicking publish in a real signed-in Google notebook. Device and native social share checks remain open."
+  - "The local Postgres stub lacks the full auth schema for the existing public-story-links.sql suite. The scoped owner, garden, story, expiry and revocation checks were run directly against staging with synthetic records."
+  - "Round two (phase naming and moving a record) and round three (shortcut dragging) follow owner review of round one. 28E is a separate decision. Earlier first-write, native PWA/mail, policy details, production OAuth/migration inventory and recovery proof remain open."
+next_action:
+  action: "Review the staging share menu and a small range in a test notebook with the owner. After acceptance, proceed to the phase rename and move checkpoint on staging."
