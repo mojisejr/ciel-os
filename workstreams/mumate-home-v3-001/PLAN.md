@@ -88,7 +88,7 @@ Slice 6 was accepted on staging. The next item the owner took up was FOMO 01's f
 
 The owner held production until every FOMO position in the design is covered, because FOMO sits on pages besides home ("ยังขึ้น prod ไม่ได้หรอก ... เรามี ข้อความ FOMO หลายตำแหน่ง นอกจาก หน้าแรก"). `design/FOMO-INVENTORY.md` maps the design's sixteen positions to the code. The owner parked the shop (09) and the chat timer (14) and chose to walk one set at a time ("เคาะทั้งหมดไว้ก่อนละ แต่เราจะเดินทีละ ชุดงาน").
 
-- Each set is one slice, tested on staging by the owner with his own account only, the morning push included.
+- Each set is one slice, tested on staging with the owner's own account only, the push too.
 - 05 shows to paid members only. 02 shows the real count. 03 and 16 are built to work first and adjusted after the team decides: 03's friend activity and 16's reward amount.
 - Production waits until the sets are done and the team has tested on staging. The release becomes slice 13.
 
