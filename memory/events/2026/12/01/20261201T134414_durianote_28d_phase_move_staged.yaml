@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T134414_durianote_28d_phase_move_staged
+type: closeout
+recorded_at: "2026-12-01T13:44:14+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Stage phase rename and phase assignment changes for owner review.}
+outcome:
+  status: timeline-phase-move-staging-ready-for-owner-review
+  summary: "28D round two is on staging. Rename a phase from its header, or change the phase of a record by holding its grip and dropping on another phase or by choosing a phase in a sheet. Unclear, boundary and outside dates require confirmation. The owner's clipped focus example was corrected and rechecked at enlarged type."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.161"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: 06b39fee82dc43cffa9bae0b60ec531a3d1cbc39, branch: codex/timeline-phase-move-28d}
+  prior_decision: memory/events/2026/12/01/20261201T133004_durianote_28d_phase_move_decision.yaml
+  prior_share_closeout: memory/events/2026/12/01/20261201T132522_durianote_28d_share_range_accepted.yaml
+  rollback:
+    product_head: 28e3849dab973bc02d0e1f536bda8c18967c3940
+    original_branch: codex/lite-production-28
+    journal: dpl_G4GGXbKtTTrCaYzmtCKXzRn6pXQV
+    public: dpl_BNknmTmB6NADQw66fr7aQKbt44LV
+  staging:
+    journal: {deployment: dpl_4cbQZ1wyi1XEx7qKmxAHknS5fgha, origin: "https://durianote-staging-mojisejr.vercel.app"}
+    public: {deployment: dpl_FWiqQF4uu5JL6DwQJWXXrD3viaKq, origin: "https://durianote-share-staging.vercel.app"}
+  checks:
+    - "184 Bun tests passed. Moving changes only phaseId. Renaming preserves phase identity, start date, assignment and legacy stress-preparation classification. The change uses existing journal writes and native Pointer Events. No schema migration or new dependency."
+    - "Hosted Chrome with synthetic Lite and Pro sessions verified name across Today, timeline and filters; long-press, auto-scroll and drop onto a collapsed phase; alternative sheet; outside, boundary and unknown date prompts; and undo without date changes. Release without drag, off-target drop, Escape and pointer cancellation made no writes. Offline sent no write. A conflicting revision returned the latest snapshot and stopped undo without overwriting the other edit."
+    - "Rendered 320, 390 and 1280 px and 320 px at 200%. Checked the owner example on the deployed build. Keyboard Tab produces a rounded inset ring for the record, rename and grip controls. The moved record uses a rounded sage fill and drag targets follow the same radius. Checked touch bounds and modal axe. The full design audit passed all six tokens, axes and touch sizes. It flags pre-existing body/label font sizes and measured fixed-footer padding on the whole timeline."
+    - "Both aliases are Vercel Preview. Verified the previous share sender/reader scenarios including the real signed-out share, precache assets, and production Welcome's original hash. Vercel CLI 48 rejected the pulled Node 26.x build setting; the isolated local build was pinned to the previous accepted Node 22.x setting. The hosted project setting was not edited."
+    - "The product branch is in a separate worktree. Managed worktree creation did not return, so a local Git worktree was created. The accepted commit and Preview deployments are preserved as rollback points. The other checkout's landing.css work remains unmodified."
+unresolved:
+  - "The hosted sender and revision scenarios used synthetic transport fixtures. Real account writes and iOS/Android finger feel require device testing. Prior real Google publisher, the complete local SQL suite and native social checks remain open."
+  - "The third 28D checkpoint is ordering the four Today shortcuts. 28E still requires owner review plus the carried first-write, PWA and mail, policy, production OAuth, migration inventory and recovery checks."
+next_action:
+  action: "Have the owner review the improved focus and try phase move on staging. Then seek the third checkpoint decision for shortcut reordering. The app rollout is staging only."
