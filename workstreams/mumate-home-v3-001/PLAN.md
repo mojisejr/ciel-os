@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.1
-**Execution phase:** 9
+**Plan revision:** 1.2
+**Execution phase:** 10
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -96,6 +96,10 @@ The owner held production until every FOMO position in the design is covered, be
 ## Revision 1.1 (owner, 2026-12-01)
 
 Slice 8 was accepted on staging. The owner took the agent's four points for slice 9, now in its file ("เอาตามนั้น เริ่มเลย"), and `bazi-sft-dataset` joins for its engine read.
+
+## Revision 1.2 (owner, 2026-12-01)
+
+Slice 9 was accepted on staging. The owner took the agent's five points for slice 10 and chose which days get the push's avoid line, now in its file ("เอาตามนั้น เริ่มเลย").
 
 ## Not yet sliced
 
