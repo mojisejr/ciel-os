@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T110709_mumate_home_v3_slice8_fomo_set1_staging_accepted
+type: closeout
+recorded_at: "2026-12-01T11:07:09+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 8 of plan revision 1.0, FOMO set 1, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "8"
+  summary: >-
+    Slice 8 is on staging. The owner merged mootech-fe PR 995 into main as 6744c1d, whose tree matches the PR
+    head 245bf2b, checked both screens with his own account and accepted them ("ผ่านแล้ว"). Staging followed main
+    on its own: the pull step took 19 s and fe was healthy with no errors in ten minutes of logs. The check-in card
+    header on the account and QI check-in screens and the เซียมซี buttons now follow the design's FOMO 07 and 08.
+    Production is unchanged; it waits for slice 13 and the team's test.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.0"
+  slice: "8"
+  repository:
+    head: "c7302697f8773b0c577e87be02d6dc4ff13c8f8c"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T104543_mumate_home_v3_rev10_fomo_sets_slice8_started.yaml
+  pr_record: memory/events/2026/12/01/20261201T105432_mumate_home_v3_slice8_fomo_set1_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/995
+    head_sha: 245bf2ba279e9f0feb27fc359a3e14c3f09db861
+    merge_commit: 6744c1ddd02bd866707757e752b7acca2ec67797
+    base: main
+  staging:
+    health_sha: 6744c1ddd02bd866707757e752b7acca2ec67797
+    pull_timing: "set tags + pull 04:03:12Z to 04:03:31Z (mumate-staging-follow journal)"
+  owner_statements:
+    - "Merged แล้ว"
+    - "ผ่านแล้ว"
+
+unresolved:
+  - "Next: FOMO set 2 (slice 9: the rare เซียมซี stick and the calendar's golden day for paid members) starts on the owner's word."
+  - "Set 3: the morning push's time window and default reach are the owner's to settle when slice 10 starts; set 4: who builds the friend-to-member link."
+  - "Slice 13 (release) waits for the team's test on staging and carries the earlier list: other lanes' work on fe main, the daily-fortune cron, and friend_reading_slot's migration."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Brief the owner on FOMO set 2 (15 rare stick, 05 golden day): what exists, what must be built, his decisions, DoD; start slice 9 on his word."
