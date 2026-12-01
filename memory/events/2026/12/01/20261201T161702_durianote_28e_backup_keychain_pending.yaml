@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T161702_durianote_28e_backup_keychain_pending
+type: closeout
+recorded_at: "2026-12-01T16:17:02+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Prepare the confirmed privacy wording and obtain a verified production backup.}
+outcome:
+  status: lite-backup-awaiting-macos-keychain
+  summary: "Prepared the contact and retention text chosen by the owner and verified the production-configured build. Browser authorization established CLI access and the live project was linked from an isolated directory. The backup process is waiting for macOS Keychain access and no production data or deployment was changed."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.164"
+  slice: "28"
+  checkpoint: "28E"
+  repository: {project: praneet-durianote, head: 3398e5c650e6fd9abf2837bcfdbc89f9646b187b, branch: codex/timeline-phase-move-28d}
+  previous: memory/events/2026/12/01/20261201T154757_durianote_28e_production_preflight.yaml
+  decision: memory/events/2026/12/01/20261201T161131_durianote_28e_confirmed_contact.yaml
+  checks:
+    - "184 Bun tests passed and all 37 precache URLs were verified on the current production-configured build. The privacy and terms pages use the approved contact and retention wording. Offer and payment routes are absent."
+    - "Chrome opened Supabase CLI authorization using the owner session. CLI project listing confirmed durianote production, and project linking succeeded in a dedicated temporary directory. The dump waits for the OS credentials helper. Computer Use reported the Mac was locked. The photo copy attempt was stopped while waiting to keep a single credentials prompt."
+    - "The verified live baseline continues serving the canonical domain. The prior ten-migration and restore rehearsal used synthetic data."
+unresolved:
+  - "Allow the Supabase command to use its CLI login in macOS Keychain, then finish and validate the actual database dump and a representative restore. Back up original Storage objects separately and verify the copy."
+  - "Controller identity and contact location are still unspecified. The owner chose to use the confirmed Non and email contact first. No legal-completeness claim was made."
+  - "Production migrations, promotion and owner smoke checks remain pending. Native social/PWA and email proof carry forward from the prior preflight."
+next_action:
+  action: "After access is granted on the Mac, finish the backup and restore proof, then follow the authorized release checks and send the production rollout and feature summary."
