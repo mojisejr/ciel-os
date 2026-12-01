@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 0.9
-**Execution phase:** 7
+**Plan revision:** 1.0
+**Execution phase:** 8
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -25,7 +25,7 @@ What is done and what is missing is recorded in `memory/events/2026/11/29/202611
 
 ## Boundaries
 
-- Work stays on home. Another page is read from, never changed. The one shared part is `DailyFortuneCard`, which ปฏิทินดวง also uses: home changes stay in its `home` variant, and each slice that touches it checks that the calendar is unchanged.
+- Home slices stay on home; another page is read from, never changed. A FOMO slice (revision 1.0) may change the page its message sits on and add the engine read it needs. The one shared part is `DailyFortuneCard`, which ปฏิทินดวง also uses: home changes stay in its `home` variant, and each slice that touches it checks that the calendar is unchanged.
 - Prices, offer codes, packages, member-facing copy and who sees paid data are the owner's decisions.
 - UI is shown as a rendered sample on the real page before its pull request; samples are never committed.
 - Production releases are pressed by the owner, once, after all of home is done on staging.
@@ -84,13 +84,20 @@ Slice 6 was accepted on staging. The next item the owner took up was FOMO 01's f
 - Slice 7 adds the goal message to FOMO 01's strip.
 - The release becomes slice 8.
 
+## Revision 1.0 (owner, 2026-12-01)
+
+The owner held production until every FOMO position in the design is covered, because FOMO sits on pages besides home ("ยังขึ้น prod ไม่ได้หรอก ... เรามี ข้อความ FOMO หลายตำแหน่ง นอกจาก หน้าแรก"). `design/FOMO-INVENTORY.md` maps the design's sixteen positions to the code. The owner parked the shop (09) and the chat timer (14) and chose to walk one set at a time ("เคาะทั้งหมดไว้ก่อนละ แต่เราจะเดินทีละ ชุดงาน").
+
+- Each set is one slice, tested on staging by the owner with his own account only, the morning push included.
+- 05 shows to paid members only. 02 shows the real count. 03 and 16 are built to work first and adjusted after the team decides: 03's friend activity and 16's reward amount.
+- Production waits until the sets are done and the team has tested on staging. The release becomes slice 13.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
 - อัพเกรด pill with -50%: needs the offer's package and code.
-- FOMO 02 and 03, today's open count and friends who opened today: no such count exists yet.
-- FOMO 04, a friend's compatibility result: waits on the teammate's friend reading.
+- FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
 - Limited time popup: waits on the artwork, its timing (meeting Q8) and a source on its checkout link.
 - Favourites synced across devices, and โหมดเซียน with the Sinse blocks.
 
@@ -103,4 +110,9 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [5. The seven-day strip on the fortune card](slices/5.md)
 - [6. แชร์ให้เพื่อน on the fortune card](slices/6.md)
 - [7. FOMO 01's five-element goal message](slices/7.md)
-- [8. Release home v3 to production in one promote](slices/8.md)
+- [8. FOMO set 1: the check-in card header and the เซียมซี button](slices/8.md)
+- [9. FOMO set 2: the rare เซียมซี stick and the calendar's golden day](slices/9.md)
+- [10. FOMO set 3: today's open count and the morning push](slices/10.md)
+- [11. FOMO set 4: friends in the app](slices/11.md)
+- [12. FOMO set 5: course progress](slices/12.md)
+- [13. Release home v3 and FOMO to production in one promote](slices/13.md)
