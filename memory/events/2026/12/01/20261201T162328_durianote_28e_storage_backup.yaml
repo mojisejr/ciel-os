@@ -1,0 +1,24 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T162328_durianote_28e_storage_backup
+type: closeout
+recorded_at: "2026-12-01T16:23:28+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Back up production before promoting Durianote Lite.}
+outcome:
+  status: storage-backup-verified-database-backup-pending
+  summary: "After macOS authorization, copied the 34 objects in the private photo bucket into owner-controlled FileVault storage and verified their checksums. The database dump did not complete. The first attempt lost its temporary login while fetching the vendor image. The native pg_dump retry waits for Keychain authorization. Production remains on the previous deployment."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.164"
+  slice: "28"
+  checkpoint: "28E"
+  repository: {project: praneet-durianote, head: 3398e5c650e6fd9abf2837bcfdbc89f9646b187b, branch: codex/timeline-phase-move-28d}
+  previous: memory/events/2026/12/01/20261201T161702_durianote_28e_backup_keychain_pending.yaml
+  checks:
+    - "The linked production scope was checked before downloading. Thirty-four nonempty Storage objects were downloaded; SHA-256 recheck passed for all 34. The earlier live read-only inventory had the same count."
+    - "A native one-snapshot dump and isolated restore with journal, user, Pro and photo-path verification are prepared. Neither the archive nor its restore had completed at record time. No production migration or deploy was performed."
+unresolved:
+  - "Complete the short-lived CLI-authenticated production database backup and verify that it restores and its Storage paths match. Production changes follow verified recovery."
+  - "Owner chose Non and email for the current notice. The controller identity and contact location are still unspecified. Native social/PWA, email and the on-domain smoke remain open."
+next_action:
+  action: "Once the pending macOS Keychain approval completes, verify the database recovery copy and proceed with the already authorized 28E rollout, then deliver the full friend-facing feature summary."
