@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T140322_mumate_home_v3_slice9_fomo_set2_prs_opened
+type: closeout
+recorded_at: "2026-12-01T14:03:22+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 9 of plan revision 1.1, FOMO set 2: the rare เซียมซี stick and the calendar's golden day, pull requests opened."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    bazi-sft-dataset PR 86 (to pdf-dev) adds GET /api/immortal-cards/siamsi/today, today's draws per stick over
+    the Thai day, aggregate only and FE-server only. mootech-fe PR 996 (to main) reads it for the rare-stick badge
+    (at least 50 draws and a share under 2.5%) and adds the golden-day row on the calendar month for paid members.
+    One of the owner's four points did not survive the build: the engine gives no per-ยาม quality and #286 keeps the
+    reminder destination the member's choice, so the row's ตั้งเตือน opens that day's reminder sheet instead of
+    setting one in a tap. The owner approved that version from rendered samples ("ผ่าน เปิด PR"). The bazi branch
+    pushed with its hooks; the fe branch with --no-verify on his word. bazi PR 86 merges first.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.1"
+  slice: "9"
+  repository:
+    head: "d7dc433b6243d2a11d2a7e0d7ea15955816faa86"
+    branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T133934_mumate_home_v3_slice9_fomo_set2_started.yaml
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/86
+    branch: feat/siamsi-today-share
+    head_sha: 152e794533a9b20a001c0c98975bb43e8f5c6ea4
+    base: pdf-dev
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/996
+    branch: feat/fomo-set2-rare-golden
+    head_sha: 253cdc4594a1726be0b49cd264d214f8bf6ed8e6
+    base: main
+  owner_statements:
+    - "เอาตามนั้น เริ่มเลย"
+    - "ผ่าน เปิด PR"
+  local_checks:
+    - "bazi: tests/siamsi-today-counts.test.ts and tests/member-client-secret.test.ts, 124 passed; tsc --noEmit passes; pre-push hooks passed."
+    - "fe: 22 test files, 452 passed (calendar, day page, reminders, เซียมซี, fomo-set1/2, bazi-fetch-secret, include drift); tsc and eslint clean; npm run build compiles, VAPID gate passes."
+    - "Rendered samples at 390 px: the real sage page with a stubbed count; the real DateSelector, GoldenDayRow and MonthGrid with stubbed days (not the whole calendar page, which needs a member's birth data)."
+
+unresolved:
+  - "15 may never show on staging if staging has fewer than 50 draws a day; the agent reads staging's real count for the owner's check, and the sample stands for the look."
+  - "05 near a month end: a golden day in the next month does not show, because only the loaded month is read."
+  - "The bazi worktree /Users/non/dev/mumate-fomo-bazi holds the branch; remove it after the merge."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges bazi PR 86 and then fe PR 996, confirm staging serves both merge commits, read staging's draw count, and ask him to check the calendar row and the เซียมซี result with his own account."
