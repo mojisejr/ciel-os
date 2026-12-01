@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.0
-**Execution phase:** 8
+**Plan revision:** 1.1
+**Execution phase:** 9
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -21,6 +21,7 @@ What is done and what is missing is recorded in `memory/events/2026/11/29/202611
 | Project ID | Role |
 |---|---|
 | `mootech-fe` | Home screen, its shared fortune card, the home API routes |
+| `bazi-sft-dataset` | Engine reads a FOMO slice needs (revision 1.1) |
 | `ciel-os` | Plan, decisions and closeouts |
 
 ## Boundaries
@@ -91,6 +92,10 @@ The owner held production until every FOMO position in the design is covered, be
 - Each set is one slice, tested on staging with the owner's own account only, the push too.
 - 05 shows to paid members only. 02 shows the real count. 03 and 16 are built to work first and adjusted after the team decides: 03's friend activity and 16's reward amount.
 - Production waits until the sets are done and the team has tested on staging. The release becomes slice 13.
+
+## Revision 1.1 (owner, 2026-12-01)
+
+Slice 8 was accepted on staging. The owner took the agent's four points for slice 9, now in its file ("เอาตามนั้น เริ่มเลย"), and `bazi-sft-dataset` joins for its engine read.
 
 ## Not yet sliced
 
