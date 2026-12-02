@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T153618_durianote_payment_slice1_welcome_and_offer_staging
+type: closeout
+recorded_at: "2026-12-02T15:36:18+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Deliver the revised Welcome and Pro offer for Slice 1 on staging.}
+outcome:
+  status: slice1-refinement-staging-ready-for-owner-review
+  summary: "Welcome is the first page for unauthenticated app and purchase entry, including forwarded continuation URLs. Promo entry offers Lite or the same offer from Welcome. The single Pro page shows the price, account, action, app screenshots and an expandable Lite comparison. Existing sessions and public shared timelines retain direct access."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.3"
+  slice: "1"
+  decision: memory/events/2026/12/02/20261202T151253_durianote_payment_slice1_refinement_authorized.yaml
+  repository: {project: praneet-durianote, head: 5cc864fbfc5598631b81b7b162916ff8091346c9, branch: codex/payment-slice-1}
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_EffazHAjVtff2PkWW1T6msCQgR62, prior_checkpoint: dpl_F2mgN4c9d63aU9vS2kEii1wHFDSK, new_migrations: false}
+  production_verified: {deployment: dpl_6Mb81CyhMZw7yDDtdqwjC9fMJWfM, offer_status: 404}
+  checks:
+    - "193 Bun tests and a Vercel preview build passed. Chrome on the final staging alias verified 320, 390, 1280 CSS pixels and 320 with 200 percent text, including the open promo field, keyboard focus, image controls and expanded comparison. Images use sample data captured from the real app. The offer audit found no blocking axe violations. The generic spacing tool flagged the shared Google button's 10 px gap required by DESIGN.md."
+    - "Fresh browser contexts opened root, sign-in, a direct offer, forwarded continuation URLs, and both public shared timeline actions. A forwarded promo retained its offer and got a fresh visit. The 49 baht price and the later 99 baht price were visible together. A cancelled OAuth callback returned to the original offer."
+    - "Real Google authorization was reached. With a simulated provider return and real staging QA sessions, Lite from the promo added its first garden and the Upgrade badge opened Pro directly. The server stored the expected campaign visit. The verified paid flow returned from Welcome to the offer, paid 99 baht in the simulator and preserved the same Pro expiry after a repeat success. The final alias reopened that receipt and rechecked the signed-in and callback paths."
+    - "Office's staging lookup with an authorized role matched a single successful 99 baht order, reference ef1a5023, with one payment attempt, Welcome source, simulated flag and active Pro. Anonymous Office access was denied. The production deployment ID and the unavailable offer route were reconfirmed."
+unresolved:
+  - "Google account selection, the complete live Google callback and owner-browser Office review await owner acceptance. Synthetic accounts exercised the staging database, with the provider exchange simulated."
+  - "Staging records the campaign visit but account-level campaign linking is paused in the existing database function. The QA run did not claim an attributed Lite member."
+  - "KGP merchant UAT documentation, credentials and available channels remain pending for Slice 2."
+next_action:
+  action: "Review the revised Welcome and Pro purchase from a Lite Google account on staging, then proceed to Slice 2 after owner approval and merchant UAT access."
