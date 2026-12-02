@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.3
-**Execution phase:** 11
+**Plan revision:** 1.4
+**Execution phase:** 14
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -105,6 +105,13 @@ Slice 9 was accepted on staging. The owner took the agent's five points for slic
 
 The owner gave the friend link to the agent and took its four points for slice 11, now in its file ("เอาตามนั้น เริ่มเลย").
 
+## Revision 1.4 (owner, 2026-12-02)
+
+Slices 11 and 12 were accepted on staging; production stays held ("ยังไม่ปล่อย prod"). The agent audited all work against the 2026-11-24 meeting and the Figma file (`memory/events/2026/12/02/20261202T121521_mumate_home_v3_meeting_and_figma_audit.yaml`) and listed seven items it can build without the team. The owner took them all and asked for them finished with tests, using computer use and Figma as needed ("ทำ 1 - 7", "ของส่วนที่ไม่ต้องรอใครก่อนให้เสร็จ พร้อม test เลย").
+
+- Slices 14 to 18 are those items, each checked on staging. The seventh, the staging check of 03 and 13's positive cases, closes slice 11's unresolved item and is not a slice.
+- The release stays the last slice.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -112,7 +119,7 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - อัพเกรด pill with -50%: needs the offer's package and code.
 - FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
 - Limited time popup: waits on the artwork, its timing (meeting Q8) and a source on its checkout link.
-- Favourites synced across devices, and โหมดเซียน with the Sinse blocks.
+- โหมดเซียน with the Sinse blocks, hidden by the team on 2026-11-09.
 
 ## Slices
 
@@ -128,4 +135,9 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [10. FOMO set 3: today's open count and the morning push](slices/10.md)
 - [11. FOMO set 4: friends in the app](slices/11.md)
 - [12. FOMO set 5: course progress](slices/12.md)
+- [14. Favourites saved to the account, and the popup's expired state](slices/14.md)
+- [15. The course-finished screen](slices/15.md)
+- [16. The friends list: element filter, private badge and match](slices/16.md)
+- [17. Good-day and caution-day pushes](slices/17.md)
+- [18. The notification centre](slices/18.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
