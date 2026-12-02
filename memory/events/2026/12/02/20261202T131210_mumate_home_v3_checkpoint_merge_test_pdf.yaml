@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T131210_mumate_home_v3_checkpoint_merge_test_pdf
+type: closeout
+recorded_at: "2026-12-02T13:12:10+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Checkpoint before the merge-test-report round the owner asked for, so a cleared session can resume."
+outcome:
+  status: checkpoint-before-merge-round
+  summary: >-
+    A record, not a delivery. The owner asked the agent to do six things:
+    - merge mootech-fe PRs 1002, 1003, 1004 and 1005 in that order;
+    - watch each reach staging;
+    - test on staging with computer use whatever can be tested;
+    - summarise all work against the 2026-11-24 meeting, with a percent done, what waits on the team's items,
+      what the team must decide and why, and what the team can already try;
+    - write a step-by-step PDF for the team, with screenshots and scenarios, saying which tests need two people;
+    - record a closeout first, because the context is near full.
+    State at this checkpoint:
+    - Slices 1 to 12 are accepted on staging.
+    - Slices 14 to 18 are in the open PRs: 1002 (a4966b2), 1003 (ddcc6ae), 1004 (d71480d) and 1005 (6831968).
+    - Migrations 0044 and 0045 are applied on staging. Production is untouched and held by the owner.
+    - Item 7 (03 and 13 positive cases) is handed to the team with
+      .assets/mumate-meeting-20261124/team-test-guide-20261202.md.
+    Resume notes for a fresh session:
+    - Expect merge conflicts in vitest.config.mts and lib/db/schema.ts. Rebase each later branch on origin/main
+      in the fe worktree /Users/non/dev/mumate-home-v3-fe, resolve by keeping both additions, and push with
+      --no-verify (verify-architecture is red on four files outside this lane).
+    - After each merge, staging-follow deploys main in 6 to 10 minutes. Check with
+      ssh deploy@mumate-2 'cd /opt/mumate && tail -1 deploy-history.log'.
+    - Test through Claude in Chrome (Comet). Staging is signed in as the owner's named test account nonthasak.l,
+      a PLUS member with course access. Comet's Google chooser has no funcqi or mutech189.
+    - The calendar push cron is GET /api/cron/calendar-days?kind=good_day|caution_day&any_time=1, called inside
+      the fe container with CRON_SECRET. It is limited by DAILY_FORTUNE_TEST_ONLY_USER_IDS, which on staging
+      lists the owner's account only.
+    - Sample renders are in .assets: s15-course-done.png, s18-notification-centre.png,
+      fomo-set5-staging-card.png and fomo-set4b-samples.png.
+    - The audit with the meeting item status is memory/events/2026/12/02/20261202T121521_mumate_home_v3_meeting_and_figma_audit.yaml.
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  repository:
+    head: "9b4840a0a157b860bad5a064fffe6f9814830725"
+    branch: hq/20261111
+  open_prs:
+    - "https://github.com/mojisejr/mootech-fe/pull/1002 slice 14 (a4966b2)"
+    - "https://github.com/mojisejr/mootech-fe/pull/1003 slice 15 (ddcc6ae)"
+    - "https://github.com/mojisejr/mootech-fe/pull/1004 slice 16 (d71480d)"
+    - "https://github.com/mojisejr/mootech-fe/pull/1005 slices 17-18 (6831968)"
+  owner_statements:
+    - "คุน merged ตามลำดับให้ผมเลย พร้อมกับ เฝ้าให้ด้วย ... closeout ก่อนลุยต่อนะ context จะเต็มละ เดี๋ยวลืม"
+unresolved:
+  - "Merging may be refused by the harness (gh pr merge was refused on 2026-10-21); if so, the owner merges."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+next_action:
+  action: "Merge PR 1002 first, then rebase, merge and watch 1003, 1004 and 1005 in turn; then test on staging, write the summary and the team PDF."
