@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T130408_durianote_payment_plan
+type: closeout
+recorded_at: "2026-12-02T13:04:08+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Prepare the KGP payment workstream and review the buyer journey.}
+outcome:
+  status: payment-plan-prepared-for-review
+  summary: "Created a separate three-slice workstream for staging preparation, KGP UAT, and a limited production pilot. Reviewed previous test checkout and Office evidence, validated the existing design contract, and checked a local interactive UI proposal. Product implementation awaits a slice decision."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.1"
+  repository: {project: praneet-durianote, head: 196b8cb1f35b93f022e475a6b99f1f487f7ac3a4, branch: codex/share-question-32}
+  prior_payment: memory/events/2026/11/29/20261129T114712_promptpay_suan50_staging_verified.yaml
+  current_release: memory/events/2026/12/02/20261202T112644_durianote_slice32_production.yaml
+  provider_sources:
+    - https://www.kasikornbank.com/th/business/sme/financial-services/collection-solutions/pages/k-payment-gateway.aspx
+    - https://www.kasikornbank.com/th/Download/Level4_doc/K-Payment%20Gateway%20Application.pdf#page=4
+    - https://www.kasikornglobalpayment.com/en/merchant-terms-of-service
+  checks:
+    - "KBank publishes separate Payment Link options for Merchant Portal and API and describes the sandbox process for API. KGP merchant terms also describe link creation via Portal or API under the provider's conditions."
+    - "The local buyer UI proposal was rendered in Chrome at 320, 390, 1280, and 1536 CSS pixels and at 320 with 200% text. Simulated Google handoff, KGP handoff, order lookup, confirmation, and return to the account entry were exercised. No provider transaction was attempted."
+unresolved:
+  - "Durianote's specific KGP Payment Link API entitlement, UAT documentation and credentials, payment methods, and verified notification or inquiry contract are unconfirmed."
+  - "The local preview represents Durianote screens and a simulated handoff. It does not establish KGP's hosted screen or same-device bank behavior."
+next_action:
+  action: "Review the buyer UI and authorize Slice 1 for staging. Obtain KGP confirmation that the individual merchant application includes Payment Link API and request its UAT documentation."
