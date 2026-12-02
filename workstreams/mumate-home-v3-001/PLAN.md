@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.4
-**Execution phase:** 14
+**Plan revision:** 1.5
+**Execution phase:** 19
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -112,6 +112,17 @@ Slices 11 and 12 were accepted on staging; production stays held ("ยังไ�
 - Slices 14 to 18 are those items, each checked on staging. The seventh, the staging check of 03 and 13's positive cases, closes slice 11's unresolved item and is not a slice.
 - The release stays the last slice.
 
+## Revision 1.5 (owner, 2026-12-02)
+
+Slices 14 to 18 were merged and checked on staging. The owner asked why the Figma Friends page (meeting item 3) could not be finished, and the agent listed what needs no team and what needed his word. He settled the four open points, all on the agent's recommendation, and told the agent to build it ("เดี๋ยวผมเคาะแล้ว ผมจะให้คุนทำเลย"):
+
+- The friend page's love and work pair-reading buttons use the existing pair-reading quota and prices; no new 10 QI price.
+- Reading a friend's own chart (meeting item 2): 30 QI once per friend, after which it opens again for free. Free members get 0 friends included, Plus 3 and Pro 10. A friend who signed up through the member's link is free for both and not counted (Q9, Q10).
+- In-app friends see each other's element, birth day and month, and match by default. Birth time and the chart are never shown. Each member can hide their reading from one friend, and that friend then sees ส่วนตัว. There is no accept/decline friend request yet.
+- รายงานพฤติกรรม is stored in the database for the team to review in bdash; the other side is not told.
+
+Slices 19 and 20 carry them, before the release.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -140,4 +151,6 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [16. The friends list: element filter, private badge and match](slices/16.md)
 - [17. Good-day and caution-day pushes](slices/17.md)
 - [18. The notification centre](slices/18.md)
+- [19. The Friends page as in Figma](slices/19.md)
+- [20. Reading a friend's chart: allowance and price](slices/20.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)

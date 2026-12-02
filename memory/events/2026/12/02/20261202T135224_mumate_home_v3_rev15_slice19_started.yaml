@@ -1,0 +1,48 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T135224_mumate_home_v3_rev15_slice19_started
+type: decision
+recorded_at: "2026-12-02T13:52:24+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 1.5 (slices 19 and 20, the Figma Friends page and the friend-reading rules) and start slice 19."
+outcome:
+  status: decided
+  slice: "19"
+  decision: >-
+    The owner asked why the Figma Friends page could not be finished. He asked for the points he had to settle
+    ("ขอสิ่งที่ต้องเคาะมาเลย เดี๋ยวผมเคาะแล้ว ผมจะให้คุนทำเลย"). He took the agent's recommendation on all four:
+    - Pair readings from the friend page use the existing quota and prices.
+    - A friend's chart costs 30 QI once per friend; Free 0, Plus 3 and Pro 10 are included, and a friend who
+      signed up through the member's link is free for both and not counted.
+    - In-app friends see each other's element, birth day and month, and match by default, never birth time or
+      the chart. Each member can hide their reading per friend, which shows ส่วนตัว. No accept/decline requests.
+    - Behaviour reports are stored for the team to review in bdash; the other side is not told.
+    Figma read: friends-02-detail shows the friend's basic reading, a match card, and love and work pair-reading
+    buttons at 10 QI (not taken, per the first decision). friends-03-manage-sheet has hide, remove, block and
+    report rows.
+  owner_statements:
+    - "งั้น ขอสิ่งที่่ต้องเคาะมาเลย เดี๋ยวผมเคาะแล้ว ผมจะให้คุนทำเลย"
+    - "ใช้โควตา/ราคาเดิม"
+    - "ครั้งเดียว/คน · ฟรี 0 · Plus 3 · Pro 10"
+    - "เห็นได้เป็นค่าเริ่มต้น + ซ่อนรายคนได้"
+    - "เก็บในระบบ + ดูใน bdash"
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.5"
+  slice: "19"
+  repository:
+    head: "fc5502a4fc0a82423c189673ebb5e6581890ea44"
+    branch: hq/20261111
+  figma:
+    friends_page: "55717:240 (01-list 55726:1555, 00-entry 55726:1843, 02-detail 55726:2066, 03-manage 55726:2269)"
+unresolved:
+  - "Slice 20 starts with its own decision record under the same owner word."
+  - "The bdash review view lives in another project (bdash); slice 19 stores the reports and lists the bdash view as a follow-up unless the owner adds that project."
+  - "The context of this session is near full; the work continues in a fresh session from this record."
+  - "Carried: the owner's acceptance of slices 14 to 18, the team PDF (.assets/team-pdf-20261202), the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+next_action:
+  action: "In a fresh session: Wake, read slices 19 and 20, build slice 19's samples beside Figma 55717:240, then build it with tests."
