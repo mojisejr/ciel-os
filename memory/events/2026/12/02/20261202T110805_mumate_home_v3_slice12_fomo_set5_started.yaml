@@ -1,0 +1,69 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T110805_mumate_home_v3_slice12_fomo_set5_started
+type: decision
+recorded_at: "2026-12-02T11:08:05+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 12 of plan revision 1.3, FOMO set 5 (16, course progress), on staging."
+  scope:
+    - "mootech-fe:"
+    - "  - record per-member episode progress for the existing courses;"
+    - "  - a progress card on the course page for a member with access, carrying 16's line ('เรียนอีก N บทก็จบคอร์ส' and a 'รับ <reward> QI' pill);"
+    - "  - a tap that opens the next unfinished episode;"
+    - "  - a once-per-course completion reward."
+    - "bazi-sft-dataset: one earn catalog entry per course for the completion reward, so the amount lives in one place."
+    - "An additive migration for the progress table, run on staging only."
+    - "Rendered samples before the pull request."
+  out_of_scope:
+    - "Figma 55755:10880's whole course page (a free six-lesson course with quizzes), which the app does not have."
+    - "Production; it waits for slice 13."
+
+outcome:
+  status: decided
+  slice: "12"
+  decision: >-
+    The owner accepted slice 11 and started set 5 ("ผ่าน เริ่มชุด 5"). The agent read Figma 16 (55755:10880, the
+    fomo-row 55755:10895 inside the progress card 55755:10889, note 55755:10974). The FOMO row reads "เรียนอีก 4
+    บทก็จบคอร์ส" with a dark pill "รับ 30 QI", shows while a course is started and not finished, slides in after
+    load, and opens the next lesson. The app's courses are the paid Win the Day calendar course (13 episodes,
+    all 13 with videos on staging) and Bazi Life Matrix (no videos on staging). Nothing records progress. The
+    YouTube player already reports time, duration and the end. QI rewards come from the engine's earn catalog
+    (src/lib/bazi/qi/catalog.ts), and the fe's /api/qi-earn refuses codes a client could claim for itself. The
+    reward amount is the team's (plan slice 12). The agent builds it with Figma's 30 QI as the staging value, in
+    the catalog only.
+  owner_statements:
+    - "ผ่าน เริ่มชุด 5"
+  proposals_for_samples:
+    - "An episode counts as learned once its video plays to 90% or ends."
+    - "The card shows on the course page for a member with access, after the first episode is learned and until the last."
+    - "The reward pays once per course, granted by the server when the last episode is recorded; never claimable from the client."
+  conditions:
+    - "Stop and ask when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "12"
+  repository:
+    head: "f1f421491e23e42a2a29c923000b4a4e42c6a75e"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T110603_mumate_home_v3_slice11_fomo_set4_staging_accepted.yaml
+  figma:
+    fomo_16: "55755:10880 (progress card 55755:10889, row 55755:10895, note 55755:10974)"
+  reads:
+    - "mootech-fe a30e93a: pages/course/calendar/index.tsx (sale page with EpisodeList), features/course/CoursePlayer.tsx (YouTube postMessage time, duration, ended), pages/api/course/[slug].ts (ready from course_video), pages/api/qi-earn.ts (self-claim allowlist)."
+    - "bazi 782d76a: src/lib/bazi/qi/catalog.ts earn lines with limit once | daily | per_referral | none."
+    - "Staging course_video: calendar 13 rows; no life-matrix rows."
+
+unresolved:
+  - "The owner confirms the proposals with the samples: 90% counts as learned, where the card shows, and the server-granted once-per-course reward."
+  - "The reward amount stays the team's; 30 QI is the staging value from Figma."
+  - "Carried: slice 13's release list, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Build the progress card on a fe branch and show rendered samples beside Figma 55755:10889."
