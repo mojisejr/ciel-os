@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T104539_mumate_home_v3_slice11_part2_merged
+type: closeout
+recorded_at: "2026-12-02T10:45:39+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 11 of plan revision 1.3, FOMO set 4 part 2: merged; staging check pending."
+
+outcome:
+  status: merged-awaiting-staging-check
+  summary: >-
+    A record, not the slice's delivery: the owner has not yet checked part 2 on staging. The owner merged
+    mootech-fe PR 1000 as a30e93a at 2026-12-02T03:44:48Z. When this was recorded, staging still ran 5ab7326,
+    with its last deploy line at 2026-12-01T22:47:51Z. staging-follow usually deploys main 6 to 10 minutes after
+    a merge. The owner asked for a status summary against the 2026-11-24 meeting and the next step. fe main
+    since 2026-11-28 shows no new work on the friend reading lane (meeting item 2) after 1d8706c.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "11"
+  repository:
+    head: "da4930dd770654d8d0357b3ba87ce45d69354b0e"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T103920_mumate_home_v3_slice11_part2_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1000
+    head_sha: 5715dbe
+    merge_commit: a30e93a64779509ed44cead4e85bec07024b89eb
+    base: main
+  staging:
+    deploy_line: "2026-12-01T22:47:51Z staging/mumate-2 ok FE_TAG=5ab7326…-staging (a30e93a not deployed yet)"
+  owner_statements:
+    - "merged แล้ว"
+
+unresolved:
+  - "Staging must serve a30e93a. Then the owner's accounts check 03 (the second account turns the switch on and opens home) and 13, which needs a love reading of grade B or above; the current test pair grades C-."
+  - "The owner's word that part 2 passes, which finishes slice 11."
+  - "Carried: set 5 (slice 12, reward amount is the team's), slice 13's release list, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), two staging test members, and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Confirm staging serves a30e93a, then check 03 and 13 with the owner's two accounts on his word."
