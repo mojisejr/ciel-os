@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T110603_mumate_home_v3_slice11_fomo_set4_staging_accepted
+type: closeout
+recorded_at: "2026-12-02T11:06:03+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 11 of plan revision 1.3, FOMO set 4 (friends in the app: 04, 06, 13, 03), delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "11"
+  summary: >-
+    Slice 11 is on staging, and the owner accepted it ("ผ่าน เริ่มชุด 5"). It went in three mootech-fe pull requests,
+    each merged by the owner.
+    - PR 998, merged as a20ee48: the friend link from invite-code pairs, 06, 04, and the ดวงสมพงศ์ cards and compat
+      background matched to Figma.
+    - PR 999, merged as 5ab7326: an in-app friend's birth, time, pillars and chart hidden on result pages.
+    - PR 1000, merged as a30e93a: 13 (send this result to the friend through the existing share) and 03 (friends
+      who opened today, behind a friend_activity consent switch that is off by default).
+    Part 1 was checked on staging with the owner's two test accounts. Part 2 was checked read-only. Its positive
+    cases (03 showing a friend, 13's row) were skipped on the owner's word and are covered by tests. The planned
+    migration 0043 was not needed. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "11"
+  repository:
+    head: "3e60d15f04e37ff5adb6635c22b625caf2ec2cad"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T201000_mumate_home_v3_slice11_fomo_set4_started.yaml
+  previous: memory/events/2026/12/02/20261202T110512_mumate_home_v3_slice11_part2_staging_readonly.yaml
+  fe:
+    pull_requests:
+      - "https://github.com/mojisejr/mootech-fe/pull/998 merged as a20ee48"
+      - "https://github.com/mojisejr/mootech-fe/pull/999 merged as 5ab7326"
+      - "https://github.com/mojisejr/mootech-fe/pull/1000 merged as a30e93a"
+    base: main
+  staging:
+    deploy_line: "2026-12-02T03:50:43Z staging/mumate-2 ok FE_TAG=a30e93a…-staging"
+  owner_statements:
+    - "ผ่าน เริ่มชุด 5"
+
+unresolved:
+  - "13 and 03's positive cases are not seen on staging; tests cover them. Seeing them needs the two test accounts signed in, and the second account's birth year at 2533 for a grade of B or above (owner allowed, not used)."
+  - "Two staging test members, their readings and referral QI stay on staging unless the owner asks to remove them."
+  - "The friend's day mascot still shows on an in-app result; hiding it is the owner's call."
+  - "Slice 13 must list a20ee48, 5ab7326 and a30e93a among the fe changes it promotes. None needs a migration."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Brief slice 12 (FOMO set 5, course progress) with samples; the owner's word starts it."
