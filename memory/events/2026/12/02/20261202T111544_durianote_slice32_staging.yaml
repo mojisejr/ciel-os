@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T111544_durianote_slice32_staging
+type: closeout
+recorded_at: "2026-12-02T11:15:44+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify the existing share URL with an opt-in question and portable context.}
+outcome:
+  status: slice32-staging-ready
+  summary: "Slice 32 is available for owner review on staging. A selected question and the permitted timeline are in the initial HTML of the existing share URL. The same owner flow includes a clipboard fallback using the published snapshot."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.167"
+  slice: "32"
+  repository: {project: praneet-durianote, head: 196b8cb1f35b93f022e475a6b99f1f487f7ac3a4, branch: codex/share-question-32}
+  decision: memory/events/2026/12/02/20261202T110016_durianote_slice32_authorized.yaml
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_GoEdNuhNHHfAJUM1erQC7EfnirUS, migration: "20261202040027"}
+  production: {observed_deployment: dpl_6qiVXYNKyBNURwn1usaJJEr2doTy}
+  checks:
+    - "184 Bun tests passed. Hosted owner selected two endpoints, attached a question, previewed, published, and copied the exact question and chosen data. Empty and unchecked questions, edit-back state, clipboard denial and selection fallback were exercised."
+    - "Signed-out hosted HTML and a browser with JavaScript disabled showed the question, watering units, spray table, and a selected image. With JavaScript, image zoom returned focus and two-point comparison still worked. The preview and HTML kept unselected details and notes out. Old links still opened and the social preview stayed brand-only."
+    - "The same test HTML and photo URLs denied access after owner close and expiry. An unrelated image ID was denied. The normal create flow did not persist a question; anonymous question creation was denied."
+    - "Chrome checked 320, 390 and 1280 px and 320 px with text at 200 percent. Six design tokens, axe and computed reader checks passed at 390 px."
+    - "Claude Sonnet 5.5 Medium read the question and table from the bare link, then asked what to do. ChatGPT Medium asked first and read the question, watering values, and table after a short instruction. Gemini Auto could not open the page in either attempt, then read the table and time from the copied context. None returned the code visible only in the image. The incomplete-label case in ChatGPT requested missing facts instead of giving an application rate."
+unresolved:
+  - "Consumer model behavior proved for these sessions only. Gemini's copied-context answer used a later date window than counting from the watering date; providers cannot be relied on to compute dates or open linked photos."
+  - "Slice 32 did not run on production. Owner review is pending; publishing requires approval."
+next_action:
+  action: "Have the owner try question opt-in and the copied-context fallback on staging. Use the AI results to decide whether image attachment guidance or another iteration is needed before production."
