@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T104639_durianote_slice31_production
+type: closeout
+recorded_at: "2026-12-02T10:46:39+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release Slice 31 timeline share details and photo viewing.}
+outcome:
+  status: slice31-production-live
+  summary: "Slice 31 is live on the canonical domain. The range picker keeps timeline context while owners select work details, notes, and photos. Watering separates opening time from minutes per zone, and shared spray lists use a read-only table. Public links still use the selected snapshot and existing expiry rules."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.167"
+  slice: "31"
+  repository: {project: praneet-durianote, head: c3ee591844b2fce48aad0faec061b4ec38edd936, branch: codex/share-details-31}
+  checkpoint: {hq: 4f63af5, product: 3398e5c650e6fd9abf2837bcfdbc89f9646b187b}
+  decision: memory/events/2026/12/02/20261202T103045_durianote_slice31_authorized.yaml
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_3PcGGGFpZYGAyFektUGQH9XxcBnj}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_6qiVXYNKyBNURwn1usaJJEr2doTy, prior_deployment: dpl_FDJdgpDSTbZ4SdSWx1E5EQoPMQEK}
+  database: {migration: "20261202033136"}
+  checks:
+    - "184 Bun tests passed. The product branch was clean. The separate profile-layout landing.css edit was present after the work."
+    - "Hosted staging owner form tests changed, cleared, and reloaded irrigation time and minutes independently. Spray and fertilizer start-time changes survived saves and reloads."
+    - "A hosted staging owner selected two endpoints, attached chosen record details, one note and two photos, went back, then created a link. Signed-out readers received selected data; unordered fixture fields, unchecked details and original photo paths were absent. Both aspect ratios opened and returned focus. The old share comparison worked, anonymous creation was denied, and expired and closed links could not return details or images."
+    - "Chrome checked author and reader at 320, 390 and 1280 px and 320 px with text at 200 percent. The reader contract at 390 passed six tokens, axe and computed audits. Visual review corrected the range action, loading placeholder, and oversized photo viewer."
+    - "Production dry-run selected exactly one migration; the ledger and restricted anonymous create were verified afterward. Journal, share, and Pro-grant counts matched the before snapshot. The published routes matched the checked candidate, all 37 precache files responded, the owner-provided previous link opened signed out with comparison at 390 px, checkout routes returned 404 and anonymous Office returned 401."
+unresolved:
+  - "The new-link write path was exercised with a staging account; the production browser smoke used an existing link and did not publish an owner journal."
+  - "Touch behavior on physical Android/iPhone and installed-PWA update were not tested in this slice. Omise Live is separate."
+  - "Slice 32 requires authorization. AI link reading and answer quality remain to be tested per service."
+next_action:
+  action: "Review the published Slice 31 sharing flow with the owner, then start Slice 32 on separate approval."
