@@ -1,0 +1,22 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T132132_durianote_payment_cta_plan
+type: closeout
+recorded_at: "2026-12-02T13:21:32+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Design and document purchase entry points and the Pro checkout.}
+outcome:
+  status: payment-cta-plan-prepared-for-review
+  summary: "Revised the three payment slices to cover a small Upgrade badge on Lite, contextual plan calls to action, premium purchase screens, minimal payment data, and aggregate acquisition measurement."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.2"
+  repository: {project: praneet-durianote, head: 196b8cb1f35b93f022e475a6b99f1f487f7ac3a4, branch: codex/share-question-32}
+  mockup: workstreams/praneet-durianote-payment-001/review/pro-payment-preview.png
+  checks:
+    - "Existing journal code exposes the Lite badge and Account and Access, and has staged upgrade actions for the second orchard and exhausted photo quota. The public reader offers a Lite action."
+    - "Rendered the synthetic visual proposal in Chrome at 320, 390, and 1280 CSS pixels and at 320 pixels with 200 percent text. Checked the full Lite touch target and followed the mock flow from Lite through the KGP handoff to Pro confirmation."
+unresolved:
+  - "The preview is local design evidence. The staged product paths, KGP hosted checkout, exact merchant UAT approvals, documents, and applicable transaction retention are not verified by this review."
+  - "The workstream waits for a slice decision before product implementation."
+next_action:
+  action: "Review the small Lite badge and purchase screens and authorize Slice 1 on staging. Obtain the KGP Payment Link API UAT documentation and confirm data fields and channels for the merchant."
