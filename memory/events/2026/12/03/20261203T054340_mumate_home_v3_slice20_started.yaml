@@ -1,0 +1,66 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T054340_mumate_home_v3_slice20_started
+type: decision
+recorded_at: "2026-12-03T05:43:40+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 20 of plan revision 1.5: the friend-chart reading's allowance and price."
+  scope:
+    - "mootech-fe: the reading rule and the route that charges it, the friend page's price and result, and migration 0041 shaped for the rule."
+    - "bazi-sft-dataset: the friend_reading spend line (30 QI)."
+    - "A switch that keeps the reading off unless it is turned on; staging turns it on, production does not."
+    - "Tests; rendered results shown with the pull request."
+  out_of_scope:
+    - "Production; it waits for slice 13."
+    - "Pair readings, which keep the existing quota and prices (slice 19)."
+
+outcome:
+  status: decided
+  slice: "20"
+  decision: >-
+    The owner accepted slice 19 and started slice 20 ("ผ่าน เริ่มชิ้น 20"). The slice carries his rule of
+    2026-12-02 (20261202T135224):
+    - A friend's reading costs 30 QI once per friend and then opens again for free.
+    - Free members get 0 friends included, Plus 3 and Pro 10.
+    - A friend who signed up through the member's link is free for both and not counted.
+    What the agent found before building:
+    - The teammate's route and screen are on fe main. They charge 30 QI on every view beyond Pro's ten.
+    - The engine has no friend_reading spend line, so a charge fails today and nothing is taken.
+    - Migration 0041 has not run anywhere, staging included, so it can take the new shape in place.
+    - An in-app friend is by construction an invite-code pair (bazi_referral_redemption), so under the rule every
+      in-app friend reads free. The allowance and the price apply to friends whose birth the member typed.
+    - The rule also says in-app friends never see each other's birth time or chart. So the reading of an in-app
+      friend must drop the four pillars, the birth year and the birth time; the teammate's screen shows them now.
+  owner_statements:
+    - "ผ่าน เริ่มชิ้น 20"
+    - "ครั้งเดียว/คน · ฟรี 0 · Plus 3 · Pro 10"
+    - "เห็นได้เป็นค่าเริ่มต้น + ซ่อนรายคนได้"
+  conditions:
+    - "Stop and ask when blocked or when a new decision appears (copy, money, who sees what)."
+    - "Staging only; production stays held."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.5"
+  slice: "20"
+  repository:
+    head: "7fee55d2c3cab6d7a1db1171681f62b2274ff7da"
+    branch: hq/20261111
+  previous: memory/events/2026/12/03/20261203T054330_mumate_home_v3_slice19_staging_accepted.yaml
+  fe_main: "5ea0c29baf11c7e73323d84e6b4a003c3402f262"
+  code_reads:
+    - "features/v2-friends/reading-policy.ts: Pro 10 free slots, 30 QI on every other view."
+    - "pages/api/v2/friends/reading.ts: computes first, then takes a slot or spends friend_reading."
+    - "bazi-sft-dataset pdf-dev src/lib/bazi/qi/catalog.ts: no friend_reading line; spendQi answers 404 for an unknown code."
+  staging_read: "mumate-2/mumate_staging: friend_reading_slot absent; env/fe.env has no FRIEND_READING key"
+
+unresolved:
+  - "Carried: the owner's acceptance of slices 14 to 18, the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Build slice 20 on mootech-fe and the engine line, test it, and open the pull requests with rendered results."
