@@ -1,0 +1,19 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T110016_durianote_slice32_authorized
+type: decision
+recorded_at: "2026-12-02T11:00:16+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Build the optional shared question and verify AI reading on staging.}
+outcome:
+  status: decided
+  summary: "The owner authorized Slice 32 on staging only, with a question on the existing share link, a context-copy fallback, and tests with ChatGPT, Claude and Gemini using the link alone."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.167"
+  slice: "32"
+  repository: {project: praneet-durianote, head: c3ee591, branch: codex/share-details-31}
+  previous: memory/events/2026/12/02/20261202T105536_durianote_slice31_owner_link_read.yaml
+unresolved:
+  - "Actual links, expiry and AI provider behavior need staging proof. Production awaits a separate decision."
+next_action:
+  action: "Build and deploy Slice 32 to staging, use synthetic data for the three AI checks, and send the owner the staging result."
