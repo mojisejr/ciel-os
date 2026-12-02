@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T125552_mumate_home_v3_slice16_pr_opened
+type: closeout
+recorded_at: "2026-12-02T12:55:52+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 16 of plan revision 1.4: the friends list's element filter and match; pull request opened."
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    A record, not the slice's delivery. mootech-fe PR 1004 (d71480d) does the following.
+    - GET /api/v2/friends/match returns the newest love reading per friend row: percent, grade and element only.
+    - Figma's element chips with counts, the element pill and the เข้ากัน NN% pill in the grade colour.
+    - A friend without a reading shows neither.
+    - The ส่วนตัว badge is not built; it needs the team's friend-request and PDPA decisions.
+    It was pushed with --no-verify under the owner's word for this round.
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "16"
+  repository:
+    head: "795cc77f848cecad94cd641480f1aae195e7ad14"
+    branch: hq/20261111
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1004
+    branch: feat/friends-list-match
+    head_sha: d71480d
+    base: main
+  local_checks:
+    - "34 test files (friend, compat, matching, account): 352 passed, 29 skipped; new scripts/friends-list-match.test.tsx (5)."
+    - "tsc passes; eslint clean on touched files; npm run build compiles, VAPID gate passes."
+  owner_statements:
+    - "ทำ 1 - 7 =v"
+unresolved:
+  - "PR 1004 waits for the owner's merge."
+  - "The ส่วนตัว badge waits for the team."
+next_action:
+  action: "Build slices 17 and 18 (notifications)."
