@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T135928_durianote_slice33_production
+type: closeout
+recorded_at: "2026-12-03T13:59:28+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release Pro garden summaries, optional public summaries and matching sales UI.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Slice 33 is live on Durianote production. Pro can summarize a garden range and optionally share a summary alongside its selected timeline. Lite can try a sample. Welcome and the Pro offer show the benefit, with production checkout still closed."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.169"
+  slice: "33"
+  decision: memory/events/2026/12/03/20261203T134159_durianote_garden_summary_authorized.yaml
+  repository: {project: praneet-durianote, head: 696cf81d2063fc4e274818d5f588f0290a8f2b36, branch: main}
+  rollback: {branch: codex/garden-summary-33-checkpoint, head: 018aca526ec80c2b8934196f3e6ce4ab97e974bd, deployment: dpl_7S4LZ9YSUwSNeFj3ZAHuUbcSDk1G}
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_FPgdJp6irzhZ3GK3cR9Y8GCE4yxc}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_BAiuEegLh7YpNcaXJUMezm6GAJx7}
+  database: {migration: "20261203064128", environments: [staging, production]}
+  review:
+    - workstreams/praneet-durianote-001/review/slice33-range-390.png
+    - workstreams/praneet-durianote-001/review/slice33-owner-390.png
+    - workstreams/praneet-durianote-001/review/slice33-reader-390.png
+    - workstreams/praneet-durianote-001/review/slice33-offer-390.png
+  checks:
+    - "197 Bun tests passed. Range tests include selecting either endpoint first, phase markers, filters, shelf IDs despite historical names, and distinct or incompatible quantities."
+    - "The staged QA Pro garden showed 4 spray, 2 fertilizer and 5 watering events across 12 records. Opening a total led to its originating records. Shared preview and Chrome signed out matched 3 spray events after one was removed, with details attached only for two."
+    - "Staging confirmed Pro opt-in, ordinary sharing for both plans, Lite sample and server denial, and denial for a nonowner or anonymous user. A shared photo copy opened while the other staged photo, private image IDs, notes and unselected medicine details stayed out. Closing and expiry cleared snapshots; the opted-in question and summary also rendered in initial HTML."
+    - "Visually inspected Chrome renders of the range, summary, recipient view and offer. Responsive checks used 320, 390 and 1280 CSS pixels and 320 with text at 200 percent."
+    - "Production confirmed Welcome return to Google control, active old share and comparison, privacy, terms, and Office routes. The offer shows the two example screens and 99 THB with disabled Soon CTA; payment.html returns 404. The database reports no execute access for an anonymous caller to the summary creation RPC."
+unresolved:
+  - "Signed-in creation with a real production account was not exercised. Full Pro and Lite actions were verified using staged QA identities."
+  - "Payment onboarding is tracked separately. KGP merchant UAT and supported channels are still pending in the payment workstream, as is real-payment activation."
+next_action:
+  action: "Open a garden in the owner's production account, choose Timeline Options and Summarize this range, then optionally preview a share. Continue Payment Slice 2 on staging when KGP supplies merchant UAT access and confirmed channels."
