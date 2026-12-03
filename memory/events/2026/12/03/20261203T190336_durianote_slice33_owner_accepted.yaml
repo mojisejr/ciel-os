@@ -1,0 +1,20 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T190336_durianote_slice33_owner_accepted
+type: closeout
+recorded_at: "2026-12-03T19:03:36+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Record owner acceptance of Slice 33 on production.}
+outcome:
+  status: slice33-production-owner-accepted
+  summary: "The owner reported trying the released Pro garden summary, accepted it, and requested closeout. Further discussion will resume when the owner returns."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.169"
+  slice: "33"
+  repository: {project: praneet-durianote, head: 696cf81d2063fc4e274818d5f588f0290a8f2b36, branch: main}
+  previous: memory/events/2026/12/03/20261203T135928_durianote_slice33_production.yaml
+unresolved:
+  - "The owner confirmed actual use and acceptance. The reply did not enumerate specific signed-in or sharing scenarios. The previous closeout holds the independently verified browser and staging checks."
+  - "KGP merchant UAT, confirmed channels and real-payment activation remain in praneet-durianote-payment-001. Production checkout remains closed."
+next_action:
+  action: "Resume product discussion when the owner returns. Payment Slice 2 is the separate staging step once KGP merchant UAT and supported channels are confirmed."
