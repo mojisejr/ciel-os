@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T212601_mumate_home_v3_slice21_accepted
+type: closeout
+recorded_at: "2026-12-03T21:26:01+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 21, the Limited time popup with the Figma artwork, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "21"
+  summary: >-
+    Slice 21 is on staging, and the owner accepted it from the samples ("ผ่าน"). mootech-fe PR 1009, merged as d57f7f1,
+    builds the live and expired states of the Limited time popup with the illustrations and logo cropped from Figma
+    page 55755:3390. Words, prices, percent and the countdown stay live from the server. Staging has no offer set, so
+    the popup shows only when one is configured. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.6"
+  slice: "21"
+  repository:
+    head: "6452e8ea513e6a1cfde72e054b1a07ee928d1d16"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/03/20261203T194101_mumate_home_v3_rev16_slice21_started.yaml
+  previous: memory/events/2026/12/03/20261203T212426_mumate_home_v3_slice21_samples_awaiting_owner.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1009
+    merge_commit: d57f7f12caa03a43fec366f2ceab67349123f7dd
+    base: main
+  owner_statements:
+    - "ผ่าน"
+
+unresolved:
+  - "Like Figma, the popup names no package; the member sees which package only at checkout."
+  - "The popup's timing (meeting Q8), the offer's package and code, and the checkout link's source stay open."
+  - "The engine's friend reading names the day stem in a raw markdown line, for in-app friends too; the owner has not decided."
+  - "Slice 13 (the single release): migrations 0041 to 0046, the cron schedules (daily fortune, good day 20:00, caution day 07:00), FRIEND_READING_ENABLED left unset, engine 782d76a, 6f2d71a and a42c315, and the other lanes' work on fe main."
+  - "Carried: the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Every build slice is accepted on staging; slice 13, the production release, waits on the owner's word."
