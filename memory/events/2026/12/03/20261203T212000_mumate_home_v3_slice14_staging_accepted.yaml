@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T212000_mumate_home_v3_slice14_staging_accepted
+type: closeout
+recorded_at: "2026-12-03T21:20:00+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 14, favourites saved to the account and the popup's expired state, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "14"
+  summary: >-
+    Slice 14 is on staging, and the owner accepted it on 2026-12-03 in his answers to the agent's points (1 ผ่าน, 2 ทำตามไปก่อน,
+    3 รับจากเทสไปก่อน). mootech-fe PR 1002, merged as 94b969b, saves favourites to the account (GET/PUT
+    /api/v2/home-favourites, migration 0044 home_favourite) and moves a device's pins up once. It also brings the
+    Limited time popup's expired state as Figma 55755:3908 draws it, with no link to the shop. The expired popup is
+    accepted from tests, and the team tries it. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.6"
+  slice: "14"
+  repository:
+    head: "2b622d32125e0f7927d478d5f2d2837f05a133ab"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/02/20261202T123322_mumate_home_v3_rev14_slice14_started.yaml
+  previous: memory/events/2026/12/02/20261202T132600_mumate_home_v3_slices14_18_staging_checked.yaml
+  revision_decision: memory/events/2026/12/03/20261203T194101_mumate_home_v3_rev16_slice21_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1002
+    merge_commit: 94b969bb799f7fecaff4e5c646e0ae9b5e73fd29
+    base: main
+  owner_statements:
+    - "1 ผ่าน 2 ทำตามไปก่อน 3 รับจากเทสไปก่อนเดี๋ยวให้ทีมลองเอง 4 ทำเลย แล้วจะถ้าโอเค ผมก็ ให้ผ่านไปเลย 5 ตัดออกไว้ก่อน 6 เอาตามนี้ไปก่อน รอทีมจะว่ายังไงจะได้ ผ่านได้ 7 ผ่าน 8 ตาม figma แล้วผ่านเลย 9 เอาตามคุน test แล้วผ่านก็คือ ผ่านเลย เดี๋ญวให้ทีมไปลองเอง 10 เอาตามที่คุนเสนอไปก่อน แล้วผ่านเลย รอทีมตัดสินใจ หลังลองอะไรก็ว่าไป 11 แก้ไปเลยครัลแ้วให้ผ่านไปเลย"
+
+unresolved:
+  - "The expired popup was not seen on staging, because staging has no offer configured; the team tries it."
+  - "Slice 13 must run 0044 on production."
+  - "Carried: the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Record slices 17 and 18 once staging serves the follow-ups, then the owner looks at slice 21's samples."

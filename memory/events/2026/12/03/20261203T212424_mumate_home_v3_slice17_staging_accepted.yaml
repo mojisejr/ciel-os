@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T212424_mumate_home_v3_slice17_staging_accepted
+type: closeout
+recorded_at: "2026-12-03T21:24:24+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 17, the good-day and caution-day pushes, delivered on staging with the owner's follow-ups."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "17"
+  summary: >-
+    Slice 17 is on staging, and the owner accepted it on 2026-12-03 once its follow-ups were in ("8 ตาม figma แล้วผ่านเลย",
+    "9 เอาตามคุน test แล้วผ่านก็คือ ผ่านเลย", "10 เอาตามที่คุนเสนอไปก่อน แล้วผ่านเลย").
+    - mootech-fe PR 1005, merged as 06a67d2, brought the pushes, their switches and their cron.
+    - PR 1008, merged as 6d71360, made the follow-ups:
+      - the 07:00 caution push skips a member whose morning push already carries the avoid line today;
+      - its lock screen shows only "วันนี้เป็นวันที่ควรระวัง" / "แตะเพื่อดูว่าวันนี้ควรเลี่ยงอะไร";
+      - the notification centre keeps Figma's full words.
+    The good-day push stays on by default for every member with a device, as Figma has it. The follow-ups are proven by tests, as the owner chose; the team tries them on staging. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.6"
+  slice: "17"
+  repository:
+    head: "2b622d32125e0f7927d478d5f2d2837f05a133ab"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/02/20261202T125553_mumate_home_v3_slice17_started.yaml
+  previous: memory/events/2026/12/02/20261202T132600_mumate_home_v3_slices14_18_staging_checked.yaml
+  revision_decision: memory/events/2026/12/03/20261203T194101_mumate_home_v3_rev16_slice21_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1005
+    merge_commit: 06a67d2a06eba048d3db36ff3017d450740f0b03
+    base: main
+  follow_up:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1008
+    merge_commit: 6d71360282da2cd7e1833ae3ec262ab5f135f540
+    tests: "scripts/notifications-calendar-centre.test.tsx 21 cases (9 new); with the daily-fortune, FOMO set 3, home-fortune and route-identity files 264 pass; tsc and npm run build pass."
+  staging: "deploy-history 2026-12-03T14:23:41Z FE d57f7f1 BAZI a42c315 ok (staging-follow); /api/health sha d57f7f1"
+  owner_statements:
+    - "1 ผ่าน 2 ทำตามไปก่อน 3 รับจากเทสไปก่อนเดี๋ยวให้ทีมลองเอง 4 ทำเลย แล้วจะถ้าโอเค ผมก็ ให้ผ่านไปเลย 5 ตัดออกไว้ก่อน 6 เอาตามนี้ไปก่อน รอทีมจะว่ายังไงจะได้ ผ่านได้ 7 ผ่าน 8 ตาม figma แล้วผ่านเลย 9 เอาตามคุน test แล้วผ่านก็คือ ผ่านเลย เดี๋ญวให้ทีมไปลองเอง 10 เอาตามที่คุนเสนอไปก่อน แล้วผ่านเลย รอทีมตัดสินใจ หลังลองอะไรก็ว่าไป 11 แก้ไปเลยครัลแ้วให้ผ่านไปเลย"
+
+unresolved:
+  - "Production: run 0045 and set the 20:00 and 07:00 schedule in slice 13; good-day pushes are on by default for every member with a device."
+  - "The follow-ups were not run as a live push on staging; tests cover them and the team tries them."
+  - "Carried: the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner looks at slice 21's samples; then slice 13 waits on his word."

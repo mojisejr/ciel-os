@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T212001_mumate_home_v3_slice15_staging_accepted
+type: closeout
+recorded_at: "2026-12-03T21:20:01+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 15, the course-finished screen, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "15"
+  summary: >-
+    Slice 15 is on staging, and the owner's condition for it is met ("4 ทำเลย แล้วจะถ้าโอเค ผมก็ ให้ผ่านไปเลย",
+    "5 ตัดออกไว้ก่อน"). mootech-fe PR 1003, merged as 38a33ff, adds /course/<slug>/done from Figma lc-06.
+    On 2026-12-03 the agent wrote episodes 2 to 12 of the calendar course into course_progress on mumate_staging,
+    in one transaction, for the owner's test account in Comet; episode 1 was already learned there. It then played
+    episode 13 in the browser at 2x until the app recorded it. The app moved on to /course/calendar/done by itself. It showed
+    13 / 13 and ได้รับ 30 QI. The staging ledger holds exactly one qi:earn:course_done_calendar of 30 (ref calendar),
+    and two more progress reads answered paid true without paying again. ใช้เวลา and สิ่งที่ปลดล็อก stay out.
+    Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.6"
+  slice: "15"
+  repository:
+    head: "2b622d32125e0f7927d478d5f2d2837f05a133ab"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/02/20261202T124025_mumate_home_v3_slice15_started.yaml
+  previous: memory/events/2026/12/02/20261202T132600_mumate_home_v3_slices14_18_staging_checked.yaml
+  revision_decision: memory/events/2026/12/03/20261203T194101_mumate_home_v3_rev16_slice21_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1003
+    merge_commit: 38a33ff269b0b52ecb5c05d2d355eed9e9f3dd45
+    base: main
+  owner_statements:
+    - "1 ผ่าน 2 ทำตามไปก่อน 3 รับจากเทสไปก่อนเดี๋ยวให้ทีมลองเอง 4 ทำเลย แล้วจะถ้าโอเค ผมก็ ให้ผ่านไปเลย 5 ตัดออกไว้ก่อน 6 เอาตามนี้ไปก่อน รอทีมจะว่ายังไงจะได้ ผ่านได้ 7 ผ่าน 8 ตาม figma แล้วผ่านเลย 9 เอาตามคุน test แล้วผ่านก็คือ ผ่านเลย เดี๋ญวให้ทีมไปลองเอง 10 เอาตามที่คุนเสนอไปก่อน แล้วผ่านเลย รอทีมตัดสินใจ หลังลองอะไรก็ว่าไป 11 แก้ไปเลยครัลแ้วให้ผ่านไปเลย"
+
+unresolved:
+  - "The test account on staging now has the calendar course complete (13 rows) and the 30 QI reward in its staging ledger."
+  - "Carried: the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Record slices 17 and 18 once staging serves the follow-ups, then the owner looks at slice 21's samples."

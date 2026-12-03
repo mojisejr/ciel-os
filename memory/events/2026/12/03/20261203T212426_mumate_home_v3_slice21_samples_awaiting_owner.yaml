@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T212426_mumate_home_v3_slice21_samples_awaiting_owner
+type: closeout
+recorded_at: "2026-12-03T21:24:26+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 21, the Limited time popup with the Figma artwork, merged and shown to the owner as samples."
+
+outcome:
+  status: merged-samples-awaiting-owner-acceptance
+  summary: >-
+    A record, not the slice's delivery: the owner has not yet looked at the samples. The agent took the popup
+    frames from Figma file g2tyfcBQNU7CNlHBxQr3PL (page 55755:3390). Each frame is one flattened picture with
+    the words and prices drawn in, so only the illustrations and the logo were cropped from it:
+    - the mascot with gifts (live);
+    - the mascot with an alarm clock (expired);
+    - the logo with its tagline.
+    The bottom waves are drawn as SVG.
+    mootech-fe PR 1009, merged as d57f7f1, builds both states as Figma draws them. Every word, price, percent and
+    the countdown stay live from the server, and the countdown still runs to the code's real end. When the popup
+    shows, the offer's package and code, and the checkout link are unchanged. The owner's word for the round
+    ("push + merge เลย") covered the --no-verify push and the merge. Staging serves d57f7f1, but has no offer set
+    (/api/v2/limited-offer answers offer null), so the popup cannot show there. The samples are rendered from the
+    code beside Figma at 393 px. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.6"
+  slice: "21"
+  repository:
+    head: "2b622d32125e0f7927d478d5f2d2837f05a133ab"
+    branch: hq/20261111
+  decision: memory/events/2026/12/03/20261203T194101_mumate_home_v3_rev16_slice21_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1009
+    merge_commit: d57f7f12caa03a43fec366f2ceab67349123f7dd
+    base: main
+  local_checks:
+    - "scripts/home-v3-round1.test.tsx 29 cases; the four PromoPopup test files 70; tsc, eslint and npm run build (VAPID gate) pass."
+    - "The pre-push hook's only failure was scripts/quota-indicator-ui.test.tsx (3 cases), which also fails on main."
+  staging: "deploy-history 2026-12-03T14:23:41Z FE d57f7f1 BAZI a42c315 ok (staging-follow); /api/health sha d57f7f1"
+  samples: ".assets/home-v3-slice21/samples (side-live.png, side-expired.png); crops in .assets/home-v3-slice21/out"
+  owner_statements:
+    - "12 ภาพที่รอเซิน ทำไม่ต้องรอแล้ว คุน export จาก figma มาแล้วเอามาใช้ และ implement ได้เลยถ้าไม่มีอะไรที่ผมต้องตัดสินใจแล้ว"
+    - "push + merge เลย (answer: push with --no-verify and merge both PRs)"
+
+unresolved:
+  - "The owner's acceptance of slice 21 from the samples."
+  - "Like Figma, the popup names no package; the member sees which package only at checkout."
+  - "The popup's timing (meeting Q8), the offer's package and code, and the checkout link's source stay open."
+  - "Carried: the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "With the owner's word on the samples, record slice 21's delivery; then slice 13 waits on his word."
