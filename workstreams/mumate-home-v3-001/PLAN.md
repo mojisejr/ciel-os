@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.5
+**Plan revision:** 1.6
 **Execution phase:** 19
 **Execution state:** executing
 **Parallelism:** proposed
@@ -123,13 +123,31 @@ Slices 14 to 18 were merged and checked on staging. The owner asked why the Figm
 
 Slices 19 and 20 carry them, before the release.
 
+## Revision 1.6 (owner, 2026-12-03)
+
+Slices 19 and 20 were accepted on staging. The owner answered the agent's eleven points on slices 14 to 18, item by item:
+
+- He kept the Figma choices: no shop link on the expired popup, and the good-day push on by default for every member with a device.
+- Course-finished screen: ใช้เวลา and สิ่งที่ปลดล็อก stay out.
+- Friends list: the match is from the newest love reading only, until the team says otherwise.
+- Not seen on staging: the expired popup is accepted from tests.
+- The agent finishes a course on staging so the course-finished screen is seen for real.
+- Three fixes go into slices 17 and 18:
+  - the caution push is skipped on a day the morning push already carried the avoid line;
+  - the caution push shows only a teaser on the lock screen;
+  - a blocked member no longer shows in the notification centre.
+
+Once those are checked, the five slices pass ("ทำเลย", "แก้ไปเลยครับ แล้วให้ผ่านไปเลย").
+
+He added one more item: the popup artwork no longer waits for the artist. The agent exports it from Figma and builds it, where it needs no decision of his ("ภาพที่รอเซิน ทำไม่ต้องรอแล้ว คุน export จาก figma มาแล้วเอามาใช้ และ implement ได้เลยถ้าไม่มีอะไรที่ผมต้องตัดสินใจแล้ว"). Slice 21 carries it, before the release.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
 - อัพเกรด pill with -50%: needs the offer's package and code.
 - FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
-- Limited time popup: waits on the artwork, its timing (meeting Q8) and a source on its checkout link.
+- Limited time popup: its timing (meeting Q8) and a source on its checkout link; the artwork is slice 21.
 - โหมดเซียน with the Sinse blocks, hidden by the team on 2026-11-09.
 
 ## Slices
@@ -153,4 +171,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [18. The notification centre](slices/18.md)
 - [19. The Friends page as in Figma](slices/19.md)
 - [20. Reading a friend's chart: allowance and price](slices/20.md)
+- [21. The Limited time popup's artwork from Figma](slices/21.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
