@@ -1,0 +1,68 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T070047_mumate_home_v3_slice20_staging_checked
+type: closeout
+recorded_at: "2026-12-03T07:00:47+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 20 of plan revision 1.5: the friend-chart allowance and price, merged and checked on staging."
+
+outcome:
+  status: staging-checked-awaiting-owner-acceptance
+  summary: >-
+    A record, not the slice's delivery: the owner has not yet said slice 20 passes. On the owner's word ("ขึ้น
+    staging ไปเลยครับ เปิด PR. push no verify ไปเลย ทำ 1 -4") the agent did the following:
+    - pushed mootech-fe with --no-verify; the hook's only failure was quota-indicator-ui, which also fails on main;
+    - opened and merged bazi-sft-dataset PR 88 (a42c315), then mootech-fe PR 1007 (0e58c87);
+    - ran migration 0041 on mumate-2/mumate_staging in one transaction (the table was absent; it now has user_id, friend_id, basis, qi and created_at);
+    - set FRIEND_READING_ENABLED=on in staging's env/fe.env with bin/env-set.sh (a backup was kept).
+    Staging deployed both tags, and the fe container reads the switch as on.
+    The check ran in Comet as mutech189, on the owner's pick when nonthasak.l was not among Comet's accounts.
+    The account is Free.
+    - Its one friend is in the app through an invite pair. The page priced the reading free for the pair. The
+      reading showed day and month, element and the reading text. The response carried no pillars, no chart,
+      no birth year and no birth time. No row was written.
+    - A friend added for the test, with the birth typed in, was priced 30 QI once. After the confirm sheet the
+      balance went from 120 to 90, and the full chart showed. Reopening read ดูซ้ำฟรี and the balance stayed at 90.
+    - The engine ledger has exactly one qi:spend:friend_reading of -30 with ref friend:<that row>, and the table
+      had one qi row of 30.
+    The test friend and its row were then removed. The 30 QI spend stays in the staging ledger.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.5"
+  slice: "20"
+  repository:
+    head: "b7539ab4e7a19878066e8f8d2aa0409b4e1636a9"
+    branch: hq/20261111
+  decision: memory/events/2026/12/03/20261203T054340_mumate_home_v3_slice20_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1007
+    merge_commit: 0e58c87af3f07228b95c5d7c3baadc3a6aa369f5
+    base: main
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/88
+    merge_commit: a42c3158479afe27ef43cf9a486e55b4a90b3191
+    base: pdf-dev
+  staging: "deploy-history 2026-12-02T23:12:56Z FE 0e58c87 BAZI a42c315 ok; samples .assets/home-v3-slice20"
+  local_checks:
+    - "24 friend and QI test files: 242 passed, 8 skipped; new route tests 32, screen tests 15; engine qi test 9."
+    - "tsc, eslint on touched files and npm run build (VAPID gate) pass."
+  owner_statements:
+    - "ขึ้น staging ไปเลยครั บเปิด PR. push no verify ไปเลย ทำ 1 -4 ให้ผมให้เรียบร้อยเลยครับ บน staging แล้วสรุปรายงานครับ ใช้ computer use ได้เลยนะ"
+    - "mutech189 (answer: which account to test with)"
+
+unresolved:
+  - "The owner's acceptance of slice 20."
+  - "Plus and Pro included friends were not seen on staging (the test account is Free); tests cover them."
+  - "The engine's reading text opens with a raw markdown line naming the day stem (for example **ดิถี 庚 (ทอง) · แข็ง**), for in-app friends too. It shows ** marks, and it names the day stem, a piece of the chart. The owner decides whether in-app friends may see it; the text comes from the engine and was not changed."
+  - "Comet is now signed in to staging as mutech189."
+  - "Slice 13 must run 0041 on production and leave FRIEND_READING_ENABLED unset until the owner turns it on; the engine's a42c315 joins its list."
+  - "Carried: the owner's acceptance of slices 14 to 18, the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "With the owner's word that slice 20 passes, record its delivery; then the owner decides slice 13."
