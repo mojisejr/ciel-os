@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T185335_mumate_home_v3_slice20_staging_accepted
+type: closeout
+recorded_at: "2026-12-03T18:53:35+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 20 of plan revision 1.5, reading a friend's chart with its allowance and price, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "20"
+  summary: >-
+    Slice 20 is on staging, and the owner accepted it ("รอบนี้ ผ่านครับ เก็บกวาดแล้วสรุปได้เลย"). These merges
+    brought it:
+    - bazi-sft-dataset PR 88 (a42c315) adds the friend_reading spend line of 30 QI;
+    - mootech-fe PR 1007 (0e58c87) adds the reading's price plan, which is invite pair free, then unlocked
+      free, then included, then 30 QI once. Free members get 0 friends included, Plus 3 and Pro 10.
+    - An in-app friend's reading carries day, month and element but never the chart, birth year or birth time.
+    - The FRIEND_READING_ENABLED switch is off unless set.
+    Migration 0041 has run on staging, and the switch is on there. Production is unchanged.
+    The staging check is recorded in the previous event.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.5"
+  slice: "20"
+  repository:
+    head: "68eacf39508bc8bd11c11101d2613deb3f058357"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/03/20261203T054340_mumate_home_v3_slice20_started.yaml
+  previous: memory/events/2026/12/03/20261203T070047_mumate_home_v3_slice20_staging_checked.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1007
+    merge_commit: 0e58c87af3f07228b95c5d7c3baadc3a6aa369f5
+    base: main
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/88
+    merge_commit: a42c3158479afe27ef43cf9a486e55b4a90b3191
+    base: pdf-dev
+  owner_statements:
+    - "รอบนี้ ผ่านครับ เก็บกวาดแล้วสรุปได้เลย"
+
+unresolved:
+  - "Plus and Pro included friends were not seen on staging (the test account is Free); tests cover them."
+  - "The engine's reading text opens with a raw markdown line naming the day stem (for example **ดิถี 庚 (ทอง) · แข็ง**), for in-app friends too. The owner has not yet decided whether in-app friends may see it."
+  - "Comet stays signed in to staging as mutech189."
+  - "Slice 13 must run 0041 on production and leave FRIEND_READING_ENABLED unset until the owner turns it on; the engine's a42c315 joins its list."
+  - "Carried: the owner's acceptance of slices 14 to 18, the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner decides slice 13 (the single production release) or a further slice; the chat UI discussion comes next in this session."
