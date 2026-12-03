@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.6
+**Plan revision:** 1.7
 **Execution phase:** 19
 **Execution state:** executing
 **Parallelism:** proposed
@@ -141,6 +141,10 @@ Once those are checked, the five slices pass ("ทำเลย", "แก้ไ�
 
 He added one more item: the popup artwork no longer waits for the artist. The agent exports it from Figma and builds it, where it needs no decision of his ("ภาพที่รอเซิน ทำไม่ต้องรอแล้ว คุน export จาก figma มาแล้วเอามาใช้ และ implement ได้เลยถ้าไม่มีอะไรที่ผมต้องตัดสินใจแล้ว"). Slice 21 carries it, before the release.
 
+## Revision 1.7 (owner, 2026-12-03)
+
+Slices 14 to 21 were accepted on staging. The owner then turned to the ถามซินแส chat. Its bubble prints the AI's answer as raw text, so markdown such as `* **ช่วงบ่าย:**` shows on screen. He chose to fix it on the screen only and to leave the engine alone ("ทำฝั่งหน้าจออย่างเดียว"). Of four rendered designs he picked D, a full-width answer card ("แบบ D ok เลย"). He then reviewed it across every scenario and accepted it, together with the mascot collapsing once a chat has turns ("ผ่านแหละ เอาตามนี้"). He asked for it on staging before the release. Slice 22 carries it, before the release.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -172,4 +176,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [19. The Friends page as in Figma](slices/19.md)
 - [20. Reading a friend's chart: allowance and price](slices/20.md)
 - [21. The Limited time popup's artwork from Figma](slices/21.md)
+- [22. ถามซินแส answers as a formatted card (design D)](slices/22.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
