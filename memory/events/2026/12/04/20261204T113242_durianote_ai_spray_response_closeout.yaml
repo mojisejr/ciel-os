@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261204T113242_durianote_ai_spray_response_closeout
+type: closeout
+recorded_at: "2026-12-04T11:32:42+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Preserve the agreed whole-orchard spray planning response for Durianote AI.}
+outcome:
+  status: ai-spray-response-discussion-closed
+  summary: "The owner specified that his crew treats the whole orchard in one trip. The response should help decide what needs control, whether one visit can cover the priorities, when to start, what it costs, and how to check whether another visit is needed."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.170"
+  repository: {project: praneet-durianote, head: 6d8a3cfa30b4ef13af3c79751fde8407375f3545, branch: main}
+  previous: memory/events/2026/12/03/20261203T222438_durianote_ai_response_design_closeout.yaml
+  response_refinements:
+    - "Start with the crop stage, pest or disease stage, live pressure and fresh damage. Use prior dates, modes of action and observed results to distinguish a timing or coverage issue from a reason to consider a different group."
+    - "Find field research and official crop advice for each pest or disease and life stage. Compare mode of action with the journal. Use the exact product and current applicable label, registration or official use guidance to verify formulation, rate, timing and restrictions before giving operational mixing or application figures. Show conflicts and evidence gaps."
+    - "For this orchard, plan a whole-orchard pass and estimate one visit before suggesting any return. Count actual water and tank fills, prep, application, refills and cleanup. Compare the finish time of the last treated area with the weather window and product requirements. Put forecast and radar links under the weather summary."
+    - "Show product cost, labor and travel per trip. Favor a single supported option when it covers both priorities. Give a field check on the same shoots and a condition for a second trip."
+  example:
+    scenario: "Durian psyllid and durian leafhopper after two 4A rounds. The sample uses synthetic timings, water volume and costs."
+    evidence_gap: "Official advice mentions lambda-cyhalothrin for both pests with different specificity. The discussion did not establish a verified single product and rate for both."
+    references:
+      - "https://www.opsmoac.go.th/prachinburi-warning-preview-481991791035"
+      - "https://esc.doae.go.th/เพลี้ยจักจั่นฝอยทุเรียน/"
+      - "https://irac-online.org/mode-of%20action/classification-online/"
+      - "https://www.tmd.go.th/weather/province/chantaburi"
+      - "https://weather.tmd.go.th/rygloop.php"
+unresolved:
+  - "The response example has not been evaluated against a real orchard case in a connected AI client. Plugin implementation, provider compatibility and data permissions remain future scope decisions."
+  - "The physical phone check for Slice 34 and the separate KGP UAT and real-payment work remain as recorded in the deployment closeout."
+next_action:
+  action: "Resume discussion when the owner returns. When an AI trial is authorized, test the whole-orchard case against real journal, weather and crew inputs before choosing implementation scope."
