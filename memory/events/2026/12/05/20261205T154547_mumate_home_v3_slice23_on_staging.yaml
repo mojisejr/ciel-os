@@ -1,0 +1,64 @@
+schema_version: ciel.event.v0.1
+id: evt_20261205T154547_mumate_home_v3_slice23_on_staging
+type: closeout
+recorded_at: "2026-12-05T15:45:47+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 23, the three chat fixes, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "23"
+  summary: >-
+    Slice 23 is on staging on the owner's word ("แก้ทั้งสามข้อ ... ขึ้น staging ไปเลยครับ").
+    - bazi-sft-dataset PR 89, merged as f2462dd, reads 10-digit mobile numbers written plain, dashed or spaced.
+      The old pattern took 9 digits, so every phone question since 2026-09-22 asked for the number again. A phone
+      reading also no longer draws cards.
+    - The same PR sends a day-choice question that triage filed under card_reading, off_topic or chit_chat to
+      turning_points, unless the member asked for cards or a เซียมซี by name.
+    - mootech-fe PR 1011, squash-merged as 7c4e82c, shows the 🔔 reminder chips only for day questions, not for
+      "สีมงคล" or "เลขมงคล".
+    On staging, the test account asked two real questions:
+    - "เบอร์ 0891234567 ดีไหม" got a number reading (closing pair 67) and no request to retype;
+    - "ช่วงสัปดาห์หน้า วันไหนดีสำหรับเซ็นสัญญาบ้าง" got 15 ธันวาคม with times, and no card language.
+    Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.8"
+  slice: "23"
+  repository:
+    head: "b2874ed570a37edd4ac70d6479f33ab8e26ff2d2"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/05/20261205T151541_mumate_home_v3_rev18_slices23_24_started.yaml
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/89
+    merge_commit: f2462dd9d8da66dcd4fae2863cf5207800ac5d92
+    base: pdf-dev
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1011
+    merge_commit: 7c4e82c5eab247d9c46a1c85930149117a75a255
+    base: main
+  staging: "deploy-history 2026-12-05T08:44:41Z FE 7c4e82c BAZI f2462dd ok (staging-follow)"
+  local_checks:
+    - "bazi: tests/chat-routing.test.ts with the existing chat, dream, fengshui, siamsi and member files, 214 cases pass; tsc passes."
+    - "fe: scripts/chat-reminder-avatar-upload.test.ts and edit-profile-screen pass; tsc and npm run build (VAPID gate) pass; pushed with --no-verify on the owner's word (quota-indicator-ui fails on main)."
+  owner_statements:
+    - "แก้ทั้งสามข้อ แล้ว closeout แล้ว ขึ้น staging ไปเลยครับ ... ถ้า research แล้วหาเจอ แก้ไปเลยนะ แล้ว สรุปหน่อย ขึ้น staging ไปเลย"
+    - "push + merge เลย (answer: push fe with --no-verify and merge both PRs)"
+
+unresolved:
+  - "The 🔔 chip rule was checked by tests, not on the staging screen."
+  - "The two staging questions spent the test account's chat quota or QI."
+  - "Carried: team decisions D1 to D8 and the team staging test, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Slice 24 closes alongside; then the team test and D1 to D8 lead to slice 13."
