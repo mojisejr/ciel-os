@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261206T060823_mumate_home_v3_fixes_release_with_slice13
+type: closeout
+recorded_at: "2026-12-06T06:08:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record the owner's answer on when the slice 23 and 24 fixes reach production."
+
+outcome:
+  status: release-timing-decided-by-owner
+  summary: >-
+    A record about the workstream, not a slice delivery. The slice 24 closeout left one owner decision open: should
+    the profile photo fix wait for slice 13 or go to production earlier? The owner answered that everything goes to
+    production together ("เดี๋ยว ขึ้น prod. พร้อมกันทั้งหมดเลยครับ ตอนนี้ ขึ้น staging ไปก่อน"). So slices 23 and 24
+    ride with slice 13, the single production release, and nothing is promoted early.
+    Staging already carries both fixes. Checked read-only on 2026-12-06:
+    - /api/health reports sha 7c4e82c;
+    - the mumate-2 deploy history shows the 2026-12-05T08:44:41Z deploy of FE 7c4e82c with BAZI f2462dd.
+    Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.8"
+  repository:
+    head: "b2fa189c7dbbe99519c58ffaf8950317e144b180"
+    branch: hq/20261111
+  previous: memory/events/2026/12/05/20261205T154548_mumate_home_v3_slice24_on_staging.yaml
+  staging: "/api/health sha 7c4e82c on 2026-12-06"
+  owner_statements:
+    - "เดี๋ยว ขึ้น prod. พร้อมกันทั้งหมดเลยครับ ตอนนี้ ขึ้น staging ไปก่อน แล้วสรุป timline เมื่อวานหน่อยครับ"
+
+unresolved:
+  - "HEIC as the production cause is the strongest match found, not confirmed. Confirming needs the team's error text and phone model, or production logs (the owner's word). Until slice 13 ships, members whose photos are HEIC still cannot upload. A JPEG or PNG should work, since production runs the same upload code, but that was checked on staging only."
+  - "Team decisions D1 to D8 and the team staging test; slice 13 waits on both."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The team settles D1 to D8 and runs the staging test; then slice 13 releases everything on main, slices 22 to 24 included."
