@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.7
+**Plan revision:** 1.8
 **Execution phase:** 19
 **Execution state:** executing
 **Parallelism:** proposed
@@ -145,6 +145,15 @@ He added one more item: the popup artwork no longer waits for the artist. The ag
 
 Slices 14 to 21 were accepted on staging. The owner then turned to the ถามซินแส chat. Its bubble prints the AI's answer as raw text, so markdown such as `* **ช่วงบ่าย:**` shows on screen. He chose to fix it on the screen only and to leave the engine alone ("ทำฝั่งหน้าจออย่างเดียว"). Of four rendered designs he picked D, a full-width answer card ("แบบ D ok เลย"). He then reviewed it across every scenario and accepted it, together with the mascot collapsing once a chat has turns ("ผ่านแหละ เอาตามนี้"). He asked for it on staging before the release. Slice 22 carries it, before the release.
 
+## Revision 1.8 (owner, 2026-12-05)
+
+The owner passed the release decisions D1 to D8 to the team. He told the agent to fix the three chat findings and to put them on staging ("แก้ทั้งสามข้อ ... ขึ้น staging ไปเลยครับ"). The findings are:
+- the engine's phone extractor misses 10-digit mobile numbers;
+- triage routes a good-day question to the card reading;
+- the reminder chips show for any question that says "มงคล".
+
+He also reported that profile photo uploads fail on production even for small pictures, and asked the agent to find the cause, fix it and put it on staging ("ถ้า research แล้วหาเจอ แก้ไปเลยนะ ... ขึ้น staging ไปเลย"). Slice 23 carries the chat fixes and slice 24 the upload, both before the release, which carries them to production.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -177,4 +186,6 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [20. Reading a friend's chart: allowance and price](slices/20.md)
 - [21. The Limited time popup's artwork from Figma](slices/21.md)
 - [22. ถามซินแส answers as a formatted card (design D)](slices/22.md)
+- [23. Chat fixes: phone numbers, good-day routing, reminder chips](slices/23.md)
+- [24. Profile photo upload accepts HEIC and converts before sending](slices/24.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)

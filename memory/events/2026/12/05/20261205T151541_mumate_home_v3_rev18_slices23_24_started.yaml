@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261205T151541_mumate_home_v3_rev18_slices23_24_started
+type: decision
+recorded_at: "2026-12-05T15:15:41+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 1.8 and start slices 23 (chat fixes) and 24 (profile photo upload)."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner told the agent to fix the three chat findings and put them on staging. He also reported that profile
+    photo uploads fail on production even for small pictures, and asked the agent to find the cause, fix it and put
+    it on staging.
+    The agent traced it read-only:
+    - the production fe is 17ea30c;
+    - its avatar route and screen match main, apart from the gender move;
+    - staging accepted JPEG and PNG up to 2.4 MB;
+    - the engine's sharp 0.34.5 fails on a HEIC file ("heif: Error while loading plugin");
+    - the screen sends any file under 1 MB as it is.
+    HEIC is therefore the most likely cause. It is not yet confirmed against production logs or the team's error
+    text.
+  scope:
+    - "bazi-sft-dataset: the phone extractor, the good-day routing rule, and HEIC decoding in /api/profile/avatar with heic-decode; tests."
+    - "mootech-fe: the reminder rule, and converting every picked photo to JPEG before upload; tests."
+  decision_note: "The owner said this round's work goes to staging; the agent asks before any --no-verify push."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.8"
+  slice: "23"
+  repository:
+    head: "51e3586235264c3611fe66346235b32131e9bd78"
+    branch: hq/20261111
+  previous: memory/events/2026/12/05/20261205T145810_mumate_home_v3_team_decisions_handed_to_team.yaml
+  owner_statements:
+    - "แก้ทั้งสามข้อ แล้ว closeout แล้ว ขึ้น staging ไปเลยครับ มีอีกเรื่องครับตอนนี้ เหมือนว่า prod จะมีปัญหาเรื่อง การ upload รูป profile นะ ทีมแจ้งว่า แม้ ขนาดภาพจะไม่ใหญ่เกินไป ก็ยังไม่ได้ เหมือนกันไม่รู้เป็นเพราะอะไรครับ ? ถ้า research แล้วหาเจอ แก้ไปเลยนะ แล้ว สรุปหน่อย ขึ้น staging ไปเลย"
+
+unresolved:
+  - "Slice 24 also starts on this decision; this record names slice 23 because one decision names one slice."
+  - "The HEIC cause needs confirming from the team's error text or production logs, which need the owner's word."
+  - "Production is fixed only when slice 13 promotes, unless the owner orders an earlier release."
+
+next_action:
+  action: "Build slices 23 and 24 with tests, put them on staging and check them there."
