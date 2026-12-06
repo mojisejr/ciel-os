@@ -1,0 +1,70 @@
+schema_version: ciel.event.v0.1
+id: evt_20261207T055557_mumate_home_v3_slice25_on_staging
+type: closeout
+recorded_at: "2026-12-07T05:55:57+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 25, the blue fortune card fits the first screen (design D), delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "25"
+  summary: >-
+    Slice 25 is on staging. mootech-fe PR 1012, squash-merged as afad24d, makes four changes.
+    - Home shows today only. LoadedFortune passes no strip and reads no month or day route. The header reads
+      "ดวงวันนี้ · <full date>". WeekStrip and useWeekStrip stay in the code, unused.
+    - The grade box is 60 px, with the grade at 32 px. The headline uses clamp(16px, 4.7vw, 19px). The greeting name
+      and the element line follow the width too.
+    - Below 400 px:
+      - "สวัสดีคุณ" is hidden;
+      - "ธาตุของคุณคือ" becomes "คุณธาตุ", and the ดิถี band is untouched;
+      - ดูดวงของฉัน sits at the end of the element line;
+      - the card's spacing tightens, and both buttons stay on one line.
+    - At 400 px and wider the header is unchanged. Suitable and avoid stay stacked.
+    The owner's word for the round ("push + merge เลย") covered the --no-verify push and the merge. The hook fails
+    on quota-indicator-ui, as it does on main.
+    Measured on staging in the owner's browser, on the staging test account, at afad24d. The figure is the card's
+    bottom edge against the bottom bar; negative means room to spare.
+    - 360x740: -70 px;
+    - 390x664: +6 px, with both buttons visible (their bottom edge is 8 px above the bar);
+    - 390x844: -174 px;
+    - 412x800: -62 px, with the full header kept.
+    These match the approved sample D.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.9"
+  slice: "25"
+  repository:
+    head: "7cbd626ecf8f1acff7a94cf20e8612b0e4f6c4ea"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/07/20261207T052023_mumate_home_v3_rev19_slice25_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1012
+    merge_commit: afad24d7c412e915120535fad850b356a3035a24
+    base: main
+  local_checks:
+    - "scripts/home-v3-card-fit.test.tsx (new, 4 cases) passes, as do the 15 test files that touch home (272 cases)."
+    - "tsc is clean, eslint reports 0 errors, and npm run build passes with the VAPID gate. The built CSS carries the max-width:399px rules."
+  staging: "/api/health sha afad24d; mumate-2 deploy 2026-12-06T22:54:39Z FE afad24d with BAZI f2462dd"
+  owner_statements:
+    - "เอาแบบ D"
+    - "push + merge เลย (answer: push with --no-verify and merge)"
+
+unresolved:
+  - "The owner has not yet looked at slice 25 on staging himself."
+  - "Members who see the five-element goal banner above the card have about 60 px less room. Neither the sample account nor the test account had the banner."
+  - "Slice 5's strip is off home. The team test plan's phase 1 strip step is replaced on the summary page."
+  - "The calendar page was not opened after the deploy. The PR does not touch DailyFortuneCard or the calendar, and the boundary test passes."
+  - "Carried: team decisions D1 to D8 and the team staging test; slice 13; the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner checks slice 25 on staging; the team settles D1 to D8 and runs the staging test; then slice 13."
