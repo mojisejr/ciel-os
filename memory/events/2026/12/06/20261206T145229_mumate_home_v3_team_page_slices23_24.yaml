@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261206T145229_mumate_home_v3_team_page_slices23_24
+type: closeout
+recorded_at: "2026-12-06T14:52:29+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Bring the team summary page up to plan 1.8 before the owner calls the team to read it."
+
+outcome:
+  status: team-page-updated
+  summary: >-
+    A record about the workstream, not a slice delivery. The owner plans to call the team tonight to ask them to read
+    the summary page. The agent wrote him talking points in plain business language and noted that the page stopped at
+    3 Dec. He answered "อัปเดตเลย". The page now carries:
+    - plan revision 1.8, with 23 of 24 slices on staging;
+    - slices 23 and 24 marked "on staging, waiting for the team", not "accepted";
+    - slice 23 in the chat section, with the three fixes and what staging showed, the 🔔 rule covered by tests only;
+    - a new section 7 for the profile photo, slice 24: the likely HEIC cause, both fixes, the unconfirmed production
+      cause, and a screenshot workaround that was checked on staging only;
+    - test phase 10 widened with good-day, lucky-colour, phone-number, and iPhone and Android photo steps;
+    - engine PR 89 in the release checklist, and the footer moved to 6 Dec.
+    The agent checked the page in a browser at 390 px and desktop width before publishing. It is now live at
+    version 1796543539-8dca over 1796313329-d896, at the same link. The link stays outside this public repository.
+    The page's sharing setting reads public. The agent did not change it, and no member data or private link is on
+    the page.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.8"
+  repository:
+    head: "ca79e85468842b17ac72e480fbca98cbae4abf9e"
+    branch: hq/20261111
+  previous: memory/events/2026/12/06/20261206T060823_mumate_home_v3_fixes_release_with_slice13.yaml
+  owner_statements:
+    - "โอเค คืนนี้ผมคิดว่าผมน่าจะโทรไป กระตุ้นทีมให้ อ่าน ตัว report ของเราครับ ผมจะคุยกับพี่เค้า ยังไงบ้าง ครับ ขอแบบ ภาษาคนนะครับที่ คนฝั่ง busniess จะเข้าใจอ่ะครับ"
+    - "อัปเดตเลย (answer: add slices 23 and 24 to the team summary page)"
+
+unresolved:
+  - "The team's answers to D1 to D8 and their staging test. Preparing staging is the agent's once the owner names the testers and their Google accounts."
+  - "HEIC as the production upload cause is not confirmed. The owner will ask the team for the phone model and the on-screen error text."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner calls the team. The team settles D1 to D8, names two testers and runs the staging test; then slice 13."
