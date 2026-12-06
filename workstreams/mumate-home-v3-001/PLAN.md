@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.8
+**Plan revision:** 1.9
 **Execution phase:** 19
 **Execution state:** executing
 **Parallelism:** proposed
@@ -154,6 +154,17 @@ The owner passed the release decisions D1 to D8 to the team. He told the agent t
 
 He also reported that profile photo uploads fail on production even for small pictures, and asked the agent to find the cause, fix it and put it on staging ("ถ้า research แล้วหาเจอ แก้ไปเลยนะ ... ขึ้น staging ไปเลย"). Slice 23 carries the chat fixes and slice 24 the upload, both before the release, which carries them to production.
 
+## Revision 1.9 (owner, 2026-12-07)
+
+The team asked, through the owner, for home's blue fortune card to fit the first screen on most phones. They suggested removing the seven-day strip and shrinking the grade box. The agent measured the card on staging: those two changes alone fit large phones only. It rendered samples A to C on the real page. The owner then proposed D:
+- the team's two changes;
+- the suitable and avoid lines stay where they are;
+- the header and text sizes follow the screen width;
+- on a narrow screen "สวัสดีคุณ" is dropped and "ธาตุของคุณคือ" shortens to "คุณธาตุ";
+- a wide screen keeps today's header.
+
+He picked it after seeing it rendered ("เอาแบบ D"). Slice 25 carries it, before the release. It removes slice 5's strip from home.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -188,4 +199,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [22. ถามซินแส answers as a formatted card (design D)](slices/22.md)
 - [23. Chat fixes: phone numbers, good-day routing, reminder chips](slices/23.md)
 - [24. Profile photo upload accepts HEIC and converts before sending](slices/24.md)
+- [25. The fortune card fits the first screen (design D)](slices/25.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
