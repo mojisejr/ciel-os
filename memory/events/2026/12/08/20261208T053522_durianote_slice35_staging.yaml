@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T053522_durianote_slice35_staging
+type: closeout
+recorded_at: "2026-12-08T05:35:22+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver the optional Pro wage book to staging.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "สมุดค่าแรง Pro พร้อมให้เจ้าของลองบน staging จากบันทึกงานหรือหน้าวันนี้ ลงค่าแรงรายวันและเหมา ลงเงินเบิก หักคืนตอนจ่าย และย้อนเปิดหน้าแยกตามรอบจ่ายหรือเดือน เจ้าของอนุญาตให้เปลี่ยนบัญชีของตนเป็น Pro บน staging และตรวจสิทธิ์แล้ว"
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.171"
+  slice: "35"
+  repository: {project: praneet-durianote, head: d0d3b6cb21f950db3f23d828cfaa6eb23da429b3, branch: codex/pro-wage-book-35}
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    deployment: dpl_FKuBEx49zA3DmyX3wGPsjHPCwjbe
+    migration: "20261207221646"
+    rollback_preview: dpl_J2DCdCtUriykzfw6EjqLh28FxnQz
+  production_unchanged: dpl_BZB4Extyx1uPzcicYpR9rJVp7nfb
+  verification:
+    - "197 product tests passed. Verified decimal calculator and PostgreSQL ledger in an isolated database including retry, permissions and journal-delete cascade."
+    - "On staging, a Pro synthetic account saved a regular note independently, linked three notes to one day wage, changed the future rate, recorded a half-day, carried an unknown amount, and used the flat-wage calculator."
+    - "Staging pay cycle recorded 900 baht gross, 450 baht advanced, 150 baht deducted, 750 baht paid and 300 baht outstanding advance. Deduction above balance was rejected and a retry returned the same receipt."
+    - "Checked monthly history, the paid round, the two-note preview and the full source list. Lite and another Pro owner were denied. An anonymous share rendered without wage data."
+    - "Rendered in Chrome at 320, 390 and 1280 CSS pixels, and 320 with 200 percent text. Checked panel overflow, touch sizes, visual hierarchy and axe on monthly history."
+unresolved:
+  - "Owner review on their own device is pending. The optional wage book has not been switched on in their journal."
+  - "Production release requires a separate owner decision."
+next_action:
+  action: "On staging, open Settings → คนงานและค่าแรง → เปิดใช้สมุดค่าแรง and walk through one actual pay round with sample figures."
