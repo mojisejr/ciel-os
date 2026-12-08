@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T224037_durianote_slice35_active_quota_staging
+type: closeout
+recorded_at: "2026-12-08T22:40:37+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Cap active workers and teams by plan.}
+outcome:
+  status: ready-for-owner-merge
+  summary: Lite allows one and Pro allows ten active workers or teams combined. Stopping use frees a slot and existing history and payment balances stay accessible.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.177"
+  slice: "35"
+  repository: {project: praneet-durianote, head: 802641a0811a6b28cfafe2ee4da18c296a8e5257, branch: codex/pro-wage-book-35}
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    deployment: dpl_DkZ4mQQo4ygyAfMrBrbPTaCJz5Nw
+    rollback_preview: dpl_FjguPVSp7nF8FRW6DfEwijZMBDvR
+    migration: "20261208153501"
+  verification:
+    - "197 product tests passed. Local PostgreSQL checks covered both tiers, existing active edits at capacity, reactivation limits, settled balances after retirement, and cross-owner denial."
+    - "On staging, Lite rejected a second active entry. Two parallel Pro saves competed for the tenth slot and exactly one succeeded. Chrome showed the quota, retired a worker, added a replacement team, and kept reactivation unavailable while full."
+    - "On staging, the retired worker's history remained visible. The 450 baht pay period withheld 100 baht from advances, recorded 350 baht paid, and retained the remaining 50 baht advance."
+    - "Chrome rechecked 320, 390 and 1280 CSS pixels and 320 CSS pixels with 200 percent text on the final deployment. The worker name gets the full row at enlarged text and the total flows below."
+unresolved:
+  - "Owner device review is pending. Production release is outside this round."
+next_action:
+  action: "Open the wage book on staging and review stopping an active worker, adding a replacement and opening the retired worker's account."
