@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T085948_durianote_slice35_worker_rounds_staging
+type: closeout
+recorded_at: "2026-12-08T08:59:48+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Settle wages by worker and pay period.}
+outcome:
+  status: ready-for-owner-merge
+  summary: Wages accrue from saved work, and the worker page now starts the aggregate pay round. Repeated advances record amount, date and optional cash or transfer. The round offers full payout or a bounded deduction.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.173"
+  slice: "35"
+  repository: {project: praneet-durianote, head: 9017941f58772df6bfdedfc95e7059f5b6506b93, branch: codex/pro-wage-book-35}
+  reference: "Praneet Web eed6c63 lib/orchard.ts addPayment and balances"
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    deployment: dpl_D6iAoQPswNdqWFghQLWNMJZLQ4g1
+    migration: "20261208015513"
+    rollback_preview: dpl_AHqJziow8MnGcTQDbh2grbNYTtNE
+  production_unchanged: dpl_BZB4Extyx1uPzcicYpR9rJVp7nfb
+  verification:
+    - "197 product tests passed. Local Postgres verified caps, full payout preserving advance balance, permission checks and idempotent retries."
+    - "Staging Pro recorded three dated advances with cash, transfer and no method, totaling 650 baht before wages. Two jobs accrued 700 baht. A worker-level round withheld 400 baht, recorded 300 baht transferred and left 250 baht of advances outstanding. History opened both source jobs."
+    - "Verified checkout of the round, payout replay and filtered history on staging. Reviewed Chrome at 320, 390, 1280 and 320 CSS pixels with 200 percent text. No axe violations in the tested round form."
+unresolved:
+  - "Owner review on their phone and production approval remain pending."
+next_action:
+  action: "Open สมุดค่าแรง on staging, choose a worker and try คนงานเบิก followed by จ่ายค่าแรง for one cutoff."
