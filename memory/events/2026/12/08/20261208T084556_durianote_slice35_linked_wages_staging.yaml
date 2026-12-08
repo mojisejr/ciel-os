@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T084556_durianote_slice35_linked_wages_staging
+type: closeout
+recorded_at: "2026-12-08T08:45:56+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Refine wage entry and review around saved work.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "จัดแนวปุ่มและเครื่องคิดเลข เพิ่มคนงานในฟอร์มของงานพร้อมเบอร์โทรและโน้ตตามต้องการ หน้าคนงานแสดงยอดและตารางกรอง ปิดทางลงค่าแรงและจ่ายที่ไม่มีบันทึกงานต้นทาง"
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.172"
+  slice: "35"
+  repository: {project: praneet-durianote, head: 1cfbd3601cd14531dbf78fcf49dc7882367eacb3, branch: codex/pro-wage-book-35}
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    deployment: dpl_AHqJziow8MnGcTQDbh2grbNYTtNE
+    migrations: ["20261208013139", "20261208014116", "20261208014238"]
+    rollback_preview: dpl_7tugTaSUVM5EoMm67FLCqSQoWW22
+  production_unchanged: dpl_BZB4Extyx1uPzcicYpR9rJVp7nfb
+  verification:
+    - "197 product tests passed. Local PostgreSQL checked note-required rules, preservation of historical unlinked rows, permissions, contact compatibility and clearing optional values."
+    - "Staging synthetic Pro added a worker mid-form without losing the draft, stored and edited optional contact details, attached work, recorded a 100 baht advance, and confirmed a 250 baht round with 25 baht withheld and 225 baht paid. The worker ledger showed 75 baht advance outstanding."
+    - "Staging Chrome at 320, 390, 1280 and 320 with 200 percent text checked square calculator control aligned with its input, equal action buttons, month and type filters, and the history table. Axe reported no violations on the tested worker view."
+    - "The first contact migration briefly introduced a duplicate SQL identifier on staging. The corrective migration renamed the worker column, and the complete workflow passed after repair."
+unresolved:
+  - "Owner review on their own phone and production approval are pending."
+next_action:
+  action: "On staging, open a saved note → เพิ่มเติม → ลงค่าแรง. Add a worker with optional contact details, then review the worker's history from สมุดค่าแรง."
