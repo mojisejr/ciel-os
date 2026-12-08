@@ -1,0 +1,26 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T233939_durianote_wage_sales_production
+type: closeout
+recorded_at: "2026-12-08T23:39:39+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Explain the wage book on the public sales pages.}
+outcome:
+  status: ready-for-owner-merge
+  summary: Welcome, plan cards, comparison, Pro preview, and account entitlements now explain the private wage book, its pay-round flow, and the one-worker Lite and ten-worker Pro limits for active people or teams.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.179"
+  slice: "35"
+  decision: memory/events/2026/12/08/20261208T233655_durianote_wage_sales_authorized.yaml
+  repository: {project: praneet-durianote, head: 77367fa580a5d5068052d9da9bbd1f1c9c5798f3, branch: main}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_7sV3taQBoyBkUU6tt55Jb5UaB6xq}
+  rollback: {deployment: dpl_pR4foo9rRMhy3U9cfUJeB83AQfKr, head: 802641a0811a6b28cfafe2ee4da18c296a8e5257}
+  checks:
+    - "197 Bun tests passed. Verified the signed-in Today wage entry and both account-plan copy paths with isolated Lite and Pro fixtures."
+    - "The screenshot was captured from the actual wage-round screen with fictional data, showing 700 baht due, 400 withheld and 300 to pay. Welcome and the Pro offer use the same image."
+    - "Chrome checked both live routes at 320, 360, 390, 430, 768 and 1280 CSS pixels and at 320 with 200 percent text. Visually checked the tighter image crop and narrow two-column comparison, checked anchor clearance, and found no horizontal overflow or scoped axe violations. Welcome passed the design contract audits."
+    - "Twelve live routes responded as expected, including the image. Welcome and offer matched the reviewed build. The Pro action remains disabled with coming-soon copy and payment.html returned 404."
+unresolved:
+  - "KGP UAT and activation of real payments remain separate work."
+next_action:
+  action: "Review the live Welcome wage example and Pro comparison. Continue payment onboarding separately when KGP is ready."
