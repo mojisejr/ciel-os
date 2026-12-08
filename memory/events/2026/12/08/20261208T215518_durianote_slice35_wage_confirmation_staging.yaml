@@ -1,0 +1,25 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T215518_durianote_slice35_wage_confirmation_staging
+type: closeout
+recorded_at: "2026-12-08T21:55:18+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Make saved wages and their source work apparent.}
+outcome:
+  status: ready-for-owner-merge
+  summary: A successful wage save now shows the worker, amount, status and linked work, with explicit next actions. Reopening existing wages starts with the summary. Pro can deliberately open add-more.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.175"
+  slice: "35"
+  repository: {project: praneet-durianote, head: 0357da855822881e5abb6a14429dd15ae12bd119, branch: codex/pro-wage-book-35}
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    deployment: dpl_8pFTFVmw23i2UsPqam8AnP1mcWNA
+    rollback_preview: dpl_HRqJmGqmnGWLAosCwmoqPP6Gk1EP
+  verification:
+    - "197 product tests passed. Staging synthetic Lite captured one work entry, saved a 425.50 baht wage, matched the receipt to the persisted work ID and opened the exact work from the receipt."
+    - "Checked returning to the previous screen, reopening existing wages, and Pro's separate add-more action. Chrome checked 320, 390, 1280 and 320 CSS pixels with 200 percent text. Axe passed for the receipt."
+unresolved:
+  - "Owner review on their device is pending. Production deployment was outside this round."
+next_action:
+  action: "Repeat wage capture on staging and review the receipt, then open the linked work or choose เสร็จแล้ว."
