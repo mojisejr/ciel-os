@@ -1,0 +1,25 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T220813_durianote_slice35_compact_history_staging
+type: closeout
+recorded_at: "2026-12-08T22:08:13+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Make worker history compact and navigable with more data.}
+outcome:
+  status: ready-for-owner-merge
+  summary: Worker and pay-round history use compact tappable rows with a detail view and fixed five-row pages. Back preserves the selected filter and page.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.176"
+  slice: "35"
+  repository: {project: praneet-durianote, head: 8eda8d25f410733d76dc6bb4dada6d3e1c523077, branch: codex/pro-wage-book-35}
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    deployment: dpl_FjguPVSp7nF8FRW6DfEwijZMBDvR
+    rollback_preview: dpl_89LRnMLPaQRtVepaat75FLECo6aD
+  verification:
+    - "197 product tests passed. Chrome checked 320, 390 and 1280 px and 320 px with 200 percent text. Axe found no violations on the tested ledger."
+    - "Synthetic staging account checked several pages of advances, at most five rows per page, no repeat IDs, end-of-list, filters, returning to the same page and opening the original work from a payout."
+unresolved:
+  - "Production deployment was outside this round."
+next_action:
+  action: "Open worker history on staging and try tapping a row, returning, and paging through the month."
