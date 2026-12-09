@@ -1,0 +1,26 @@
+schema_version: ciel.event.v0.1
+id: evt_20261209T111115_durianote_mix_calculator_staging
+type: closeout
+recorded_at: "2026-12-09T11:11:15+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver the Pro mix calculator to staging.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "On staging, Pro calculates from the medicine shelf, a pinned Today shortcut, or a spray draft row. Applying writes only to the selected item and retains the original rate, tank size and factor for future review."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.181"
+  slice: "36"
+  decision: memory/events/2026/12/09/20261209T110829_durianote_mix_calculator_authorized.yaml
+  repository: {project: praneet-durianote, head: d9281dd29a06299ae8f51ce0bdd18bc9845fbee5, branch: codex/mix-calculator-36}
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_3kKKASEwZHbdv8Ac1sLi412WKaZY, rollback_preview: dpl_DkZ4mQQo4ygyAfMrBrbPTaCJz5Nw}
+  checks:
+    - "200 Bun tests passed. Persisted using existing journal JSON and the regular write path. New calculation provenance is only shown if it matches the recorded amount, unit and tank size."
+    - "Staging Chrome used synthetic Pro accounts with and without a garden. Shelf search, selected supply and focus survived closing. The Today shortcut persisted on reload. 100 cc per 200 L gave 2.5 cc for 5 L and 12.5 cc at 5×. Grams preserved their unit."
+    - "Cancel kept the draft unchanged, a mismatched draft tank and a zero input blocked apply, and a second spray item stayed at 3 g. A saved 12.5 cc entry was reopened from History after reloading and showed its source rate, 5 L tank and 5× factor."
+    - "Lite showed the Pro preview at the shelf, Today shortcut picker and spray form. The locked shortcut was not pinned and manual spray quantities were editable."
+    - "Chrome checked 320, 390 and 1280 CSS pixels, 320 at 200 percent text, and a reduced-height viewport with a focused decimal input. No scoped serious or critical axe violations."
+unresolved:
+  - "Owner staging review and a physical phone keyboard check remain pending. Production release is outside this round."
+next_action:
+  action: "Open the calculator from the shelf, then pin it or use a result in a spray draft on staging. Reopen the saved note and check its explanation before release approval."
