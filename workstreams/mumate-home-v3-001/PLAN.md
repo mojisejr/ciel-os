@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 1.9
-**Execution phase:** 19
+**Plan revision:** 2.0
+**Execution phase:** 20
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -165,13 +165,21 @@ The team asked, through the owner, for home's blue fortune card to fit the first
 
 He picked it after seeing it rendered ("เอาแบบ D"). Slice 25 carries it, before the release. It removes slice 5's strip from home.
 
+## Revision 2.0 (owner, 2026-12-08)
+
+The owner answered most of the release decisions himself on the agent's lean (record 20261208T084637), and told the agent to start the code they need ("เริ่มเลย"). Slice 26 carries two of them before the release:
+- D1: an in-app friend's reading drops the engine's ดิถี line, which names the day stem, a piece of the chart that in-app friends do not see. A friend the member typed in keeps the line, shown bold, without raw ** marks.
+- D5: the Limited time popup names the package it sells, as a small line under its headline.
+
+D3 keeps the popup as built: once per app open. D4 is not in slice 26. The agent's lean, a source on the checkout link kept with the purchase, turned out larger than it said: no payment row has a source field and the payment pages carry no analytics, so it needs a migration and a change in the payment lane. Purchases already record their discount code, so a code used only by the popup counts the popup's sales without new code. The owner chooses.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
 - อัพเกรด pill with -50%: needs the offer's package and code.
 - FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
-- Limited time popup: its timing (meeting Q8) and a source on its checkout link; the artwork is slice 21.
+- Limited time popup: a source on its checkout link (D4), open after revision 2.0; the artwork is slice 21 and its timing stays as built (D3).
 - โหมดเซียน with the Sinse blocks, hidden by the team on 2026-11-09.
 
 ## Slices
@@ -200,4 +208,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [23. Chat fixes: phone numbers, good-day routing, reminder chips](slices/23.md)
 - [24. Profile photo upload accepts HEIC and converts before sending](slices/24.md)
 - [25. The fortune card fits the first screen (design D)](slices/25.md)
+- [26. Release fixes D1 and D5: no ดิถี line for in-app friends, the package on the popup](slices/26.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)

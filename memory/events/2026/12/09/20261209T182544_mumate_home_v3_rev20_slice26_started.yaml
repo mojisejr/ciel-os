@@ -1,0 +1,46 @@
+schema_version: ciel.event.v0.1
+id: evt_20261209T182544_mumate_home_v3_rev20_slice26_started
+type: decision
+recorded_at: "2026-12-09T18:25:44+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.0 and start slice 26: release fixes D1 and D5."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner answered D1 and D3 to D7 on the agent's lean (20261208T084637). Asked whether to start the code and a
+    read-only check of the production migrations, he said "เริ่มเลย". Slice 26 carries:
+    - D1: an in-app friend's reading loses the engine's ดิถี line; a typed-in friend's keeps it, shown bold.
+    - D5: the popup names the package it sells.
+    D4 is held back. The agent's lean said "a few lines", but no payment row has a source field and the payment
+    pages carry no analytics. Keeping a source with the purchase needs a migration and a payment-lane change.
+    Purchases already record their discount code, so a popup-only code counts the popup's sales with no new code.
+    The owner chooses.
+  scope:
+    - "mootech-fe: strip the ดิถี line from in-app friend readings on the server; render ** as bold on the friend reading screen; a package line on the Limited time popup; tests."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.0"
+  slice: "26"
+  repository:
+    head: "6fb47ed6161e6eeb20d4e04093cbe1a1b19946ce"
+    branch: hq/20261111
+  previous: memory/events/2026/12/08/20261208T084637_mumate_home_v3_owner_answers_d1_to_d7.yaml
+  owner_statements:
+    - "D1 ตัดออกตามคุนบอก ไว้ก่อนเลย / D5 เอาตามคุน / D4 อันนี้เอาตามคุน"
+    - "เริ่มเลย (answer: start the D1/D4/D5 fixes and the read-only migration check)"
+
+unresolved:
+  - "D4: a popup-only code (no code change) or a source kept with the purchase (a migration and a payment-lane change)."
+  - "The read-only check of migrations 0041 to 0046 on production runs alongside; nothing is applied without reporting to the owner first."
+  - "The agent asks before any --no-verify push."
+
+next_action:
+  action: "Build slice 26 in mootech-fe with tests, put it on staging, and close it out."
