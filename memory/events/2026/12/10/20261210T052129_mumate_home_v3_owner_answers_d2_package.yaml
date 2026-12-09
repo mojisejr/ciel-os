@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T052129_mumate_home_v3_owner_answers_d2_package
+type: closeout
+recorded_at: "2026-12-10T05:21:29+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record the owner's answer on the package and price the Limited time popup sells (D2)."
+
+outcome:
+  status: owner-answered-d2-package
+  summary: >-
+    A record about the workstream, not a slice delivery, and it authorizes no slice. The owner confirmed the agent's
+    recommendation: the Limited time popup sells Mumate Pro monthly (V2_PRO_MONTHLY, list price ฿199) at ฿99, as the
+    Figma frame 55755:3712 draws it. At release LIMITED_OFFER_PACKAGE=V2_PRO_MONTHLY, and the popup's package line reads
+    "Mumate Pro รายเดือน".
+    The agent checked how a code must be shaped for ฿99 exactly. A PERCENT code floors the discount, so 50% of ฿199
+    charges ฿99.50 while the popup rounds it to ฿100. A FIXED code of 10,000 satang limited to V2_PRO_MONTHLY charges
+    ฿99, and the popup then shows 50% off. The code's name stays out of this public repository.
+    Still open in D2: the code's expiry (the popup's countdown runs to it) and how many times one member may use it.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.0"
+  repository:
+    head: "a6a11aee934f20c351d627f711b846f30247e8f6"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T051929_mumate_home_v3_owner_answers_d8_popup_package.yaml
+  owner_statements:
+    - "ใช่ Pro รายเดือน ฿99"
+  checks:
+    - "mootech-fe lib/discount/rules.ts: PERCENT discount = floor(satang × p / 100); FIXED value is in satang."
+    - "mootech-fe features/v2-home/limited-offer.ts: the popup rounds the charged amount to whole baht."
+    - "mootech-fe lib/db/0008_discount_code.sql: applies_to, starts_at, ends_at, max_use_total, max_use_per_user."
+
+unresolved:
+  - "D2: the code's expiry and per-member use limit; the code is created at release, limited to V2_PRO_MONTHLY, FIXED 10,000 satang."
+  - "D4: a popup-only discount code with no code change (agent's lean) or a stored source, which needs a migration and a payment-lane change."
+  - "The in-app friend label rule: strip every bold label (agent's lean) or keep slice 26's rule."
+  - "The team staging test with two named testers (slice 13 acceptance) has not started."
+  - "At release: FRIEND_READING_ENABLED=on, LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE, the production timers at the D6 times, a re-run of the 0042 backfill INSERT, and the promote the owner presses."
+  - "Carried: HEIC phone model and error text, the owner's own look at slices 25 and 26 on staging, D9 to D14, the staging leftover friend 183aa56e, ปีชง release day and TAISUI_2570_LIVE, and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner sets the code's expiry and per-member limit and answers D4 and the label rule; then the team staging test and slice 13."
