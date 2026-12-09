@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.1
-**Execution phase:** 21
+**Plan revision:** 2.2
+**Execution phase:** 22
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -181,6 +181,14 @@ The owner settled the rest of the release decisions (records 20261210T051929 and
 - D4: the popup's sales are counted by that code, which only the popup carries. No source field and no change in the payment lane.
 - In-app friends: the agent found on staging that the engine also writes chart labels in Thai only, such as "มะโรง×จอ". The owner took the agent's lean: an in-app friend's reading drops every bold label, not only those naming a stem or ดิถี. Slice 27 carries it, before the release.
 
+## Revision 2.2 (owner, 2026-12-10)
+
+The owner wants GA in place before the release ("ก่อนขึ้นผมอยากจะติด tag GA ให้เสร็จเรียบร้อยเลยแล้ว เราค่อยขึ้น"). The agent read the 24 November minutes (item 4), the live GTM container and GA4 (record 20261210T055909): GTM forwards only login, sign_up and consent_update; "(not set)" is the page title, missing on six pages; home v3's new parts send nothing. The owner took every lean ("เอาตามคุนทั้งหมด"). Slice 28 carries it, before the release:
+- GA counts the popup's views and buy taps; purchases are counted from the popup's discount code in the database, not in GA. No payment-lane change.
+- GA only; an advertising pixel is not in scope.
+- Key events: sign_up, promo_offer_buy and friend_reading_open.
+- The agent works in the owner's GTM and GA through his browser, and asks before each GTM publish.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -217,4 +225,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [25. The fortune card fits the first screen (design D)](slices/25.md)
 - [26. Release fixes D1 and D5: no ดิถี line for in-app friends, the package on the popup](slices/26.md)
 - [27. In-app friends: no bold chart labels at all](slices/27.md)
+- [28. GA before the release: every app event reaches GA, page titles, home taps](slices/28.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)

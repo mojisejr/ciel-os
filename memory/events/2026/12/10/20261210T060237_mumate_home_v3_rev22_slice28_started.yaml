@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T060237_mumate_home_v3_rev22_slice28_started
+type: decision
+recorded_at: "2026-12-10T06:02:37+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.2 and start slice 28: GA before the release."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner took every lean on the GA findings (20261210T055909): the scope as proposed; GA counts the popup's
+    views and buy taps while purchases are counted from the popup code; GA only, no advertising pixel; key events
+    sign_up, promo_offer_buy and friend_reading_open; the agent works in his GTM and GA through his browser and asks
+    before each GTM publish; the fe push may use --no-verify because verify-architecture fails on four lines outside
+    this workstream. He asked the agent to stop and explain whenever a decision is his, and to meet him at the PR with
+    GA set up.
+  scope:
+    - "GTM: one GA4 event tag and trigger forwarding the app's allowlisted events with parameters; not published without the owner."
+    - "GA4: custom dimensions, three key events, one home v3 Exploration."
+    - "mootech-fe: page titles on six pages; home_click, promo_offer_buy, friend_reading_open; utm on push links; stale parameters cleared; tests."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.2"
+  slice: "28"
+  repository:
+    head: "0612a2483108704dc8880808ec4812de204a7b0f"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T055909_mumate_home_v3_ga_findings.yaml
+  owner_statements:
+    - "เอาตามคุนทั้งหมด แล้วใช้ computer use ช่วยจัดการให้ผมได้เลย ถ้าทุกอย่างปลอดภัย มีอะไรให้ผมตัดสินใจ หยุดให้ผมตัดสินใจก่อน พร้อมอธิบายอย่างละเอียด และข้อเสนอของคุน เจอกันที่ PR และ all completed setup on GA ครับผม"
+
+unresolved:
+  - "The GTM publish and the PR merge wait for the owner."
+  - "The team staging test with two named testers (slice 13 acceptance) has not started."
+
+next_action:
+  action: "Build slice 28 in mootech-fe, prepare GTM and GA4, and stop for the owner at the PR and the GTM publish."
