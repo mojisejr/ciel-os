@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261209T112922_durianote_slice36_production
+type: closeout
+recorded_at: "2026-12-09T11:29:22+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver the Pro mix calculator to production.}
+outcome:
+  status: ready-for-owner-merge
+  summary: The Pro mix calculator is live from the supply shelf, the Today shortcut and a spray row. The saved row shows the amount, unit and basis of the calculation when reopened.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.182"
+  slice: "36"
+  decision: memory/events/2026/12/09/20261209T112544_durianote_slice36_production_authorized.yaml
+  staging_closeout: memory/events/2026/12/09/20261209T111115_durianote_mix_calculator_staging.yaml
+  repository: {project: praneet-durianote, head: d9281dd29a06299ae8f51ce0bdd18bc9845fbee5, branch: main}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_7MM2SZndqkN9qkkM8twLqqU71sx6}
+  rollback: {deployment: dpl_7sV3taQBoyBkUU6tt55Jb5UaB6xq, head: 77367fa580a5d5068052d9da9bbd1f1c9c5798f3}
+  checks:
+    - "The owner tested applying the result and reopening the saved note on a phone on staging. The release came from the same Git commit, 200 Bun tests passed, and there was no database migration."
+    - "The production candidate matched the built app, Welcome, offer, share shell and service worker. Its share handler returned the expected missing-link response before switching the domain."
+    - "After promotion, checked the public routes, Office auth, share routing, service worker assets and Google OAuth handoff with the production return origin. The Pro offer still has its disabled action and the payment route returns 404."
+    - "Chrome replayed the three entry points, Pro and Lite access, shortcut reload, selected-row application and saved-note reopen using bundles served from the production domain with isolated browser fixtures. Checked 320, 390 and 1280 CSS pixels and 320 at 200 percent, with no scoped serious or critical axe findings."
+unresolved:
+  - "Saved-note persistence against the database was verified on staging. The production browser run used isolated data and did not write into real journals."
+  - "Activation of real payments is separate from this release."
+next_action:
+  action: Monitor calculator use and feedback on production. Continue payment onboarding separately when KGP is ready.
