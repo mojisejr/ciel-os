@@ -1,0 +1,23 @@
+schema_version: ciel.event.v0.1
+id: evt_20261209T114424_durianote_mix_sales_review
+type: closeout
+recorded_at: "2026-12-09T11:44:24+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Align the Welcome and Pro information with the live calculator, and explain Office parity.}
+outcome:
+  status: ready-for-owner-merge
+  summary: Welcome, the central Pro offer, and account entitlements now describe the calculator and the Lite and Pro differences. The Pro page includes an app screenshot with an arithmetic example.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.183"
+  slice: "36"
+  decision: memory/events/2026/12/09/20261209T114115_durianote_mix_sales_authorized.yaml
+  repository: {project: praneet-durianote, head: 5643fabd35b4383bbdb0eefc2979358d33567208, branch: codex/mix-calculator-sales-36}
+  checks:
+    - "200 Bun tests passed. Chrome tested the Welcome link to the Pro examples, six image panels, Lite and Pro comparison, account descriptions, and the disabled 99-baht offer at 320, 390 and 1280 pixels and at 320 with 200 percent text. Both public pages passed the design contract at 390 pixels."
+    - "The served Office bundles for both domains, web/ops.js, web/office-nav.js and web/checkout.js show that Promotions, Payments and the SUAN50 results route are tied to staging checkout. Production marketing uses the Lite policy in web/campaign.js and web/ops-marketing.js, which shows opens and pauses account-level attribution."
+    - "Both live Office pages returned 200 and protected panel requests without a session returned 401. The production payment path returned 404 and the staging test page returned 200."
+unresolved:
+  - "The updated sales pages were verified locally and await deployment approval. The production screens for promotion orders and payment reconciliation belong to the KGP workstream."
+next_action:
+  action: Review the updated sales pages and deploy when approved. In the Payment workstream, verify KGP UAT and decide which Office reporting should be available before accepting real payments.
