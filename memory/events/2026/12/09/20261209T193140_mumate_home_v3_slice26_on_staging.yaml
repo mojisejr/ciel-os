@@ -1,0 +1,66 @@
+schema_version: ciel.event.v0.1
+id: evt_20261209T193140_mumate_home_v3_slice26_on_staging
+type: closeout
+recorded_at: "2026-12-09T19:31:40+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 26, release fixes D1 and D5, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "26"
+  summary: >-
+    Slice 26 is on staging. mootech-fe PR 1014 was squash-merged as 704926e.
+    - D1: for an in-app friend, the server removes every bold label that says ดิถี or contains a heavenly stem or
+      earthly branch, from every text field. The reading text is kept. A typed-in friend keeps the labels, and the
+      screen shows them in bold.
+    - D5: the Limited time popup shows the package, for example "Mumate Pro รายเดือน", under its headline in both
+      states.
+    The owner's word for the round ("push + merge เลย") covered the --no-verify push and the merge. The hook fails on
+    quota-indicator-ui only, as it does on main.
+    On staging, in the owner's browser on the staging test account, the agent opened one typed-in friend. It used a
+    free Plus slot (1 of 3) and spent no QI. All seven sections showed their labels in bold, with no raw **.
+    Not seen on staging:
+    - the in-app path, because the account has no in-app friend; FR12 covers it;
+    - the popup, because staging has no offer configured; the round1 test covers it.
+    The same staging reading shows labels that name chart parts in Thai with no Chinese character, for example
+    "มะโรง×จอ" and "ราศีบนเสาวัน … (น้ำเอี๊ยง)". The slice 26 rule keeps those for in-app friends. Plain text can also
+    name a pillar.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.0"
+  slice: "26"
+  repository:
+    head: "3a48bed2f299c46ddeb40ad7af8a9cf00b1ab570"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/09/20261209T182544_mumate_home_v3_rev20_slice26_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1014
+    merge_commit: 704926e287d8e527d69932a995e48ae2776584a6
+    base: main
+  local_checks:
+    - "scripts/home-v3-release-fixes.test.ts (new, RF1-RF4), friend-reading-route FR12, friend-fortune-screen FF12 and the round1 package line pass; the home and friends suites pass, 16 files with 224 cases."
+    - "tsc is clean, eslint reports 0 errors on the touched files, and npm run build passes with the VAPID gate."
+  staging: "/api/health sha 704926e; mumate-2 deploy 2026-12-09T12:30:38Z FE 704926e with BAZI f2462dd"
+  owner_statements:
+    - "เริ่มเลย"
+    - "push + merge เลย (answer: push with --no-verify and merge)"
+
+unresolved:
+  - "Whether in-app friends should lose every bold label rather than only those with ดิถี or Chinese characters; Thai-only chart labels and plain-text pillar names remain. The owner decides."
+  - "Staging leftover: friend 183aa56e on the staging test account is now opened with a Plus slot (1 of 3)."
+  - "At release, re-run 0042's backfill INSERT (idempotent) so members who subscribe to push between 2026-12-09 and the release also get a morning-push row; the record of the migration states this gap imprecisely."
+  - "D2 and D8 from the team; D4 (popup-only code or a stored source); the team staging test; the owner's own look at slices 25 and 26."
+  - "Carried: the ปีชง release day and switch, HEIC phone model and error text, D9 to D14, and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner decides the in-app label rule and D4; the team answers D2 and D8 and runs the staging test; then slice 13."
