@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261209T105750_durianote_mix_calculator_design
+type: closeout
+recorded_at: "2026-12-09T10:57:50+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Review the proposed mixer calculator before implementation.}
+outcome:
+  status: design-preview-ready
+  summary: "Owner-approved placement is recorded as Slice 36. The standalone design lets the owner try the shelf, the Today shortcut picker and applying the amount to one row of a draft spray entry."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.180"
+  slice: "36"
+  repository: {project: praneet-durianote, head: 77367fa580a5d5068052d9da9bbd1f1c9c5798f3, branch: main}
+  review:
+    source: workstreams/praneet-durianote-001/review/mix-calculator-preview.html
+    staging_dod: workstreams/praneet-durianote-001/slices/36.md
+    deployment: dpl_UxspfatQff5tWUy84QNfWZeKxyPq
+    preview: "https://durianote-ec93zg6md-nons-projects-2ee1d9ee.vercel.app/"
+  checks:
+    - "The Preview target serves the reviewed HTML and Thai font. The existing staging alias and production were not updated."
+    - "Chrome ran all three prototype paths at 320, 390 and 1280 CSS pixels and at 320 with 200 percent text. 100 cc for 200 L yields 2.5 cc for 5 L and 12.5 cc at 5×. Grams stay grams, a zero water amount disables apply, close restores the shelf shortcut focus, and applying changes only the selected spray row."
+    - "Scoped calculator axe audit passed. The design has no application or database connection and persists no journal records."
+unresolved:
+  - "The owner has requested design review before authorizing implementation. Pro gating and real staging persistence remain acceptance work."
+next_action:
+  action: "Have the owner try the three entry paths, review the staging DoD and approve implementation separately."
