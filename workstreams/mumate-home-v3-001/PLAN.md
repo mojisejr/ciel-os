@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.0
-**Execution phase:** 20
+**Plan revision:** 2.1
+**Execution phase:** 21
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -173,13 +173,20 @@ The owner answered most of the release decisions himself on the agent's lean (re
 
 D3 keeps the popup as built: once per app open. D4 is not in slice 26. The agent's lean, a source on the checkout link kept with the purchase, turned out larger than it said: no payment row has a source field and the payment pages carry no analytics, so it needs a migration and a change in the payment lane. Purchases already record their discount code, so a code used only by the popup counts the popup's sales without new code. The owner chooses.
 
+## Revision 2.1 (owner, 2026-12-10)
+
+The owner settled the rest of the release decisions (records 20261210T051929 and 20261210T052129, and "เอาตามคุน ... นอกนั้นเอาตามคุน"):
+- D8: friend reading opens with the release at 30 QI a reading, as the code already charges.
+- D2: the Limited time popup sells Mumate Pro monthly (V2_PRO_MONTHLY, ฿199) at ฿99. The code takes a flat ฿100 off that package only, is good for 14 days from the release, and once per member. The owner may move its end date later; that is one change to the code's end date on production, on his word, with no code change.
+- D4: the popup's sales are counted by that code, which only the popup carries. No source field and no change in the payment lane.
+- In-app friends: the agent found on staging that the engine also writes chart labels in Thai only, such as "มะโรง×จอ". The owner took the agent's lean: an in-app friend's reading drops every bold label, not only those naming a stem or ดิถี. Slice 27 carries it, before the release.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
 
 - อัพเกรด pill with -50%: needs the offer's package and code.
 - FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
-- Limited time popup: a source on its checkout link (D4), open after revision 2.0; the artwork is slice 21 and its timing stays as built (D3).
 - โหมดเซียน with the Sinse blocks, hidden by the team on 2026-11-09.
 
 ## Slices
@@ -209,4 +216,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [24. Profile photo upload accepts HEIC and converts before sending](slices/24.md)
 - [25. The fortune card fits the first screen (design D)](slices/25.md)
 - [26. Release fixes D1 and D5: no ดิถี line for in-app friends, the package on the popup](slices/26.md)
+- [27. In-app friends: no bold chart labels at all](slices/27.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)

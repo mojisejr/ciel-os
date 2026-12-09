@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T052341_mumate_home_v3_rev21_slice27_started
+type: decision
+recorded_at: "2026-12-10T05:23:41+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.1, settle D2 and D4, and start slice 27: no bold chart labels for in-app friends."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner settled the remaining release decisions:
+    - D2: the popup's code takes a flat ฿100 off V2_PRO_MONTHLY only, so Pro monthly costs ฿99. It is good for 14
+      days from the release and once per member. The owner may move its end date later by telling the agent; that is
+      one change to the code's end date on production through bin/prod-sql.sh, on his word. Nothing marks a code
+      expired on its own: the end date is checked at each use (mootech-fe lib/discount/rules.ts), and the popup reads
+      it live, so a moved date shows within the route's two-minute cache.
+    - D4: the popup's sales are counted by that popup-only code. No source field, no payment-lane change.
+    - In-app friends drop every bold chart label, the agent's lean. Slice 27 carries it.
+    The code's name stays out of this public repository. The code is created at release, not before, because the
+    production checkout already accepts codes.
+  scope:
+    - "mootech-fe: for an in-app friend, remove every bold label and stray ** from the reading on the server; tests."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.1"
+  slice: "27"
+  repository:
+    head: "1e77709596b7592b8c15e49685dc3b90086466fd"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T052129_mumate_home_v3_owner_answers_d2_package.yaml
+  owner_statements:
+    - "เอาตามคุน แล้วให้ป้ายขึ้นสัก 14 วัน ใช้ได้คนละครั้ง แบบนี้น่าจะดีกว่า แล้วผมอยากจะปรับวันได้ทีหลังด้วยนะ เดี๋ยวจะมาบอกคุนให้ปรับ อะไรแบนี้ นอกนั้นเอาตามคุน"
+
+unresolved:
+  - "The agent asks before any --no-verify push and before the merge."
+  - "At release: create the popup code (flat ฿100, V2_PRO_MONTHLY only, 14 days, once per member), set LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE and FRIEND_READING_ENABLED=on, install the production timers at the D6 times, re-run the 0042 backfill INSERT; the owner presses the promote."
+  - "The team staging test with two named testers (slice 13 acceptance) has not started."
+
+next_action:
+  action: "Build slice 27 in mootech-fe with tests, put it on staging, and close it out."
