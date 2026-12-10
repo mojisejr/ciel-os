@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T165327_mumate_home_v3_slice32_on_production
+type: closeout
+recorded_at: "2026-12-10T16:53:27+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 32, three faults met on production, fixed and on production."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "32"
+  summary: >-
+    mootech-fe PR 1018 is merged and production runs it. The three faults were reproduced on staging's old version,
+    and are gone on staging and on production.
+  causes_and_fixes:
+    - "The day page's back button: each tap on the day strip was its own history entry, so back showed the previous day, a screen that looks the same. The strip now replaces the entry. Back could also do nothing, because history.length counts the pages ahead too; every v2 back button that shared that rule now uses one that always leaves the page."
+    - "The sliding banner: the banners were one long strip, so going on from the last ran back past all of them. They are now a ring, and a swipe restarts the automatic clock."
+    - "Home's scroll: overflow-x-hidden made the page box scroll vertically too, and for about four seconds after opening it had 18px of its own to scroll, which took the swipe. It clips instead. The features page had the same fault."
+  closed_parts: "Nothing closed on production was opened. The ปีชง and new-year pages still answer 404."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.6"
+  slice: "32"
+  repository:
+    head: "5160cf492dbf3b6d4173806cafbec4ac5859ac4e"
+    branch: hq/20261210
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261210
+  decision: memory/events/2026/12/10/20261210T153726_mumate_home_v3_rev26_slice32_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1018
+    merge_commit: 31680cc014aabed9ee983317e6e23665fe89f34b
+    base: main
+  promote: https://github.com/mojisejr/mumate-infra/actions/runs/48517893277
+  production: "fe 31680cc and bazi 79d8713 (unchanged), both healthy; cron-check agrees; 0 5xx of 1,824 requests in five minutes"
+  local_checks:
+    - "360 test files and 4,620 tests pass, 25 files skipped; tsc clean, eslint 0 errors on touched files, build passes with the VAPID gate, gitleaks clean."
+    - "Six parts of the fix were undone one at a time and a test failed each time."
+  live_checks:
+    - "The same probe on staging's old version, staging's new version and production: WebKit all three times, Chromium on staging. The app's API answers were faked in the probe's browser, so it used no account."
+    - "Back: three day taps then back gave the previous day before, the calendar after. Banner: past the last ran through every banner before, straight to the first after. Home: a 120px flick moved the page 80px before, 120px after."
+  owner_statements:
+    - "ข้ามได้ ไปถึง prod"
+
+unresolved:
+  - "Not tried on a physical iPhone or with a signed-in account; the owner's or the team's own look is the last check."
+  - "The banner still changes height between the first slide and the rest, so what is below it moves by about 43px, as before."
+  - "verify-architecture still fails on four fe lines outside this workstream, so a push needs --no-verify on the owner's word."
+  - "GitHub now refuses a push whose commits carry a private email address. This slice's commits use the account's no-reply address; the machine's git settings still give the other one."
+  - "hq/20261111 is still on this machine with the history from before it was sanitized; it must not be pushed."
+  - "Carried: GA counts a page view twice on one load, GA key events wait for real events, notes on the planner for the teammate, seven members' charts change, the owner's own look at slices 25 to 27, D9 to D14, the ปีชง and new-year release day."
+
+next_action:
+  action: "The owner says when slice 31 starts; its first part is the Limited time popup."

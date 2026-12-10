@@ -5,7 +5,7 @@
 **Execution lane:** home-v3
 **Plan revision:** 2.6
 **Execution phase:** 24
-**Execution state:** executing
+**Execution state:** idle
 **Parallelism:** proposed
 
 ## Goal and owner agreement
