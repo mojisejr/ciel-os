@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T233405_durianote_cut_weight_delivery
+type: closeout
+recorded_at: "2026-11-15T23:34:05+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver simple repeated cutting records with optional approximate kilograms.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: Removed fruit-count inputs, display and aggregation. Shared form says cut date and optional approximate kilograms; each cutting visit remains one record, with explicit still-more-to-cut versus cohort-complete status. Updated workstream revision 0.27 and DESIGN.md; deployed dev. Whole-round close remains separate.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.27"
+  slice: "16"
+  repository:
+    head: 53cac338eda9a63bfb2938a46e010be308162338
+  product:
+    head: a1ca6cced76849ebcbeb2d1b3f98f34e11e61694
+  validation:
+    automated: 75 tests passed, zero failures, 317 assertions; existing harvest regressions adjusted for weight-only totals and a record omitting count and weight. Git diff check passed.
+    browser: Isolated empty demo at 390px created round and fruit cohort. November 14 cut recorded 300 kg; November 15 cut omitted weight and completed cohort after confirmation. Summary showed two cuts, 300 kg known and one unknown-weight visit. Shared details showed unknown weight with no count field; rows retained both actual dates. No observed overflow or captured warnings/errors. Temporary viewport reset and created tab closed.
+    data: No database migration or owner-book writes. Existing valid stored counts are preserved for compatibility but no longer requested, shown or summed; new cutting records omit the count field. Existing protocol 6 accepts optional absent values.
+  deployment:
+    id: dpl_2vp1Aof36KaYqA4inGs3wH391YAt
+    url: https://durianote-73bo445r0-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+    state: Ready, promoted; alias loaded index-Dr7L89Th.js. Configured full build 382.13 kB.
+  local_evidence:
+    - .assets/durianote/cut-weight-form.jpg
+    - .assets/durianote/cut-weight-detail.jpg
+    - .assets/durianote/cut-weight-summary.jpg
+    - .assets/durianote/cut-weight-browser-proof.txt
+unresolved:
+  - Owner Android acceptance of the simplified cutting flow remains pending. Demo proof is tab-local; no new physical camera or live private-photo proof claimed.
+  - Carry forward device/offline/photo, storage/retention/backup/scale, security-advisor/migration-history and protocol-6 rollback limitations from memory/events/2026/11/15/20261115T232351_durianote_16b_dev_delivery.yaml. Whole-round closing remains slice 17.
+  - HQ standing branch and unrelated Mumate changes remain untouched for owner review; no remote merge.
+next_action:
+  action: Review this closeout, fast-forward local product main, and have owner try multiple cuts with optional weight on Android before the next slice decision.

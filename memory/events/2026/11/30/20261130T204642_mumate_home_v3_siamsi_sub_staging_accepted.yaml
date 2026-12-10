@@ -1,0 +1,65 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T204642_mumate_home_v3_siamsi_sub_staging_accepted
+type: closeout
+recorded_at: "2026-11-30T20:46:42+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "The first small home item before the release slice: the pin sheet line under เสี่ยงเซียมซี, checked on staging."
+
+outcome:
+  status: staging-accepted
+  summary: >-
+    A record about the workstream, not a slice delivery. The owner merged mootech-fe PR 992 as 98b7f80, whose tree
+    matches the PR head aa9eb0d, checked the pin sheet on staging and accepted it ("ผ่านแล้ว"). Staging did not
+    follow main on its own this time: the follow timer's image pull hung for 28 minutes on one fe layer. On the
+    owner's word ("หยุดแล้ว release ใหม่") the agent stopped the hung pull, deploy.sh restored the last good tags
+    with the running service untouched, and once the path recovered the agent ran the mumate-infra release
+    workflow for staging with fe 98b7f80 and bazi 0d54694. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "df04778561fc7be8b4eea30ca5fc1e5c77abf789"
+    branch: hq/20261111
+  pr_record: memory/events/2026/11/30/20261130T190951_mumate_home_v3_siamsi_sub_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/992
+    head_sha: aa9eb0de154aa774d2010b014a3a410b134217b1
+    merge_commit: 98b7f80709933c181ac9b4596746de0407cbad37
+    base: main
+  staging:
+    health_sha: 98b7f80709933c181ac9b4596746de0407cbad37
+    release_run: "mumate-infra Actions release run 46426869200, env=staging, conclusion success"
+    deploy_history:
+      - "2026-11-30T13:00:36Z pull-failed FE_TAG 98b7f80 by=staging-follow (the hung pull, stopped by the agent)"
+      - "2026-11-30T13:20:52Z ok FE_TAG 98b7f80 BAZI_TAG 0d54694 by=mojisejr (the release workflow)"
+    ops_status: "fe, bazi and ebook healthy and matching their configured tags; backup, caddy, alloy, tailscale and disk ✅."
+  hung_pull_cause:
+    - "The follow timer started deploy.sh at 12:32:12Z; every image but fe pulled within two seconds, then compose pull waited with no error."
+    - "containerd logged the write of layer sha256:45bd9ec8 (133,731,876 bytes) as unfinished until it was cancelled at 13:00:36Z."
+    - "A hand docker pull on mumate-2 sat at 'Pulling fs layer' for 240 s, with no TCP connection to GitHub open."
+    - "The same blob downloaded from GHCR on the owner's Mac in 29 s; from mumate-2 with curl it moved about 1 MB in 90 s, and all four pkg-containers.githubusercontent.com addresses gave about 120 KB/s, while a Cloudflare test file moved 20 MB in 0.24 s."
+    - "A probe every three minutes saw the path recover at 20:17 local (20 MB in 10 s). The cause lies on the path between the staging host and GitHub's package CDN, outside this system; why it slowed is unknown."
+  owner_statements:
+    - "Merged แล้ว"
+    - "หยุดแล้ว release ใหม่"
+    - "จากนั้นเชคสาเหตุด้วย่วาเป็ฯเพราะอะไ"
+    - "ผ่านแล้ว"
+
+unresolved:
+  - "docker compose pull has no timeout, so a stalled layer holds staging-follow and the deploy lock indefinitely, and the follow state now marks the pair 98b7f80/0d54694 as failed (harmless while the tags match). A pull timeout in deploy.sh would belong to mumate-infra, not this lane; deferred, workaround: stop the pull and run the release workflow."
+  - "Slice 8 risk: if production pulls from the same region it can hit the same stall during the promote. Production was not checked; watch the pull time when the owner presses promote."
+  - "The pull-failed alert reached the team's Discord for a network stall, not a code fault."
+  - "Remaining small items, one at a time with the owner: analytics events for FOMO taps, header differences from Figma, the green and light-blue strip colours; then the -50% tag."
+  - "The element line has been seen only in the private sample; the first real member with one to four elements is its first live check."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Discuss the analytics events for home's FOMO taps with the owner: mechanism, what exists, what must be built, his decisions, DoD and next action."

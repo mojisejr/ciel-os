@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T210734_durianote_16a_dev_delivery
+type: closeout
+recorded_at: "2026-11-15T21:07:34+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver the authorized 16A preparation, flower cohort and explicit target-date checkpoint.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: Added preparation observations from a round, named and colored flower cohorts, midstage entry with an explicitly unknown start, separate bloom and pollination records, multiday ranges and user-selected target basis/days. Target changes show old/new dates before confirmation. Shared work remains one entry and a fruit observation continues the same cohort. Updated DESIGN.md and deployed the dev alias. This is 16A, not completion of slice 16 or the workstream.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.26"
+  slice: "16"
+  repository:
+    head: 2f587fb6df5e9eea31e60176d9a7dde00ab61bce
+  product:
+    head: c5cb379195ede70055083a112547569f9a549863
+    commits: [0e73017, c5cb379]
+  automated:
+    result: 70 tests passed, zero failed, 289 assertions. Calendar month/year/leap arithmetic, independent targets, shared entries, unknown dates, invalid ranges and protocol-4 queued-command upgrade covered; git diff check passed.
+    build: Configured Vercel build passed with 76 modules and 375.41 kB application bundle. Local no-environment build is not the configured application proof.
+  database:
+    migration: checkouts/praneet-durianote/supabase/migrations/20261115140000_flower_cohorts_16a.sql
+    proof: checkouts/praneet-durianote/supabase/tests/16a.sql
+    result: Reviewed migration plus SQL fixtures passed in a rolled-back transaction through the authenticated Durianote dashboard. Then applied the migration successfully. Proof covers preparation, two cohorts, target validation, shared links, independent edits, owner isolation, old-client rejection and receipt replay. Private before/after snapshots compare identical original journal, item, link and photo rows (1/22/3/4); owner records were not changed.
+    access: Connected Supabase tool exposed a different project only; used the existing Durianote dashboard without changing permissions or credentials. Final SQL input used editor paste and verified result, after textarea fill proved unreliable.
+    protocol: Server and app now use protocol 5. Old new-write requests are rejected while exact recorded receipts remain replayable. Client upgrades queued protocol-4 payloads without changing command identity.
+  browser:
+    setup: Isolated empty demo on dev alias, 390px viewport, no owner-book writes or real media uploads.
+    preparation: Created plot and round, recorded gaksok on November 11 with rain and soil observations, returned to preparation list showing four elapsed days.
+    cohorts: Created cohort 1 anchored October 1, bloom November 9 and pollination November 11-13. Explicit 120-day target showed March 11-13 next year. Editing first day to November 10 showed old/new target confirmation, saved March 10-13, and returned to the same details modal.
+    continuity: Created cohort 2 already at fruit with unknown start, without inferred age. Added known November 1 pollination and 100-day target February 9. One 30-minute watering record linked to both cohorts left both targets and start anchors unchanged. Added fruit observation to cohort 1 without replacing its earlier records. Reload retained both cohorts and targets in the tab-local demo.
+    final: Final alias loaded index-BaOirw5c.js. Unknown-start checkbox changes the date caption to record date; cancellation created no third cohort. No captured console warnings/errors and no observed horizontal overflow. Temporary viewport reset and created tabs closed.
+  deployment:
+    id: dpl_5XNP4fo2inWGvTxRm7ppb7wZkCzi
+    url: https://durianote-1lhnq7htm-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+    state: Ready, promoted and verified through alias.
+  local_evidence:
+    - .assets/durianote/16a-sql-proof.txt
+    - .assets/durianote/16a-migration-result.txt
+    - .assets/durianote/16a-browser-proof.txt
+    - .assets/durianote/16a-cohorts-mobile.png
+    - .assets/durianote/16a-cohort-detail-mobile.png
+unresolved:
+  - Owner mobile acceptance of new 16A cohort and target flows remains pending. Browser demo is tab-local; live SQL fixture proof verifies persistence/RLS separately, not an owner-device end-to-end write.
+  - Full fruit development, repeated harvest and completion remain 16B; closing the whole round remains 17. Target dates are user calculations, not confirmation of harvest maturity.
+  - Existing physical camera orientation/limits/outdoor, iPhone and live device offline/logout-pending-photo gates remain. Prior accepted Android font/keyboard, photo reopen and start-date reports retain their limited scope. Injected quota/auth tests are not physical storage exhaustion.
+  - Carry forward provisional image size/count limits and no HEIC, recoverable removed photos without automatic purge, browser-profile cache exposure, storage/backup/retention budget and whole-journal scaling decisions, Security Advisor access and dashboard migration-history limitations from prior checkpoints.
+  - Rolling back only the frontend to protocol 4 will block new writes; preserve protocol 5 and flower-aware validation in any compatibility rollback. Do not restore the old category constraint over flower records or run a blanket migration push against incomplete remote history.
+  - HQ remains on the standing branch with unrelated Mumate changes untouched; no remote merge performed.
+next_action:
+  action: Review this checkpoint and fast-forward local product main. Owner tries round to preparation/cohorts and target-date editing on Android; after acceptance continue 16B in a fresh session, carrying the unresolved gates.

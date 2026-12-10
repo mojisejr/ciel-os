@@ -1,0 +1,23 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T132522_durianote_28d_share_range_accepted
+type: closeout
+recorded_at: "2026-12-01T13:25:22+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Record the owner's acceptance of timeline range sharing and defer optional public details.}
+outcome:
+  status: timeline-range-accepted-on-staging
+  summary: "The owner tried and accepted the first 28D checkpoint on staging. They chose to collect feedback before deciding whether to offer a read-only record detail view in a shared link."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.160"
+  slice: "28"
+  checkpoint: "28D"
+  repository: {project: praneet-durianote, head: 28e3849dab973bc02d0e1f536bda8c18967c3940, branch: codex/lite-production-28}
+  previous: memory/events/2026/12/01/20261201T125335_durianote_28d_timeline_range_staged.yaml
+  owner_review: "The owner reported trying the staging flow and said it was OK. They did not specify which end-to-end cases they exercised."
+  deferred_idea: "Default to title and date. Let the sender opt into details per record and open the same read-only sheet in preview and on the public link. The sheet would read only the approved snapshot, with existing note and photo choices. Opening those fields needs a presentation change. Sharing structured fields such as watering quantity, soil or treatments needs explicit field selection and an extended public snapshot. Revisit when sender or recipient feedback identifies which details they need."
+unresolved:
+  - "Retain the staging proof gaps from the previous closeout: real Google sender creation, native sharing on phones, and the full local SQL suite. The owner acceptance does not establish those checks."
+  - "The next 28D checkpoints are phase rename and record moves, then ordering the four Today shortcuts. 28E remains a separate release decision. Fresh Google first write, native PWA and email, final policy facts and production OAuth, migration inventory and recovery proof remain open."
+next_action:
+  action: "After the owner authorizes the next checkpoint, implement phase rename and moving records within the same garden, verify the date and undo rules on staging, and send it for review. Keep public detail expansion parked pending feedback."

@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T151304_welcome_upgrade_staging
+type: closeout
+recorded_at: "2026-11-29T15:13:04+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Implement and verify the buyer purchase paths on staging.}
+outcome:
+  status: buyer-journey-staged-for-owner-review
+  summary: Welcome, journal and campaign entry use the shared Test checkout. The account resumes pending orders and shows confirmed Pro expiry. Office separates signup source, order post and discount.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.140"
+  slice: "25"
+  repository: {project: praneet-durianote, head: fb524ec14425472b0d6847c38981f21ac62122a5}
+  deployment: {environment: preview, id: dpl_CErir1nXTBUKVSQBbBiJyHJew2eh, url: 'https://durianote-staging-mojisejr.vercel.app/welcome.html#packages'}
+  database:
+    project: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261129074523_buyer_checkout_journey.sql
+    method: Staging Dashboard SQL Editor. CLI migration history was not changed.
+    proof: supabase/tests/buyer-checkout-journey.sql
+  checks:
+    - Hosted Chrome clicked from Welcome to a signed-in 99-baht quote and applied SUAN50 to obtain the 49-baht confirmation. Staging REST advertised 49 baht when eligible from the published promo and identified an unknown post.
+    - Staging compared a previously settled Omise Test order at 4900 satang and 5000 satang discount, one successful attempt and identical Pro expiry in Office and the buyer RPC. The synthetic buyer's journal was supplied only inside a rolled-back transaction. Buyer access to Office detail was denied.
+    - All 176 automated tests and three local rollback SQL proofs passed. Real routes with fixture data exercised entry, price, code, order reuse and return to refreshed Pro at 320, 390 and 1280 CSS px and at 320 with enlarged text. Welcome passed the token, axe, typography, spacing and touch audits.
+    - The staging alias serves the Ready Preview. Production Welcome kept the same content hash and checkout returned 404. The product commit is in the bound repository; the unrelated profile-layout edit is still present.
+  images:
+    - workstreams/praneet-durianote-001/review/25e-welcome-packages-390.png
+    - workstreams/praneet-durianote-001/review/local-review-image-omitted
+    - workstreams/praneet-durianote-001/review/local-review-image-omitted
+unresolved:
+  - OAuth initiation reached Google. New-account Google callbacks for both purchase and Lite onboarding and hosted browser verification of the journal return are open. Desktop Computer Use failed during the journal check. Mobile screenshots use synthetic data.
+  - The earlier 25E proof covered failure, QR expiry and webhook replay. This checkpoint used a saved settlement without creating a new Omise charge. Native social handoff, physical-device bank scan, natural retention and the reserved roster remain unverified. The shared Test account uses the existing event-based webhook.
+  - Provider net and bank transfers remain unavailable. Omise Live, production and 25F remain separate.
+next_action:
+  action: Review the three paths on mobile staging. Use a fresh Google test account to prove purchase and Lite onboarding, then compare the same new PromptPay Test order in account and Office before owner acceptance.

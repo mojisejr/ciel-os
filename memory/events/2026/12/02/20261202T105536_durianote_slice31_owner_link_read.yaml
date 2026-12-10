@@ -1,0 +1,22 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T105536_durianote_slice31_owner_link_read
+type: closeout
+recorded_at: "2026-12-02T10:55:36+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Check an owner-supplied production share as a recipient before the AI handoff.}
+outcome:
+  status: slice31-owner-link-verified
+  summary: "A fresh, signed-out Chrome session read an owner-supplied production timeline, including its question in the caption, ten records, the selected three-row work table, and three expandable photo copies. Comparing the endpoints showed eight days. A direct web-reader open failed and the original HTML contained the loading message without the timeline."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.167"
+  slice: "31"
+  repository: {project: praneet-durianote, head: c3ee591844b2fce48aad0faec061b4ec38edd936, branch: codex/share-details-31}
+  previous: memory/events/2026/12/02/20261202T104639_durianote_slice31_production.yaml
+  public_reader: checkouts/durianote-28d-phase/web/share-reader.js
+  production_candidate: dpl_6qiVXYNKyBNURwn1usaJJEr2doTy
+unresolved:
+  - "This verifies an active production share and recipient reading. It does not verify phone/PWA behavior or link-only support across AI services."
+  - "Slice 32 remains pending authorization. Omise Live is separate."
+next_action:
+  action: "On owner approval, build the optional question and readable HTML in Slice 32 on staging. Test link-only reading, the context-copy fallback, and expiry using synthetic shares before any production release."

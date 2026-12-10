@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T193251_durianote_date_row_deployed
+type: closeout
+recorded_at: "2026-11-20T19:32:51.069946+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Align calendar action beside date and remove duplicate appointment cue.
+outcome:
+  status: refinement-deployed
+  summary: Calendar action shares the date row; conflicting typography margin and full-width rules corrected. Standalone next-appointment cue removed, calendar and pin appointment indicators retained. Deployed and inspected production mobile rendering.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.59"
+  slice: "22"
+  repository:
+    head: a4bdcb570a26f084ad15c6b2a07cf721f0e4ce15
+    branch: hq/20261111
+  product:
+    head: 92dcd3a
+    branch: main
+  validation:
+    - Existing148 tests passed and production build succeeded.
+    - Verified390px production image and320px local geometry; date and button centers aligned with no horizontal document overflow.
+  deployment:
+    url: https://durianote-b3mkp2ner-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+unresolved:
+  - Prior physical Android touch/motion, iPhone and fresh-account photo acceptance remain owner checks.
+  - Legacy pending rows, installed PWA icon replacement, existing bundle-size warning and HQ integration remain outside this correction.
+next_action:
+  action: Owner reviews corrected date row on their device.

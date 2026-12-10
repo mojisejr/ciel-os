@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261126T112917_durianote_video_trial_closeout
+type: closeout
+recorded_at: "2026-11-26T11:29:17.327932+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream:
+  id: praneet-video-posts-001
+  lane: single
+  objective: Preserve the first Durianote footage-editing trial and its reproducible local method.
+outcome:
+  status: recorded
+  summary: Owner watched the first 26.5-second preview, responded positively and requested this closeout. This records a creative trial, not parent-slice delivery or publication approval.
+  owner_feedback: "เริ่มเท่ห์ ละ ! closeout เอาไว้หน่อยนะ ว่าเราลองคลิปนี้แล้วลองทำยังไงไว้บ้าง"
+evidence:
+  repository: {head: a619c4cda05cb3d1a0c9aac9d48aadd65063e650}
+  prior_record: memory/events/2026/11/26/20261126T112721_durianote_content_v1_preview.yaml
+  project: praneet-office; product featured is Durianote, praneet-durianote-001.
+  source_folder: https://artifact-redacted.invalid
+  review_method: Inspected sampled frames from all nine added videos and used local whisper-cli with the existing large-v3-turbo model for approximate Thai transcripts. Transcripts contained errors and were not treated as verified verbatim subtitles.
+  treatment: Real grower at his working chemical shelf asks what he sprayed last time; orchard footage establishes the situation; the app shows the previous date and products, selecting items, saving and reviewing history; end card says Durianote, สมุดของคนสวน.
+  selected_footage:
+    - 20261126_110632.mp4; opening 0–3.5 seconds with the owner's original audio through approximately 3.18 seconds.
+    - 20261126_105856.mp4; orchard spraying from approximately source second 7, used for 2.2 seconds.
+    - 20261126_110149.mp4; tree footage from approximately source second 3, used for 2.164 seconds.
+    - Screen_Recording_20261126_100543_Chrome.mp4; home, selection and save/history excerpts; freeze frame at source second 37.5 makes ครั้งก่อน → ครั้งนี้ readable.
+    - 20261126_110729.mp4; blurred and darkened orchard shot behind the closing title.
+  constraints: Owner has one phone; no shot holding a second phone was needed. Kept the actual shelf setting; used framing and brightness adjustment instead of requiring a staged shelf or reshoot.
+  narration: Built-in macOS say voice Kanya, Thai, rate 170; six separately generated AIFF phrases start at 3.5 seconds. Owner's voice opens the clip; no voice cloning or paid speech API.
+  sound: NumPy-generated short pop/click tones and two-note chimes, lightly mixed with source ambience and narration at 48 kHz stereo; peak capped below clipping. No licensed music track was added.
+  typography: AppKit/Swift renders Thai text with Sukhumvit Set Bold into transparent PNG cards; Pillow composites a short scale-in animation. Dark green rounded cards, white and gold text, and a gold outline around the previous date. Captions are condensed editorial text, not a complete verbatim transcript.
+  rendering: ffmpeg extracts and normalizes shots, concatenates a 30 fps base; Python/Pillow composites overlays frame by frame and muxes the mixed audio. Final output H264/AAC, 720x1280, 26.5 seconds, approximately 10 MB.
+  local_directory: checkouts/praneet-office/.local/durianote-forgot-spray-v1/
+  artifact: checkouts/praneet-office/.local/durianote-forgot-spray-v1/durianote-forgot-spray-v1.mp4
+  resume_files: Selected original footage is in source/. prepare.py generates speech and voice-timing.json; cards.swift generates text cards; render.py assembles the edit. Cached PNGs, AIFFs, mix.wav, intermediate shots and sampled verification images remain alongside the result.
+  rebuild: From the local directory, use python3 prepare.py, swift cards.swift . and uv run --with pillow --with numpy python render.py. Cached sN.mp4 shots except s4 and s6 are reused; when changing another shot, move its cached intermediate aside before rendering. Existing speech and card assets can be reused directly.
+  checks: Full final-video ffmpeg decode returned no errors; codec, dimensions and duration checked with ffprobe; representative opening, app, Thai-caption and closing frames inspected. praneet-office tracked status remained clean.
+unresolved:
+  - Positive owner feedback is not final approval of every spoken word, subtitle, pacing choice or publication. No social upload or publish occurred.
+  - Output, selected source copies and rendering code are in ignored local storage, not backed up by this Git closeout. They must be preserved separately before changing machines or clearing local assets.
+  - The shelf shot retains backlight and a large overhead board; source screen recordings contain real product names and quantities. Further edits should keep the focus on record retrieval rather than imply a recommended spray recipe.
+  - This trial does not settle the parent workstream's prior billing, portability, retention analytics, backups, merge items or growth goals; installed-device review for the product is outside this video trial.
+next_action:
+  action: On the next owner request, resume from the local MP4 and render sources, refine the voice or pacing against this preview, then obtain explicit publication authorization before any external upload or post.

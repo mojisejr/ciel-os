@@ -1,0 +1,100 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T160052_mumate_taisui_2570_round_close_and_team_crosscheck
+type: closeout
+recorded_at: "2026-11-29T16:00:52+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Close this round of slice 10 under plan revision 0.15, and cross-check the teammate's work against the team meeting of 2026-11-24."
+
+outcome:
+  status: staging-ready-awaiting-release-inputs
+  slice: "10"
+  summary: >-
+    A record of the round, not the slice's delivery. The ปีชง page is done on staging as far as this lane
+    needs: the copy, the release fixes, the content approval and the owner's four-path walk all passed. The
+    slice waits on three owner inputs: the production discount code, the release day (after the team agrees
+    it), and the PR that turns TAISUI_2570_LIVE on. The owner said a promote does not block him; the
+    teammate's work will be cross-checked first. That cross-check is recorded below. Nothing changed since
+    this morning's review: no teammate commit has reached fe or bazi since, and the gaps it found still stand.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "5e3fc872afd8224002305e02599a7d9cddfd7a24"
+    branch: hq/20261111
+  owner_statements:
+    - "คุนลบตัวอย่าง ที่ไม่ใช้แล้วออกไป ให้เรียบร้อย เดี๋ยว code ส่วนลดจริงค่อยว่ากัน และ เรื่องวันปล่อย ต้องปรึกษาทีมเดี๋ยวบอก"
+    - "เรื่อง promote ผมไม่ติดครับ เดี๋ยวเราจะ cross check งานของเพื่อนอีกครั้งครับว่ครบไม่ครบยังไง ขาดตรงไหน และตรงไหน ทำไม่ได้ เพราะอะไรครับ"
+  this_lane:
+    - "fe PR 982 (copy tone, 3845555), PR 983 (release fixes, content approved, bb1a82d); staging runs bb1a82d."
+    - "Owner walk passed on staging: memory/events/2026/11/29/20261129T155403_mumate_taisui_2570_owner_staging_walk.yaml"
+    - "Side work recorded today: staging refresh and disk (20261129T135217), mumate-infra PR 73 merged and pulled on both hosts (20261129T141450), destiny cache growth evidence, fix deferred (20261129T143338)."
+    - "The five sample pages were not deleted: the delete needs a confirmation this session cannot show. The owner deletes them himself from claude.ai or /artifacts; their titles are โทนคำปีชง 2570, ปีชง 2570 ตามคนอ่าน, ด่านกรอกวันเกิด, ปีชง 2570 ตามที่ประชุม and ฉลองรับ 100 ชี่."
+  crosscheck_sources:
+    - "The meeting minutes' task table (the PDF of 2026-11-24 kept in .assets) and workstreams/mumate-taisui-2570-001/design/TEAM-MEETING-2026-11-24.md."
+    - "This morning's review with its code findings: memory/events/2026/11/29/20261129T050834_mumate_taisui_2570_review_after_team_merges.yaml"
+    - "Re-checked now: mootech-fe origin/main bb1a82d has no teammate commit after d5f20a5 (only PRs 982 and 983); the teammate's last fe branches are from 2026-11-28; bazi-sft-dataset has no ref updated since 2026-11-26 and no ref defines friend_reading; mumate-infra main 3a52578 has no daily-fortune timer; the staging database, restored from last night's production backup, has neither friend_reading_slot nor daily_fortune_reminder."
+  crosscheck:
+    - item: "1 home v3"
+      state: partly built (PR 980)
+      missing: "the new tag, the +5 mission badge, the colour-coded prompts and the Limited time artwork"
+      why: "the artwork waits on the artist named in the meeting; each prompt needs real data behind it, which the meeting noted"
+    - item: "2 friend reading"
+      state: built but cannot work (PR 976)
+      missing: "the share-link rule (both read free once the friend signs up) and Pro-only detailed compatibility"
+      why: "migration 0041 is not applied (Pro gets errors), the bazi engine has no friend_reading spend line (Free and Plus cannot pay), and there is no production switch, so it goes live with the next promote"
+    - item: "3 new friends list"
+      state: "partly, within PR 976"
+      missing: "the meeting's list layout was not checked screen by screen"
+      why: "not checked here"
+    - item: "4 analytics"
+      state: partly
+      missing: "a source on the popup's checkout link, so a purchase cannot be tied to it; the GA (not set) pages"
+      why: "the GA side is configured outside the repository"
+    - item: "5 edit gender and birth in one place"
+      state: "done (PR 978)"
+    - item: "6 daily notification instead of Manifest"
+      state: code built, sends nothing (PR 979)
+      missing: "migration 0042, a mumate-cron-daily-fortune timer, the free-uses-left countdown, Manifest still on"
+      why: "DigitalOcean runs the systemd timers from mumate-infra cron.tsv, not vercel.json; without 0042 the time setting answers 500; the owner has not decided Manifest, the backfill opt-in, or the all-notifications switch"
+    - item: "7 ปีชง"
+      state: "done on staging (this lane)"
+      missing: "the small game on the count (an idea, not asked for), the production code and the release day"
+    - item: "8 count words"
+      state: "done (PR 982)"
+    - item: "9 broadcasts"
+      state: not in the repository
+    - item: "10 Planner"
+      state: nothing in code
+      why: "the people named in the meeting own it; no PR exists"
+    - item: "11 real AI cost per paying customer"
+      state: nothing recorded
+      why: "an analysis assigned to the teammate, not code"
+    - item: "12 new quotas and sales terms"
+      state: nothing in code
+      why: "waits on the owner's terms and item 11"
+    - item: "13 New Year Solution"
+      state: partly (PR 981), closed by NEWYEAR_LIVE false
+      missing: "a separate 790 / 1,590 purchase (it is a bonus of the yearly plans), the PDF and the email"
+      why: "the commit says the owner chose the bonus model; not verified here; the review's price, data and login issues stand"
+    - item: "14 love cards"
+      state: nothing in code
+  promote_effect:
+    - "The next production promote carries PRs 971-983. Friend reading and the daily-fortune time setting would fail on production until 0041, 0042 and the engine line exist; the home popup shows to every logged-in member; the ปีชง and New Year pages stay closed by their switches."
+
+unresolved:
+  - "Slice 10 waits on the owner: the production discount code (TAISUI_PRO_CODE), the release day after the team agrees it, then the PR that turns TAISUI_2570_LIVE on."
+  - "The teammate's gaps above are theirs to fix or the owner's to schedule; this lane does not change their work."
+  - "The owner deletes the five sample pages himself."
+  - "Carried: the deferred destiny cache size (20261129T143338); the sender gets no referral credit on the red-packet path (20261129T155403); \"ไม่จำกัด\" if Pro chat is capped (Q15); bin/staging-db.sh's disk estimate."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner takes the cross-check to the teammate and the team, then names the release day and the production discount code."

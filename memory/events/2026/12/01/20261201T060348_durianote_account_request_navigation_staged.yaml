@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T060348_durianote_account_request_navigation_staged
+type: closeout
+recorded_at: "2026-12-01T06:03:48+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Polish the Lite account-deletion request and stage it for owner review.}
+outcome:
+  status: account-request-navigation-staged-for-owner-review
+  summary: "The owner confirmed the email-first request for the initial release. The account page now opens a themed request screen and returns to the same account view."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.153"
+  slice: "28"
+  checkpoint: "28A"
+  repository: {project: praneet-durianote, head: ff2b036cf74dddf821c5ae7a94f4af02b01afe08, branch: codex/lite-production-28}
+  previous_erasure_rehearsal: memory/events/2026/11/30/20261130T202341_durianote_slice28b_staging_erasure.yaml
+  staging:
+    journal: {url: "https://durianote-staging-mojisejr.vercel.app/", deployment: dpl_AxqF91hByn1RZrVeqhaheF2hFDSt}
+    public_privacy: {url: "https://durianote-share-staging.vercel.app/privacy.html#delete-account", deployment: dpl_7ZP1TXKZVuTPuFKzipbmAhZBinjV}
+  checks:
+    - "Computer Use exercised Settings, Account and access, Delete-account request and Back with an existing signed-in Lite session on hosted staging. Verified the composed mail destination and subject via the exposed link. Closed the test tab afterward."
+    - "Chrome checked the signed-in view with Lite fixture data and the hosted public page at 320, 390 and 1280px, plus 320px at 170% text size. Both return paths passed. The in-app Back restored the initial scroll position, and browser Back also worked."
+    - "The public privacy page passed the DESIGN.md token, axe and computed spacing, type and touch checks. All 179 Bun tests passed. Both aliases point to Ready Preview deployments. The production Welcome response hash matched before and after."
+unresolved:
+  - "Opening a draft in a native mail client, sending a message, and receipt in the real inbox have not been verified. The prior 28B staging erasure proof remains synthetic."
+  - "Controller and contact location, optional LINE URL, production recovery point, migration reconciliation, native share previews and installed PWA update proof remain for their planned checkpoints."
+next_action:
+  action: "The owner reviews the revised request and Back button on staging, including opening and discarding an email draft if convenient. Start 28C on staging after owner direction."

@@ -1,0 +1,40 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T060500_office_retention_staged
+type: closeout
+recorded_at: "2026-11-29T06:05:00+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver 25B retention reporting and weekly trends on staging.}
+outcome:
+  status: staging-retention-pending-owner-review
+  summary: Added first-write weekly cohorts, unique return rate and prior-cohort percentage-point change, writer and reader lines, 7/30-day follow-up, signup activation and historically timed plan filters. Incomplete or empty cohorts are not zero rates. Preserved 25A design and documented reusable chart rules in DESIGN.md.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.135"
+  slice: "25"
+  repository: {project: praneet-durianote, head: 0ac4fcdfcb6e418bb394d3c9661da8176164dadf}
+  deployment: {environment: preview, id: dpl_B2nGMFaBHiRHTXg5gXk5ivsvSKfh, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html#retention'}
+  demonstration: https://durianote-staging-mojisejr.vercel.app/design-retention.html
+  database:
+    project: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261128224250_office_retention.sql
+    proof: supabase/tests/office-retention.sql
+    result: Applied to durianote-staging using the owner-authenticated dashboard. Transaction fixture passed and rolled back. Read-only live report and signed-in staged UI both show no qualifying new users; measurement began 2026-11-28 at 20:58 Bangkok time.
+  checks:
+    - 171 tests pass; preview build and DESIGN validator pass; diff check clean.
+    - SQL proves distinct union, read-only and overlapping writer/reader users, day 0 exclusion, day 7 inclusion, day 8 inclusion only for 30-day window, signup activation, historical plan, partial and pending cohorts, invalid filter rejection and member/anonymous access denial.
+    - Live signed-in staging owner route loads and switches from 7 to 30 days successfully. Vercel alias verified against the preview deployment; production aliases remain on their previous deployment.
+    - Deployed demonstration HTML and assets rendered through authenticated Vercel CLI transport in isolated Chrome. Up, down, empty and 7/30-day states pass at 320, 390 and 1280 CSS pixels without page errors or horizontal overflow. The demonstration uses explicitly labelled synthetic data and exists only in preview builds.
+    - Directly inspected rendered default and custom-date images at all three widths and 320px with 200-percent text. Primary total and comparison precede chart and filters; date fields and apply button remain grouped. Earlier local panel tests cover navigation, retained custom fields, error/retry and deferred date submission.
+    - Supabase advisor reported zero errors and 24 warnings, including callable security-definer functions. This is not a complete security audit; new owner-guard access denial is covered by SQL proof.
+  images:
+    - workstreams/praneet-durianote-001/review/ops-25b-mobile-trend-390.png
+    - workstreams/praneet-durianote-001/review/ops-25b-mobile-custom-390.png
+    - workstreams/praneet-durianote-001/review/ops-25b-large-text-320.png
+unresolved:
+  - Owner UI acceptance on a physical phone remains pending. Browser viewport checks do not establish physical-device behavior.
+  - Natural 7/30-day cohorts have not elapsed since measurement began. Nonzero trends are verified with rollback SQL fixtures and labelled browser examples, not observed member retention.
+  - 25C and production remain deferred; product branch codex/office-retention-25b is not merged.
+  - Unrelated landing.css work on codex/profile-layout is preserved.
+  - SUAN50 terms and eligibility, approved merchant channels, and native mobile attribution remain deferred.
+next_action:
+  action: Owner reviews staging 25B and the labelled trend examples before deciding any further slice or production release.

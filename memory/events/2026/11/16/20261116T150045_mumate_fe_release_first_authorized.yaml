@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T150045_mumate_fe_release_first_authorized
+type: decision
+recorded_at: 2026-11-16T15:00:45Z
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Release the staged FE database-stall mitigation first, preserving Bazi and database schema.
+outcome:
+  status: decided
+  parallelism: approved
+  decision: Owner directed release of the bugfix first after disclosure of the QI defect and existing architecture-gate failures. Authorizes the narrow FE PR/merge, staging build and release, and production release with rollback available; no Bazi or schema change.
+  owner_statement: "คุน release ตัวแก้บัคขึ้นไปก่อน"
+  execution_interpretation: The agent treats this subsequent direct release instruction as authorization for a documented exception limited to the four unchanged baseline architecture failures, while running all other checks; it does not treat those failures or QI safety as passed.
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "2"
+  repository:
+    head: 4f013ef
+    branch: hq/20261111
+  prior_proof: memory/events/2026/11/16/20261116T124117_mumate_fe_staging_proof_qi_blocker.yaml
+  candidate_head: 2be82f1927e2f4413ba947be7bfc742e4516f4ef
+  production_fe_before: 9c456e23e0aed05a4af86e50d05bffe1303cef50
+  production_bazi_preserve: 366b9437e66511de09eccb49274c5877fff6513b
+unresolved:
+  - Bazi duplicate QI grant under concurrent identical requests remains reproduced and unfixed; actual customer impact unknown.
+  - Four main-branch architecture violations remain outside the FE DB change; the release exception is not a fix or a green verdict.
+  - Pool retirement can interrupt other operations and expose unknown commit outcomes; no automatic write/transaction replay is added.
+  - The underlying network, driver or pooler trigger remains unproven.
+next_action:
+  action: Revalidate the FE-only candidate, publish its reviewed PR and closeout, merge and build release images, prove shared staging, and release through the existing production gates with unchanged Bazi.
+  acceptance_check:
+    - New FE SHA runs healthy in production, normal reconciliation succeeds, Bazi is unchanged, and no new persistent error pattern appears in the observation window.

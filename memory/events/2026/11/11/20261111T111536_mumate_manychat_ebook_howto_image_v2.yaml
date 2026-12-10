@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261111T111536_mumate_manychat_ebook_howto_image_v2
+type: closeout
+recorded_at: "2026-11-11T11:15:36+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: >-
+    Replace the "วิธีการกรอกโค้ด" image in the delivery flow with the team's new
+    one. The owner compared the old and new images and said "ถูกอันแล้ว
+    เปลี่ยนรูปใน flow ส่งของได้เลย".
+  scope:
+    - "ManyChat '[TEST] E-Book delivery' (content20261109043514_286105), the flow the bot sends on staging and production."
+
+outcome:
+  status: in-progress
+  slice: "4"
+  completed:
+    - "Old image: the 2-step how-to (หน้าแรก คลิกโปรไฟล์ → ใส่โค้ด EBOOKPULS95), 1080x1348, uploaded 2026-11-09; the flow showed it as big_cca2328b….jpg."
+    - "New image: the team's 4-step how-to (เข้า Mumate → ลงทะเบียน/Login → หน้าหลัก คลิกโปรไฟล์ → ใส่โค้ด EBOOKPULS95), converted from WebP to JPEG 1350x1080, fed to ManyChat's own image input from a temporary 127.0.0.1 server (stopped afterwards), and published with Update at 2026-11-11 11:15 +07:00."
+    - "Read back after a reload: the image block shows big_701535b2….jpg (the new image); the text block with the Drive link is unchanged. Only the image was edited; the flow's STOPPED label (no trigger) was there before and is unchanged."
+  not_verified:
+    - "How the landscape image looks in a customer's Messenger; it will show on the next real delivery."
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  decision: memory/events/2026/11/11/20261111T050901_mumate_manychat_ebook_rev07.yaml
+  repository:
+    head: "6b45f076e163c778318ab08f4a2eb334bf299b6e"
+    branch: hq/20261111
+    working_tree: this-closeout-only
+
+unresolved:
+  - "ManyChat refuses delivery to 5 of 9 paying contacts ('Subscriber does not exist'); a resend uses the same sendFlow call and is refused the same way, so an admin sends those by hand; ask ManyChat support."
+  - "Messages still say 'ถึง 11 พ.ย.' (step 1, 2b, FU2, FU3)."
+  - "Owner pays Slip2Go (2026-11-16 23:59) and ManyChat Pro (2026-11-17)."
+  - "Slice 5 waits for the team's Meta token."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    Ask ManyChat support about the refused contacts; slice 5 when the Meta
+    token arrives.
+  acceptance_check:
+    - "Slice 5 acceptance in workstreams/mumate-manychat-ebook-001/slices/5.md."

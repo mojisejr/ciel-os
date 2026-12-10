@@ -1,0 +1,34 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T125001_durianote_slice28_timeline_staging
+type: closeout
+recorded_at: "2026-11-30T12:50:01+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Read the latest shared record first and compare any two shared records.}
+outcome:
+  status: timeline-comparison-staged-for-owner-review
+  summary: Public links and the sender preview show the newest shared record first, a total span, adjacent day counts, and a purple branch connecting any chosen pair.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.148"
+  slice: "28"
+  repository: {project: praneet-durianote, head: c216441b96f602d7bc3602eb84ad30a89f81d36a, branch: codex/public-story-share-28}
+  deployment: {environment: preview, id: dpl_DExBXTkaGz9oyKh2y29svDLpFrz3, url: 'https://durianote-staging-mojisejr.vercel.app/?login=1'}
+  public_reader: {environment: preview, id: dpl_Erxvu9N49kjavA3HQsKLv3dwMRt4, url: 'https://durianote-share-staging.vercel.app/share.html?s=a9b72f15-e032-4808-9139-166c9677e909'}
+  checks:
+    - The staged three-record synthetic link displays 25, 23 and 20 November, a 5-day overall span, 2-day and 3-day adjacent gaps, and valid 3-day and 5-day comparisons. The start and end highlights and the purple branch move with the pair. Results are in flow beneath the lower selected point.
+    - Signed-out Chrome checked the real public reader at 320, 390 and 1280 CSS pixels and at 320 with 170 percent text. Live signed-in Chrome checked newest-first ordering and a 1-day compare in the sender preview on the existing staging test orchard. The product preview with a three-record fixture passed the same width matrix.
+    - The pre-existing public link still opens. Closed, expired and unknown links show their corresponding states. A focused renderer check covered same-day order, a year boundary, missing dates, a single record and unchanged raw snapshot ordering.
+    - All 179 product tests and Vercel Preview builds passed. At 390 by 844 the public staging view passed six DESIGN.md token checks, axe, spacing, typography and touch checks. The product production Welcome and app index matched their pre-release bytes.
+    - Used one synthetic linked note in the existing QA orchard and one new synthetic public share on the staging database. The release requires no schema change.
+  images:
+    - workstreams/praneet-durianote-001/review/share-28-timeline-default-390.png
+    - workstreams/praneet-durianote-001/review/share-28-timeline-pair-390.png
+    - workstreams/praneet-durianote-001/review/share-28-timeline-compare-320-large.png
+    - workstreams/praneet-durianote-001/review/share-28-timeline-sender-preview-390.png
+  prior_review: memory/events/2026/11/30/20261130T120628_durianote_slice28_public_links_staging.yaml
+unresolved:
+  - Owner review on a physical phone and the live preview appearance inside LINE and Facebook remain pending.
+  - The full fresh Google signup, first record, Office attribution and subsequent return remain unverified from the earlier checkpoint.
+  - The two earlier staging SQL migrations were applied through the Dashboard. Their CLI migration history remains to be reconciled.
+next_action:
+  action: Owner opens the staging example on a phone and compares 20–23 and 20–25 November. Then resume the remaining native sharing and fresh-account attribution checks.

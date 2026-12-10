@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T115913_mumate_home_v3_slice6_share_started
+type: decision
+recorded_at: "2026-11-30T11:59:13+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 6 of plan revision 0.8: แชร์ให้เพื่อน on home's fortune card, on the existing share system, on staging."
+  scope:
+    - "mootech-fe: the แชร์ให้เพื่อน button beside ดูดวงฉันแบบเต็ม on HomeFortuneCard, sharing the day shown through shareAsInvite with a ShareCard of that day: date, grade and percent, headline, lucky colours and one เหมาะกับ line, never the avoid line or birth data."
+    - "The +10 QI share line once a day through /api/qi-earn code share, reported as the engine answers it."
+    - "Tests, and a rendered sample for the owner before the pull request; a pull request to main, which staging deploys."
+  out_of_scope:
+    - "Any change to the share system, the invite page, the referral rewards or other share screens."
+    - "The share_fortune mission's link, which the engine owns."
+    - "Production; it waits for slice 7."
+
+outcome:
+  status: decided
+  slice: "6"
+  parallelism: approved
+  decision: >-
+    The owner chose to finish home before the one release and to take the remaining items one at a time, starting
+    with แชร์ให้เพื่อน. The agent found that the app already shares through the member's own invite link with a
+    per-result card and a snapshot page for the friend (lib/v2/share-invite.ts, pages/invite/[code].tsx), with
+    +10 QI once a day; the remaining-scope record's line that a share image and landing were missing was wrong.
+    The owner took the agent's five points ("เอาตามนั้น"): the card's content, the day shown, the wording sent
+    with the link, the existing reward, and counting as a referral like every share. Running beside other
+    mootech-fe work keeps the approval recorded for slice 4, because this slice touches only home's own files.
+  owner_statements:
+    - "โอเค งั้นเรา closeout สิ่งที่เราเจอนี้เอาไว้จะได้ไม่ลืม แล้ว เรามาคุยกันเรื่อง. 1 2 3 4 ทีละเรื่องครับเริ่มจาก แชร์ให้เพื่อนก่อน"
+    - "เอาตามนั้น"
+  conditions:
+    - "Stop and ask when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "6"
+  repository:
+    head: "21f653a0a82f51368016ffc7e53c5ff0b8df8b7b"
+    branch: hq/20261111
+  remaining_scope: memory/events/2026/11/30/20261130T115234_mumate_home_v3_remaining_scope.yaml
+  code: "mootech-fe origin/main 83430ad"
+  code_read:
+    - "lib/v2/share-invite.ts: shareAsInvite saves a snapshot (/api/v2/share/snapshot) and shares /invite/<code>?c=<id> through LINE's picker or deep link, the Web Share sheet, or the clipboard."
+    - "pages/invite/[code].tsx: the friend's page reads the snapshot for its card and og:image, and carries the code to /v2/register."
+    - "features/v2-fortune/components/CardReadingScreen.tsx and features/v2-destiny/components/DestinyScreen.tsx claim /api/qi-earn code share (+10 QI, daily) and report capped or done."
+
+unresolved:
+  - "The remaining-scope record (memory/events/2026/11/30/20261130T115234_mumate_home_v3_remaining_scope.yaml) says แชร์ให้เพื่อน needs a share image and a landing; that line is wrong and is corrected here."
+
+next_action:
+  action: "Build slice 6 on a mootech-fe branch from origin/main with tests, and show the owner a playable sample before opening the pull request."

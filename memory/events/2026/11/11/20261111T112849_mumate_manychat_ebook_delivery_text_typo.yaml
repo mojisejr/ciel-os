@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261111T112849_mumate_manychat_ebook_delivery_text_typo
+type: closeout
+recorded_at: "2026-11-11T11:28:49+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: >-
+    Fix the doubled word in step 3 of the new delivery text, on the owner's
+    "แก้เลย".
+  scope:
+    - "ManyChat '[TEST] E-Book delivery' (content20261109043514_286105), its one text block."
+
+outcome:
+  status: in-progress
+  slice: "4"
+  completed:
+    - "Step 3 changed from 'เข้าหน้าหน้าหลัก' to 'เข้าหน้าหลัก'; nothing else in the text changed (365 to 361 characters)."
+    - "Published with Update at 2026-11-11 11:28 +07:00. Read back after a reload: step 3 reads '3.) เข้าหน้าหลัก คลิกที่โปรไฟล์มุมขวาบน', no doubled word left, and the how-to image block is still there."
+  not_verified:
+    - "The message in a customer's Messenger; it will show on the next real delivery."
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  decision: memory/events/2026/11/11/20261111T050901_mumate_manychat_ebook_rev07.yaml
+  repository:
+    head: "530239a39a1981d6d4cd2b0b76190c13e2cbc64e"
+    branch: hq/20261111
+    working_tree: this-closeout-only
+
+unresolved:
+  - "ManyChat refuses delivery to 5 of 9 paying contacts ('Subscriber does not exist'); a resend is refused the same way, so an admin sends those by hand; ask ManyChat support."
+  - "Messages still say 'ถึง 11 พ.ย.' (step 1, 2b, FU2, FU3)."
+  - "Owner pays Slip2Go (2026-11-16 23:59) and ManyChat Pro (2026-11-17)."
+  - "Slice 5 waits for the team's Meta token."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    Ask ManyChat support about the refused contacts; slice 5 when the Meta
+    token arrives.
+  acceptance_check:
+    - "Slice 5 acceptance in workstreams/mumate-manychat-ebook-001/slices/5.md."

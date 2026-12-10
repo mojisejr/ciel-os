@@ -1,0 +1,76 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T101433_mumate_taisui_2570_slice10_release_fixes_staging
+type: closeout
+recorded_at: "2026-11-29T10:14:33+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.15: fix the three review defects before release, record the content approval, and compare staging with production."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. The owner said the Sinse has passed the
+    reading content and no further approval is needed. He asked for the three defects from the review
+    of 20261129T050834 to be fixed, and for a check that production will work as staging does. mootech-fe
+    PR 983 (squash-merged as bb1a82d) fixes the defects and sets APPROVED to true, so the draft label is
+    gone. TAISUI_2570_LIVE stays false. A read-only comparison of staging and production found one item
+    for this lane: the discount code is missing on production. It also found a teammate's features that
+    would break on production as merged. Staging runs fe bb1a82d.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "d888de7cde97ddb641400738af6cb394b03adaab"
+    branch: hq/20261111
+  review: memory/events/2026/11/29/20261129T050834_mumate_taisui_2570_review_after_team_merges.yaml
+  owner_statements:
+    - "พี่นุ้ยไม่ต้องอนุมัติเนื้อหาละ เพราะว่าผ่านแล้ว"
+    - "แก้บัค 3 ตัวนี้เลย แล้ว เชคส่นวอื่นๆ ให้พร้อมด้วย ดูให้แน่ ว่า staging กับ prod จะทำงานได้เหมือนกัน"
+    - "Yes, --no-verify"
+  content_approval: >-
+    Slice 5's approval comes from the owner's word that the Sinse has passed the content; no separate
+    record from the Sinse is in the repository. features/v2-taisui/content/readings.ts APPROVED is true.
+    The New Year page reads the same text and flag, so its draft label goes too; NEWYEAR_LIVE stays false.
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/983
+    head_sha: "5bcfef997810aac28021b728c3827222a66bca8f"
+    merge_commit: "bb1a82d"
+    base: main
+  fixes:
+    - "When /api/taisui/me cannot be read, the reading tells a member from a visitor (unlocked, or 409 without a birth), and a member is offered nothing."
+    - "A birth typed before login is saved to the account once, when the saved chart answers 409; then the saved chart is read. A refused or failed save still reads the typed birth."
+    - "save-birth refuses with 409 when a birth date is on file in the user row or the engine profile, even when the gender is missing; a failed read refuses too."
+  local_checks:
+    - "mootech-fe: scripts/taisui-2570.test.ts and scripts/newyear-solution.test.tsx 107 passed (4 new; 2 switch tests now pin LIVE false; the New Year draft-label test follows the flag); full npm test 333 files and 4,288 tests passed, 0 failed; tsc clean; lint 0 errors on the touched files."
+    - "The real page code headless at 390x844 with the level read failing, no page errors: a Pro member and a member without a birth see no Pro card, button or card asks; a visitor sees the Pro offer as before; the draft label is gone. The revision 0.15 walk still passes at 360 and 390 px."
+    - "The typed-birth save and the save-birth guard run in the React wrapper and the API route, which the page harness does not run. They are pinned by tests, not walked."
+    - "The pre-push verify-architecture gate still fails on four files this change does not touch; the push used --no-verify on the owner's word."
+  staging:
+    - "mumate-2 runs mootech-fe bb1a82dd710d97d6406b66c091a4eeb423d039d9-staging (healthy); the fe log shows no errors since the deploy."
+    - "app.staging.mumate.co: /taisui-2570 answers 200 with no draft label and no page errors; GET /api/taisui/me answers {member:false} without a session; POST /api/taisui/save-birth answers 401 without a session and 403 from another origin."
+  production_parity:
+    - "Read-only, on the owner's word. Names and short hashes only; the database check ran in bin/prod-sql.sh dry-run mode and was rolled back."
+    - "Same bazi engine image on both hosts (0d54694). Same LINE_CLIENT_ID. LOGIN_ASK_BEFORE_CREATE is set on both and reads as on in both, though the written values differ."
+    - "Every environment name the code added since production's build (fe 17ea30c) is present on production, except TAISUI_PRO_CODE (on staging, missing on production). The LIMITED_OFFER and NEWYEAR codes are on neither."
+    - "Production has every table the ปีชง page and its routes read, and an active V2_PRO_YEARLY package. Neither host has friend_reading_slot (0041) or daily_fortune_reminder (0042)."
+    - "Production runs fe 17ea30c, so the next promote carries PRs 971-983 together, the teammate's six included."
+
+unresolved:
+  - "Production needs the owner's real code in TAISUI_PRO_CODE (bin/env-set.sh); without it the page sells Pro at list price with no 50% label."
+  - "The teammate's friend reading has no production switch and would go live with the next promote. Pro would get errors without migration 0041, and Free and Plus cannot pay without the engine line friend_reading. The daily-fortune time setting returns 500 without migration 0042. These are the teammate's to fix, or the owner's to apply, before the promote."
+  - "Not yet walked on staging with a real LINE login. The owner will walk it himself with one staging account, in this order: levels set in /ops/users, the Google path after unlinking LINE, a new member from his own red-packet link through the ask-before-create question, then a merge back."
+  - "The ask-before-create question (on in production) has not been walked from this page: a new LINE identity is asked whether it used Google before, and its return to /taisui-2570 is untested."
+  - "The release date is the owner's to set; on that day TAISUI_2570_LIVE turns true by PR and the owner presses the production promote."
+  - "\"ไม่จำกัด\" on the Pro button and the shop card change if the team caps Pro chat (meeting question Q15)."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner walks the four paths on app.staging.mumate.co/taisui-2570 with his one account, in the recorded order, and names the release day and the production discount code."

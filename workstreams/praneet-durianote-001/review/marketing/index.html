@@ -1,0 +1,202 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ตัวอย่าง Ops การตลาด</title><style>:root {
+  --font-ui: "Durianote Thai", system-ui, sans-serif;
+  --root-size: 106.25%;
+  --text-body: 1rem;
+  --text-label: .825rem;
+  --text-control: 1rem;
+  --leading-body: 1.55;
+  --control-height: 48px;
+  --primary-height: 52px;
+  --touch-min: 44px;
+  --paper: #f2f3ef;
+  --surface: #ffffff;
+  --ink: #143d34;
+  --flesh-gold: #eaa62a;
+  --flesh-light: #ffe091;
+  --muted: #526459;
+  --field: #174f40;
+  --action: #126750;
+  --sun: #e78a4d;
+  --sage: #dee7c8;
+  --line: #c4cbbd;
+  --control-gap: var(--space-2);
+  --card-gap: var(--space-3);
+  --radius: 16px;
+  --radius-control: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --control-line: #82978b;
+  --shadow-float: 0 8px 32px #143d3414;
+  --control-padding: var(--space-2) var(--space-4);
+  --peach: #fff0e3;
+  --sun-ink: #8a3d12;
+  --water: #267684;
+  --fertilizer: #87611e;
+  --surface-line: #dce2dd;
+  --surface-shadow: 0 2px 12px #143d3405;
+
+  font-family: var(--font-ui);
+  font-size: var(--root-size);
+  line-height: var(--leading-body);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+:where(button, input, textarea, select) { font: inherit; color: inherit; }
+:where(button, .button) {
+  min-height: var(--control-height);
+  padding: var(--control-padding);
+  border-radius: var(--radius-control);
+}
+:where(:focus-visible) { outline: 3px solid var(--action); outline-offset: 2px; }
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100%, 780px); margin: auto; padding: var(--space-6) var(--space-4); }
+header, form, article, nav { display: flex; align-items: center; gap: var(--control-gap); flex-wrap: wrap; }
+header { border-bottom: 1px solid var(--line); padding-bottom: var(--space-4); }
+header img { width: 38px; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: 1.18rem; overflow-wrap: anywhere; }
+input, select, button, textarea {
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  padding: var(--control-padding);
+  min-height: var(--control-height);
+}
+button { cursor: pointer; }
+input { flex: 1; min-width: 120px; }
+.primary { background: var(--action); color: var(--surface); min-height: var(--primary-height); }
+article { border-bottom: 1px solid var(--line); padding: var(--space-4) 0; }
+article div { flex: 1; min-width: 130px; overflow-wrap: anywhere; }
+small { display: block; font-size: var(--text-label); color: var(--muted); }
+nav { margin: var(--space-4) 0; }
+dialog { color: inherit; width: min(440px, 100%); border: 0; border-radius: var(--radius); padding: var(--space-5); max-height: 85dvh; }
+dialog::backdrop { background: #18372966; }
+textarea { width: 100%; }
+li { margin-bottom: var(--space-2); overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) {
+  dialog { margin: auto auto 0; max-width: 100%; border-radius: var(--radius) var(--radius) 0 0; }
+}
+
+#panel nav [aria-pressed=true]{background:var(--action);color:var(--surface)}
+#marketing form label{display:grid;gap:var(--space-1)}
+#campaign-report article{display:block;padding:var(--space-4) 0}
+#campaign-report h3{margin:0}
+#campaign-report dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(7rem,1fr));gap:var(--space-2)}
+#campaign-report dl div{min-width:0;background:var(--surface);border-radius:var(--radius-control);padding:var(--space-2)}
+#campaign-report dt{font-size:var(--text-label);color:var(--muted)}
+#campaign-report dd{margin:0;font-weight:700;font-size:1.3rem}
+</style><main><header><b>Durianote Ops</b></header><p>ตัวอย่างสำหรับทบทวน · ข้อมูลสมมติ · ลิงก์ในหน้านี้ใช้ทดสอบเท่านั้น</p><h1 id="heading">การตลาด</h1><p id="status"></p><div id="panel"><nav aria-label="ส่วนของหลังบ้าน"><button id="tab-members" aria-pressed="true">สมาชิก</button><button id="tab-marketing" aria-pressed="false">การตลาด</button></nav>
+<section id="marketing" hidden><h2>ผลจากลิงก์โปรโมท</h2><p>นับตั้งแต่สร้างลิงก์ · สมัครใหม่ภายใน 7 วันหลังเปิด · กลับมาดูหลังวันจดครั้งแรกตามเวลาไทย</p>
+<form id="campaign-form"><label>ชื่อคลิปหรือโพสต์<input name="title" required maxlength="80" placeholder="เช่น ชั้นยา ตอนที่ 1"></label><label>ช่องทาง<select name="channel"><option>TikTok</option><option>Facebook</option><option>แชร์</option></select></label><button class="primary">สร้างลิงก์</button></form>
+<p id="campaign-status" role="status"></p><button id="campaign-refresh" type="button">อัปเดตยอด</button><div id="campaign-report"></div></section>
+<section id="members" hidden><form id="search"><input id="query" type="search" placeholder="ชื่อหรืออีเมล" aria-label="ค้นสมาชิก"><select id="tier" aria-label="กรองแพ็กเกจ"><option value="">ทุกแพ็กเกจ</option><option>Lite</option><option>Pro</option></select><button>ค้นหา</button></form><section id="rows"></section><nav><button id="prev">ก่อนหน้า</button><button id="next">ถัดไป</button></nav></section>
+<dialog aria-labelledby="name"><h2 id="name"></h2><p id="current"></p><form id="edit"><label for="why">เหตุผลที่เปลี่ยนสิทธิ์</label><textarea id="why" required maxlength="200"></textarea><button class="primary" id="save"></button></form><p id="feedback" role="status"></p><h3>ประวัติการเปลี่ยนสิทธิ์</h3><ul id="history"></ul><button id="close">ปิด</button></dialog></div></main><script>const demoRows=[{id:'demo-tiktok',channel:'TikTok',title:'ชั้นยา ตอนที่ 1',visits:80,joined:24,saved:12,returned:5},{id:'demo-facebook',channel:'Facebook',title:'ครั้งก่อนพ่นอะไร',visits:60,joined:10,saved:3,returned:1}];const db={async rpc(name,args){if(name==='durianote_campaign_create')demoRows.push({...args,id:'demo-'+demoRows.length,visits:0,joined:0,saved:0,returned:0});return {data:name==='durianote_campaign_report'?demoRows:[],error:null}}};const createToast=()=>({show:msg=>document.getElementById('campaign-status').textContent=msg});const get=id=>document.getElementById(id);
+function mountPanel(){
+const dialog=document.querySelector('dialog');
+const toast=createToast(document.body);
+let offset=0,selected,sequence=0,historySequence=0;
+const other=plan=>plan==='Lite'?'Pro':'Lite';
+function label(tag,text){const elem=document.createElement(tag);elem.textContent=text;return elem}
+async function list(){
+  const run=++sequence;
+  const {data,error}=await db.rpc('durianote_ops_members',{q:get('query').value,tier:get('tier').value,page_offset:offset});
+  if(run!==sequence)return;
+  get('members').hidden=marketingVisible||Boolean(error);
+  get('status').textContent=error?(error.code==='42501'?'เฉพาะเจ้าของที่ได้รับสิทธิ์จัดการสมาชิก':'โหลดสมาชิกไม่สำเร็จ โปรดลองเปิดหน้าใหม่'):data.length?'':'ไม่พบสมาชิกที่ตรงกับตัวกรอง';
+  get('rows').replaceChildren();
+  if(error)return;
+  for(const m of data.slice(0,25)){
+    const row=document.createElement('article'),info=document.createElement('div');
+    info.append(label('b',m.display_name||m.email));
+    if(m.display_name)info.append(label('small',m.email));
+    const open=label('button','จัดการ');open.onclick=()=>detail(m);
+    row.append(info,label('strong',m.plan),open);get('rows').append(row);
+  }
+  get('prev').disabled=offset===0;get('next').disabled=data.length<=25;
+}
+async function detail(m){
+  const run=++historySequence;selected=m;get('name').textContent=m.email;
+  get('current').textContent='สิทธิ์ปัจจุบัน · '+m.plan+' · '+(m.manual?'เจ้าของกำหนด':'สิทธิ์เริ่มต้น');
+  get('save').textContent='เปลี่ยนเป็น '+other(m.plan);
+  get('why').value='';get('feedback').textContent='';get('history').replaceChildren();
+  if(!dialog.open)dialog.showModal();
+  const {data,error}=await db.rpc('durianote_ops_history',{target:m.member});
+  if(run!==historySequence)return;
+  if(error||!data.length){get('history').append(label('li',error?'โหลดประวัติไม่สำเร็จ':'ยังไม่มีการเปลี่ยนสิทธิ์'));return}
+  for(const h of data){
+    const li=label('li',h.previous_plan+' → '+h.new_plan+' · '+h.reason);
+    li.append(label('small',new Date(h.changed_at).toLocaleString('th-TH')+' · '+h.operator_name));get('history').append(li);
+  }
+}
+get('edit').onsubmit=async e=>{
+  e.preventDefault();const m=selected,why=get('why').value.trim();if(!why){get('feedback').textContent='ระบุเหตุผลก่อนบันทึก';return}
+  get('save').disabled=true;get('close').disabled=true;
+  try{
+    const wanted=other(m.plan);
+    const {error}=await db.rpc('durianote_ops_set_plan',{target:m.member,expected:m.plan,wanted,why});
+    if(error){get('feedback').textContent='บันทึกไม่ได้ โปรดปิดแล้วค้นสมาชิกใหม่';return}
+    await detail({...m,plan:wanted,manual:true});toast.show('บันทึกสิทธิ์ '+wanted+' แล้ว');await list();
+  }finally{get('save').disabled=false;get('close').disabled=false}
+};
+dialog.oncancel=e=>{if(get('save').disabled)e.preventDefault()};
+get('close').onclick=()=>dialog.close();
+get('search').onsubmit=e=>{e.preventDefault();offset=0;list()};get('tier').onchange=()=>{offset=0;list()};
+get('prev').onclick=()=>{offset=Math.max(0,offset-25);list()};get('next').onclick=()=>{offset+=25;list()};
+let marketingVisible=false;
+const setView=async show=>{
+  marketingVisible=show;
+  get('marketing').hidden=!show;
+  get('members').hidden=show;
+  get('heading').textContent=show?'การตลาด':'สมาชิก';
+  for(const [id,active] of [['tab-members',!show],['tab-marketing',show]])get(id).setAttribute('aria-pressed',String(active));
+  get('status').hidden=show;
+  if(show)await loadCampaigns();else await list();
+};
+get('tab-marketing').onclick=()=>setView(true);
+get('tab-members').onclick=()=>setView(false);
+get('campaign-refresh').onclick=loadCampaigns;
+let reportRequest=0;
+async function loadCampaigns(){
+  const request=++reportRequest;
+  const {data,error}=await db.rpc('durianote_campaign_report');
+  if(request!==reportRequest)return;
+  const report=get('campaign-report');
+  report.replaceChildren();
+  get('campaign-status').textContent=error?'โหลดรายงานไม่ได้ ลองอัปเดตยอดอีกครั้ง':data.length?'':'ยังไม่มีลิงก์โปรโมท';
+  if(error)return;
+  for(const row of data){
+    const card=document.createElement('article');
+    const stats=document.createElement('dl');
+    for(const [name,count] of [['เปิดลิงก์',row.visits],['สมัครใหม่',row.joined],['จดครั้งแรก',row.saved],['กลับมาดู',row.returned]]){
+      const pair=document.createElement('div');pair.append(label('dt',name),label('dd',String(count)));stats.append(pair);
+    }
+    const link=new URL('https://example.invalid/welcome.html');link.searchParams.set('campaign',row.id);
+    const copy=label('button','คัดลอกลิงก์');
+    copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.href);toast.show('คัดลอกลิงก์แล้ว')}catch{window.prompt('คัดลอกลิงก์นี้',link.href)}};
+    const activation=row.joined?Math.round(100*row.saved/row.joined)+'% ของผู้สมัครจดงานแล้ว':'ยังไม่มีผู้สมัครให้คำนวณอัตราจดงาน';
+    card.append(label('small',row.channel),label('h3',row.title),stats,label('p',activation),copy);report.append(card);
+  }
+}
+get('campaign-form').onsubmit=async e=>{
+  e.preventDefault();const form=e.currentTarget,btn=form.querySelector('button'),fields=new FormData(form);
+  btn.disabled=true;
+  try{
+    const {error}=await db.rpc('durianote_campaign_create',{title:fields.get('title').trim(),channel:fields.get('channel')});
+    if(error){get('campaign-status').textContent='สร้างลิงก์ไม่สำเร็จ';return}
+    form.reset();await loadCampaigns();toast.show('สร้างลิงก์แล้ว');
+  }finally{btn.disabled=false}
+};
+return list();
+}
+mountPanel().then(()=>get('tab-marketing').click());</script></html>

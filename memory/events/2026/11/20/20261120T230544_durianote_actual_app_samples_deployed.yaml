@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T230544_durianote_actual_app_samples_deployed
+type: closeout
+recorded_at: "2026-11-20T23:05:44.137448+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver actual app sample screens on the public landing.
+outcome:
+  status: deployed-for-owner-review
+  summary: Replaced three mock renderers with actual journal views and forms, removed AI orchard hero and caption, and deployed public memory-only sample entry. Fixed medicine detail visibility when quantity is absent.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.63"
+  slice: "23"
+  repository:
+    head: 3c65e15437981a0605e67e966f33bc7f8a46f679
+    branch: hq/20261111
+  product_commit: f68a624aa89d85d97c23919717a84e6c9586438d
+  deployment: https://durianote-7gapih011-nons-projects-2ee1d9ee.vercel.app
+  live_page: https://durianote.ptplant.com/welcome.html
+  checks:
+    - 152 tests pass with 718 expectations; production environment build and whitespace check pass.
+    - Browser tested actual appointment save and original-record-to-timeline focus locally.
+    - Live mobile viewport shows real medicine detail with groups; no horizontal overflow at 390px and AI image/caption absent.
+    - Desktop live render checked; screenshots in .assets/durianote/real-samples.
+    - Public sample imports no auth/backend client and stores journal edits and reminder rows in memory only; isolation and reset covered by tests.
+  design: checkouts/praneet-durianote/DESIGN.md
+unresolved:
+  - Physical Android/iPhone and TikTok/Facebook browser checks remain unverified; embedded app scrolling should be reviewed on the owner's phone. Full-screen sample link is available.
+  - Sample edits reset on refresh; opening full screen starts a fresh sample. Sample appointments never deliver device notifications.
+  - Pricing, analytics and indexing are unchanged. Prior legacy pending-data and installed PWA icon checks remain outside scope; HQ integration remains owner-controlled.
+next_action:
+  action: Owner tries the three actual app scenarios on mobile and reviews the bounded embedded view versus full-screen entry.

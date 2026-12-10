@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261207T052023_mumate_home_v3_rev19_slice25_started
+type: decision
+recorded_at: "2026-12-07T05:20:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 1.9 and start slice 25: the blue fortune card fits the first screen (design D)."
+
+outcome:
+  status: decided
+  summary: >-
+    The team, through the owner, wants home's blue card visible whole on first load. They suggested removing the
+    seven-day strip and shrinking the grade box.
+    The agent measured on staging. Today the card overflows the bottom bar by:
+    - 184 px at 360x740;
+    - 238 px at 390x664;
+    - 58 px at 390x844;
+    - 74 px at 412x800.
+    The team's two changes fit only the larger sizes. The agent rendered samples A to C on the real page. The owner
+    proposed D: the team's changes, suitable and avoid stay stacked, the header and text sizes follow the width, and
+    below 400 px "สวัสดีคุณ" is dropped and "ธาตุของคุณคือ" shortens to "คุณธาตุ".
+    Measured as a sample, D gives:
+    - 68 px to spare at 360x740;
+    - buttons visible with the card edge 8 px under the bar at 390x664;
+    - 172 px to spare at 390x844;
+    - 62 px to spare at 412x800.
+    The owner chose it ("เอาแบบ D").
+  scope:
+    - "mootech-fe: home's LoadedFortune without the week strip; HomeFortuneCard grade box and fluid headline; the header's fluid name and element line with the short forms below 400 px; tests."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.9"
+  slice: "25"
+  repository:
+    head: "3fe19cb0724d9062c7484841e2c49f7596dbc768"
+    branch: hq/20261111
+  previous: memory/events/2026/12/06/20261206T145229_mumate_home_v3_team_page_slices23_24.yaml
+  owner_statements:
+    - "อันนี้ เป็นส่วนที่ต้องแก้ไขครับ เพราะว่า เค้าอยากให้ card สีฟ้า มีขนาด พอดีๆ หน้าแรก ... ทีมแนะว่าให้เอา ปฎิทินออกไป ครับแล้ว ย่อขนาด ของตัว grade ที่เป็น C+ ลงครับ"
+    - "แล้วถ้า เอา เหมาะกับวันนี้ และ ควรเลี่ยงไว้ที่เดิม แล้ว บีบหัว และ ให้ตัวอักษร ปรับขนาด ให้เหมาะสมตามขนาดความกว้่างของ จอได้ป่ะ ... ถ้ามันเล็กมากที่ก็เอาคำว่า สวัสดีคุน ออก ... ตัดย่อ คำว่า ธาตุของคุนคือ เป็น คุนธาตุ น้ำ"
+    - "เอาแบบ D"
+
+unresolved:
+  - "Members who see the five-element goal banner above the card have about 60 px less room. The sample account had no banner."
+  - "Removing the strip changes slice 5, which was accepted. The team test plan's phase 1 loses its strip step."
+  - "The agent asks before any --no-verify push."
+
+next_action:
+  action: "Build slice 25 in mootech-fe with tests, measure it on staging, and close it out."

@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T162400_mumate_traffic_onset_samples
+type: closeout
+recorded_at: 2026-11-16T16:24:00Z
+recorded_by:
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Explain why existing precaching coincided with the first observed evening failures and estimate a narrow remedy.
+outcome:
+  status: onset-investigation-recorded
+  summary: Sampled archived traffic rises sharply before the first FE health failure despite unchanged deployed images. This supports a load change as a contributing hypothesis, not proof of the database stall trigger. No precache fix has been implemented.
+evidence:
+  repository:
+    head: 1d4ec34
+  source: Nine selected production Caddy archive gzip files, timestamp-filtered into bounded samples, plus health journal and deploy-history. No raw addresses or query values retained.
+  samples_bangkok:
+    - 2026-11-15 22:50–23:00 total9,service_worker_referrer0,API6,5xx0.
+    - 2026-11-16 15:00–15:05 total6,service_worker_referrer0,API4,5xx0.
+    - 2026-11-16 16:00–16:05 total80,service_worker_referrer0,API37,5xx0.
+    - 2026-11-16 17:00–17:05 total3284,service_worker_referrer2985,API89,5xx0.
+    - 2026-11-16 17:55–18:00 total24352,service_worker_referrer18038,API2052,5xx1.
+    - 2026-11-16 18:05–18:10 total22488,service_worker_referrer18128,API988,5xx68.
+    - 2026-11-16 18:15–18:20 total19200,service_worker_referrer13961,API1309,5xx428.
+  first_health_failure: FE DOWN at2026-11-16T11:09:08Z, recovery recreate11:10:10Z, recovered11:11:16Z, DOWN again11:13:10Z.
+  deployment_history: FE9c456e2 had been deployed since2026-11-10T11:40:48Z; Bazi366b943 since2026-11-10T23:06:46Z. No later image release is recorded until the repair2026-11-16T15:50:15Z.
+  mechanism: Installed @serwist/next defaults globPublicPatterns to **/* and maps public files into additionalPrecacheEntries. Current next.config.mjs does not override that default. The compiled worker has1520entries including1315images.
+  estimate_basis: In the exact prior postrelease window45155of68832requests were images with/sw.js referrer. Eliminating all those without replacement would leave23677requests, a65.6percent ceiling for that specific removal. On-demand replacement requests and cache/browser behavior make actual savings lower or different.
+unresolved:
+  - The origin of the evening audience/traffic increase is not yet established; do not exclude bots solely because headers resemble browsers.
+  - Load increase precedes FE failure but does not prove causation of the driver/network/pooler stall.
+  - Individual repeated cache installs, cache eviction and update behavior need browser measurement.
+  - A50–65percent total-request reduction is only a planning target for a similar traffic mix, not a measured result or SLA.
+next_action:
+  action: If approved for implementation, restrict public precaching to essential files, preserve worker/push behavior, and compare cold-install, revisit and upgrade request counts on staging. Continue tracing the independent source of the evening traffic increase.

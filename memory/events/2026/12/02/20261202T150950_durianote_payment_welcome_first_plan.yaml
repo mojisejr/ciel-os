@@ -1,0 +1,21 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T150950_durianote_payment_welcome_first_plan
+type: closeout
+recorded_at: "2026-12-02T15:09:50+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Revise the Slice 1 Pro offer and first-entry plan.}
+outcome:
+  status: slice1-plan-refined
+  summary: "Revision 0.3 defines one Pro offer and price-confirmation page plus a Welcome-first app entry for visitors without a session or an in-progress Welcome action. The plan preserves promo intent, direct public timeline reading, and returning-user and provider-return paths."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.3"
+  slice: "1"
+  repository: {project: praneet-durianote, head: 2e09c080c1961afc18d4b7bf2a6e379179e14cde, branch: codex/payment-slice-1}
+  prior_staging: memory/events/2026/12/02/20261202T141748_durianote_payment_slice1_staging.yaml
+  code_review: [web/auth.js, web/entry-route.js, web/offer.js, web/share.html, web/welcome.html]
+unresolved:
+  - "The revised entry and Pro offer are plan changes. The current staging app still has direct signed-out entry paths, including the share actions and offer URL."
+  - "The owner-browser Google return and Office review from the previous staging checkpoint remain unverified. KGP merchant UAT access and channels are pending."
+next_action:
+  action: "Implement and verify the revised Slice 1 entry and offer on staging when execution is authorized."

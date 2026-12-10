@@ -1,0 +1,67 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T112223_mumate_home_v3_slice12_fomo_set5_prs_opened
+type: closeout
+recorded_at: "2026-12-02T11:22:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 12 of plan revision 1.3, FOMO set 5 (16, course progress): two pull requests opened."
+
+outcome:
+  status: prs-opened-awaiting-owner-merge
+  summary: >-
+    A record, not the slice's delivery. The owner confirmed the three proposals ("ยืนยันทั้งหมด").
+    - An episode is learned at 90% played. The agent counts seconds actually played, so a seek does not count,
+      and says so to the owner.
+    - Free viewers see the card.
+    - The reward is server-paid, once per course.
+    mootech-fe PR 1001 (ce19da0) adds:
+    - the progress card first on both course pages;
+    - the played-seconds counter in CoursePlayer;
+    - POST/GET /api/course/<slug>/progress, which refuses a paid episode without access;
+    - migration 0043 course_progress (additive);
+    - the server-side call to the engine's course_done_<slug>, with the amount read from /api/qi/catalog.
+    bazi-sft-dataset PR 87 (f556229) adds the two catalog lines, 30 QI each, limit once.
+    On the owner's word ("ได้ เปิด PR") both were pushed with --no-verify and opened. Migration 0043 has not run
+    on staging.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "12"
+  repository:
+    head: "cc613ea63199ef666daa908237e54fe99251e3d5"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T110805_mumate_home_v3_slice12_fomo_set5_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1001
+    branch: feat/fomo-set5
+    head_sha: ce19da0
+    base: main
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/87
+    branch: feat/course-done-qi
+    head_sha: f556229
+    base: pdf-dev
+    worktree: "/Users/non/dev/mumate-set5-bazi (from origin/pdf-dev 782d76a)"
+  samples: ".assets/fomo-set5-samples.png (gitignored)"
+  local_checks:
+    - "fe: 29 test files matching course, qi, fomo, home, schema, migration, earn: 291 passed, 6 skipped; new scripts/fomo-set5.test.tsx (13). tsc passes; eslint 0 errors on the TypeScript files; npm run build compiles, VAPID gate passes."
+    - "bazi: tests/qi-engine.test.ts 8 passed (one new case); tsc --noEmit passes."
+  owner_statements:
+    - "ยืนยันทั้งหมด"
+    - "ได้ เปิด PR"
+
+unresolved:
+  - "Both pull requests wait for the owner's merge. Merge bazi PR 87 first, or both before the staging check."
+  - "Migration 0043 must run on the staging database, on the owner's word, before the card can draw on staging. Production runs it in slice 13."
+  - "The reward amount is the team's; 30 QI is the staging value."
+  - "The staging check needs a signed-in member to play an episode to 90%."
+  - "Carried: slice 13's release list (now also 0043 and bazi f556229), the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "On the owner's word, run 0043 on staging; after both merges, confirm staging serves them and check the card with the owner's account."

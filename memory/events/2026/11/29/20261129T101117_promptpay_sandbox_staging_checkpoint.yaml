@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T101117_promptpay_sandbox_staging_checkpoint
+type: closeout
+recorded_at: "2026-11-29T10:11:17+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify the test checkout and Pro grant on staging.}
+outcome:
+  status: staging-promptpay-awaiting-test-key
+  summary: Buyer checkout, payment reconciliation and Office order details deployed to staging. Omise credential configuration is pending and a fresh provider charge has yet to be verified.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.138"
+  slice: "25"
+  repository: {project: praneet-durianote, head: 9552da101eb62422a96c673ae7c6baf1acce7f0b}
+  deployment: {environment: preview, id: dpl_3jCTQfBzze55DcNYqi4SxnjApyYx, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html#payments-SUAN50'}
+  database:
+    project: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261129025936_office_promptpay_sandbox.sql
+    proof: supabase/tests/office-promptpay.sql
+    result: Staging rollback transaction passed for buyer ownership, mismatched amounts, mode, stable attempts, expiry, late success, duplicate settlement, Pro expiry and owner-only review.
+  checks:
+    - Edge Function durianote-promptpay responded with SANDBOX_UNAVAILABLE on staging. Expected while the Test credential is absent.
+    - Signed-in Office displayed the existing 49-baht test order and separate money and access fields. It was waiting for a QR with no Pro grant. The SUAN50 detail page links to the test orders.
+    - 174 automated tests passed. DESIGN.md validation and Vercel preview build passed.
+    - Browser-verified fixture states at 320, 390 and 1280 CSS px and 320 with doubled text. The fixture exercised pending, reload without new QR, expiry and retry, paid and Pro end date, and owner review. Fixture images show simulated provider responses.
+    - The staging alias points to the preview. Production payment.html returned 404. Product branch is unmerged and the unrelated landing.css change is preserved.
+  images:
+    - workstreams/praneet-durianote-001/review/ops-25e-paid-fixture-390.png
+    - workstreams/praneet-durianote-001/review/ops-25e-office-fixture-390.png
+unresolved:
+  - A fresh Omise test charge, its QR and simulated success/failure/expiry, and the signed webhook from Omise remain unverified. The owner must set the Test secret in staging. The webhook requires its own Test signing secret and endpoint setup.
+  - Omise must confirm whether the previous unsuccessful Live application can be reopened for Durianote as an individual. Live PromptPay activation and production are separate decisions. 25F is pending.
+  - Physical-device offer review, a real new-account sign-in through the offer and native Facebook and TikTok handoff remain unverified. Natural 7/30-day retention remains unobserved. The reserved co-development roster remains fixture-only.
+next_action:
+  action: After the owner configures the Omise Test key, create a new 49-baht staging order, run the Omise test charge and callback, and verify the buyer and Office show the same order and one Pro grant.

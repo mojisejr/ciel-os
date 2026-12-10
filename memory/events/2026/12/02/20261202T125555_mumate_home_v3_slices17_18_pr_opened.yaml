@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T125555_mumate_home_v3_slices17_18_pr_opened
+type: closeout
+recorded_at: "2026-12-02T12:55:55+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slices 17 and 18 of plan revision 1.4: calendar pushes and the notification centre; pull request opened."
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    A record, not the slices' delivery. mootech-fe PR 1005 (6831968) does the following.
+    - Adds Figma noti-06's ปฏิทินดวง switches, saved in calendar_push. Defaults: good day on, caution off.
+    - Adds GET /api/cron/calendar-days?kind=good_day|caution_day.
+      - It claims switched-on members with a device once a day.
+      - It reads each member's own day from the engine and sends noti-01's words.
+      - It records each push sent in member_notification.
+    - Adds Figma noti-01's centre at /v2/notifications, which the bell now opens. It lists:
+      - the calendar pushes sent;
+      - friends who ran a reading on the member;
+      - members who joined with the member's code.
+    - The centre has tabs, day headings, unread rows and อ่านทั้งหมด.
+    Migration 0045 (calendar_push, member_notification, notification_read) was applied on staging under the
+    owner's word for this round: mumate-2, mumate_staging, one transaction, all three absent before.
+    It was pushed with --no-verify under the same word. No cron schedule is added; scheduling it on production
+    belongs to slice 13.
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "18"
+  repository:
+    head: "795cc77f848cecad94cd641480f1aae195e7ad14"
+    branch: hq/20261111
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1005
+    branch: feat/notifications-calendar-centre
+    head_sha: 6831968
+    base: main
+  staging_migration: "0045 on mumate-2/mumate_staging: three tables absent before; CREATE TABLE ×3, CREATE INDEX"
+  local_checks:
+    - "45 test files (notification, push, daily, bell, header, home, settings, destiny, friend, cron): 468 passed, 28 skipped, 1 timing flake (v1-header-upgrade-closed) that passes alone; new scripts/notifications-calendar-centre.test.tsx (12)."
+    - "scripts/quota-indicator-ui.test.tsx fails 3 cases on main already, unrelated."
+    - "tsc passes; eslint clean on touched files; npm run build compiles, VAPID gate passes."
+  render: ".assets/s18-notification-centre.png"
+  owner_statements:
+    - "ทำ 1 - 7 =v"
+unresolved:
+  - "PR 1005 waits for the owner's merge; then the cron is called on staging with any_time=1 for the test-listed account, and the bell checked."
+  - "Production: run 0045 and decide the 20:00 and 07:00 schedule in slice 13; good-day pushes are on by default."
+  - "fe main has scripts/quota-indicator-ui.test.tsx failing 3 cases, not this lane's."
+next_action:
+  action: "Run the staging check of 03 and 13 with the owner's test accounts, then check slices 14 to 18 on staging as each merges."

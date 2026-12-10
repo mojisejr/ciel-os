@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T182618_durianote_tag_ui_retirement_delivered
+type: closeout
+recorded_at: "2026-11-19T18:26:18.517687+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Remove tag UI complexity without deleting historical data.
+outcome:
+  status: checkpoint-delivered
+  summary: Removed tag capture fields, detail badges, preview fallback, hidden-tag search matching and History tag filter. Restored old tag filters no longer hide records. Legacy values remain in stored records.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.52"
+  slice: "22"
+  repository:
+    head: cd16cb15abbd3eecb60c009c7c9ec64cf3bd8361
+    branch: hq/20261111
+  product_head: d0841458bc1b106d81534528a6dd3ded7e934038
+  deployment: https://durianote-exof1mb3v-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - 113 tests pass including restored stale-tag-filter scenario; configured build, DESIGN and whitespace validation pass.
+    - Deployed mobile browser confirms capture has no tag section and History filter offers only garden and work type. No records saved during verification.
+  screenshot: .assets/durianote/no-tags/filters.jpg
+unresolved:
+  - Legacy stored tags and internal compatibility structures remain; no database deletion is authorized or performed.
+  - Physical Android acceptance and broader Slice22 closeout remain open. Staged-data cleanup, notifications, OCR, billing and export remain deferred.
+  - HQ integration remains outstanding; unrelated work preserved.
+next_action:
+  action: Owner tries simplified recording and History filters on Android.

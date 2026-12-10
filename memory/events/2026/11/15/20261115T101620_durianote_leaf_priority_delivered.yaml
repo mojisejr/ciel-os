@@ -1,0 +1,41 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T101620_durianote_leaf_priority_delivered
+type: closeout
+recorded_at: "2026-11-15T10:16:20+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Clarify which leaf set is being tracked while preserving prior-set history.
+outcome:
+  status: checkpoint-ux-followup-delivered
+  summary: The newest active set header now carries the main dark highlight, real set name and elapsed age. Earlier active sets explicitly retain their tracked status. Start observations use a plain contextual row, latest work uses a small label, and Add leaf set is secondary. Plan revision 0.21 and DESIGN.md record the owner's hierarchy decision. No later slice or database changes were made.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.21"
+  slice: "14"
+  checkpoint: D
+  repository:
+    head: a6164b8c79b0e4cc2c7b7fd9b2e7249949d43514
+  product:
+    path: checkouts/praneet-durianote
+    head: 8a4f3905c48f1ad5cb4916906139110364020be3
+  deployment:
+    id: dpl_88qCfcDXBy3aoZ5vWWCsP5TWopWh
+    url: https://durianote-lb6vonqi8-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    result: Ready inspected, promoted, then reloaded through the owner browser at mobile viewport.
+  verification:
+    local: 44 tests and 148 assertions passed, configured full Vite build and diff checks passed.
+    browser: Read-only inspection of the actual book at width 390 showed leaf set 3 as active/latest, leaf set 2 as previous/still active, and plain start rows. Expanded leaf 2 and opened its existing 45-minute watering record, then closed and collapsed it. No console errors reported. Viewport reset and temporary tab closed.
+    preservation: No database writes, migrations, note edits or draft clearing were performed. Seven existing local drafts remained visible. Prior independent stories were not automatically reclassified by their names.
+    image: .assets/durianote/14d/leaf-priority-mobile.png, ignored owner-controlled evidence
+unresolved:
+  - Owner mobile acceptance of the revised hierarchy remains pending. Physical iPhone and detailed 14C camera/reopen/orientation/limits/outdoor acceptance remain separate and unproved.
+  - Previous 14D limitations remain: provisional image limits and formats, no HEIC, normalized images, recoverable removed media, local-cache/profile security, device quota/session exhaustion, backup/retention budget, whole-journal scale and protocol-3 recovery requirements.
+  - Prior Security Advisor access limitation remains. This display-only change does not claim a new database security review. Dashboard migration history and later-slice boundaries remain unchanged.
+  - HQ records remain on the standing branch for owner review; disease, flower/fruit, crop-close, reminders and billing have not started.
+next_action:
+  action: Owner reloads Doing leaves and judges whether the current set and prior history are clear before proceeding further.

@@ -1,0 +1,40 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T085114_durianote_vertical_timeline_round_closeout
+type: closeout
+recorded_at: "2026-11-19T08:51:14+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Close the authorized vertical timeline delivery round and preserve lessons before UI refinement.
+outcome:
+  status: round-closed-awaiting-ui-review
+  summary: Owner requested closeout and experience capture after19-22 dev delivery; this closes the work checkpoint, not physical-device acceptance or the whole product. No app edits or deployment in this closeout.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.43"
+  slice: "22"
+  repository:
+    head: 7a501218f063be2859d7e81fa56c1dda224ae662
+    branch: hq/20261111
+  product_head: b63a72f4faf79115a2357691e04aea5a2142fd2e
+  prior_closeout: memory/events/2026/11/19/20261119T004449_durianote_slice22_dev_checkpoint.yaml
+  deployment: https://durianote-ow9et6jka-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - Product main is clean at the recorded head; prior checkpoint carries100 passing tests,432 assertions, build, browser and rollback SQL evidence. No unnecessary retest for this documentation-only closeout.
+  lessons:
+    - "Observed product direction: ordinary recording and one garden timeline reduce competing entry points; pins refer to the original record rather than creating another timeline. Preserve this direction when polishing UI."
+    - "Own grower titles must dominate; task category, date and elapsed age support the title. Explicit phase confirmation is separate from ordinary recording; never infer a phase from keywords or elapsed days."
+    - "Browser proof showed copied spray amounts can be edited without changing the previous record, and calendar-to-detail-to-timeline returns to the selected calendar day. Preserve these flows through visual changes."
+    - "Rendered UI and prototype are different evidence. Review actual mobile screenshots and complete flows before accepting spacing, typography, motion and bottom-action placement; generated visuals do not prove usability."
+    - "New photo encoding must be deployed with compatible Storage MIME/path checks first. Keep previous JPEGs readable and conversion failures recoverable. Compression usefulness still needs real-camera visual review."
+    - "An inherited SQL fixture equality assertion assumed an older content shape and failed before new RPC checks. Updated the fixture to test current contracts; rollback RPC proof then passed. Reuse current schema assumptions rather than treating stale fixture failure as a product defect."
+unresolved:
+  - Android camera/WebP clarity, keyboard,200 percent text and motion still require owner review; owner closeout request is not evidence that these passed.
+  - Previous18 and16U physical acceptance remains as previously recorded. Real notifications, billing, OCR and export are deferred; paid value and yield improvement are unproven.
+  - Removed photos remain recoverable without automatic purge. Existing real data was not cleared for this checkpoint.
+  - HQ standing-branch integration and unrelated Mumate overlap attention remain outside this product closeout; unrelated working files are preserved.
+next_action:
+  action: Resume with owner UI feedback against the deployed app; inspect the affected mobile surfaces and propose the smallest coherent refinement before edits. Do not start another feature slice automatically.

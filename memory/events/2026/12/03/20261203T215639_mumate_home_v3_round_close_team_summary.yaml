@@ -1,0 +1,66 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T215639_mumate_home_v3_round_close_team_summary
+type: closeout
+recorded_at: "2026-12-03T21:56:39+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Close the 2026-12-03 round: every build slice accepted on staging, and a team summary with the pre-release test plan and the decisions the team owes."
+
+outcome:
+  status: round-closed
+  summary: >-
+    A record about the workstream, not a slice delivery. In this round:
+    - the owner accepted slices 14 to 21 on staging;
+    - the agent made three follow-ups in mootech-fe PR 1008 and the popup artwork in PR 1009;
+    - the agent ran a real course finish on staging.
+    All build slices of plan revision 1.6 are now accepted. Slice 13, the single production release, is the only one
+    left, and it waits on the owner's word.
+    At the owner's request the agent wrote a private claude.ai page for the team. The link is kept outside this
+    public repository. The page holds:
+    - every slice, what members see and how it works;
+    - a staging test plan in ten phases, one after another with no database reset, needing two people (A Free,
+      B Plus) and optionally a third (Pro). It uses fresh accounts instead of a reset, because staging is shared,
+      and puts the one irreversible step, blocking, last;
+    - fourteen decisions for the team, each with where it is stuck, why it needs a decision, the agent's lean
+      and the reason. D1 to D8 come before the release, and D9 to D14 can wait.
+    The decisions are the agent's proposals, not owner decisions; none is recorded as decided here.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.6"
+  repository:
+    head: "0acea8343ac937ccf79a68a58d60988cbf1c57bc"
+    branch: hq/20261111
+  previous: memory/events/2026/12/03/20261203T212601_mumate_home_v3_slice21_accepted.yaml
+  fe:
+    merges:
+      - "https://github.com/mojisejr/mootech-fe/pull/1008 → 6d71360"
+      - "https://github.com/mojisejr/mootech-fe/pull/1009 → d57f7f1"
+    base: main
+  staging: "deploy-history 2026-12-03T14:23:41Z FE d57f7f1 BAZI a42c315 ok"
+  owner_statements:
+    - "ผมว่า ควรจะ เพิ่มใน สรุปงานหน่อยว่า ถ้าจะขึ้น prod ทีมต้อง test อะไรบ้าง ต้องใช้คนกี่คนเป็นอย่างน้อย และ flow การ test แต่ละ อย่าง อย่างละเอียด ทีละ step แบบที่ไม่ต้อง reset ฐานข้อมูลระหว่างทาง"
+    - "โอเค closeout ส่วนของเรากันครับ"
+
+unresolved:
+  - "Team decisions D1 to D8 before the release:"
+  - "D1 day-stem line in the friend reading."
+  - "D2 offer package, price and code."
+  - "D3 popup frequency (Q8)."
+  - "D4 checkout source."
+  - "D5 package name on the popup."
+  - "D6 production push schedule."
+  - "D7 other lanes' work on main."
+  - "D8 when to turn on FRIEND_READING_ENABLED."
+  - "The team's staging test per the plan has not started; its preparation (Plus/Pro on staging, push test list, a test offer code) is the agent's when the owner names the testers."
+  - "Slice 13: migrations 0041 to 0046 on production, cron schedules, engine 782d76a, 6f2d71a and a42c315, FRIEND_READING_ENABLED left unset."
+  - "Staging leftovers: the owner's test account has the calendar course complete with its 30 QI reward, and Comet is signed in to staging as mutech189."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner names the testers and settles D1 to D8, then decides when slice 13 starts."

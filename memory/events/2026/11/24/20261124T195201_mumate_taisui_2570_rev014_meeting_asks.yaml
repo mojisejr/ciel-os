@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261124T195201_mumate_taisui_2570_rev014_meeting_asks
+type: decision
+recorded_at: "2026-11-24T19:52:01+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.14: the team meeting's asks for the ปีชง page, as samples first."
+  scope:
+    - "Samples on the real page code: no Sinse chart, two ways on from the member count, the shop selling Pro at 50% off first, a way on at the end of each part, a short page before LINE login, larger text."
+    - "ciel-os: the plan revision, slice 10 acceptance and design/TEAM-MEETING-2026-11-24.md."
+  out_of_scope:
+    - "Any change to the real page before the owner picks from the samples."
+    - "The discount code and the release date; those are the owner's."
+    - "Production; the page stays closed (TAISUI_2570_LIVE = false)."
+
+outcome:
+  status: decided
+  slice: "10"
+  # carried unchanged from the revision 0.13 decision for the same lane and slice
+  parallelism: approved
+  decision: >-
+    The owner accepted the team meeting's asks for the page and answered the agent's questions:
+    the 50% offer is the Pro package, the Sinse chart is cut without further notice to the Sinse,
+    and the release date will follow. He asked for samples before any change to the real page.
+  owner_statements:
+    - "แพค Pro นั่นแหละ"
+    - "ตัดผังดวงออกไม่ต้องแจ้ง เพราะคุยกันแล้ว และแกชื่อ พี่นุ้ย ซินแส"
+    - "วันปล่อยจริง เดี๋ญวแจ้งอีกครั้ง คุนไปจัดการแก้ไข ตาม ที่เค้าบอกก่อน"
+    - "research. ส่วนที่คุนควรจะต้อง research เพิ่มเติม ที่คุนสงสัย แล้ว สรุป และ update workstream ให้ผม จากนั้น ก็ทำตัวอย่างมาให้ดูยังไม่ต้องแก้จริบง ครับ ขอดู artifact ก่อน"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.14"
+  slice: "10"
+  review: workstreams/mumate-taisui-2570-001/design/TEAM-MEETING-2026-11-24.md
+  previous_decision: memory/events/2026/11/23/20261123T195931_mumate_taisui_2570_rev013_login_return_and_already.yaml
+  checked:
+    - "mootech-fe origin/main 17ea30c: checkout takes ?package_code= and ?code=, fills in and applies the code (pages/v2/shop/checkout.tsx), as DESTINY_PROMO_HREF already does; V2_PRO_YEARLY is ฿1,590 (features/v2-shop/packages.ts)."
+    - "taisui-motion.ts has two Sinse folds: the chart under the year answer and the อ่านแบบซินแส fold in each card; the shop section is members-only (data-full)."
+
+unresolved:
+  - "The discount code for Pro at 50% off and its end date are the owner's."
+  - "Whether the อ่านแบบซินแส fold inside each card goes too (agent leans yes)."
+  - "Whether the shop shows to visitors as well (agent leans yes, so อ่านแบบเต็ม has somewhere to go)."
+  - "The release date."
+
+next_action:
+  action: "Build the revision 0.14 samples on the real page code and show them to the owner."

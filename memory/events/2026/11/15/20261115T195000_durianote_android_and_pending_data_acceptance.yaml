@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T195000_durianote_android_and_pending_data_acceptance
+type: closeout
+recorded_at: "2026-11-15T19:50:00+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Accept reported Android checks and finish focused pending-data failure verification before 16A.
+outcome:
+  status: checkpoint-owner-accepted
+  summary: Owner reported the requested Android enlarged-text and virtual-keyboard checks passed and instructed continuing if no further decision was needed. Added five deterministic failure/recovery regressions for draft, photo and command storage and photo authorization. No new application defect was reproduced; no runtime change or redeployment was needed.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.26"
+  slice: "15"
+  repository:
+    head: 48c61e0979a1340d56b453014bcc6549fe10724d
+  product:
+    head: 029037fc1a48145067cbecca4b9943da30b5a82d
+  owner_report: Tried the Android checks and passed; continue without another decision if none is required.
+  validation:
+    automated: 65 tests passed, zero failures, 261 assertions; git diff check passed.
+    quota: Injected QuotaExceededError before accepting a photo, during photo preparation, during draft write, and during command enqueue. Existing draft/current text and recoverable photo source remained; no unpersisted command was sent, no false photo row was accepted, and recovery did not duplicate data.
+    authorization: Expired photo authorization caused no upload, kept bytes, and resumed the same photo after authorization returned.
+    limits: Tests use fake IndexedDB and injected failures; not physical disk exhaustion or live authentication expiry.
+  deployment:
+    unchanged: dpl_7nEb9fjnYhcZAXhue4ZwzPLhPALe
+    alias: https://durianote.ptplant.com
+unresolved:
+  - Physical camera orientation/limits/outdoor, iPhone and end-to-end real-device offline/logout-pending-photo coverage remain unproven. Android font/virtual-keyboard, two-date-photo/reopen and tracking-start owner reports are accepted only for their reported paths.
+  - Carry forward operational limits in the preceding 15 checkpoints, including storage/backup decisions, provisional image limits/no HEIC, cache and security-advisor/migration-history limits. No blanket physical-device or security certification.
+  - HQ standing branch and unrelated Mumate edits remain untouched for owner review.
+next_action:
+  action: Review this checkpoint and fast-forward local product main. Continue approved 16A in a fresh slice session using its existing plan, carrying the unresolved device/operational evidence rather than treating it as passed.

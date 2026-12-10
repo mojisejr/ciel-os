@@ -1,0 +1,62 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T104543_mumate_home_v3_rev10_fomo_sets_slice8_started
+type: decision
+recorded_at: "2026-12-01T10:45:43+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 1.0 (FOMO across the app in five sets before one release) and start slice 8, FOMO set 1."
+  scope:
+    - "mootech-fe: 08, the check-in card header on the account and QI check-in screens, from the existing streak helpers; 07, เซียมซี's shake and re-draw labels from the free-use quota read when the page opens."
+    - "Tests, and a rendered sample for the owner before the pull request; a pull request to main, which staging deploys."
+  out_of_scope:
+    - "Any change to the check-in action, the draw or its price."
+    - "Sets 2 to 5, which start on their own decisions; FOMO 09 and 14, parked."
+    - "Production; it waits for slice 13 and the team's test."
+
+outcome:
+  status: decided
+  slice: "8"
+  parallelism: approved
+  decision: >-
+    The owner held production until every FOMO position is covered, parked the shop (09) and the chat timer (14),
+    and settled the open points: test on staging with his own account only, the morning push included; the
+    calendar's golden day for paid members only; the open count shows the real number; course progress and the
+    friend activity line are built to work first and adjusted after the team decides. He chose to walk one set at
+    a time ("เคาะทั้งหมดไว้ก่อนละ แต่เราจะเดินทีละ ชุดงาน"). Plan revision 1.0 adds sets 1 to 5 as slices 8 to 12
+    and moves the release to slice 13, which now waits for the team's test on staging. Running beside other
+    mootech-fe work keeps the approval recorded for slice 4; set 1 touches the account, QI check-in and เซียมซี
+    pages, which no other active lane is recorded as changing.
+  owner_statements:
+    - "เรื่องเส้น prod ถ้าเอาหน้าร้านค้า กับ ai พักไว้ก่อน หละ ที่เหลือ สามารถทำทั้งหมด ขึ้น staging ได้หรือเปล่า ? เพราะ ทีมต้องทดสอบ"
+    - "โอเค เดี๋ยวผมขอ เคาะทั้งหมดไว้ก่อนละ แต่เราจะเดินทีละ ชุดงาน"
+    - "ข้อ 05 ไม่เห็น · ข้อ 02 โชว์ตัวเลขจริงไปก่อนเลย · ข้อ 16 ... เราทำระบบรอไว้ ให้ทดสอบได้ก่อน แล้วเดี๋ยวค่อยมาปรับ · ข้อ 03 เอาตามนี้ก่อนละกัน"
+  conditions:
+    - "Testing on staging uses the owner's own account; no other member receives a test push."
+    - "Stop and ask when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.0"
+  slice: "8"
+  repository:
+    head: "bcd136a776b9597f09ee06e948f82938280c317c"
+    branch: hq/20261111
+  inventory: workstreams/mumate-home-v3-001/design/FOMO-INVENTORY.md
+  inventory_record: memory/events/2026/12/01/20261201T103529_mumate_home_v3_fomo_inventory.yaml
+  code: "mootech-fe origin/main ee88ad3"
+
+unresolved:
+  - "Set 3: the morning push's time window and default reach (today opt-out, at the member's chosen time) are the owner's to settle when slice 10 starts."
+  - "Set 4: who builds the friend-to-member link, the agent or the teammate working on friends."
+  - "Set 5 and 03: the reward amount and the friend activity rule are the team's to settle later."
+  - "Slice 13 carries the earlier list: fe main holds other lanes' work, the daily-fortune cron, and friend_reading_slot's migration."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Build slice 8 on a mootech-fe branch from origin/main with tests, and show the owner a rendered sample before opening the pull request."

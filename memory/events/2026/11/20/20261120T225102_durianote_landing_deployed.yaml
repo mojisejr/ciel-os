@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T225102_durianote_landing_deployed
+type: closeout
+recorded_at: "2026-11-20T22:51:02.517604+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver the responsive landing and isolated guided scenarios for owner mobile review.
+outcome:
+  status: deployed-for-owner-review
+  summary: Implemented and deployed welcome.html with the accepted three-part message, warm orchard hero, scoped interaction guidance, three sample scenarios, installation help, FAQ and explicit journal entry. Existing signed-in journal still loads. This is delivery for owner review, not whole-workstream acceptance.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.62"
+  slice: "23"
+  repository:
+    head: dcb3b645f5ebc657c62890d9575e6b18d3e8e617
+    branch: hq/20261111
+  product_commit: 03b294d03db5a2bbfafc4f1c9a53191d89a5ffc5
+  product_branch: codex/landing-scenarios
+  deployment: https://durianote-15293irp2-nons-projects-2ee1d9ee.vercel.app
+  live_page: https://durianote.ptplant.com/welcome.html
+  checks:
+    - 150 tests pass with709 expectations, including anonymous entry and login/OAuth/demo/appointment route preservation.
+    - Full environment production build passes; landing JS plus shared icons approximately4.94KB gzip and CSS5.12KB gzip, excluding media/font bytes.
+    - Browser checked desktop1440 and mobile390;320px geometry reports no horizontal overflow; installation sheet scrolls within its bound.
+    - Tested previous-spray reveal/replay, sample garden selection, appointment reveal and notification-to-original-record dialog. Closing restores invoker focus.
+    - Emulated reduced-motion renders all three sections at opacity1 with hero animation disabled; preference restored afterward.
+    - Live-domain smoke confirms sample interactions and existing signed-in journal with original records and appointment. No real journal data was written by these checks.
+    - Git whitespace check and Wake validation pass. Vercel reports Ready and promotion success; immutable URL is protected, live custom domain verified in browser.
+  design: checkouts/praneet-durianote/DESIGN.md
+  research_and_assets: checkouts/praneet-durianote/docs/landing.md
+  local_visual_evidence:
+    - .assets/durianote/landing-release/desktop.png
+    - .assets/durianote/landing-release/mobile.png
+    - .assets/durianote/landing-release/past-answer.png
+  lessons:
+    - Desktop composition needs deliberate mobile reflow; preserve balanced Thai heading breaks and fade the illustration into the page rather than introducing a hard image seam.
+    - Public scenario demos can explain value without sign-in or exposing the actual journal. Full sample journal keeps its existing Google gate.
+    - CSS and IntersectionObserver cover this choreography without adding GSAP or a3D runtime.
+unresolved:
+  - Physical Android, TikTok/Facebook embedded-browser and iPhone checks are not proved by viewport simulation. No field Core Web Vitals or battery/frame-rate claim is made.
+  - Hero is visibly AI-labeled illustration; owner-approved real orchard photography can replace it later. Pricing and trial period remain unspecified.
+  - Public search indexing remains disabled under the existing deployment headers pending launch decision; analytics and payments are not added.
+  - Prior fresh-account/photo checks, retained legacy pending data and installed PWA icon replacement remain outside this slice. HQ integration remains owner-controlled.
+next_action:
+  action: Owner opens welcome.html on their phone and reviews visual quality, the three interactions and installation wording. Preserve the current app while applying any scoped feedback.

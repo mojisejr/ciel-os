@@ -1,0 +1,63 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T192532_mumate_taisui_2570_slice4_closeout
+type: closeout
+recorded_at: "2026-11-19T19:25:32+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 4 of plan revision 0.8: the year 丁未 against all four pillars, in bazi-sft-dataset."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "4"
+  summary: >-
+    bazi PR 83 adds src/features/taisui/year-relations.ts and POST /api/taisui.
+    It returns each pillar's relation with 未 (same, clash, punishment or
+    destruction, harm, six-combination, half three-harmony, season, none),
+    the year's fire against each pillar's element, the twelve Goat-year
+    months with a peak, care or normal state for the chart, and the
+    relation between a red-packet sender's and receiver's year animals. The
+    relation tables and pair queries are the engine's own, imported only;
+    no file under src/lib/bazi/** changed. An unknown birth time gives three
+    pillars. The same PR carries slice 8's red-packet and lantern routes.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "4"
+  repository:
+    head: 2621f53bf99ebf1058c1e36c5f3a35fffcf64aa8
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/19/20261119T182949_mumate_taisui_2570_slice4_authorized.yaml
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/83
+    head_sha: 4c6f9bcb3758fd0914a7afc914a8910fc780c79c
+    base: pdf-dev
+    branched_from: 19be215
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/960
+    head_sha: 7e47076d60969b23fb5649cc77df733f94035616
+    base: main
+  local_checks:
+    - "bazi: npx vitest run tests/taisui-year-relations.test.ts tests/taisui-rewards.test.ts, 24 passed; eslint on the new files clean; tsc --noEmit no errors."
+    - "bazi dev server: 1990-03-15 08:30 male gives 辰 卯 卯 午; Lichun 2027-02-04T01:46:18Z (08:46 Thai), matching the reference."
+    - "Lichun boundary: born 1991-02-03 is a Horse, 1991-02-05 a Goat."
+
+unresolved:
+  - "亥 with 未 is a bare 生+墓 pair that the engine's branchHalfSanHe does not count, so a Pig reads as no relation; the Sinse decides."
+  - "Annual stars 流年神煞 are not included; they wait for the Sinse's choice of set."
+  - "The red-packet caps are checked before the claim, so two simultaneous opens could pass a daily cap by one; the once-per-pair lock cannot be raced."
+  - "Slices 7 and 8 close after the team's staging trial (real LINE login, a real packet paying QI, the sender lookup, the member count from the real database)."
+  - "The mootech-fe push used --no-verify on the owner's word ('ได้ push เลย'): the only pre-push failure was scripts/bazi-fetch-secret.test.ts flagging pages/api/v2/line-oa-claim.ts, which already fails on main since PR 956."
+  - "The reading content is agent drafts; production stays closed (TAISUI_2570_LIVE = false) until the Sinse approves and the owner says."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Owner merges bazi PR 83 into pdf-dev first, then mootech-fe PR 960 into main; about ten minutes later the team tries app.staging.mumate.co/taisui-2570."

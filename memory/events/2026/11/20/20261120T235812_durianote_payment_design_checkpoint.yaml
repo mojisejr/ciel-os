@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T235812_durianote_payment_design_checkpoint
+type: closeout
+recorded_at: "2026-11-20T23:58:12.268773+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Present researched membership flow and UI before implementation.
+outcome:
+  status: review-prepared
+  summary: Plan revision0.65 and isolated clickable review prepared. This records a design checkpoint, not delivery of billing or owner acceptance of UI.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.65"
+  slice: "24"
+  repository:
+    head: ad71903a0460de1868c6a8719478240038345091
+    branch: hq/20261111
+  research: Official Omise payment/webhook/pricing/KYC, BOT PromptPay, PostHog collection controls and local application source mapping in slices/24.md.
+  verification:
+    - DESIGN.md machine-checkable validation passed.
+    - Focused Wake validated updated plan and decision.
+    - Browser observed49 account path,99 QR path,expired and success states and membership view in isolated prototype.
+    - Mobile390px check measured scrollWidth390 with QR card above instructions after refinement; screenshots saved in review/payment-24.
+  product: Product code, database, deployed site, merchant account and analytics unchanged.
+unresolved:
+  - Owner UI review and commercial policy decisions precede implementation; no live QR, payment or bank-app handoff tested.
+  - Merchant approval, rejected-account disposition and individual PromptPay enablement unknown.
+  - Physical Android/iOS and TikTok/Facebook browser coverage, legacy pending-data and PWA-icon checks remain unverified; not solved by this prototype.
+  - HQ standing-branch integration remains owner-controlled; unrelated Mumate files untouched.
+next_action:
+  action: Owner reviews proposed UI and terms, then authorizes the smallest test-mode payment slice and supplies merchant readiness through provider-controlled channels.

@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T191229_mumate_taisui_2570_rev012_qi_celebration
+type: decision
+recorded_at: "2026-11-23T19:12:29+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.12: a celebration for the 100 QI, and a deeper reading that sends people to เสี่ยวมู่ first."
+  scope:
+    - "mootech-fe: the bottom-sheet celebration in place of the paid toast; the sheet's link, a year-page strip and the shop's เสี่ยวมู่ card to /v2/chat (or /v2/register for a typed chart)."
+    - "ciel-os: the plan revision, slice 10 acceptance and the team-review note."
+  out_of_scope:
+    - "Any change to bazi; the claim route, the QI amount and the chat's prices stay as they are."
+    - "Prices, discount codes and the Planner; those are the owner's."
+    - "Production; that is slice 9 and the owner's call."
+
+outcome:
+  status: decided
+  slice: "10"
+  # carried unchanged from the revision 0.11 decision for the same lane and slice
+  parallelism: approved
+  decision: >-
+    The owner picked celebration B, the bottom sheet, and asked that the deeper reading lead to the
+    เสี่ยวมู่ chat rather than the package page, since a member who has just been paid can try it at once
+    and the chat already sells when QI runs out. He asked for it to be built and put on staging.
+  owner_statements:
+    - "ผมว่าผมชอบ bottom sheet. ครับ"
+    - "อันนี้อ่ะ ผมอยากให้กดแล้วเข้าไปที่ app อ่ะ … น่าจะเข้าไปลองถามเสี่ยวมู่ได้ก่อนเลยอ่ะ"
+    - "โอเคผมว่า update workstream แล้วทำลองของจริงเลยดีกว่า เรามาลองกันบน staging ครับ ทำเสร็จแล้ว ก็ขึ้น stagingไปเลยครับผม"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.12"
+  slice: "10"
+  review: workstreams/mumate-taisui-2570-001/design/TEAM-REVIEW-2026-11-22.md
+  previous_decision: memory/events/2026/11/23/20261123T050726_mumate_taisui_2570_rev011_team_review.yaml
+  checked_before_build:
+    - "bazi pdf-dev 0d54694 src/lib/bazi/qi/catalog.ts and quota.ts: a chat question costs 30 QI after one free question a day on the free tier, so the 100 QI buys three more."
+    - "mootech-fe pages/api/taisui/reading.ts: a typed birth is not saved to the profile, and the chat answers 409 profile_incomplete without a saved birth. The reading's chart.source tells the page which it has."
+
+unresolved:
+  - "Registration asks for the birth again; it is not pre-filled from the typed one."
+  - "The owner sets the เสี่ยวมู่ discount and the Planner."
+
+next_action:
+  action: "Build the revision 0.12 changes in one mootech-fe PR and verify them on staging."

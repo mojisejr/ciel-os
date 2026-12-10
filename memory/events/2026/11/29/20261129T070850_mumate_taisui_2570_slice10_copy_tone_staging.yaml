@@ -1,0 +1,66 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T070850_mumate_taisui_2570_slice10_copy_tone_staging
+type: closeout
+recorded_at: "2026-11-29T07:08:50+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.15: one voice across the ปีชง page, from the copywriter's count words."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. The copywriter sent words for the member
+    count, and the owner asked that the rest of the page match their mood and tone. Samples on the real
+    page code showed the words in full overflowing เสี่ยวมู่'s bubble at 360 px. The owner asked that the
+    Pro button not swell, and picked C2: the copywriter's words, with the "join the gang" paragraph moved
+    to the welcome sheet after login, and a Pro button label as short as before ("มาดูดวงแบบเต็มกัน! ·
+    Pro ลด 50%"). He approved the matching words for the rest of the page. mootech-fe PR 982
+    (squash-merged as 3845555) makes the change. Staging runs fe 3845555.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "546f60cb01795d5ea12812edced3c43c2129cf7d"
+    branch: hq/20261111
+  owner_statements:
+    - "คุนลองดูหน้านั้นที่เป็นหน้าที่เค้าพูดถึง และ ตรงส่วนอื่นๆ ที่เกี่ยวข้องด้วยก็ได้นะ จะได้ปรับ mood and tone ของ ภาษาให้ตรงกันทั้งหน้าอ่ะ"
+    - "เอาข้อความในปุ่ม เหลือ แค่ เท่ากับ A ... ทำยังไงก็ได้ให้ ปุ่ม ไม่พอง"
+    - "c2. โอเค คับ ส่วนอื่นๆ ผมว่าโอเคละ ดูดีๆ ด้วยนะไม่ให้แตก"
+    - "Yes, --no-verify"
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/982
+    head_sha: "3942ec47f21496f0050059ea414c99521795db67"
+    merge_commit: "3845555"
+    base: main
+  words:
+    - "Count: kick อ๊ะ! คุณคือหนึ่งใน.., then the number, the copywriter's line and question; the Pro button label is as short as before, with one sub-line and tighter line spacing; the second button reads ยังก่อน! ขออ่านฉบับย่อต่ออีกสักนิดนะ."
+    - "Plus keeps the short upgrade label. A Pro member is thanked in the question line and offered nothing."
+    - "The rest of the page: the approved quiet ways out start with ยังก่อน!; ดูดวงแบบเต็ม and อ่านฉบับย่อ are one pair; แก๊ง MuMate is spelled one way; the welcome sheet carries the join-the-gang line. The Planner card, the lock card and the month and year buttons keep their words."
+  local_checks:
+    - "mootech-fe: scripts/taisui-2570.test.ts 64 passed (2 new, 3 updated); full npm test 333 files and 4,284 tests passed, 0 failed. An earlier run under heavy machine load had 1 failure that did not repeat in two later runs; its name was not captured. tsc clean; lint 0 errors on the touched files."
+    - "The real page code headless at 360x780 and 390x844, no page errors. The count for a visitor and for free, Plus, Pro and unknown-level members has a 57 px Pro button, a one-line label and a one-line sub-line, 81 px or more above เสี่ยวมู่'s bubble at 360 px. The gate, the red-packet card, the welcome sheet, the member wall and the shop show no clipped button text."
+    - "Two breaks found at 360 px were fixed before the merge: the red-packet login button wrapped, and Pro and the crown fell to a line of their own."
+    - "The revision 0.15 walk still passes at both widths."
+    - "The pre-push verify-architecture gate fails on four files this change does not touch (sage, checkout and qrcode pages, AppHeader); the push used --no-verify on the owner's word."
+  staging:
+    - "mumate-2 runs mootech-fe 38455553e756aca935c28bf41426c81f9eb2a1e9-staging (healthy); the fe log shows no errors since the deploy; /api/health reports that sha."
+    - "app.staging.mumate.co/taisui-2570 at 360x780: the count shows the new words with the real member count, a 57 px Pro button and 81 px above the bubble, with no page errors."
+
+unresolved:
+  - "\"ถามเสี่ยวมู่ไม่จำกัด\" on the Pro button and \"ไม่จำกัด (Unlimited)\" on the shop's Pro card are true today; if the team caps Pro chat (meeting question Q15), they change before release."
+  - "The three ปีชง defects recorded at 20261129T050834 remain unfixed: the Pro offer shown when the level read fails, a typed birth never saved after login, and save-birth replacing a birth date when only the gender is missing."
+  - "Not yet walked on staging with a real LINE login (carried from the revision 0.15 round)."
+  - "Production needs the owner's real code in TAISUI_PRO_CODE; the release date and the Sinse's approval remain open."
+  - "The copy samples page is a private artifact; delete it after the owner's word."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "On the owner's word, fix the three ปีชง defects in one fe PR and put it on staging."

@@ -1,0 +1,62 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T190244_mumate_home_v3_slice7_element_staging_accepted
+type: closeout
+recorded_at: "2026-11-30T19:02:44+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 7 of plan revision 0.9: the five-element goal message in home's FOMO strip, checked on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "7"
+  summary: >-
+    Slice 7 is on staging. The owner checked it there and accepted it ("ผ่านแล้ว"). He had merged mootech-fe
+    PR 991 into main as 25ebb24, whose tree matches the PR head 23cd9e3 exactly. Staging rebuilt on its own in
+    about six minutes, and its /api/health answered with that revision. The strip under the greeting now shows,
+    in order, the free siamsi line, the check-in streak line, or the element goal line, one at a time; the element
+    line shows only while a member holds one to four of the five elements and has not yet received the bonus.
+    The owner's staging account holds none, so it shows no element line, which is the intended behaviour; the
+    private sample was the visual check. Production is unchanged: home v3 goes to production in one promote at
+    slice 8.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  slice: "7"
+  repository:
+    head: "006353f2b918b70d920e3b5a4e9120d968a9004c"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/30/20261130T124151_mumate_home_v3_slice7_element_started.yaml
+  pr_record: memory/events/2026/11/30/20261130T130013_mumate_home_v3_slice7_element_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/991
+    head_sha: 23cd9e394a6581a7dd31e55791dfed7b7d935f20
+    merge_commit: 25ebb24f10d729004d3b9ebaa751c66c633e474f
+    base: main
+  staging:
+    health_sha: 25ebb24f10d729004d3b9ebaa751c66c633e474f
+  owner_statements:
+    - "Merged แล้ว"
+    - "ผ่านแล้ว"
+  local_checks:
+    - "git fetch origin main in the fe worktree: 25ebb24 is the tip of origin/main, and its tree matches the PR head 23cd9e3."
+    - "app.staging.mumate.co/api/health returned sha 25ebb24f10d729004d3b9ebaa751c66c633e474f about 360 s after the merge was seen."
+    - "No staging member holding one to four elements was exercised; the element line on a real account has not been seen on staging."
+
+unresolved:
+  - "The element line has been seen only in the private sample; the first real member with one to four elements is its first live check. If it is off, it is a fix inside this lane before slice 8."
+  - "Remaining home items before slice 8, to be taken one at a time with the owner: the small items (pin sheet wording that says free once a day, analytics events for FOMO taps, header differences from Figma, the green and light-blue strip colours), then the -50% tag."
+  - "The private samples for slices 1 to 7 and the greeting review page are kept outside the repository; the owner deletes them after the slices ship."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Discuss the small items with the owner one at a time, starting with the pin sheet wording: mechanism, what exists, what must be built, his decisions, DoD and next action."

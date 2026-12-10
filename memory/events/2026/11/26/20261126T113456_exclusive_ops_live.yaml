@@ -1,0 +1,18 @@
+schema_version: ciel.event.v0.1
+id: evt_20261126T113456_exclusive_ops_live
+type: closeout
+recorded_at: "2026-11-26T11:34:56.194855+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Owner-only production Ops.}
+outcome: {status: recorded, summary: Only the verified Google owner UUID may load the panel and manage members. Production owner session displayed three member management actions.}
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.123"
+  slice: "25"
+  repository: {head: 32a2a27eb4a0484914d4ffad1893ee920b860806}
+  product: {head: 07ab84d}
+  staging: Guest panel 401, signed-in QA panel and all three management RPCs 403, normal QA journal note saved and reread.
+  production: Confirmed one matching Google identity before provisioning, applied Ops core and singleton guard, verified live member list with signed-in account.
+  tests: 167 passed.
+unresolved: [Production package enforcement and marketing attribution remain separate work.]
+next_action: {action: Owner may review the live member list.}

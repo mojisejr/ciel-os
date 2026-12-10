@@ -1,0 +1,23 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T051308_office_overview_ui_handoff
+type: closeout
+recorded_at: "2026-11-29T05:13:08+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Hand off the open 25A Office overview UI review.}
+outcome:
+  status: ui-rework-required
+  summary: Owner reviewed the staging overview and identified poor button grouping, spacing and visual hierarchy. The 25A counting evidence stands. Mobile layout checks proved fit and interaction, not readability. This checkpoint closes the conversation only.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.134"
+  slice: "25"
+  repository: {project: praneet-durianote, head: d7bcae2fb2c49dd3ca790ab2ac7c98d34f9c01ef}
+  prior_checks: memory/events/2026/11/28/20261128T210403_ops_usage_staging.yaml
+  mobile_fixture: workstreams/praneet-durianote-001/review/ops-25a-320.png
+  observation: On the custom-date screen the apply button wraps beside the end date, the coverage note touches the controls, and headings and filters push the active count below the middle of the screen.
+unresolved:
+  - 25A needs visual review of both the default and custom-date states with realistic Thai content, followed by owner review on staging.
+  - The product checkout on codex/profile-layout has an unrelated landing.css edit. The verified 25A branch is codex/office-usage-25a and has a separate clean checkout.
+  - Deferred to later slices — SUAN50 terms and eligibility, approved merchant channels, native mobile attribution.
+next_action:
+  action: Rework the existing 25A overview on the product branch. Prioritize the period and unique active count on entry, group both date fields and one apply action in a dedicated picker, and document reusable Office rules for buttons and spacing. Inspect both rendered states on narrow screens before sending staging for owner review. Keep 25B and production pending.

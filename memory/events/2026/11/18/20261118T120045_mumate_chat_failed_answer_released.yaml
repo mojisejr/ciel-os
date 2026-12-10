@@ -1,0 +1,70 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T120045_mumate_chat_failed_answer_released
+type: closeout
+recorded_at: "2026-11-18T12:00:45+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: "Slice 2 of plan revision 0.1: FE and Bazi released together to production."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "2"
+  summary: >-
+    Released. Production runs FE 524bf86 and Bazi a9bda4f, both healthy, and
+    the release workflow ended green including its watch. In the first six
+    minutes there were 3 chat answers, no chat charge without an answer and
+    no failed-answer line. What awaits the owner is the HQ record on the
+    standing branch.
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "2"
+  repository:
+    head: a901c9c7c2917e510ebf0b8617ce5629346829a1
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/18/20261118T120022_mumate_chat_failed_answer_slice2_started.yaml
+  order: >-
+    Full log of the running Bazi container saved at 2026-11-18T04:45Z
+    (1,118 lines, from its start at 2026-11-17T12:18:35Z; 236 stall lines,
+    235 late settles) to .assets/mumate-stall-diag/ (gitignored); both
+    release branches checked for teammate commits and open pull requests
+    (none); PRs marked ready and merged with merge commits; production
+    images built from the topic branches; release started 04:52:45Z.
+  production_images:
+    bazi: https://github.com/mojisejr/bazi-sft-dataset/actions/runs/44239643563
+    fe: https://github.com/mojisejr/mootech-fe/actions/runs/44239648735
+  production_release:
+    workflow: https://github.com/mojisejr/mumate-infra/actions/runs/44240340869
+    containers_started: "2026-11-18T04:53:48Z"
+    previous_pair: "FE 753a83c4a818a198f7e7fd486b5be9747e6ba50a, Bazi f1eada2ce25f9e38e8ed59613396bbe5bcba8d35"
+    after: "To 04:59Z: 3 rows in mate_ai_chat_meta, 0 qi:spend:chat_question rows, 0 chat_answer_failed lines; load 1.32, 2.05, 1.67 (read in a rolled-back transaction, counts only)."
+  before_release: >-
+    Estimated from ledger timing (a charge with no chat answer row in the
+    ten seconds before it), Bangkok day 2026-11-18 up to the release: 65 of
+    147 chat charges had no answer, 44 members, 1,950 QI. From 2026-11-10 to
+    2026-11-17 the same estimate gave about 8.
+
+unresolved:
+  - "The 65-charge estimate can overcount: the answer row is a fire-and-forget insert and the database stalls today could drop some. Not verified per request."
+  - "No refunds were made beyond the one member; the owner said refunds are on request. The size of today's estimate may be worth his second look."
+  - "The cause of today's failures is not known; from this release on, chat_answer_failed lines record a reason per failure."
+  - "Six minutes of production evidence only; read failed-answer reasons and charges again after some hours."
+  - "The member-facing wording is the agent's draft."
+  - "Slice 7 of mumate-fe-db-resilience-001 collected about 16.6 hours in the replaced container instead of 24; the new Bazi image keeps the diagnostics, so collection continues in the new container."
+  - "Rollback to the previous pair is safe for data: no schema or stored-format change. It restores charging for failed answers."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: >-
+    After a few hours, read chat_answer_failed lines by reason and check
+    that no chat charge lacks an answer; then write slice 7's closeout from
+    the saved log plus the new container's lines.

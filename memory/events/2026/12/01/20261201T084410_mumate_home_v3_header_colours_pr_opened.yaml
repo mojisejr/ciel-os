@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T084410_mumate_home_v3_header_colours_pr_opened
+type: closeout
+recorded_at: "2026-12-01T08:44:10+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Home items before the release slice: the owner's order for today, and the header colours matched to Figma."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    The owner set today's order: match the header colours to Figma, then the green and light-blue strip
+    colours from Figma; skip the -50% tag until the team decides it; release to production only when
+    everything is done and the team has reviewed it; and move home's analytics events into the GA work.
+    The header had three differences from Figma 55755:915: the QI chip (green earn fill, navy 13 px text),
+    the bell glyph (white outline, where the design has a lime solid bell), and the upgrade pill (the design
+    puts a lime tag on the avatar beside the -50% badge). After before/after renders of the real home screen
+    the owner chose to change the bell on every page ("เปลี่ยนทุกหน้า"), because the bell is one shared look
+    across the app. mootech-fe PR 993 restyles the QI chip on home and the shared bell, pushed with
+    --no-verify on his word. The upgrade pill waits with the -50% tag.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "ab92d915561eacb508a25192d127ef38584fc855"
+    branch: hq/20261111
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/993
+    branch: feat/home-v3-header-colours
+    head_sha: eb96bf0a4fac314b795f6047bbb20ffe6b4e3709
+    base: main
+  owner_statements:
+    - "1. แก้ ตรงหัวเป็นสีตรงกันกับ figma 2. คุนอ่าน figma แล้วปรับสีแถบให้ตรง 3. ป้าย 50%ยังไม่ต้องทำ รอทีมตัดสินใจเองทีหลังตรงนี้ข้าม 4. เราจะขึ้น prod เมื่อทุกอย่างเสร็จหมด และทีม review แล้วเท่านั้น 5. งาน GA ย้ายไปรวมกันได้"
+    - "เปลี่ยนทุกหน้า"
+    - "Yes, --no-verify"
+  figma_source: >-
+    The Figma MCP refused further calls this session (View seat call limit). The header values come from the
+    design context of 55755:915 read on 2026-11-30 and saved in the session; the bell glyph is the design's
+    own SVG asset from that read.
+  local_checks:
+    - "npx tsc --noEmit passes; eslint on the two touched files reports nothing."
+    - "npm run build compiles; /v2 First Load JS 237 kB; the VAPID gate passes."
+    - "17 test files that render the shared header or bell, with the seven home v3 files: 187 tests passed. The full suite was not run."
+    - "Real V2HomeScreen renders at 360, 390 and 1280 px, FREE and PLUS: chip ground rgb(255,255,255), text rgb(138,90,12), 14 px, 32 px tall, no horizontal scroll."
+
+unresolved:
+  - "Strip colours: the meeting fixed only their meanings (orange time-limited, light blue connection, green goal). The only strip the agent has seen in Figma is the orange one; green and light blue follow the orange recipe. The Figma MCP is refusing calls, so the agent needs the owner's screenshot of any green or light-blue strip on the FOMO page, or his word that the design has none."
+  - "Slice 8 acceptance must add the owner's condition that the team has reviewed home before the promote. Record it with the plan revision that the slice 8 decision raises; until then this event carries it."
+  - "The -50% tag and the design's lime upgrade tag on the avatar wait for the team's decision."
+  - "Home's analytics events are moved into the GA work (GTM forwards only three events if the live container matches export v4)."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges PR 993, confirm staging serves the merge commit and ask him to check the header on home and on one other page with the bell."

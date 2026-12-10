@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T114712_promptpay_suan50_staging_verified
+type: closeout
+recorded_at: "2026-11-29T11:47:12+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify all requested 25E PromptPay outcomes on staging.}
+outcome:
+  status: staging-promptpay-suan50-verified
+  summary: One 49-baht SUAN50 order passed real Omise Test QR expiry, simulated failure and simulated success. The provider webhook recorded one Pro period and replay left its end date unchanged. Buyer and Office showed matching settlement and access details.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.138"
+  slice: "25"
+  repository: {project: praneet-durianote, head: ce65e966310a19938a58757dae54860b4e3b67e3}
+  deployment: {environment: preview, id: dpl_3jCTQfBzze55DcNYqi4SxnjApyYx, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html#payments-SUAN50'}
+  database: {project: uzvbkklvfaqjoulsvzku, function: durianote-promptpay}
+  order:
+    id: 219aa95f-5721-46e3-ae8a-311f80f34a6a
+    amount_thb: 49
+    attempts:
+      - {id: chrg_test_69u5ae8k1sbzg77nl7m, result: expired}
+      - {id: chrg_test_69u5c90r0mkn9cf0kxd, result: failed}
+      - {id: chrg_test_69u5ci0ewb2zhb6dlba, result: paid}
+    completion_event: evnt_test_69u5co0zimrfxrwga2r
+    paid_at: "2026-11-29T11:40:39+07:00"
+    pro_until: "2026-12-29T11:40:39+07:00"
+  checks:
+    - In native Comet, followed the SUAN50 campaign link as a synthetic Lite buyer, accepted 49 baht and generated each QR for the same order. Omise marked the first QR Expired at its provider-set deadline. Durianote showed QR expired and a retry action. Omise simulated Failed for the second QR. Durianote showed the prior failure and a retry action. The staging order had zero paid orders and no Pro date after both cases.
+    - Reloading the third QR kept the same Omise charge. The buyer page stayed in the background during Mark as paid. Supabase logs showed the completion POST returned 200, and the staging row was already paid before revisiting the buyer page. Replaying the same verified completion event twice returned 200 twice and left exactly one paid order and the same Pro date. The authenticated plan function returned Pro for the buyer.
+    - One initial charge.create delivery returned 503 and later replay returned 200. Added a bounded retry for transient provider reads. Later provider deliveries for creation, failure and success returned 200. The per-charge webhook verified the Omise event and current charge through Omise APIs. The existing account-level webhook and shared signing secret were preserved.
+    - The buyer receipt and Office showed 49 baht with matching expiry. The original staging alias was restored and its Office still displayed the paid order. Both synthetic buyer logins were retired with the order evidence retained. No production deployment was performed.
+    - 175 automated tests passed. The product branch is unmerged and the unrelated landing.css change is preserved.
+unresolved:
+  - The synthetic buyer had no journal, so opening a garden notebook and real Google onboarding following payment were not verified. No real-device bank scan was exercised. Account-shared HMAC signing was not configured in this staging integration.
+  - Omise Live merchant approval and PromptPay activation, production and 25F remain pending. The prior native social handoff, physical-device review, natural retention and reserved roster gaps remain open.
+next_action:
+  action: Owner reviews the staged Office result and decides whether to start 25F. Continue the Omise Live application separately.

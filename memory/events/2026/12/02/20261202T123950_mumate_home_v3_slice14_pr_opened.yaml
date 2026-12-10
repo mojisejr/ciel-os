@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T123950_mumate_home_v3_slice14_pr_opened
+type: closeout
+recorded_at: "2026-12-02T12:39:50+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 14 of plan revision 1.4: favourites saved to the account, and the popup's expired state; pull request opened."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    A record, not the slice's delivery. mootech-fe PR 1002 (a4966b2) has two parts.
+    Favourites:
+    - Saved to the account through GET/PUT /api/v2/home-favourites and migration 0044 home_favourite.
+    - The device is read first and the account wins once it answers.
+    - An account that never saved takes the device's pins once, and a change made meanwhile is kept.
+    The popup:
+    - The expired state follows Figma 55755:3908, as specified by the helper agent's read of the frame: the
+      หมดเวลา ribbon and ข้อเสนอหมดเวลา, the full price in a pale-blue pill, a disabled grey ซื้อเลย, and no timer
+      or ไว้ก่อน.
+    - The old expired card's button to the shop is gone, because Figma has none.
+    Migration 0044 was applied on staging under the owner's word for this round: mumate-2, mumate_staging, one
+    transaction, the table absent before and 0 rows after.
+    The branch was pushed with --no-verify under the same word ("ใช้ computer use และ สิ่งที่จำเป็นที่ต้องใช้
+    ทำให้เสร็จเรียบร้อยครับ").
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "14"
+  repository:
+    head: "f45974ac7a921e1f584fae273df28ccd797dd7e9"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T123322_mumate_home_v3_rev14_slice14_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1002
+    branch: feat/home-favourites-account
+    head_sha: a4966b2
+    base: main
+  staging_migration: "0044 on mumate-2/mumate_staging: before absent, CREATE TABLE, count 0"
+  local_checks:
+    - "15 test files (home, favourites, shortcut, promo, schema, migration): 167 passed, 6 skipped; new scripts/home-favourites-account.test.ts (6); round-1 popup test updated."
+    - "tsc passes; eslint clean on the touched files; npm run build compiles, VAPID gate passes."
+  owner_statements:
+    - "ทำ 1 - 7 =v"
+    - "ใช้ computer use และ สิ่งที่จำเป็นที่ต้องใช้ ทำให้เสร็จเรียบร้อยครับ figma ก็เข้าไปใช้ได้"
+
+unresolved:
+  - "PR 1002 waits for the owner's merge; then a two-browser check on staging."
+  - "The expired popup lost its link to the shop, following Figma; the owner may want it back."
+  - "Slice 13 must run 0044 on production."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Build slice 15 (the course-finished screen)."

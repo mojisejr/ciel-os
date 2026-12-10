@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T191404_durianote_public_trial_delivered
+type: closeout
+recorded_at: "2026-11-19T19:14:04.495330+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Prepare private journals and a simpler online-only experience for public Google trial.
+outcome:
+  status: checkpoint-delivered
+  summary: Deployed public Google provisioning and core-only online capture; verified database isolation, flat Settings, current ephemeral sample journal and unsaved-form return protection. Fresh real Google signup and Android photo save/reopen remain an owner smoke test.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.54"
+  slice: "22"
+  repository:
+    head: 8399d18dd2a084519814a0af99679a3243b8212d
+    branch: hq/20261111
+  product_head: d857c9ead50e4752fb188bd3b4460f9fbb8febec
+  deployment: https://durianote-e1ywll85z-nons-projects-2ee1d9ee.vercel.app
+  audit: checkouts/praneet-durianote/docs/public-trial.md
+  checks:
+    - 122 tests and 579 assertions pass, configured build and DESIGN validation pass.
+    - Public provisioning migration applied to Durianote. Rolled-back two-account SQL proof passes before and after migration; independent empty journals, cross-account record and photo denial, private bucket and anonymous denial checked.
+    - Google Auth Platform project containing Durianote dev shows External and In production; no Google settings changed.
+    - Dev Settings and current demo rendered. Demo water save returns to timeline and disappears on reload; empty demo creates its first garden. Existing real journal was read, not changed.
+    - Unsaved real form warns on Back, cancel retains text, explicit discard returns to chooser without creating a record.
+    - Settings 320px viewport has client and scroll width 305px; logout is reachable above footer. Final 390px screenshots saved. Vercel Ready and durianote.ptplant.com alias verified.
+  screenshots:
+    - .assets/durianote/public-trial/settings.jpg
+    - .assets/durianote/public-trial/settings-bottom.jpg
+    - .assets/durianote/public-trial/demo.jpg
+    - .assets/durianote/public-trial/demo-timeline.jpg
+unresolved:
+  - A genuinely new Google login plus photo save/reopen on physical Android has not been performed; synthetic SQL and existing-owner browser checks are not equivalent.
+  - Existing browser has 14 scoped legacy pending rows; preserved, not automatically replayed or deleted. New drafts and upload queues are memory-only until accepted remotely; closing can discard unsaved work.
+  - Broader Slice22 acceptance, staged-data cleanup, notifications, OCR, billing and export remain separate. Bulk undo remains last-batch/open-session only.
+  - HQ integration remains outstanding and unrelated work is preserved.
+next_action:
+  action: Owner shares the app with one new Google user and verifies empty journal, garden creation and photo save/reopen on Android before wider invitations.

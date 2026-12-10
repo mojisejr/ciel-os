@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T095512_mumate_home_v3_strip_colours_staging_accepted
+type: closeout
+recorded_at: "2026-12-01T09:55:12+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Home items before the release slice: the FOMO strip colours matched to the design's legend, checked on staging."
+
+outcome:
+  status: staging-accepted
+  summary: >-
+    A record about the workstream, not a slice delivery. The owner merged mootech-fe PR 994 as ee88ad3, whose
+    tree matches the PR head 1fd3064. At his request the agent watched the deploy for a repeat of the 2026-11-30
+    hung pull: staging followed main on its own, the pull step took 19 s (the fe image 16 s), and fe was healthy
+    13 s after recreate, with no errors in ten minutes of fe logs. The owner checked the lime check-in strip on
+    staging and accepted it ("ผ่านแล้ว"). With this, the home items the owner listed today are done on staging
+    except those he set aside. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "5c664295baec2f64e0db7f5c4b3aca9b52e02b7c"
+    branch: hq/20261111
+  pr_record: memory/events/2026/12/01/20261201T093414_mumate_home_v3_strip_colours_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/994
+    head_sha: 1fd30646cc7a28e109de33f82b2550b849e92805
+    merge_commit: ee88ad31a9f926d23f2ee0c2cd515784e5a26b83
+    base: main
+  staging:
+    health_sha: ee88ad31a9f926d23f2ee0c2cd515784e5a26b83
+    deploy_history:
+      - "2026-12-01T02:53:44Z ok FE_TAG ee88ad3 BAZI_TAG 0d54694 by=staging-follow"
+    pull_timing: "set tags + pull 02:53:12Z to 02:53:31Z; healthy 02:53:44Z (mumate-staging-follow journal)"
+    cron_check: >-
+      Each deploy today (021b936, ee88ad3) sent the info alert that the host cron table does not match the
+      deployed version: fe main carries /api/cron/daily-fortune every minute, which the host table lacks. It
+      predates this PR; the daily-fortune timer is another lane's work and is on the slice 8 list.
+  owner_statements:
+    - "Merged แล้ว รอบนี้เชคดูด้วยนะ fe มีปัญหาอีกหรือเปล่า"
+    - "ผ่านแล้ว"
+
+unresolved:
+  - "Before slice 8: the team reviews all of home on staging (the owner's condition, 2026-12-01). Slice 8 acceptance must add it with the plan revision the slice 8 decision raises."
+  - "Slice 8 must settle the daily-fortune cron (fe main carries /api/cron/daily-fortune; the host cron table lacks it): add it on production or keep it off, the owner's call."
+  - "The design legend's placement rule (each message next to its subject, at most three at once, ranked friend > running out > streak > user counts) differs from home's one strip message at a time, the owner's revision 0.7 decision; no change without his word."
+  - "The -50% tag and the design's lime upgrade tag on the avatar wait for the team's decision."
+  - "Home's analytics events are in the GA work, after the release."
+  - "The staging-follow state file still holds failed= for the 98b7f80 pair from 2026-11-30; harmless while the tags move on."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Ask the team to review all of home on staging; once the owner reports their review, prepare the slice 8 decision (plan revision with the team-review condition, the list of what main carries, the daily-fortune cron)."

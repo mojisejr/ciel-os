@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T204856_mumate_home_v3_day_summary_and_ga_gap
+type: closeout
+recorded_at: "2026-11-30T20:48:56+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "End-of-day record: where home v3 stands against plan revision 0.9 and the 24 November meeting, and what the analytics item found."
+
+outcome:
+  status: day-summary-recorded
+  summary: >-
+    A record about the workstream, not a delivery. Slices 1 to 7 of plan revision 0.9 are accepted on staging
+    (mootech-fe PRs 984 to 991), plus the day-label fix (PR 987) and the pin sheet wording (PR 992). Only home is
+    built; slice 8, the one production promote, has not started. While preparing the analytics item the agent
+    found that the GTM container export recorded in this repository (v4) forwards only login, sign_up and
+    consent_update to GA4: every other event in lib/analytics/events.ts, including home's, the promo popup's and
+    the ปีชง page's, reaches the dataLayer and stops there, if the live container matches that export. The owner
+    is considering putting the meeting's analytics task (item 4: tags on the promo popup and the pages GA shows
+    as "Not Set") ahead of the remaining home items; that is not yet decided.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "e73c3e6e6919b6955bd40fd2559f51a62fa982b7"
+    branch: hq/20261111
+  meeting_minutes: ".assets/mumate-meeting-20261124/minutes.html (gitignored; task table item 4 and section 4)"
+  gtm_export: workstreams/mootech-ga4-instrumentation-001/gtm/GTM-MLZC4FRC.v4.json
+  gtm_reading:
+    - "Triggers: CE - login, CE - sign_up, CE - consent_update (event equals), and an exception for hosts other than mumate.co and bazichart.mumate.co."
+    - "Tags: GA4 Configuration, and one GA4 Event tag for each of the three events. No tag fires on any other custom event."
+    - "pages/_document.tsx loads GTM-MLZC4FRC for every host; the exception trigger keeps staging hosts out of GA if the live container matches v4."
+  slice_closeouts_today:
+    - memory/events/2026/11/30/20261130T044522_mumate_home_v3_slice1_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T053907_mumate_home_v3_slice2_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T082706_mumate_home_v3_slice5_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T085114_mumate_home_v3_slice5_day_labels_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T105500_mumate_home_v3_slice3_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T113736_mumate_home_v3_slice4_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T123511_mumate_home_v3_slice6_share_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T190244_mumate_home_v3_slice7_element_staging_accepted.yaml
+    - memory/events/2026/11/30/20261130T204642_mumate_home_v3_siamsi_sub_staging_accepted.yaml
+  owner_statements:
+    - "ตอนนี้เหมือนว่าเราจะทำแค่หน้า main และยังไม่เสร็จทั้งหมดด้วยซ้ำ ใช่ป่ะ เดี๋ยวผมคิดว่าน่าจะแทรกงาน ติด tags ทีทีมบอกว่า notset. ก่อนครับ"
+
+unresolved:
+  - "Unverified: whether the live GTM container still matches the v4 export. Reading it needs the owner's GTM access or his look at GTM's Versions page."
+  - "Unknown: which pages GA reports as (not set) and why; finding out needs read access to the GA4 property, which the agent does not have."
+  - "Home items left before slice 8: analytics events for FOMO taps (now depends on the GTM gap), header differences from Figma, the green and light-blue strip colours, and the -50% tag (needs the owner's offer package and code)."
+  - "Slice 8 risk: the staging pull stalled on the path to GitHub's package CDN today; watch the pull time at the production promote."
+  - "The element line has been seen only in the private sample."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner decides whether the meeting's analytics task (GTM forwarding plus the (not set) pages) goes before the remaining home items, and in which workstream it is recorded."

@@ -1,0 +1,19 @@
+schema_version: ciel.event.v0.1
+id: evt_20261127T213155_durianote_office_cost_baseline
+type: closeout
+recorded_at: "2026-11-27T21:31:55+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Establish Office incremental budget baseline.}
+outcome: {status: recorded, summary: Office cost baseline reviewed read-only. Small controlled pilot fits modeled headroom.}
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.129"
+  slice: "25"
+  repository: {head: 2d29e8473884e9e1958c1f92cacb9ddfc5970a92}
+  hosting: "Vercel linked Durianote team Pro active, base USD 20 x 1, latest team invoice amount paid USD 20.14. Project-tagged reported BilledCost about USD 0.000545 in Nov 22–26 UTC, not a separate invoice."
+  database: "Supabase Durianote organization Free, production and staging. Usage panel: 33/500 MB database, 0.06/5 GB egress, 0.00/1 GB storage rounded, 8/50000 MAU, 0.07/1 GB log ingestion."
+  pilot: "Model only: 20 testers x 8 uploads x 0.5 MB display and thumbnail combined = 80 MB; five full loads = 400 MB. Check actual average and shared team usage before expanding."
+  controls: "Owner or assistant reviews usage on request before pilot and after first week. Reassess at 70 percent quota or projected exhaustion this cycle. First stop nonessential analytics and defer expansion. Marketing rollback must cover client capture and the campaign_first_entry trigger; avoid dropping journal data."
+  verification: "Disposable local Postgres, journal writer from 14B migrations plus 288d8af marketing migration, synthetic owner wrote and read one entry with campaign trigger disabled. Backup procedure docs/14c-offline-photos.md covers metadata plus files and hash verification."
+unresolved: [No evidence of scheduled production media backup, actual compressed sizes and pilot usage need measuring, real OAuth attribution and other pre-broadcast gates remain.]
+next_action: {action: On owner instruction test staging attribution in step 2. Before opening to real users verify a recoverable copy of production journals and media.}

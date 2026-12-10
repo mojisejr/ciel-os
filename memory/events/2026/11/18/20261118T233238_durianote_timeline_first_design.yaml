@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T233238_durianote_timeline_first_design
+type: closeout
+recorded_at: "2026-11-18T23:32:38+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Consolidate timeline-first garden design and show connected UI before implementation.
+outcome:
+  status: design-review-checkpoint
+  summary: Owner approved documenting garden timeline as core, explicit phase changes, ordinary recording without boxes, and pins/reminders returning to original records. Owner also permits replacing unused UI/code rather than retaining old architecture. Updated workstream and DESIGN revision0.40 plus isolated interactive Home/timeline/composer/pin/reminder prototype. No application code, database or deployment changed.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.40"
+  slice: "19"
+  specification: workstreams/praneet-durianote-001/TIMELINE-FIRST.md
+  repository:
+    head: bc1f8f2ff756437b1090bb967c7c6c36e44b2494
+    branch: hq/20261111
+  product:
+    revision: 39f3cf9
+    baseline: f97f70b918a9bdec6386920187c3ff582f794482
+    change: DESIGN.md only, checked and fast-forwarded into local main.
+  prototype:
+    source: .assets/durianote/design-040/prototype.html
+    sha256: 0b75df3e13d048b27ef93f1fec85f0e0eb283bda6926bdc58e7a540a56648fdf
+    screenshot: .assets/durianote/design-040/timeline-mobile.jpg
+    scope: Fictional fixed18Nov2569, local state only; no photo upload or real notifications. One garden has full interactive route; secondary garden is preview. Type-specific production forms, full phase/date filters and delete/recovery not implemented by mockup.
+  checks:
+    - Strict DESIGN validator and both repository diff whitespace checks passed.
+    - Observed390px prototype Home to original spray detail, pin, reminder save, Home appointment and simulated open focusing original node.
+    - Observed composer own-title observation saved as a new visible focused timeline node; console error list empty at that checkpoint.
+    - Observed320px and390px root width equal scroll width; corrected one-line summary containment and brand image sizing after visual inspection.
+unresolved:
+  - Owner must review UI before authorizing19 implementation. This event does not close18 or16/16U, and does not authorize code/deployment.
+  - Prior18 physical Android acceptance and200percent text/keyboard verification are not formally closed by this design review.
+  - Prototype does not verify actual footer/keyboard, screen-reader, persisted data, offline/photo recovery or notification delivery; production gates T01–T14 remain.
+  - Real data cutover/deletion scope must be identified before migration; removing obsolete UI/code is permitted, not a data deletion executed here.
+  - Existing photo/outbox/retention/security/rollback risks remain; real reminders4, OCR, export and billing/paid-value/yield evidence not delivered.
+next_action:
+  action: Owner reviews connected UI; refine this design if needed, then obtain explicit19 implementation go-ahead and close remaining18 acceptance separately.

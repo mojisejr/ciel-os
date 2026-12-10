@@ -1,0 +1,69 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T120021_mumate_chat_failed_answer_slice1_delivered
+type: closeout
+recorded_at: "2026-11-18T12:00:21+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: >-
+    Slice 1 of plan revision 0.1: mark a failed chat answer in Bazi's stream
+    and charge QI in the FE only for a real answer, proven on staging.
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "1"
+  summary: >-
+    Both changes are merged into their release branches and proven on
+    staging. Bazi emits one mumate.answer.failed frame with a fixed reason,
+    logs chat_answer_failed with reason and wait time only, and shows text
+    that names no AI provider. The FE charges only after [DONE] with answer
+    content and no failure frame.
+  owner_statements:
+    - "ได้ ข้าม hook (push the FE branch with --no-verify)"
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: a901c9c7c2917e510ebf0b8617ce5629346829a1
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/18/20261118T055717_mumate_chat_failed_answer_slice1_started.yaml
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/77
+    released_sha: a9bda4fd589b3d0772f6bba13ed4d2ff79d652d8
+    merge_commit: f3e2ffc6ea7a4e3a4ef99fe19c846de616ebc9c1
+    base: pdf-dev
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/955
+    released_sha: 524bf8628d69365523e863555a8a40081f75e7eb
+    merge_commit: 441a959ee5b7474bcaa094b2df9920eef3e6bcdf
+    base: main
+  local_checks:
+    bazi: "sse-streamer tests 18 of 18 (7 failure cases, privacy, provider-name, normal answer); open-webui folder 134 of 134; chat route tests 143; default gate 107 of 107; tsc and eslint on changed files clean; gitleaks clean."
+    fe: "New route tests 8 of 8; restoring the old any-bytes rule fails 4 of them. Full vitest with one worker 321 files, 4,010 passed, 225 skipped (database suites not run). tsc clean, eslint on changed files clean, gitleaks clean. verify-architecture fails on the same four baseline violations in untouched files; pushed with --no-verify on the owner's word."
+  staging_proof: >-
+    Bazi a9bda4f on staging: a synthetic question with x-internal-no-qi gave
+    56 answer frames and [DONE], no failure frame, no log line. A disposable
+    container from the same image with a wrong AI key and an unreachable
+    database gave the failure frame with reason upstream_error, the new text
+    and one log line {"event":"chat_answer_failed","reason":"upstream_error","waited_ms":88};
+    container and its env file removed. Both real streams fed into the FE
+    rule: failed answered=false, normal answered=true, whole and chunked.
+    The pair FE 524bf86 with Bazi a9bda4f released to staging at
+    2026-11-17T23:34:42Z, /v2 answered 200; staging hold removed.
+
+unresolved:
+  - "The FE charge path was not exercised with a member session, because staging cannot log in; it is proven by route tests and real staging streams."
+  - "A real timeout was not produced on staging; covered by tests only."
+  - "The member-facing wording is the agent's draft; the owner has not chosen other words."
+
+next_action:
+  action: "Slice 2: release both sides to production and read the outcome."

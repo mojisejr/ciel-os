@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T112644_durianote_slice32_production
+type: closeout
+recorded_at: "2026-12-02T11:26:44+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release the accepted shared question and context copy.}
+outcome:
+  status: slice32-production-live
+  summary: "The owner-accepted Slice 32 is live on the canonical Durianote domain. A question is optional on the same share URL and its selected timeline, details and photos can be read from initial HTML. The owner can copy a question and its published context."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.167"
+  slice: "32"
+  repository: {project: praneet-durianote, head: 196b8cb1f35b93f022e475a6b99f1f487f7ac3a4, branch: codex/share-question-32}
+  decision: memory/events/2026/12/02/20261202T112403_durianote_slice32_production_authorized.yaml
+  staging_closeout: memory/events/2026/12/02/20261202T111544_durianote_slice32_staging.yaml
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_GoEdNuhNHHfAJUM1erQC7EfnirUS}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_DazofeE89RX8V1aceZ6r2WK9GADW, prior_deployment: dpl_6qiVXYNKyBNURwn1usaJJEr2doTy}
+  database: {migration: "20261202040027"}
+  checks:
+    - "Production dry-run selected one additive migration. The live ledger confirmed it, the new create function grants execute to authenticated only, and counts remained three journals and three share links. Existing snapshots did not acquire a question."
+    - "The candidate came from the clean product head tested on staging. The protected candidate and canonical deployment had matching public route bytes. All 37 precache files returned 200. Payment and offer returned 404 and anonymous Office returned 401."
+    - "Malformed and missing share tokens and an unrelated photo returned 404 with no-store. At 390 px, the signed-out Chrome session opened an owner-provided previous link, showed ten records, opened the work table and photo viewer, and compared the endpoints as eight days without page errors or horizontal overflow."
+    - "The staging closeout records 184 passing Bun tests, owner create and clipboard checks, responsive UI, closure and expiry proof, and synthetic link tests with Claude, ChatGPT and Gemini."
+unresolved:
+  - "A new question and the clipboard fallback were exercised end to end on staging. The production browser smoke used an existing link and created no live customer data."
+  - "Provider behavior was session-specific. Gemini needed copied context, and none of the three AI sessions read the code visible only inside the linked photo."
+next_action:
+  action: "Use the existing production share flow. If a service cannot open it, copy the question and context, and attach any photo that needs visual inspection."

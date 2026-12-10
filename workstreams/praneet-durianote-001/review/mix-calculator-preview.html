@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ลองเครื่องคำนวณอัตราผสม · Durianote</title>
+<link rel="stylesheet" href="./foundation.css">
+<style>
+:root{font-family:"Durianote Thai",system-ui,sans-serif;font-size:106.25%;color:#143d34;background:#f2f3ef}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;line-height:1.55}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #126750;outline-offset:2px}
+button:disabled{cursor:default;opacity:.56}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(1.5rem,4vw,2.35rem);line-height:1.25}
+h2{font-size:1.28rem;line-height:1.35}
+h3{font-size:1rem}
+small,.muted{color:#526459}
+small{font-size:.825rem}
+.layout{width:min(100% - 32px,1056px);margin:32px auto 48px;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));align-items:start}
+.intro,.guide,.app-content,.screen,.fields,.stack{display:grid;gap:12px;min-width:0}
+.intro{gap:20px}
+.eyebrow{font-size:.825rem;color:#526459;font-weight:700}
+.guide{padding:16px;background:#fff;border:1px solid #c4cbbd;border-radius:16px}
+.guide button{display:grid;justify-content:start;gap:0;text-align:start}
+.guide button small{display:block;font-weight:400}
+.guide button[aria-pressed=true]{background:#dee7c8;border-color:#82978b}
+.toolbar,.topline,.summary-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.pill{background:#ffe091;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.825rem}
+.control,.primary,.text-button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:1px solid #82978b;background:#fff;padding:8px 12px;font-weight:650;text-align:center;min-width:0;overflow-wrap:anywhere}
+.primary{min-height:52px;background:#126750;color:#fff;border-color:#126750}
+.text-button{border-color:transparent;background:transparent;color:#126750;padding-inline:4px}
+.calc-icon{width:1em;height:1em;flex:none}
+.app{background:#f2f3ef;border:1px solid #c4cbbd;box-shadow:0 8px 32px #143d3414;border-radius:16px;min-width:0}
+.app-head{border-bottom:1px solid #c4cbbd;padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:1.28rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.brand img{width:34px;height:34px;object-fit:contain}
+.app-content{padding:16px;min-height:0}
+.screen{gap:16px}
+.panel{padding:12px;background:#fff;border:1px solid #c4cbbd;border-radius:12px;min-width:0}
+.search{margin:0}
+.shelf-door{display:flex;justify-content:flex-start;color:#126750;background:#fff;width:100%}
+.shelf-item{display:grid;gap:4px;min-width:0}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,3.7rem),1fr));gap:8px}
+.slots > *{display:grid;place-items:center;text-align:center;min-height:64px;min-width:0}
+.slots button{background:#dee7c8}
+.slots .empty{border-style:dashed;background:#fff}
+#home-edit[aria-pressed=true]{background:#dee7c8}
+.slot-hint,.feedback{font-size:.825rem;color:#526459;min-width:0}
+.feedback:empty{display:none}
+.spray-item{display:grid;gap:8px}
+.spray-quantity{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
+.spray-quantity label{flex:1 1 6rem}
+.spray-quantity button{min-height:48px}
+label.field{display:grid;gap:4px;font-weight:650;min-width:0}
+input,select{width:100%;min-height:48px;min-width:0;padding:8px 12px;border:1px solid #82978b;border-radius:12px;background:#fff}
+input::placeholder{color:#596c60}
+input[aria-invalid=true]{border-color:#8a3d12}
+dialog{color:#143d34;background:#f2f3ef;border:1px solid #c4cbbd;border-radius:16px;width:min(100% - 32px,520px);max-height:calc(100dvh - 32px);padding:0;overflow:auto}
+dialog::backdrop{background:#143d3470}
+.dialog-head{position:sticky;top:0;z-index:1;padding:12px 16px;background:#f2f3ef;border-bottom:1px solid #c4cbbd}
+.dialog-body{padding:16px;display:grid;gap:16px}
+.dialog-footer{position:sticky;bottom:0;z-index:1;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:#f2f3ef;border-top:1px solid #c4cbbd}
+#origin-label{color:#526459;overflow-wrap:anywhere}
+fieldset{min-inline-size:0;margin:0;padding:12px;border:1px solid #c4cbbd;border-radius:12px;background:#fff}
+fieldset legend{font-weight:750;padding-inline:4px}
+.base-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));gap:8px}
+.target{min-width:0}
+#multiplier{padding:0 12px;background:#fff;border:1px solid #c4cbbd;border-radius:12px}
+#multiplier summary{min-height:44px;padding-block:8px;color:#126750;cursor:pointer;font-weight:650}
+#multiplier > div{display:grid;gap:8px;padding-bottom:12px}
+#factor{max-width:9rem}
+.summary-panel{padding:12px 16px;background:#dee7c8;border:1px solid #c4cbbd;border-radius:12px;display:grid;gap:8px}
+.summary-panel output{font-size:clamp(1.4rem,5vw,2.15rem);font-weight:800;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.summary-panel .summary-line{border-top:1px solid #a4b796;padding-top:8px}
+#calc-feedback{color:#8a3d12}
+#use-value{width:100%}
+@media(max-width:580px){
+  .layout{margin:16px auto 32px}
+  .intro{gap:12px}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:94dvh}
+  .dialog-body{padding-block-end:max(16px,env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <symbol id="calc-icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7h8M8 11h1m3 0h1m3 0h1m-9 4h1m3 0h1m3 0h1m-9 4h1m3 0h1m3 0h1" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+</svg>
+<main class="layout">
+  <section class="intro" aria-labelledby="review-title">
+    <div class="stack">
+      <p class="eyebrow">ต้นแบบ · Slice 36</p>
+      <h1 id="review-title">เครื่องคำนวณอัตราผสม</h1>
+      <p>ลองเปลี่ยนจากถัง 200 ลิตรเป็น 5 ลิตร หรือปรับความเข้มข้น แล้วดูว่าต้องตวงหรือชั่งเท่าไหร่</p>
+    </div>
+    <nav class="guide" id="review-doors" aria-label="เลือกทางเข้าที่จะลอง">
+      <h2>เลือกทางเข้าที่จะลอง</h2>
+      <button type="button" class="control" data-screen="shelf" aria-pressed="true">ชั้นยา <small>ทางเข้าหลัก</small></button>
+      <button type="button" class="control" data-screen="today" aria-pressed="false">วันนี้ <small>ปักไว้ใช้ครั้งถัดไป</small></button>
+      <button type="button" class="control" data-screen="spray" aria-pressed="false">จดพ่นยา <small>นำยอดกลับไปที่รายการ</small></button>
+    </nav>
+    <small>ข้อมูลสมมติ · ต้นแบบไม่เชื่อมสมุดจริง การลองกรอกจะอยู่ในหน้านี้</small>
+  </section>
+  <section class="app" id="example-app" aria-label="ตัวอย่างหน้าจอ Durianote">
+    <header class="app-head">
+      <div class="brand"><img src="./brand/durian-gold.webp" alt="" width="34" height="34" onerror="this.hidden=true">Durianote</div>
+      <div class="topline"><span class="pill">Pro</span><a class="text-button" href="#review-doors">เปลี่ยนทางเข้า</a></div>
+    </header>
+    <div class="app-content">
+      <section class="screen" id="shelf">
+        <h2>ชั้นยา</h2>
+        <label class="field search">ค้นในชั้นยา<input type="search" id="shelf-query" placeholder="ชื่อสามัญ ยี่ห้อ หรือกลุ่ม"></label>
+        <button type="button" class="control shelf-door" data-open="shelf"><svg class="calc-icon" aria-hidden="true"><use href="#calc-icon"/></svg>คำนวณอัตราผสม</button>
+        <div id="shelf-item" class="panel shelf-item"><strong>ผลิตภัณฑ์ตัวอย่าง A</strong><small>พ่นยา · มีอยู่</small></div>
+        <p id="shelf-empty" class="muted" hidden>ไม่พบรายการที่ตรงกับคำค้น</p>
+      </section>
+      <section class="screen" id="today" hidden>
+        <h2>วันนี้</h2>
+        <div class="topline"><h3>ทางลัด</h3><button type="button" class="text-button" id="home-edit" aria-pressed="false">แก้ไข</button></div>
+        <div class="slots" aria-label="ทางลัด 4 ช่อง">
+          <span class="panel">ชั้นยา</span><span class="panel">ให้น้ำ</span><span class="panel">จดบันทึก</span>
+          <button type="button" class="control empty" id="home-slot" disabled aria-label="เพิ่มทางลัดช่องที่ 4">＋</button>
+        </div>
+        <p id="home-hint" class="slot-hint">กด «แก้ไข» แล้วเลือกช่องว่างเพื่อเพิ่มทางลัด</p>
+        <div class="panel stack"><h3>สวนตัวอย่าง</h3><small>ดูแลดอก</small></div>
+      </section>
+      <section class="screen" id="spray" hidden>
+        <div class="stack"><h2>จดพ่นยา</h2><small>สวนตัวอย่าง</small></div>
+        <div class="panel spray-item">
+          <h3>ผลิตภัณฑ์ตัวอย่าง A</h3>
+          <div class="spray-quantity">
+            <label class="field">ปริมาณที่ใช้<input id="spray-amount" aria-label="ปริมาณที่ใช้ ผลิตภัณฑ์ A" inputmode="decimal" placeholder="กรอกปริมาณ"></label>
+            <label class="field">หน่วย<select id="spray-unit" aria-label="หน่วย ผลิตภัณฑ์ A"><option value="cc">ซีซี</option><option value="g">กรัม</option></select></label>
+            <button type="button" class="control" data-open="spray"><svg class="calc-icon" aria-hidden="true"><use href="#calc-icon"/></svg>คำนวณ</button>
+          </div>
+          <p id="spray-feedback" class="feedback" role="status"></p>
+        </div>
+        <div class="panel spray-item">
+          <h3>ผลิตภัณฑ์ตัวอย่าง B</h3>
+          <label class="field">ปริมาณที่ใช้ (กรัม)<input aria-label="ปริมาณที่ใช้ ผลิตภัณฑ์ B" inputmode="decimal" value="3"></label>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<dialog id="slot-dialog" aria-labelledby="slot-title">
+  <div class="dialog-head toolbar"><h2 id="slot-title">เพิ่มทางลัดช่องที่ 4</h2><form method="dialog"><button class="text-button">ปิด</button></form></div>
+  <div class="dialog-body"><button type="button" class="control shelf-door" id="pin-tool"><svg class="calc-icon" aria-hidden="true"><use href="#calc-icon"/></svg>คำนวณอัตราผสม</button></div>
+</dialog>
+
+<dialog id="calculator" aria-labelledby="calc-title">
+  <div class="dialog-head toolbar"><h2 id="calc-title">คำนวณอัตราผสม</h2><form method="dialog"><button class="text-button">ปิด</button></form></div>
+  <div class="dialog-body">
+    <p id="origin-label"></p>
+    <fieldset>
+      <legend>อัตราตั้งต้น</legend>
+      <div class="base-fields">
+        <label class="field">ปริมาณสาร<input id="source-amount" inputmode="decimal" value="100" autocomplete="off"></label>
+        <label class="field">หน่วย<select id="unit"><option value="cc">ซีซี</option><option value="g">กรัม</option></select></label>
+        <label class="field">ต่อน้ำ (ลิตร)<input id="source-water" inputmode="decimal" value="200" autocomplete="off"></label>
+      </div>
+    </fieldset>
+    <label class="field target">น้ำที่จะผสม (ลิตร)<input id="target-water" inputmode="decimal" value="5" autocomplete="off"></label>
+    <section class="summary-panel" aria-label="ผลคำนวณ">
+      <p id="result-heading">ปริมาณที่ใช้ · อัตราเดิม</p>
+      <output id="mix-result" for="source-amount unit source-water target-water factor" aria-live="polite"></output>
+      <p class="summary-line" id="base-line" hidden><span>ที่อัตราเดิม 1×</span><strong id="base-result"></strong></p>
+      <p id="result-water" class="muted"></p>
+      <small id="calc-feedback"></small>
+    </section>
+    <details id="multiplier">
+      <summary id="multiplier-summary">ปรับความเข้มข้น</summary>
+      <div>
+        <label class="field">เท่าของอัตราเดิม<input id="factor" inputmode="decimal" value="1" autocomplete="off"></label>
+        <small>ตัวคูณเป็นค่าที่คุณเลือก ตรวจอัตราที่ระบุบนฉลากก่อนใช้</small>
+      </div>
+    </details>
+  </div>
+  <div class="dialog-footer" id="apply-footer" hidden><button class="primary" type="button" id="use-value">ใช้ยอดนี้</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const captions={shelf:'จากชั้นยา',today:'จากทางลัดหน้า «วันนี้»',spray:'สำหรับผลิตภัณฑ์ตัวอย่าง A'};
+const dialog=$('calculator');
+const fmt=new Intl.NumberFormat('th-TH',{maximumSignificantDigits:10});
+const textUnit=()=> $('unit').value==='g'?'กรัม':'ซีซี';
+const inputs=['source-amount','source-water','target-water','factor'];
+let origin='shelf',pinned=false,editing=false,lastResult=null;
+function number(id){
+  const value=$(id).value.trim().replace(',','.');
+  return /^\d*\.?\d+$/.test(value)&&Number.isFinite(Number(value))&&Number(value)>0?Number(value):null;
+}
+function calculate(){
+  const [quantity,baseWater,targetWater,factor]=inputs.map(number);
+  inputs.forEach(id=>$(id).setAttribute('aria-invalid',String(number(id)===null)));
+  const base=quantity&&baseWater&&targetWater?quantity/baseWater*targetWater:null;
+  const total=base&&factor?base*factor:null;
+  const valid=Number.isFinite(total)&&total>0;
+  lastResult=valid?{base,total,targetWater,factor}:null;
+  $('mix-result').textContent=valid?fmt.format(total)+' '+textUnit():'—';
+  $('result-heading').textContent=factor&&factor!==1?'ปริมาณที่ใช้ · '+fmt.format(factor)+'×':'ปริมาณที่ใช้ · อัตราเดิม';
+  $('multiplier-summary').textContent='ปรับความเข้มข้น'+(factor&&factor!==1?' · '+fmt.format(factor)+'×':'');
+  $('base-line').hidden=!valid||factor===1;
+  $('base-result').textContent=valid?fmt.format(base)+' '+textUnit():'';
+  $('result-water').textContent=targetWater?'สำหรับน้ำ '+fmt.format(targetWater)+' ลิตร':'';
+  $('calc-feedback').textContent=valid?'':'กรอกตัวเลขที่มากกว่าศูนย์ให้ครบ';
+  $('use-value').disabled=!valid;
+}
+function openCalc(from){
+  origin=from;
+  $('origin-label').textContent=captions[from];
+  $('apply-footer').hidden=from!=='spray';
+  calculate();
+  dialog.showModal();
+}
+document.querySelectorAll('[data-screen]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-screen]').forEach(tab=>{
+    const active=tab===button;
+    tab.setAttribute('aria-pressed',String(active));
+    $(tab.dataset.screen).hidden=!active;
+  });
+  if(matchMedia('(max-width: 580px)').matches)$('example-app').scrollIntoView();
+}));
+document.querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openCalc(button.dataset.open)));
+[...inputs,'unit'].forEach(id=>$(id).addEventListener('input',calculate));
+$('shelf-query').addEventListener('input',()=>{
+  const show='ผลิตภัณฑ์ตัวอย่าง a พ่นยา'.includes($('shelf-query').value.trim().toLowerCase());
+  $('shelf-item').hidden=!show;
+  $('shelf-empty').hidden=show;
+});
+function paintSlot(){
+  const slot=$('home-slot');
+  $('home-edit').textContent=editing?'เสร็จแล้ว':'แก้ไข';
+  $('home-edit').setAttribute('aria-pressed',String(editing));
+  slot.disabled=!editing&&!pinned;
+  slot.classList.toggle('empty',!pinned);
+  slot.textContent=pinned?'คำนวณอัตราผสม':'＋';
+  slot.setAttribute('aria-label',pinned?'คำนวณอัตราผสม':'เพิ่มทางลัดช่องที่ 4');
+  $('home-hint').textContent=pinned?'ปักเครื่องคำนวณไว้ในช่องที่ 4 แล้ว':editing?'แตะช่องว่างเพื่อเลือกทางลัด':'กด «แก้ไข» แล้วเลือกช่องว่างเพื่อเพิ่มทางลัด';
+}
+$('home-edit').addEventListener('click',()=>{editing=!editing;paintSlot();});
+$('home-slot').addEventListener('click',()=>{if(editing)$('slot-dialog').showModal();else if(pinned)openCalc('today');});
+$('pin-tool').addEventListener('click',()=>{pinned=true;editing=false;paintSlot();$('slot-dialog').close();$('home-slot').focus();});
+$('use-value').addEventListener('click',()=>{
+  if(origin!=='spray'||!lastResult)return;
+  const {total,targetWater,factor}=lastResult;
+  $('spray-amount').value=String(Number(total.toPrecision(10)));
+  $('spray-unit').value=$('unit').value;
+  $('spray-feedback').textContent='ใช้ยอด '+fmt.format(total)+' '+textUnit()+' สำหรับน้ำ '+fmt.format(targetWater)+' ลิตร · '+fmt.format(factor)+'×';
+  dialog.close();
+});
+</script>
+</body>
+</html>

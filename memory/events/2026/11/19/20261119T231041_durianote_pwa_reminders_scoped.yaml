@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T231041_durianote_pwa_reminders_scoped
+type: closeout
+recorded_at: "2026-11-19T23:10:41.053382+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Installable PWA and original-record reminders.
+outcome:
+  status: planning-checkpoint
+  summary: Inspected existing manifest and service worker and absence of current reminder implementation; revised Slice4 into installation, durable appointments and background push checkpoints with mobile proof gates. No product code or live notification settings changed.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.55"
+  slice: "4"
+  repository:
+    head: c148670746adc1948cc3cbc5b06560ab6e252b2d
+    branch: hq/20261111
+  product_head: d857c9ead50e4752fb188bd3b4460f9fbb8febec
+  local_sources:
+    - checkouts/praneet-durianote/vite.config.js
+    - checkouts/praneet-durianote/web/public/manifest.webmanifest
+    - checkouts/praneet-durianote/web/garden-timeline.js
+  research:
+    - https://web.dev/learn/pwa/installation-prompt
+    - https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers
+    - https://supabase.com/docs/guides/functions/schedule-functions
+unresolved:
+  - Real push sender, scheduler credentials/runtime access and physical Android/iPhone delivery are not yet implemented or verified.
+  - Public-trial first-time Google login and Android photo acceptance remain open; 14 legacy pending rows are preserved, not replayed or removed.
+  - Broader Slice22 acceptance, staged-data cleanup, export, OCR and billing remain separate; HQ integration is outstanding.
+next_action:
+  action: Implement 4A installation/device readiness, then durable appointments and server dispatch with closed-phone proof.

@@ -1,0 +1,64 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T123243_mumate_home_v3_slice13_on_production
+type: closeout
+recorded_at: "2026-12-10T12:32:43+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 13: release home v3 and FOMO to production in one promote."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "13"
+  summary: >-
+    Home v3 is on production. The agent ran promote-production on the owner's word at 11:46 on 2026-12-10; it took the
+    pair staging ran. mootech-fe went from 17ea30cd to 3c6c4e98 and bazi-sft-dataset from 0d546940 to 79d8713. The
+    teammate's work was already merged in both, with no open pull request left, so the one promote carried it. The
+    parts slice 30 closed are closed on production.
+  seen_on_production:
+    - "ops-status passes, cron-check agrees, fe and bazi are healthy on the promoted versions, and 0 of 1,817 requests failed with 5xx in the five minutes after."
+    - "With the owner's account: home v3 renders with today's open count; calendar, ดวงของฉัน, the shop and a friend's page open."
+    - "The checkout says 1 เดือน for Mumate + monthly and 1 ปี for Mumate Pro yearly. No payment was made."
+    - "Closed: the friend picker lists only friends the member typed in, a friend's page offers no friend reading, both push settings routes answer 404, the notification settings have no ปฏิทินดวง and no time, /taisui-2570 and /v2/newyear are 404, and no Limited time popup opened on home."
+    - "GA: signed out, home sends page_view titled หน้าแรก · MuMate, not (not set); GTM version 5 loads."
+  promote_carried_besides_home_v3:
+    - "The teammate's admin-only printed planner, /ops/planner (bazi PRs 91 and 92). On staging it answers 401 without the admin secret and a full 365-day book with it; its printed look was not checked."
+    - "The teammate's fe merges since 2026-11-24: gender and birth on one page, home v3 round 1, the element finder without login, friend reading, the daily push, the new-year page and one spelling fix. The closed ones among them stay closed."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.4"
+  slice: "13"
+  repository:
+    head: "50ec0227addaaf8d481396a53e236d5d6bc24f3f"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/10/20261210T123241_mumate_home_v3_slice13_promote_decided.yaml
+  release_run: https://github.com/mojisejr/mumate-infra/actions/runs/48474515864
+  production: "fe 3c6c4e98f1580f8618675de22af36b20f5143486, bazi 79d8713f502f6340fb354ce7c1b0b461cb2e9662"
+  bazi_checks: "At 79d8713: tsc clean; 1,843 tests pass and 9 fail. The same 9 fail at 3eadfc3 and at the old production version 0d546940."
+  owner_statements:
+    - "ถ้าไม่มีอะไรต้องตัดสินใจแล้วให้ขึ้นไปเลยครับ !"
+    - "เสร็จแล้ว commit ได้"
+
+unresolved:
+  - "Opening the closed parts (popup, friend reading, friends in the app, morning push, calendar pushes) is not in any slice. This is the plan's last slice, so once it reaches main Wake stops listing this work unless the owner adds one."
+  - "The popup's, friend reading's and the pushes' own defects from the review are not fixed; each is fixed before its part opens, then it is opened for the owner's member id, checked, and set on."
+  - "Opening the morning push also needs its schedule back in vercel.json and a row in mumate-infra cron.tsv; the calendar pushes need their timers."
+  - "Going back: rollback-production returns to fe 17ea30cd and bazi 0d546940. It is clean while friends in the app stay closed; once that opens it needs a data step first, not yet written."
+  - "Seven members, six of them active, have a chart that changes on first open, as mootech-fe PR 978 intends; someone may ask."
+  - "GA counts one load of home as two page_view and two scroll. The container has no page_view tag, so GA's own history measurement is the likely cause; not fixed."
+  - "GA key events promo_offer_buy and friend_reading_open can only be marked once real events arrive; both belong to closed parts. GA Realtime and the Exploration were not opened."
+  - "The planner, before it is sold: its worship list is the same for every customer though the page says it is theirs alone, and an unknown birth time is read as 12:00 without saying so. For the teammate."
+  - "A result whose friend row is deleted hides the birth even for a typed-in friend."
+  - "verify-architecture fails on four fe lines outside this workstream, two of them on payment pages."
+  - "Carried: the owner's own look at slices 25 to 27, D9 to D14, the ปีชง and new-year release day, the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner decides whether opening the closed parts becomes a slice of this plan."

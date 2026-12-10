@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T141450_mumate_taisui_2570_deploy_image_retention_merged
+type: closeout
+recorded_at: "2026-11-29T14:14:50+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Finish the owner-authorized side fix: merge the deploy image retention and put it on both hosts."
+
+outcome:
+  status: side-fix-merged-on-hosts
+  slice: "10"
+  summary: >-
+    A record of a side fix, not the slice's delivery. On the owner's word ("merge ให้ผมเลยครับแล้วทำต่อให้
+    เรียบร้อย") mumate-infra PR 73 was merged as 3a52578, and /opt/mumate on mumate-2 and mumate-prod-1 was
+    fast-forwarded to it. No service was restarted and no image was removed by this step; each host trims
+    its old images on its next healthy deploy.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "5eb8c62b4fea743e6fc0b7bce85e2dbda13cd63d"
+    branch: hq/20261111
+  owner_statements:
+    - "merge ให้ผมเลยครับแล้วทำต่อให้เรียบร้อย จากนั้น สรุปให้ผมหน่อย ขอ next action ด้วย"
+  pr_record: memory/events/2026/11/29/20261129T140537_mumate_taisui_2570_deploy_image_retention_pr.yaml
+  mumate_infra:
+    pull_request: https://github.com/mojisejr/mumate-infra/pull/73
+    head_sha: "1d7e2457e9a225c76420d2581ac996cdff76a1fa"
+    merge_commit: "3a525781f3587e77fa94f482ee0407c79b55a4c3"
+    base: main
+  hosts:
+    - "mumate-2 and mumate-prod-1: git pull --ff-only from b45fd75 to 3a52578, three files changed; bash -n passes on bin/_lib.sh and bin/deploy.sh; no tracked file was modified on either host."
+    - "Every container on both hosts stayed up and healthy; the pull changes scripts only."
+    - "A preview of keep_recent_images with docker rmi replaced by a no-op, nothing deleted: on mumate-2 the next healthy deploy would remove 10 mootech-fe images; on mumate-prod-1 it would remove 48 of 66 app images and keep the newest five per app plus the tags .env and last-good name. mumate-prod-1 has 48 GB free (39% used)."
+
+unresolved:
+  - "Carried from 20261129T135217: the production discount code (TAISUI_PRO_CODE), the release day, the teammate's friend reading and migrations 0041 and 0042 before the next promote, the production database size on Supabase, and the owner's four-path staging walk."
+  - "bin/staging-db.sh asks for 5.2 GB free while the newest dump is about 10 GB of SQL."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner walks the four paths on app.staging.mumate.co/taisui-2570 with his one account, in the order recorded at 20261129T101433, and names the release day and the production discount code."

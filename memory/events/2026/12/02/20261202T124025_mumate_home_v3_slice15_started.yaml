@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T124025_mumate_home_v3_slice15_started
+type: decision
+recorded_at: "2026-12-02T12:40:25+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 15 of plan revision 1.4: the course-finished screen."
+  scope:
+    - "mootech-fe: /course/<slug>/done from Figma lc-06 (55745:327), reached when the last episode is learned; the reward line shows only when the engine confirms it was paid."
+  out_of_scope:
+    - "Figma's ใช้เวลา stat and สิ่งที่ปลดล็อก box: the app records no watch time and has no badge or self-reading mode to unlock."
+    - "Production; it waits for slice 13."
+
+outcome:
+  status: decided
+  slice: "15"
+  decision: >-
+    Under the owner's word for revision 1.4 ("ทำ 1 - 7", "ของส่วนที่ไม่ต้องรอใครก่อนให้เสร็จ พร้อม test เลย"), slice 15
+    starts after slice 14's pull request (mootech-fe PR 1002). The share button keeps Figma's "+10 QI" because the
+    engine's share line pays 10 QI once a day, the same as the home share.
+  owner_statements:
+    - "ทำ 1 - 7 =v"
+    - "ของส่วนที่ไม่ต้องรอใครก่อนให้เสร็จ พร้อม test เลย"
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "15"
+  repository:
+    head: "b5eb0dc52a6bb5b007487e288c4b06ac10a28545"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T123950_mumate_home_v3_slice14_pr_opened.yaml
+
+unresolved:
+  - "Carried: PR 1002, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Build slice 15, test it, and open its pull request."

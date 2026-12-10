@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T063622_durianote_28c_28d_preview_database_pending
+type: closeout
+recorded_at: "2026-12-01T06:36:22+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Prepare 28C and the 28D Lite release rehearsal for hosted staging verification.}
+outcome:
+  status: lite-preview-ready-hosted-staging-verification-pending
+  summary: "Implemented copy retention and the account-attribution pause. Published two protected Preview builds pointed at the staging database. Held both shared staging aliases at their earlier release pending the database migration and smoke test."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.154"
+  slice: "28"
+  checkpoints: ["28C", "28D"]
+  repository: {project: praneet-durianote, head: 2d2a34ea322a3e22aded72c1e18a82c3512b6198, branch: codex/lite-production-28}
+  migration: supabase/migrations/20261130232417_share_copy_retention_and_lite_privacy.sql
+  proof: supabase/tests/public-story-links.sql
+  preview:
+    main: {deployment: dpl_2SEiuF6eefQ1ctv7njSszkrgSBux, origin: "https://durianote-l1452viw2-nons-projects-2ee1d9ee.vercel.app"}
+    public_reader: {deployment: dpl_BuKGVPCrvU3n36DTWXWvXZnDtU6E, origin: "https://durianote-pnpy7zrg5-nons-projects-2ee1d9ee.vercel.app"}
+  checks:
+    - "Production-baseline synthetic PostgreSQL rehearsal preserved the Pro quota, old journal and Office owner, and omitted the commerce schema. The new retention SQL purged published text and image bytes after close and on expiry, preserving originals and blocking reads immediately. Simulated the scheduler locally and confirmed the purge function is unavailable to anon and authenticated roles."
+    - "The simulated reader signup made a first Lite write, left the link visit unlinked and increased only the campaign's open count. Aggregate Office usage and retention SQL passed. Dumped and restored the synthetic candidate database, then verified the old record and Pro quota again."
+    - "Chrome used final built assets with a mocked Google PKCE exchange and mocked backend to travel from a shared link to the first saved Lite entry, including an old visit query. No visit traveled in the callback and no campaign join RPC ran."
+    - "Office showed opens without account conversion figures and the public timeline compared correctly at 320, 390, 1280px and 320px at 170% text with fixtures. The service worker update waited while the test tab was open, kept its draft marker, then activated and removed the old cache. The staging Open Graph cover returned a valid PNG."
+    - "All 179 Bun tests passed. Both Vercel builds are Ready Preview targets. The Lite build omits offer and payment routes. The production Welcome content hash matched the original."
+unresolved:
+  - "Hosted database work is blocked because the Supabase connector cannot access durianote-staging, the CLI has no session, and the Mac running the authenticated Dashboard is locked. Staging migration history, real pg_cron runs, the selected-copy purge and the live account-linkage pause remain unverified."
+  - "28D still needs a single verified hosted release, fresh Google signup and first record, old-journal/Pro and Office smoke tests, LINE/Facebook native previews and installed-device PWA proof. The local PWA test covered Chrome's service worker, and did not use an installed phone app."
+  - "Final privacy controller and contact info, native mail handoff and verified production recovery point remain open. Existing sandbox payment capability is separate from the Lite Preview; the rehearsed Lite database excludes commerce."
+next_action:
+  action: "Once the owner unlocks the Mac, verify the staging project and migration inventory, deploy the reviewed SQL and prove the scheduler with disposable shares. Then switch both staging aliases and finish the 28D hosted smoke tests. Review with the owner before 28E."

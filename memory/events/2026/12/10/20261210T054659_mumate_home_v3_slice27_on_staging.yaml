@@ -1,0 +1,68 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T054659_mumate_home_v3_slice27_on_staging
+type: closeout
+recorded_at: "2026-12-10T05:46:59+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 27, no bold chart labels at all for in-app friends, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "27"
+  summary: >-
+    Slice 27 is on staging. mootech-fe PR 1015 was squash-merged as 7106853.
+    - For an in-app friend the server drops every bold label that opens a paragraph, including Thai-only chart labels
+      such as "มะโรง×จอ", and turns any other ** into plain text. The reading's text stays. A typed-in friend is
+      unchanged.
+    - The PR also fixes scripts/quota-indicator-ui.test.tsx. Its three failing cases were caused by this workstream's
+      own slice 11 (mootech-fe #998, 2026-12-02), which added an in-app friends read to the compatibility screen; the
+      test counted every fetch and saw 2. It now counts /api/v2/quota reads only, and a real double quota read still
+      fails all three cases. Records from 2026-12-02 to 2026-12-09 that called this failure "not this lane's" were
+      wrong. The full suite now passes: 356 files.
+    The push still needed --no-verify, on the owner's word ("push + merge เลย"): the hook's verify-architecture gate
+    fails on four lines already on main from September, outside this workstream (ban-inline-identity-import in
+    pages/v2/fortune/sage.tsx, pages/v2/shop/checkout.tsx and pages/v2/shop/qrcode.tsx; no-arbitrary-tailwind-default-props
+    in features/v2-shell/components/AppHeader.tsx).
+    On staging, in the owner's browser on the staging test account, the agent re-opened typed-in friend 183aa56e: the
+    page said "ดูซ้ำฟรี — ไม่หักชี", 11 labels showed bold, and no raw ** was left. The in-app path was not seen,
+    because the account has no in-app friend; RF5 and FR12 cover it.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.1"
+  slice: "27"
+  repository:
+    head: "2b3b7e5b943e2dd6d1ddc74c310a8c686f36dac4"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/10/20261210T052341_mumate_home_v3_rev21_slice27_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1015
+    merge_commit: 7106853507e0abcbd71bb9c448bcb4ff4fef9eb2
+    base: main
+  local_checks:
+    - "RF5 (new) and FR12 pass; with slice 26's rule put back they fail."
+    - "quota-indicator-ui passes 11 of 11; with a second quota read added to useQuota its three cases fail."
+    - "Full vitest: 356 files pass, 25 skipped. tsc clean, eslint 0 errors on touched files, npm run build passes with the VAPID gate."
+  staging: "/api/health sha 7106853; mumate-2 deploy 2026-12-09T22:45:44Z FE 7106853 with BAZI f2462dd"
+  owner_statements:
+    - "แก้ในชิ้น 27 เลย"
+    - "push + merge เลย"
+
+unresolved:
+  - "verify-architecture fails on main on four lines outside this workstream, so every fe push needs --no-verify on the owner's word until the team fixes them."
+  - "Plain text in a reading can still name a pillar for an in-app friend; only labels are removed."
+  - "Before the release the owner wants GA tags in place; what that covers is not yet decided."
+  - "The team staging test with two named testers (slice 13 acceptance) has not started."
+  - "At release: create the popup code (flat ฿100, V2_PRO_MONTHLY only, 14 days, once per member), set LIMITED_OFFER_PACKAGE, LIMITED_OFFER_CODE and FRIEND_READING_ENABLED=on, install the production timers at the D6 times, re-run the 0042 backfill INSERT; the owner presses the promote."
+  - "Carried: HEIC phone model and error text, the owner's own look at slices 25 to 27 on staging, D9 to D14, ปีชง release day and TAISUI_2570_LIVE, the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Settle what GA tagging the release needs, then the team staging test and slice 13."

@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261112T045233_mumate_manychat_ebook_subscriber_id_rounding
+type: closeout
+recorded_at: "2026-11-12T04:52:33+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: >-
+    Find why some paid deliveries are refused with 'Subscriber does not exist'
+    (the owner asked whether ManyChat support is needed or a longer delay would
+    do), then fix it on the owner's "แก้เลย".
+  scope:
+    - "mumate-ebook-bot src/manychat.ts and its test; a read-only query of the production ebook_order table; public web sources."
+
+outcome:
+  status: in-progress
+  slice: "4"
+  completed:
+    - "Cause: src/manychat.ts converted the subscriber id with Number(id) in sendText, sendFlow, addTag and setField. ManyChat ids are 17 digits, above 2^53, so some are rounded to an id that does not exist. getInfo sends the id as a string, which is why it always found the contact."
+    - "Production check (rolled-back read through bin/prod-sql.sh; only order numbers and exact/rounded printed, no ids): Number() rounds the id of orders 2, 5, 6, 7 and 9, exactly the 5 refused orders, and of none of orders 1, 3, 4, 8, 10 and 11."
+    - "Web: a ManyChat community thread reports the same failure, with the last digit rounded and ManyChat answering 'Subscriber does not exist'. No source reports a delay fixing it, and the 1/5/30 min retries and later resends here all failed. Support is not needed."
+    - "mumate-ebook-bot PR 10 (draft, branch fix/exact-subscriber-id, commit 543ae6b): post() writes the digits as received into the JSON and refuses a non-digit id without calling ManyChat; new tests send a 17-digit id that Number() rounds through all four calls. bun test test/ 71 pass, 2 skipped (Postgres); tsc clean; the 2 new tests fail on the old code."
+  not_verified:
+    - "A real delivery to a previously refused contact; it comes after the promote."
+    - "Whether the live flow's funnel External Requests send {{user_id}} unquoted; if so, funnel ids are rounded on arrival (counts only)."
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  decision: memory/events/2026/11/11/20261111T050901_mumate_manychat_ebook_rev07.yaml
+  repository:
+    head: "39dd85637a1486c80ac937021c6d983d097248f4"
+    branch: hq/20261111
+    working_tree: this-closeout-only
+  product:
+    repository: mumate-ebook-bot
+    branch: fix/exact-subscriber-id
+    head: "543ae6b98225176e210aa9f4efd88b9e5b0955bd"
+    pull_request: 10
+
+unresolved:
+  - "PR 10 waits for the owner's merge, then a staging run and the production promote on the owner's word."
+  - "Until then, about half of new buyers (those whose id rounds) still get a red card and an admin sends by hand."
+  - "After midnight the bot still accepts 95 and the flow still says 95 and 'ถึง 11 พ.ย.', held on the owner's word until the team decides."
+  - "The unsent broadcast draft (Drafts 31312420) is still in ManyChat; delete it or leave it."
+  - "Owner pays Slip2Go (2026-11-16 23:59) and ManyChat Pro (2026-11-17)."
+  - "Slice 5 waits for the team's Meta token."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    Owner reviews and merges mumate-ebook-bot PR 10; then promote to
+    production on the owner's word and watch the next refused-id buyer get the
+    E-Book from the bot.
+  acceptance_check:
+    - "Slice 4 acceptance in workstreams/mumate-manychat-ebook-001/slices/4.md."

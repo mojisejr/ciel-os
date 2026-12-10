@@ -1,0 +1,99 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T192347_mumate_taisui_2570_home_v3_component_map
+type: closeout
+recorded_at: "2026-11-29T19:23:47+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Split the remaining home v3 work into components, and say for each whether it can be built on home alone, needs data another page already has, or waits on other work."
+
+outcome:
+  status: review-recorded
+  slice: "10"
+  summary: >-
+    A record of a read-only review, not a delivery; no code changed. It follows the gap review at
+    20261129T163645. The owner proposed going through home one component at a time, so each item below is
+    classed by what it touches: A builds on home alone with data home already has; B reads data another page
+    already serves, without changing that page; C waits on new backend work, the teammate's work, or an owner
+    decision. Read from mootech-fe origin/main bb1a82d and the Figma Add Shortcut flow 55755:5168.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "54a637f725f4b9667106349e267aa40d105938f2"
+    branch: hq/20261111
+  basis: memory/events/2026/11/29/20261129T163645_mumate_taisui_2570_home_v3_gap_review.yaml
+  owner_statements:
+    - "closeout หน่อยว่าเราเจออะไรบ้าง เดี่ญวเราจะไปกกันทีละ component เลยดีมั๊ยหละ แล้วเราจะได้รู้ว่าอันนี้ทำได้เลย โดยไม่ยุ่งกับหน้าอื่นหรือ ว่าต้องไปทำหน้าอื่นมาก่อน หรือว่า ต้องลิงค์กับ codebase. เดิมยังไง"
+  code: "mootech-fe origin/main bb1a82d"
+  design: "Figma g2tyfcBQNU7CNlHBxQr3PL: Home v3 55755:915, Add Shortcut flow 55755:5168 (six steps, all on home: empty box, a bottom sheet with + ปัก, 2/4, back on home with a toast, 4/4 with the rest greyed, full row with แก้ไข)."
+  components:
+    - name: "ฟีเจอร์โปรดของฉัน box and the pin sheet"
+      class: A
+      touches: "features/v2-home/ShortcutBar.tsx and shortcuts.ts; the sheet reuses SheetShell from v2-profile kit"
+      notes: "The whole six-step flow happens on home. Every item in the design's list already has a page in features/v2-service/services.ts: siamsi, ดูดวงคู่, ไพ่ออราเคิลเคี้ยงคุง, ไพ่จิตวิญญาณแดนสวรรค์, Your Life Code (one-book), เช็คเบอร์มงคล (phone-number), สมุดแมนิเฟสต์. Moving the box under the fortune card is a reorder in V2HomeScreen. Members who already saved four shortcuts keep them (localStorage mumate:home-shortcuts-v1); empty slots are for new members only. Owner decision: empty slots as the design shows, or today's four defaults."
+    - name: "Fortune card look: the blue card, the grade box and progress bar"
+      class: A
+      touches: "features/v2-shell/components/DailyFortuneCard.tsx, variant home only"
+      notes: "percent and grade already come from /api/home-fortune. The card is shared with ปฏิทินดวง, so the change must stay inside the home variant and the calendar must be checked unchanged."
+    - name: "ดูดวงฉันแบบเต็ม button"
+      class: A
+      notes: "A link only. Owner decision: where it goes (the calendar's day page or ดวงของฉัน)."
+    - name: "Compatibility button copy ดูบริการทั้งหมด"
+      class: A
+      notes: "One string in V2HomeScreen; copy is the owner's call."
+    - name: "สีมงคลวันนี้"
+      class: B
+      source: "lib/v2-calendar/day-detail.ts (almanac colors), shown today by features/v2-calendar/components/day-detail/LuckyColors.tsx; free members already see it there"
+      notes: "Home needs the same almanac read, either added to /api/home-fortune or as a second call; the calendar page is not changed."
+    - name: "สีตามพื้นดวง"
+      class: B
+      source: "favorableElementsTh with the engine's READING_COLORS, used by features/v2-destiny/components/DestinyScreen.tsx"
+      notes: "Needs a light read of the member's favourable elements; must not add to the destiny cache whose growth is deferred at 20261129T143338."
+    - name: "Seven-day strip"
+      class: "B, with an owner decision"
+      source: "pages/api/v2/calendar-month.ts (per-day fortune)"
+      notes: "That route is paid-only by design (free gets allowed false) and a cold month costs about 6.8 s upstream. Owner decision: show the strip to free members (it gives away part of the paid calendar), to paid only, or as a locked teaser."
+    - name: "อัพเกรด pill with the -50% tag"
+      class: "B, with an owner decision"
+      source: "features/v2-shell/header-badge.ts already has the upgrade badge; -50% comes from features/v2-home/limited-offer.ts"
+      notes: "The tag shows only while LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE are set; the package, code and price are the owner's."
+    - name: "FOMO 11 (+5 free QI on the chip) and 01 (check-in streak)"
+      class: B
+      source: "/api/qi-wallet history and /api/qi-catalog daily_login, with the streak rule in features/v2-qi/components/QiCheckinScreen.tsx"
+      notes: "Home already calls /api/qi-wallet?history=0; it would need the history. The streak counting should be shared, not copied."
+    - name: "FOMO 12 ฟรีวันนี้ badge and FOMO 02 free uses left"
+      class: B
+      source: "/api/qi-entitlements quota, read today by features/v2-account/components/AccountScreen.tsx"
+    - name: "แชร์ให้เพื่อน"
+      class: C
+      notes: "Needs a share image for the day's fortune and a landing for the friend who opens it. The pattern exists (what-if buildShareCard, the ปีชง share card) but the landing and whether it carries a referral are decisions and touch another page."
+    - name: "FOMO 03 and the friends-opened-today line"
+      class: C
+      notes: "No count of today's opens or of friends who opened exists anywhere in fe; needs new tracking and an API."
+    - name: "FOMO 04 a friend's compatibility result"
+      class: C
+      notes: "Rests on the teammate's friend reading (PR 976), which cannot work until migration 0041, the bazi friend_reading line and a switch exist (20261129T163337)."
+    - name: "Limited time popup"
+      class: C
+      notes: "Code exists. Waits on the artwork, the timing decision (meeting Q8), and a source on its checkout link, which touches the shop or checkout page."
+    - name: "Favourites synced across devices"
+      class: C
+      notes: "Needs a table and an API; the design does not require it."
+    - name: "โหมดเซียน and the Sinse blocks"
+      class: C
+      notes: "Hidden by the team on 2026-11-09; bringing them back is a team decision."
+
+unresolved:
+  - "Owner decisions before building: empty favourite slots or defaults; where ดูดวงฉันแบบเต็ม goes; the seven-day strip for free members; the offer package and code behind -50%; the share landing; popup timing (Q8)."
+  - "Home v3 is not in plan revision 0.15; building any component needs the owner to authorize it as a slice, or to hand it to the teammate who built round 1 (PR 980)."
+  - "Carried from 20261129T163645 and 20261129T160052: the teammate asks, the release day and production discount code for ปีชง, the five sample pages for the owner to delete, and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner picks the first component; the agent's lean is the favourites box and pin sheet, then the fortune card's look and buttons, then today's lucky colours, then FOMO 11, 12 and 01."

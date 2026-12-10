@@ -1,0 +1,64 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T155403_mumate_taisui_2570_owner_staging_walk
+type: closeout
+recorded_at: "2026-11-29T15:54:03+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.15: the owner walks the four recorded paths on staging with his one account."
+
+outcome:
+  status: staging-walk-passed
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. The owner walked app.staging.mumate.co/taisui-2570
+    on his phone with one account, step by step, while the agent set levels and read the staging access log and
+    database (flags and counts only). All four paths passed on staging fe bb1a82d: the level offers, the Google
+    path, a new member from the owner's own red-packet link through the ask-before-create question, and the merge
+    back. One gap is recorded: a member who is already signed in with an unowned LINE identity is sent to the
+    question before tapping, and then lands on home. The account was put back as it was.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "eed22b0f5c8ef06b43be02f9250537835e3b1caa"
+    branch: hq/20261111
+  order_from: memory/events/2026/11/29/20261129T101433_mumate_taisui_2570_slice10_release_fixes_staging.yaml
+  owner_statements:
+    - "คุน walk ผม step by step กันเลยครับผมทำอะไรคุนทำอะไร แล้วเราไปกันทีละขั้น"
+    - "คุนเปิดเป็น plus ให้ผมเลย"
+    - "1D matches"
+    - "เยี่ยม ผ่านเลยครับ"
+    - "กลับมาหน้า ปีชง ต่อเลย แล้ว กรอกวันเกิด บันทึกใน app ให้เสร็จเลย ... มี confetti +6 +100 ด้วย โอเคเลย"
+    - "Merged"
+  staging: "mumate-2, fe bb1a82dd, database refreshed at 20261129T135217; payments are real money, and none was made."
+  walks:
+    levels:
+      - "The account was already Plus (an active Plus Yearly; the Pro Monthly row had expired), so the first look was the Plus walk. The LINE login returned to the page and read the saved chart with no birth question. The 100 QI sheet was the app's existing LINE OA reward."
+      - "Plus: the count and the shop showed the upgrade words; confirmed by the owner."
+      - "Pro, granted by the agent in the staging database the way /ops applyTier grants (OPS_COMP): the thanks line and no offer; /api/taisui/me and /api/taisui/reading answered 200."
+      - "Free, by the applyTier revoke steps: the Pro sell button, sub-line and second button; confirmed by the owner (\"1D matches\")."
+    google:
+      - "The owner unlinked LINE, signed in with Google, opened the page, linked LINE from the page's step card and logged in with LINE. The access log shows unlink 200, the Google callback, the link start and callback for LINE, then the LINE login and the OA claim 200. Afterwards one account holds google and LINE."
+    red_packet_new_member:
+      - "First try: LINE's in-app browser still held a LINE session whose identity had just been unlinked, so the app's self-heal sent the owner to /v2/welcome-back before he tapped anything. He chose a new account; it was created at /v2, onboarding saved its birth there, and the app's referral flow redeemed the owner's code. The page never left its return marker (only its own login button does), so he landed on home and the packet was not opened."
+      - "Second try, after signing out in LINE's browser: the packet card stayed, the owner tapped its LINE login, answered the question with a new account, and was back on /taisui-2570 within a second of registering. The access log shows /api/taisui/packet 200 once and the OA claim 200 (the owner saw +6 and +100), then save-birth 200 and the reading 200; the new account has its birth date and gender."
+    merge:
+      - "Twice from /v2/settings/connected in a browser: merge preview 200 and merge confirm 200. Afterwards the owner's account holds google and LINE, and the two staging accounts made by the walk hold no provider."
+  restored: "The owner's subscription and legacy payment rows on staging were put back to their state before the walk; the comp row the walk added was removed."
+
+unresolved:
+  - "A visitor already signed in with an unowned identity is moved to the ask-before-create question as soon as the page opens, and then lands on home without the red packet. Seen only when a session outlives an unlink, as in this walk; a new visitor arrives signed out. Workaround: none needed for release."
+  - "In the red-packet path the member returns to the page before home's onboarding, so the app's referral redemption does not run and the sender gets no referral credit; the packet pays the receiver only, as plan revision 0.8 describes. Whether the sender should also get referral credit is the owner's call."
+  - "The walk created two staging accounts with no login left; they stay until the staging database is next refreshed."
+  - "Carried from 20261129T143338: the production discount code (TAISUI_PRO_CODE), the release day, the teammate's friend reading and migrations 0041 and 0042 before the next promote, the deferred destiny cache size, and \"ไม่จำกัด\" if Pro chat is capped (Q15)."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner names the release day and the production discount code; the agent then sets TAISUI_PRO_CODE on production and opens the PR that turns TAISUI_2570_LIVE on, after the teammate's friend reading and migrations are cleared for the promote."

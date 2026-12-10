@@ -1,0 +1,38 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T140340_durianote_history_real_ui_preview
+type: closeout
+recorded_at: "2026-11-19T14:03:40.734780+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Show inspectable real-code History UI before adopting a redesign.
+outcome:
+  status: prototype-preview-delivered
+  summary: Owner requests actual implementable UI rather than generated mockup. Delivered opt-in preview query using authenticated real journal data, shared details, search, calendar and list handlers. Default History remains unchanged. DESIGN documents preview as not yet accepted; no plan promotion or database mutation.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.49"
+  slice: "22"
+  repository:
+    head: e835043f3d5d1936570cb6fd89399fe20ae9c23d
+    branch: hq/20261111
+  product_head: f76b8367a8d33a6b10c30f396d2240e8b7e6cb11
+  preview: https://durianote.ptplant.com/?preview=history
+  deployment: https://durianote-nmj89c3w7-nons-projects-2ee1d9ee.vercel.app
+  screenshots:
+    - .assets/durianote/history-preview/calendar.jpg
+    - .assets/durianote/history-preview/day-results.jpg
+    - .assets/durianote/history-preview/list.jpg
+  checks:
+    - 113 existing tests pass; configured build, DESIGN validation and whitespace checks pass.
+    - Actual browser exercised selected empty day, month navigation, list search for หางแย้ returning one existing record, shared detail modal and return. Final asset index-BM2BSav1.js verified.
+    - Mobile390 screenshots inspected;320 content width305 without horizontal overflow. Vercel Ready and dev alias verified.
+unresolved:
+  - Preview remains a proposal. Date-range filter and further history behavior discussed previously are not implemented by this visual preview. It retains real app actions and authentication, not a separate disposable journal.
+  - Physical Android touch, text scaling and keyboard acceptance remains separate. Default History and accepted Home are unchanged.
+  - Existing staged-data cleanup, notifications, OCR, billing and export remain deferred. HQ integration remains outstanding and unrelated work is preserved.
+next_action:
+  action: Owner reviews real History preview appearance and interaction before approving promotion to the normal History entrance.

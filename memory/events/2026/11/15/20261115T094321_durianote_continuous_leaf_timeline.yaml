@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T094321_durianote_continuous_leaf_timeline
+type: closeout
+recorded_at: "2026-11-15T09:43:21+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Make continuous leaf history the default experience within the existing 14D scope.
+outcome:
+  status: checkpoint-ux-followup-delivered
+  summary: Owner reported that separate leaf-set pages obscured continuity and authorized the proposed correction. The existing plan already requires continuous leaf history, so plan revision remains 0.20. Doing leaves now opens one timeline with successive set chapters, newest first, inline expand/collapse and optional single-set filtering. Each set retains its own identity, anchor and membership. No new lifecycle stages or later slice work were started.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.20"
+  slice: "14"
+  checkpoint: D
+  repository:
+    head: 53ab27a87a8cef576b588d18acf6bba2246f3163
+  preceding_closeout: memory/events/2026/11/15/20261115T072654_durianote_14d_dev_delivered.yaml
+  product:
+    path: checkouts/praneet-durianote
+    head: 6712b69b1357c5da4c67ff08376ab018e92afd10
+    design: checkouts/praneet-durianote/DESIGN.md
+  deployment:
+    id: dpl_9F7qRM1FqTpnhvharKfKs2aobbhb
+    url: https://durianote-e76r700c2-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    result: Ready inspected, promoted, then tested through the authenticated dev site.
+  verification:
+    checks: 44 tests and 148 assertions passed, configured full build and diff checks passed. Added regression coverage for default continuous view and clicked-chapter identity when an entry belongs to multiple sets.
+    browser: At 390-by-844 viewport, created leaf 1 and its work, then leaf 2. Both appeared on the same page, with independent 45-day and 3-day counts. Expanded/collapsed the older set, opened its work, verified removal confirmation targets leaf 1, cancelled, edited and saved back to the expanded older chapter. Filtered to leaf 1 and returned to the combined timeline. Final console error list was empty.
+    motion: Chapter disclosure reuses the shared 180ms grid motion, reduced-motion rule, aria-expanded state and inert hidden panels, without rebuilding the page for each toggle.
+    preservation: Only the separate browser demo book was edited. No owner database or schema writes were made. Existing markers, cycle assignments and owner drafts were not migrated or cleared. Draft return context now includes the leaf filter and expanded chapters.
+    cleanup: Test tab closed and viewport override reset.
+  private_evidence:
+    location: .assets/durianote/14d/continuous-leaf-mobile.png, ignored owner-controlled screenshot
+unresolved:
+  - Physical Android acceptance of this timeline change remains with the owner. Existing detailed 14C camera/reopen/orientation/limits, iPhone and outdoor checks remain unproved; desktop viewport proof does not replace them.
+  - Previous closeout limitations remain unchanged: provisional image formats/size/count, no HEIC, normalized images, recoverable removed images without automatic purge, local-cache/profile security and real-device storage/session exhaustion.
+  - Scheduled backups and long-term retention budget are not established; whole-journal scale limits, dashboard migration-history caveat and protocol-3 recovery requirements remain as documented in docs/14d-leaf-cycles.md.
+  - Security Advisor report access remains unresolved from the preceding checkpoint. This UI-only followup does not modify database access or claim a new security review.
+  - Later disease, flower/fruit, cycle-close, reminders and billing slices remain unstarted. HQ records remain on the standing branch pending owner review.
+next_action:
+  action: Owner reloads the dev app, opens Doing leaves, expands the previous set and tries adding work or the next leaf set. Address feedback before starting later slices in a fresh session.

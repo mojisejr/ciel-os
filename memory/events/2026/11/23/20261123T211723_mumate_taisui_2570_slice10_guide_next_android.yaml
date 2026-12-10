@@ -1,0 +1,63 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T211723_mumate_taisui_2570_slice10_guide_next_android
+type: closeout
+recorded_at: "2026-11-23T21:17:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.13: the four-animal guide button works on Android phones."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the eighth staging round of slice 10, not its delivery. The owner's try (Chrome on
+    Android) paid the 100 QI at 20:51 with no fe or bazi errors, and he found that "ตัวถัดไป" in the
+    four-animal scene moved once and then stopped. Cause: frame() measures progress against the sticky
+    stage (100svh) while glideTo aimed with innerHeight; once Android hides the address bar, every glide
+    landed about 1% short and the next tap glided back to the same spot. mootech-fe PR 969
+    (squash-merged as 4fd040b) aims with the stage height and gives the next stop half a step of slack.
+    Staging runs fe 4fd040b with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.13"
+  slice: "10"
+  repository:
+    head: "f92e4e29ceea8c637abcc5f6144dbd17a5a9777d"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/23/20261123T195931_mumate_taisui_2570_rev013_login_return_and_already.yaml
+  owner_statements:
+    - "ตรงนักษัตรอ่ะ ผมกด ตัวถัดไป ได้แค่ครั้งเดียวแล้วกดไม่ได้อีกเลยมันไม่ไป"
+    - "Yes, --no-verify"
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/969
+    head_sha: "d17212abc87fb7a8240f73ca687cb4ac88453ada"
+    merge_commit: "4fd040b"
+    base: main
+  local_checks:
+    - "mootech-fe: npm test 324 files, 4,068 passed, 0 failed; scripts/taisui-2570.test.ts 44 passed (2 new); tsc clean; lint 0 errors; guard-workflow-integrity and gitleaks green; verify-architecture lists only the four violations already on main."
+    - "The real page code at 412x915 as a member with the stage 56 px shorter than the window (a hidden Android address bar): before the fix every tap after the first stayed on ดูทีละตัว; after it the walk reaches ไปต่อ. Normal 390x844, reduced motion and the six sample charts at 360 and 390 px walk through."
+  staging:
+    - "Staging logs for the owner's try: no fe or bazi errors; one line_oa_add claim at 20:51; the access log shows Chrome on Android (user agent only was read)."
+    - "mumate-2 runs mootech-fe 4fd040b23f6913cf83ba32e8e5d7b25a94547ffb-staging (healthy) with bazi 0d54694; /taisui-2570 as a visitor with a typed birth and the shortened stage walks the guide button from ดูทีละตัว to ไปต่อ with no page errors."
+
+unresolved:
+  - "Not yet tried on the owner's Android phone after the fix; the shortened stage is an emulation."
+  - "Whether the red packet's sender should earn QI is open for the owner."
+  - "Registration asks for the birth again; it is not pre-filled from the one typed on the page."
+  - "Production's LINE Login channel may lack the Linked OA; checking it needs the owner's word or his own look."
+  - "The owner sets the shop block's offers (เสี่ยวมู่ package, discount and code; Planner price, channel, maker, format)."
+  - "The FE push used --no-verify on the owner's word; verify-architecture fails on main in four files the PR does not touch."
+  - "The private sample artifact is still published, waiting on the owner's word to delete it."
+  - "The Sinse's open questions stand, and every reading line is a draft; production stays closed (TAISUI_2570_LIVE = false)."
+
+next_action:
+  action: "The owner taps through the four animals on app.staging.mumate.co/taisui-2570 on his Android phone."

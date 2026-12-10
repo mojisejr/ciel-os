@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T055909_mumate_home_v3_ga_findings
+type: closeout
+recorded_at: "2026-12-10T05:59:09+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Find what GA work the release needs, from the 24 November minutes and the live GTM and GA4, before the owner decides its scope."
+
+outcome:
+  status: ga-findings-recorded
+  summary: >-
+    A record about the workstream, not a slice delivery, and it authorizes no slice. The owner said to start GA before
+    the release ("โอเค เริ่ม GA กันเลย") and asked for what must be done, its definition of done, and his decisions.
+    The agent read the minutes and, read-only in the owner's Chrome, the live GTM container and the GA4 property.
+    - Minutes item 4 (27:00 to 28:45): the promo popup needs tracking so Analytics shows who buys from it; about half
+      of GA shows "(not set)"; the team wants to see how much people tap each part of the page.
+    - GTM: the live version is 4, published 2026-09-16, the same as the export kept in
+      workstreams/mootech-ga4-instrumentation-001/gtm. Its only event tags are login, sign_up and consent_update.
+      Every other event the app pushes (the ปีชง page, the new-year page, home shortcuts, the QI chip, the promo
+      popup) stops in the dataLayer. The host exception allows mumate.co, www.mumate.co and bazichart.mumate.co, which
+      is the production host, so staging stays out of GA.
+    - GA4, last 28 days to 2026-12-09: 11 event names arrive (page_view, scroll, session_start, user_engagement,
+      form_start, first_visit, form_submit, login, sign_up, click and one more); no custom event beyond those three.
+      Key events are 0.
+    - "(not set)" is the page title: 153,558 of 399,486 page views (38%), 48% of events and 92% of users. Landing page
+      and channel reports carry under 1% "(not set)". On staging the server-rendered pages with no title are /v2 (home,
+      113,922 views in GA), /v2/login, /v2/register, /v2/onboarding, /v2/first-run and /v2/chat; their views add up
+      to about the "(not set)" total.
+    - Page URLs carry no personal field in query strings; GA lists 2,643 page paths because record ids sit in paths.
+    - The payment pages carry no GTM by design (CSP, mootech-fe #493), so a purchase cannot be seen in GA from the
+      browser; purchases record their discount code in the database.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.1"
+  repository:
+    head: "c23eb119ccc1dfe7b4bc2629bdb0a79475d04830"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T054659_mumate_home_v3_slice27_on_staging.yaml
+  sources:
+    - ".assets/mumate-meeting-20261124/minutes.html and transcript.srt (gitignored), item 4."
+    - "GTM container GTM-MLZC4FRC: Tags, Triggers and Versions pages, read only."
+    - "GA4 property for mumate.co: Pages and screens (path and title), Landing page, Traffic acquisition, Events; 12 Nov to 9 Dec 2026."
+    - "mootech-fe 7106853: lib/analytics/events.ts, lib/analytics/track.ts, pages/_app.tsx, pages/_document.tsx."
+  owner_statements:
+    - "โอเค เร่ิม GA กันเลย เชค pdf แล้วดูหน่อยสิว่า GA เรา มีอะไรต้องทำ บ้างตรงไหน อย่างละเอียดแล้วสรุปมา ให้หน่อยว่า เราต้องทำอะไรบ้าง DoD เป็นยังไง แล้ว ผมต้อง ตัดสินใจ และ เคาะอะไรบ้าง อย่างละเอียดครับ"
+
+unresolved:
+  - "The GA scope, its definition of done and the owner's decisions are proposed to him; nothing is changed in GTM, GA or code yet."
+  - "Events missing for home v3 parts: taps on home sections, friend reading opens, push opens."
+  - "The team staging test with two named testers (slice 13 acceptance) has not started."
+
+next_action:
+  action: "The owner decides the GA scope; the agent then revises the plan and builds it before slice 13."

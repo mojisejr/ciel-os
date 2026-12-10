@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T231944_mumate_taisui_2570_slice10_engine_first_staging
+type: closeout
+recorded_at: "2026-11-20T23:19:44+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.10: the answer first, ฮะ on the wheel, plain Thai, and every page fact read from the engine."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the second staging round of slice 10, not its delivery. bazi PR 85 (merged as
+    0d54694) makes the Tai Sui layer read ฮะ outcomes and 用神 from the engine and fixes the year
+    character on a bottom ผั่ว, with no change under src/lib/bazi. mootech-fe PR 963 (squash-merged
+    as 9a2172a) gives the answer first with the Sinse's chart folded, draws ฮะ on the wheel as a
+    link with its element, words everything outside the fold in plain Thai, and judges ฮะ and the
+    year's fire only by what bazi sends. Staging runs both images.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.10"
+  slice: "10"
+  repository:
+    head: 7ee587618a68c6d9e46b54431f9ef3a6ff1220d8
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/20/20261120T230857_mumate_taisui_2570_rev010_engine_first.yaml
+  audit: workstreams/mumate-taisui-2570-001/design/ENGINE-AUDIT.md
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/85
+    head_sha: b3430764512e4352dc7a5a90fb5394bc914fe484
+    merge_commit: 0d54694
+    base: pdf-dev
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/963
+    head_sha: 397dcf18a3403545bfa4c5667d84af10b377d013
+    merge_commit: 9a2172a
+    base: main
+  local_checks:
+    - "bazi: tests/taisui-year-relations.test.ts and tests/taisui-rewards.test.ts 37 passed; eslint clean; tsc 0 errors."
+    - "mootech-fe: npm test 324 files, 4,047 passed, 0 failed; scripts/taisui-2570.test.ts 23 passed."
+    - "Staging, typed births at 390 px: 2533-03-15 08:30 male shows ไฟ (good, favourable) and ไม้ (care, to avoid) on the wheel; 2526-11-20 21:30 female shows ภาคี 亥未 helping (wood is its 用神) and 丁壬 transformed into wood. No page errors."
+
+unresolved:
+  - "The Sinse checks the changed results: ภาคี of 亥 with 未, good-or-careful by 用神, and which of the engine's two transform rules fits a year that comes in (12-stage route or season)."
+  - "Months and the red-packet partner relation still use the hour-rectification tables (audit items 7 and 15)."
+  - "100 QI: LINE's friend check answers 400 on staging; LINE's error text is now logged. The likely cause, not confirmed, is that the staging LINE Login channel has no linked Official Account."
+  - "The FE push used --no-verify on the owner's word ('push staging เลยครับ'), because verify-architecture fails on main in files the PR does not touch."
+  - "Every reading line is an agent draft; production stays closed (TAISUI_2570_LIVE = false). Slices 7 and 8 have no closeout yet."
+
+next_action:
+  action: "The owner and the Sinse try app.staging.mumate.co/taisui-2570; the agent reads LINE's error text from the next 100 QI try."

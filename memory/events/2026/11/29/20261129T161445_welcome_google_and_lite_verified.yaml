@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T161445_welcome_google_and_lite_verified
+type: closeout
+recorded_at: "2026-11-29T16:14:45+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Prove the corrected Google checkout return and first-time Lite promo signup in Chrome.}
+outcome:
+  status: checkout-and-lite-first-signup-verified-on-staging
+  summary: Two prechecked Google identities re-registered on staging. Welcome returned directly to the 99-baht checkout after Google, and the new PromptPay Test order matched the buyer's journal and Office. The SUAN50 free entry led to Lite and added one first-touch Facebook signup in Office.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.140"
+  slice: "25"
+  repository: {project: praneet-durianote, head: ee72a25d1f865df186615d0e1fc6601afcba8d03}
+  deployment: {environment: preview, id: dpl_FUxr9kesBcHs8ftBiqhq7TV1tVY7}
+  order_reference_prefix: "7ccdbd13"
+  checks:
+    - After the owner confirmed the permanent reset, the staging SQL Editor removed only the two scoped test memberships and their linked staging data, including the old order 0b3ffea4 and its two attempts. A read-only check found both Auth identities absent, the old order absent, zero old attempts and the verified Office owner still present.
+    - In separate Chrome, clicked Choose Pro on Welcome, selected the prechecked buyer in Google, and returned directly to /offer.html with the authenticated quote for 99 baht. No manual navigation back to Welcome was needed.
+    - Created a new order, matched its reference and 99-baht total in Omise Test, and marked the matching Test charge paid. The buyer payment page, journal and Office agreed on the paid order and Pro expiry of 29 December 2026 at 16:12 Bangkok time. Office recheck preserved the expiry and one charge. Office confirmed gross Test payments of 148 baht and showed unknown signup source and no post for the direct purchase.
+    - Before the Lite test, staging Auth still showed no account for the second identity and the target campaign had zero first-touch signups. Clicked Start free from SUAN50, selected that Google identity, and opened the fresh Lite journal with the first-garden prompt and a 20-photo quota. The verified visit referenced the new account after campaign click and no order existed. Office Marketing under Facebook showed คลิปชั้นยา · ทดสอบมือถือ with one signup and two post-signup visits, consistent with the stored first-touch link.
+    - The staging alias stayed on the Ready Preview. Production checkout still returned HTTP 404 and the production Welcome content hash matched the prior checkpoint.
+unresolved:
+  - This round verified desktop Chrome and Omise Test simulation. A native social browser handoff, physical bank QR scan, natural retention and reserved roster remain unverified. Provider net and bank transfers remain unavailable in Office.
+  - Omise Live approval, production checkout and 25F remain separate decisions.
+next_action:
+  action: Review the staging evidence for 25E. Decide separately whether to move on to the 25F reporting work or to Omise Live readiness.

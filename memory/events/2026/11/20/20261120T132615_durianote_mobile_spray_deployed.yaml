@@ -1,0 +1,39 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T132615_durianote_mobile_spray_deployed
+type: closeout
+recorded_at: "2026-11-20T13:26:15+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Make previous/current spray comparison readable and searchable on mobile.
+outcome:
+  status: refinement-deployed
+  summary: Updated plan revision 0.56 and DESIGN.md, implemented full-width medicine/group comparison and searchable newest-first history, and deployed for Android owner review. Comparison selection preserves the working draft; quantities remain in the main form. No production records were saved or changed during verification.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.56"
+  slice: "22"
+  repository:
+    head: 1f8fac91f6289d0aa7cb2488b52f48287d6cfaf1
+    branch: hq/20261111
+  product:
+    path: checkouts/praneet-durianote
+    head: 8087b14
+    branch: main
+  validation:
+    - All 144 tests passed with 673 expectations across 28 files.
+    - Production-environment build passed with 96 modules; design validation passed.
+    - Actual component tested at 390px and 320px; search and selection retained draft tank size, amount and note.
+    - Production UI verified against actual records; FRAC 14 search returned two matching historical sprays.
+  deployment:
+    url: https://durianote-cyywshd0k-nons-projects-2ee1d9ee.vercel.app
+    alias: https://durianote.ptplant.com
+    status: Ready
+unresolved:
+  - Owner physical Android acceptance remains pending.
+  - Prior iPhone and fresh-account photo acceptance, legacy pending rows, home-width observation and HQ integration remain outside this refinement.
+next_action:
+  action: Owner tries mobile comparison and history search; refine only on observed issues.

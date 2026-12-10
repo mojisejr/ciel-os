@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T114225_mumate_taisui_2570_plan_rev02
+type: decision
+recorded_at: "2026-11-19T11:42:25+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Revise the plan to 0.2 on the owner's direction and add the MuMate concept."
+
+outcome:
+  status: plan-revised
+  decision: >-
+    Plan revision 0.2: the LINE broadcast and its timing are the team's.
+    MuMate builds a complete page with full motion in its own theme, assets
+    and mascots, with grandeur at least equal to the reference, plus entry,
+    share and QI code paths and a campaign kit. The agent drafts reading
+    content and the Sinse approves it. Slices 2 to 9 were reshaped (art pack
+    added as slice 6). No slice is authorized by this record; slice 2 needs
+    its own decision.
+  owner_statements:
+    - "การใช้ broadcast ผมคิดว่าไม่ใช่เรื่องของเรา สิ่งที่เราต้องทำคือ หน้าที่สมบูรณ์ motion จัดเต็ม ในรูปแบบของเราเลยครับ และเตรียมทางเข้า และ ทางแชร์ ทางแจก code รับ qi ต่างๆ แล้วที่เหลือ ให้ ทีมเอาไปจัดการ boradcast ต่อเองครับ"
+    - "ไม่ต้องหนีเขามากก็ได้ครับ แต่ใช้ theme ใช้ asset ใช้ mascot ของเรา ครับ และความ อลังการให้มากกว่า หรือ เท่ากับเขาเท่านั้นครับ"
+    - "AI ร่าง ซินแสตรวจ (content authorship)"
+    - "แล้วแต่เค้าจะปล่อยเลยอ่ะไม่ได้ fix (launch timing)"
+  team_context: "The team asked for a free birth-date reading link to broadcast from the LINE OA, which has two broadcasts left; the owner placed broadcasting with the team."
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.2"
+  repository:
+    head: 6b8125b05ab7d29fcad450b44c2a5139613f4712
+    branch: hq/20261111
+  concept: workstreams/mumate-taisui-2570-001/design/CONCEPT.md
+  assets_checked:
+    - "mootech-fe public/images/v2/characters/08_มะแม-ไฟ.webp (fire goat chibi, matches 丁未)"
+    - "mootech-fe public/images/v2/bg/BG01.png, public/images/v2/mascot/"
+    - "bazi-sft-dataset src/lib/bazi/qi/coupon.ts (batch codes up to 5,000, CSV), mootech-fe pages/api/coupon-redeem.ts"
+
+unresolved:
+  - "Access gate (free teaser then LINE login, as the agent leans) is not yet confirmed."
+  - "Who produces the new art pieces is not decided."
+  - "QI amount for a red packet, if any, is the owner's number."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Owner decision on slice 2: confirm the concept, the gate and the path list."

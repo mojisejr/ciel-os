@@ -1,0 +1,41 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T115012_mumate_taisui_2570_plan_rev04
+type: decision
+recorded_at: "2026-11-19T11:50:12+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Revise the plan to 0.4: Codex paints the raster art from the agent's brief."
+
+outcome:
+  status: plan-revised
+  decision: >-
+    The agent cannot draw raster art itself. Slice 6 is split: Codex
+    generates the painted pieces from design/ASSET-BRIEF.md; the agent makes
+    the code-native pieces, prepares every piece for the web and integrates
+    them; the owner approves. The brief is a skeleton until slice 3 picks a
+    direction. The owner asked for a preview of the page; the preview is a
+    discussion sample, not committed, and its private link stays out of the
+    repository. No slice is authorized by this record.
+  owner_statements:
+    - "คุน generate ภาพไม่ได้ใช่ป่ะ ? ถ้าไม่ได้เดี๋ยว slice 6 ผมให้ codex ทำแต่คุนต้องเตรียม ทุกอย่างไว้ให้เขารู้ว่าจะทำอะไรต่อ แบบนี้ดีหรือเปล่า ?"
+    - "โอเคงั้น update workstream แล้วผมขอดู ตัวอย่างหน่อยได้ป่ะ ว่ามันจะออกมาเป็นยังไง"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.4"
+  repository:
+    head: 953659a9e68e0569a63741a26574aa3b69eed3ec
+    branch: hq/20261111
+  brief: workstreams/mumate-taisui-2570-001/design/ASSET-BRIEF.md
+
+unresolved:
+  - "Whether the Codex setup in use can generate images is not yet verified; the brief asks for one trial piece first."
+  - "Access gate and red-packet QI amount remain open for slice 2."
+
+next_action:
+  action: "Show the owner the preview; then the slice 2 decision."

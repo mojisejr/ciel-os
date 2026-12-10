@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261114T230600_durianote_14b_verified
+type: closeout
+recorded_at: "2026-11-14T23:06:00+07:00"
+recorded_by:
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver per-item persistence with protected migration, conflict handling and recovery.
+outcome:
+  status: checkpoint-verified
+  summary: Checkpoint 14B is deployed on the existing dev domain. The owner's journal was migrated from revision 13 with complete normalized content reconciliation. Writes now send only changed entities with per-item revisions and idempotent command IDs in one transaction. The legacy writer is blocked after cutover. Same-record conflicts retain the draft and show the latest saved content before explicit replacement. New-record IDs survive retries and active names are guarded against concurrent duplicates. This is not the end of slice 14.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.18"
+  slice: "14"
+  checkpoint: B
+  repository:
+    head: fcad0c1632facc2221b377061a98dc29fc760ee3
+  product:
+    baseline: fc143331c2b88dc38482af152c209d6e439ecc91
+    head: 93c67d718e3d8f3d5d43294f820ae83cfa93a8c5
+    migration: checkouts/praneet-durianote/supabase/migrations/20261114154041_journal_records_14b.sql
+    name_guard: checkouts/praneet-durianote/supabase/migrations/20261114155840_journal_name_guards_14b.sql
+    recovery: checkouts/praneet-durianote/docs/14b-migration.md
+    database_tests: checkouts/praneet-durianote/supabase/tests/14b.sql
+  deployment:
+    site: https://durianote.ptplant.com
+    id: dpl_AewxCN65xFhERAbitJHKoPKMW4r1
+    url: https://durianote-4yvy0dxy1-nons-projects-2ee1d9ee.vercel.app
+    state: Ready and verified on the custom dev domain.
+    previous_14a: dpl_GkxBCKgo8xswBKE3qxUiisKF67fF
+  database:
+    project: rvnteluauzxgnzmyprmo
+    application_method: Supabase Dashboard SQL Editor after rolled-back schema and fixture proofs. No CLI migration-ledger registration is claimed; inspect before using a future db push.
+    snapshot_before: .assets/durianote/before-14b.json
+    snapshot_after: .assets/durianote/after-14b.json
+    owner_data: One plot and one entry retained. Optional empty supplies and stock collections normalized. Full reconstructed current content equals the pre-migration snapshot; legacy content remains unchanged.
+    verification_writes: Six accepted formatting-only edits across two rounds of live two-window conflict tests, each restored to the original note. Entry revision advanced to 7; no test jobs were added to the real journal.
+    security: New private tables have owner RLS, anonymous RPC execution is revoked, new functions use security invoker, and cross-owner and cross-plot actions were rejected in tests. The pre-existing owner-provisioning definer function is not executable by anon or authenticated; it was left unchanged.
+  checks:
+    - Eighteen Bun tests passed with 60 assertions; full application builds passed locally and on Vercel.
+    - SQL fixtures proved full migration equality including old names, supply snapshots and unknown fields; per-item stale edits; same-item conflict; exact-command retry; all-or-nothing batches; legacy rejection; unlink preservation; tombstone rejection; duplicate-name prevention; anonymous and two-identity isolation.
+    - The reverse transformation preserved accepted post-cutover changes in rolled-back fixtures. It reconstructs current rows rather than restoring a stale snapshot.
+    - Isolated volume proof covered 100 plots, 200 stories, 3000 entries and all 3000 links without REST-limit truncation. Synthetic users and data were rolled back; zero fixture users remained.
+    - Live owner browser used the new RPC read, edited the original entry, showed conflict in a second stale window, retained the draft on cancel, accepted explicit replacement and restored the exact original content. The final build repeated the conflict/replacement/restore path.
+    - History calendar selected the correct Buddhist-date day and displayed the original record at 390px without horizontal overflow. No browser console errors were captured in the final check.
+    - Before and after snapshots were read back; a complete reconstruction from exported rows equaled the original snapshot. Temporary test tabs were closed and viewport reset.
+  screenshot: .assets/durianote/14b-conflict.png
+unresolved:
+  - Checkpoints 14C and 14D remain. Drafts and command retry are not yet durable across reload; there is no outbox, camera upload, private image history or leaf-set UI.
+  - Existing owner authentication was used. Two identities were tested through database authenticated-role fixtures, not two new interactive Google logins. Physical mobile, outdoor and offline acceptance remain separate.
+  - Distinct-entry stale clients were proved at the database layer; the live two-window browser test covered the same existing entry to avoid adding mock work to the owner's journal.
+  - Read RPCs reconstruct a full journal snapshot. The volume proof establishes data completeness, not unlimited browser rendering performance.
+  - Recovery must follow the recorded reverse-transform or forward-fix procedure; rolling back only Vercel is insufficient after new writes. No destructive removal of legacy schema was performed.
+  - Image limits, storage costs, file backup/recovery and retention decisions remain for 14C. Earlier lifecycle proposals, farmer usability, willingness to pay and crop outcomes are not validated by this infrastructure checkpoint.
+next_action:
+  action: Owner reloads dev and tries normal work. In a fresh session continue checkpoint 14C with account-scoped durable drafts and retry, then private image handling and physical-device proof, using the new command/revision boundary.

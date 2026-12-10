@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T112745_mumate_home_v3_slice12_0043_on_staging
+type: closeout
+recorded_at: "2026-12-02T11:27:45+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 12 of plan revision 1.3: migration 0043 (course_progress) applied on the staging database."
+
+outcome:
+  status: staging-migration-applied-awaiting-merges
+  summary: >-
+    A record, not the slice's delivery. On the owner's word ("รันบน staging ได้") the agent applied
+    lib/db/0043_course_progress.sql, taken from mootech-fe ce19da0 (PR 1001's head), on host mumate-2, database
+    mumate_staging. It ran in one transaction with ON_ERROR_STOP and printed CREATE TABLE. Before it ran, the table
+    was absent. Afterwards course_progress has user_id, course, ep and learned_at, a primary key on (user_id,
+    course, ep), and 0 rows. Production is unchanged. Both pull requests are still open.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "12"
+  repository:
+    head: "c3bd61105ba8d98fb00679536b1c938bb2b57e0b"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T112223_mumate_home_v3_slice12_fomo_set5_prs_opened.yaml
+  staging:
+    host: mumate-2
+    database: mumate_staging
+    migration: "lib/db/0043_course_progress.sql at ce19da0 (sha256 prefix 4418437d42a9ba6d)"
+    checks:
+      - "Before: to_regclass('public.course_progress') IS NULL → true."
+      - "Run: psql -1 -v ON_ERROR_STOP=1 → CREATE TABLE."
+      - "After: columns user_id varchar, course varchar, ep integer, learned_at timestamptz; PRIMARY KEY (user_id, course, ep); count 0."
+  owner_statements:
+    - "รันบน staging ได้"
+
+unresolved:
+  - "bazi PR 87 and mootech-fe PR 1001 wait for the owner's merge, bazi first."
+  - "After both reach staging, a signed-in member plays an episode to 90% and the card is checked."
+  - "Slice 13 must run 0043 on production before the promote."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges both pull requests, confirm staging serves them and check the card with the owner's account."

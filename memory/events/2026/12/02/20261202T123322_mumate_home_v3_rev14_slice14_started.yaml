@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T123322_mumate_home_v3_rev14_slice14_started
+type: decision
+recorded_at: "2026-12-02T12:33:22+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 1.4 (slices 14 to 18, the items that need no team) and start slice 14."
+  scope:
+    - "mootech-fe: favourites saved to the account with the device's pins moved up once; the Limited time popup's expired state from Figma 55755:3908."
+    - "An additive migration for the favourites, run on staging only."
+    - "Tests; rendered results shown with the pull request."
+  out_of_scope:
+    - "The popup artwork, its timing (Q8) and the -50% offer, which wait for the team."
+    - "Production; it waits for slice 13."
+
+outcome:
+  status: decided
+  slice: "14"
+  decision: >-
+    After the audit (20261202T121521) the owner took all seven buildable items ("ทำ 1 - 7"). While the agent began,
+    he added that the no-wait items be finished with tests ("ของส่วนที่ไม่ต้องรอใครก่อนให้เสร็จ พร้อม test เลย").
+    He also allowed computer use, Figma and whatever else is needed to finish them ("ใช้ computer use และ
+    สิ่งที่จำเป็นที่ต้องใช้ ทำให้เสร็จเรียบร้อยครับ figma ก็เข้าไปใช้ได้").
+    Plan revision 1.4 adds slices 14 to 18 before the release. The seventh item, the staging check of 03 and
+    13's positive cases, belongs to slice 11's unresolved list. Each slice starts with its own decision record
+    under this owner word. Samples are shown with each pull request rather than before it, as the owner asked
+    for the work finished.
+  owner_statements:
+    - "ทำ 1 - 7 =v"
+    - "ของส่วนที่ไม่ต้องรอใครก่อนให้เสร็จ พร้อม test เลย"
+    - "ใช้ computer use และ สิ่งที่จำเป็นที่ต้องใช้ ทำให้เสร็จเรียบร้อยครับ figma ก็เข้าไปใช้ได้"
+  conditions:
+    - "Stop and ask when blocked or when a new decision appears (copy, money, who sees what)."
+    - "Staging only; production stays held."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "14"
+  repository:
+    head: "d166a40629efcc3437fd56bb8c4f1e33069ba363"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T121521_mumate_home_v3_meeting_and_figma_audit.yaml
+
+unresolved:
+  - "Slices 15 to 18 each start with their own decision record under the same owner word."
+  - "The staging check of 03 and 13 needs the owner's two test accounts signed in."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Build slice 14 on mootech-fe, test it, and open its pull request with rendered results."

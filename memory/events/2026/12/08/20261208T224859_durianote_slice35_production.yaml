@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T224859_durianote_slice35_production
+type: closeout
+recorded_at: "2026-12-08T22:48:59+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Publish the accepted wage book to production.}
+outcome:
+  status: ready-for-owner-merge
+  summary: Slice 35 is live. Lite and Pro can optionally link wages to notes, record advances, settle dated pay rounds and read private history. Limits are one and ten active workers or teams respectively. Retiring a worker makes room and preserves their history and unsettled balances.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.178"
+  slice: "35"
+  decision: memory/events/2026/12/08/20261208T224604_durianote_slice35_production_authorized.yaml
+  staging_closeout: memory/events/2026/12/08/20261208T224037_durianote_slice35_active_quota_staging.yaml
+  repository: {project: praneet-durianote, head: 802641a0811a6b28cfafe2ee4da18c296a8e5257, branch: main}
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_DkZ4mQQo4ygyAfMrBrbPTaCJz5Nw, owner_accepted: true}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_pR4foo9rRMhy3U9cfUJeB83AQfKr}
+  rollback: {deployment: dpl_BZB4Extyx1uPzcicYpR9rJVp7nfb, head: 6d8a3cfa30b4ef13af3c79751fde8407375f3545, scope: web only}
+  database:
+    migrations: ["20261207221646", "20261208013139", "20261208014116", "20261208014238", "20261208015513", "20261208143548", "20261208153501"]
+    recovery: "Only wage schema changes were installed. If a web rollback is required, retain the wage schema and any user ledger writes."
+  checks:
+    - "197 Bun tests passed. The production bundle had 41 precache paths and matched the tested app and Welcome responses on the canonical domain."
+    - "Rehearsed and applied all seven wage migrations as one transaction. Verified one active Lite and ten active Pro, cross-owner denial, retirement and replacement, advance and settlement history, a duplicate confirmation, and 450 baht gross minus 100 withheld. Temporary users and rows were rolled back to a savepoint before committing the schema, then independently verified no fixture journals or wage worker rows remained."
+    - "PostgREST denied anonymous access to wages and the database had no order creation functions. Chrome checked the disabled Pro coming-soon action and the live Google OAuth request and callback origin at 390 px. Welcome, sample, public share shell and missing-link state, privacy, terms, Office, manifest and service worker responded. Anonymous Office API returned 401 and payment.html returned 404."
+unresolved:
+  - "A real signed-in account and real payment records were not exercised on production. Owner accepted the complete wage flow on staging."
+  - "KGP UAT and opening Pro purchases remain separate work."
+next_action:
+  action: "Open Today → Wage book on production in the owner's existing account and start with a real work record when ready. Investigate any reports of worker or pay-round issues before extending the wage feature."

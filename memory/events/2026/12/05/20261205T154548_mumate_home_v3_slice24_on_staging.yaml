@@ -1,0 +1,67 @@
+schema_version: ciel.event.v0.1
+id: evt_20261205T154548_mumate_home_v3_slice24_on_staging
+type: closeout
+recorded_at: "2026-12-05T15:45:48+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 24, profile photo uploads that accept HEIC, delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "24"
+  summary: >-
+    Slice 24 is on staging. The team reported that profile photo uploads fail on production even for small
+    pictures. The agent traced it read-only:
+    - production fe 17ea30c has the same avatar code as main;
+    - staging accepted JPEG and PNG up to 2.4 MB;
+    - the engine's prebuilt sharp 0.34.5 cannot decode HEIC ("heif: Error while loading plugin");
+    - the screen sent any file under 1 MB untouched, so a small iPhone or Samsung HEIC photo always failed as
+      "ไฟล์รูปไม่ถูกต้อง".
+    The fix:
+    - bazi-sft-dataset PR 89 (f2462dd) decodes HEIF with heic-decode 2.1.0 (libheif-js 1.23.5, server-external)
+      when sharp fails, and honours EXIF orientation;
+    - mootech-fe PR 1011 (7c4e82c) re-encodes every picture the browser can decode to a 512 px JPEG before upload,
+      whatever its size.
+    On staging serving both, a real HEIC file posted to /api/v2/avatar answered 200. It was stored and served back
+    as a 256×256 JPEG of 2,260 bytes. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.8"
+  slice: "24"
+  repository:
+    head: "b2874ed570a37edd4ac70d6479f33ab8e26ff2d2"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/05/20261205T151542_mumate_home_v3_rev18_slice24_started.yaml
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/89
+    merge_commit: f2462dd9d8da66dcd4fae2863cf5207800ac5d92
+    base: pdf-dev
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1011
+    merge_commit: 7c4e82c5eab247d9c46a1c85930149117a75a255
+    base: main
+  staging: "deploy-history 2026-12-05T08:44:41Z FE 7c4e82c BAZI f2462dd ok (staging-follow)"
+  local_checks:
+    - "bazi: tests/avatar-to-jpeg.test.ts — JPEG ok, a HEIC fixture that sharp alone rejects becomes 256×256 JPEG, junk fails."
+    - "fe: scripts/chat-reminder-avatar-upload.test.ts — a small HEIC is re-encoded when decodable, an undecodable file goes as it is."
+  owner_statements:
+    - "แก้ทั้งสามข้อ แล้ว closeout แล้ว ขึ้น staging ไปเลยครับ ... ถ้า research แล้วหาเจอ แก้ไปเลยนะ แล้ว สรุปหน่อย ขึ้น staging ไปเลย"
+    - "push + merge เลย (answer: push fe with --no-verify and merge both PRs)"
+
+unresolved:
+  - "HEIC as the production cause is the strongest match found, not confirmed. Confirming needs the team's error text and phone model, or production logs (the owner's word)."
+  - "Production gets the fix only when it is promoted: with slice 13, or earlier if the owner orders a release."
+  - "The staging test account's avatar is now the test picture."
+  - "Carried: team decisions D1 to D8 and the team staging test, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Ask the team for the error text and phone model; the owner decides whether the upload fix waits for slice 13 or goes earlier."

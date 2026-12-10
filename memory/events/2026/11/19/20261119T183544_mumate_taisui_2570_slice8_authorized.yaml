@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T183544_mumate_taisui_2570_slice8_authorized
+type: decision
+recorded_at: "2026-11-19T18:35:44+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Start slice 8 of plan revision 0.8: the entry, share and QI paths, beginning with the red-packet gift and the wish-lantern routes in bazi."
+  scope:
+    - "bazi chat/taisui-2570 (PR 83): POST /api/taisui/packet (random 5 to 10 QI under the caps) and /api/taisui/lantern (one per member, count only), using bazi_qi_claim and applyLedger."
+    - "mootech-fe feat/taisui-2570: the BFF routes, the return to the page after login, the referral link and the funnel events."
+  out_of_scope:
+    - "The referrer cap on every referral; it goes in its own PR for the owner to take or leave."
+    - "Production; that is slice 9 and the owner's call."
+
+outcome:
+  status: decided
+  slice: "8"
+  parallelism: approved
+  decision: >-
+    The owner told the agent to build the whole system through staging and
+    set the red-packet gift at a random 5 to 10 QI. Slice 4's facts route is
+    in draft PR 83 on bazi-sft-dataset, so the paths that use it start now.
+  owner_statements:
+    - "ถ้าทุกอย่างพร้อมแล้ว ลุยได้เลยครับ"
+    - "จำนวนชี่ ต้อง vary ไม่เกิน 5 - 10 อ่ะคับได้ป่ะ แบบนั้น"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "8"
+  repository:
+    head: e253bd7ec391d4ddc294c711a7d496b748603bde
+    branch: hq/20261111
+
+unresolved:
+  - "Slice 4 has no closeout yet; it is recorded once PR 83 is ready for review."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "Add the packet and lantern routes to PR 83 with tests."

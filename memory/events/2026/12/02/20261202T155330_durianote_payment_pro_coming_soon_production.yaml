@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T155330_durianote_payment_pro_coming_soon_production
+type: closeout
+recorded_at: "2026-12-02T15:53:30+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Publish the Pro preview and keep purchases closed.}
+outcome:
+  status: pro-coming-soon-production-live
+  summary: "Production now offers a Pro information page with the 99 baht monthly price, screenshots, Lite comparison, and a disabled coming-soon control. Welcome and the public timeline provide entry points and Lite remains available."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "1"
+  decision: memory/events/2026/12/02/20261202T154948_durianote_payment_pro_preview_authorized.yaml
+  repository: {project: praneet-durianote, head: 018aca526ec80c2b8934196f3e6ce4ab97e974bd, branch: codex/payment-slice-1}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_7S4LZ9YSUwSNeFj3ZAHuUbcSDk1G, rollback: dpl_6Mb81CyhMZw7yDDtdqwjC9fMJWfM, payment_status: 404}
+  staging: {deployment: dpl_EffazHAjVtff2PkWW1T6msCQgR62, target: preview}
+  checks:
+    - "193 Bun tests passed. The staging-configured frontend still passes its browser checkout-entry scenarios. The production candidate included offer, sample, privacy, terms, Office and share routes and excluded payment.html and payment functions. Production schema catalog checks found neither the new nor the legacy order-creation RPC nor the simulator. No database migrations or payment functions were deployed."
+    - "Chrome on production checked Welcome, forwarded offer links, the shared timeline, the disabled Pro action, the comparison, image controls, and the Lite entry at 320, 390, 1280 and at 320 with 200 percent text. The public Pro and Lite navigation made no checkout calls. The offer had no serious or critical axe violations."
+    - "The live production domain was verified on the intended deployment; offer, sample, privacy and terms returned 200, payment returned 404, and anonymous Office requests were denied. The Lite flow reached actual Google authorization on the production project."
+unresolved:
+  - "The smoke test stopped at Google authorization; real account selection and signed-in production UI were not exercised in the browser."
+  - "Staging campaign visits are recorded while account-level campaign attribution remains paused; this release does not alter it."
+  - "KGP merchant UAT access and real-payment activation are separate remaining work."
+next_action:
+  action: "Continue to Slice 2 on staging once KGP provides merchant UAT access and its supported channels."

@@ -1,0 +1,39 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T154650_mumate_proven_pair_release
+type: decision
+recorded_at: 2026-11-16T15:46:50Z
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Release the proven FE stall and atomic paid-QI fixes through existing workflows.
+outcome:
+  status: decided
+  parallelism: approved
+  decision: Execute the owner's existing conditional production release instruction after fulfilling the subsequently required QI staging proof. This records application of the prior instruction, not a new owner message or blanket safety certification.
+  owner_release_statement: งั้นคุน promote ขึ้น prod เลยถ้าปลอดภัย
+  owner_added_condition: ขยายแก้ QI ด้วย ก่อน production
+  owner_continuation: ทำต่อเลยครับขออภัย
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: '0.3'
+  slice: '4'
+  repository:
+    head: 6ec70102a3937193f0aca9b7811ab6aa5e2f776d
+  fe_pr: https://github.com/mojisejr/mootech-fe/pull/951
+  bazi_pr: https://github.com/mojisejr/bazi-sft-dataset/pull/73
+  fe_sha: 2f1003edafc2377a46eb983b5922ecd93e2037b2
+  bazi_sha: 799ffc8e35f41d438bac2c0b2081e083d23efce6
+  bazi_proof_closeout: bazi-sft-dataset/memory/events/2026/11/16/20261116T153900_qi_atomic_staging_proof.yaml
+  shared_staging: https://github.com/mojisejr/mumate-infra/actions/runs/43898870628
+  preflight: Eighteen paid ledger rows, zero duplicate references, zero paid rows without wallets, zero approved QI purchases awaiting grant; read-only aggregate queries.
+  acceptance: Exact candidate pair runs healthy on shared staging; synthetic atomicity/fault/compiled-route and graceful-drain proofs passed. Production image build still required before touching running services.
+unresolved:
+  - No historical balance repair or proof of all QI earn/spend/referral operations.
+  - Advisory fence requires draining old paid-grant handlers before cutover; stop if forced kill or unexpected recreation occurs.
+  - Normal deployment automatic rollback restores the old grant risk if it occurs.
+  - Original FE stall trigger and unchanged baseline lint/architecture errors remain unresolved.
+next_action:
+  action: Wait for the production artifact, pre-pull exact images, suspend health recovery during a bounded graceful Bazi drain, verify exit143, dispatch named production release with explicit fix-forward, resume health checks and observe natural reconciliation.

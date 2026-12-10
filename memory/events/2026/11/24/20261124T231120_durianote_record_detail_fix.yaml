@@ -1,0 +1,18 @@
+schema_version: ciel.event.v0.1
+id: evt_20261124T231120_durianote_record_detail_fix
+type: closeout
+recorded_at: "2026-11-24T23:11:20.258119+07:00"
+recorded_by: {human: owner, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Restore saved record detail and guided photo access in journals with tracking topics.}
+outcome: {status: recorded, summary: "Reproduced a false cohort value in ordinary record details, corrected cohort absence and deployed to staging."}
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.99"
+  slice: "25"
+  repository: {head: 4152e48c6d2e1284b911b62be8c5afc50cb03f81, branch: hq/20261111}
+  product: 55b7c14
+  verification: "Chrome reproduced the id exception in recordBody with a non-cohort entry and a populated box collection. With the fix, saving a guided note, opening its saved image, reopening its exact pair, and switching actual cohort rows passed in the browser fixture. 165 tests and build passed. Verified Vercel staging alias Preview Ready."
+unresolved:
+  - Retry on the owner's physical phone with the affected saved record.
+  - Notification presentation and push proof, visual identity, marketing measurement and production release remain open. Annual comparison is paused and billing deferred.
+next_action: {action: Reload staging and reopen the affected saved photo from the timeline.}

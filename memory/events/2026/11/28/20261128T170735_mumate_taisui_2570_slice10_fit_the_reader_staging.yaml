@@ -1,0 +1,69 @@
+schema_version: ciel.event.v0.1
+id: evt_20261128T170735_mumate_taisui_2570_slice10_fit_the_reader_staging
+type: closeout
+recorded_at: "2026-11-28T17:07:35+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.15: fit the ปีชง page to who reads it."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of a staging round, not the slice's delivery. After reviewing the revision 0.15 samples the
+    owner asked for the real change on staging. mootech-fe PR 975 (squash-merged as d9ab6fb) makes a
+    visitor from a red-packet link log in with LINE first, with the full add-friend screen for that login
+    only and a quiet way to skip. Back on the page, the packet and the 100 QI are paid together and shown
+    in one sheet, then the birth is entered and saved to the account. /v2 now sends a returning member
+    without a chart back to the page instead of to registration. The page reads the member's level and
+    login method (GET /api/taisui/me): Pro, or a level it cannot read, sees no Pro offer; Plus sees Pro as
+    an upgrade; free members and visitors are unchanged. A Google login is asked to link LINE to the same
+    account before the LINE login. A red packet that cannot pay says why and offers a way on. Staging runs
+    fe d9ab6fb.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "cc87c3d571805c1961450eb5cf9846ce86f6a0f2"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/28/20261128T163019_mumate_taisui_2570_rev015_fit_the_reader.yaml
+  owner_statements:
+    - "ทำของจริงลง staging เลยครับ --no-verify ได้"
+  correction: >-
+    The revision 0.15 decision says staging and production use different LINE Login channels. That was
+    wrong: production's env file quotes the value in single quotes and the check stripped only double
+    quotes. The running fe containers on both hosts carry the same LINE_CLIENT_ID (same length and short
+    hash), so the channel that paid the OA claim on staging is the one production uses.
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/975
+    head_sha: "52ccf987c19d8ce4b11cd266ad597e5f502f8064"
+    merge_commit: "d9ab6fb"
+    base: main
+  local_checks:
+    - "mootech-fe: scripts/taisui-2570.test.ts 62 passed (8 new, 4 updated); the login, home, first-run, PDPA re-consent, link-callback and LINE OA tests pass (14 files, 192 tests); full npm test 324 files and 4,086 tests passed, 0 failed; tsc clean; lint 0 errors on the touched files."
+    - "The real page code headless at 390x844 and 360x780, no page errors: the packet visitor's card, login with next packet, one sheet with both gifts, the member wall that saves, the reading after it, and no second packet call; later restores the opening; Pro, unknown, Plus and free offers; Google steps 1 and 2; the three packet answers with their way on; the opening's packet link now reaches the wall."
+  staging:
+    - "mumate-2 runs mootech-fe d9ab6fb99cc484550e59c5a0ea661fd4fcdd2e61-staging (healthy); the fe log shows no errors since the deploy."
+    - "app.staging.mumate.co: /taisui-2570 answers 200; GET /api/taisui/me answers {member:false} without a session; POST /api/taisui/save-birth answers 401 without a session and 403 from another origin."
+
+unresolved:
+  - "Not yet walked on staging with a real LINE login: the full add-friend screen, the packet and QI sheet, the saved birth, the Google link and the Plus and Pro offers. A new member needs a LINE account staging has not seen, or a reset by the owner's word."
+  - "A member created on the page skips registration; the app's first-run (and its consent) still meets them on their next visit to /v2."
+  - "Checkout lets a Pro member renew with the same code if they reach it directly; the page does not offer it to them."
+  - "Staging takes real payments, so a Pro purchase with the staging test code charges ฿795 for real; checkout's quote and the paid Pro grant are not yet exercised."
+  - "Production needs the owner's real code in TAISUI_PRO_CODE; the release date and the Sinse's approval remain open."
+  - "The FE push used --no-verify on the owner's word."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner walks the revision 0.15 paths on app.staging.mumate.co/taisui-2570 with a real LINE login: a red-packet link as a new member, Pro, Plus, free and a Google login."

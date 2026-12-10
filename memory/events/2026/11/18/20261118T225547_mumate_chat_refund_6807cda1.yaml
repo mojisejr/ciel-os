@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T225547_mumate_chat_refund_6807cda1
+type: closeout
+recorded_at: "2026-11-18T22:55:47+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: "Refund the member the team reported for a chat answer that never reached the screen."
+
+outcome:
+  status: refund-applied
+  summary: "30 QI returned to member 6807cda1-4a52-451f-87f2-e07c65fabc7e for the charge at 2026-11-18T09:27:29Z; balance 66 to 96."
+  owner_statements:
+    - "คืน 30 QI"
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.2"
+  repository:
+    head: 6f480254330f20fbdd6a00d69d7df2298012f1aa
+    branch: hq/20261111
+  applied: "No qi:ops row for the member before; admin-adjust answered 200 with qi 96; one row qi:ops:adjust:refund_chat_not_delivered_20261118 after."
+
+unresolved:
+  - "Resolves the refund item of the slice 4 closeout; its other unresolved items stand."
+
+next_action:
+  action: "Read chat_answer_failed reasons and charges without an answer after some hours."

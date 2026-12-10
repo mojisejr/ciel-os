@@ -1,0 +1,79 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T102220_mumate_home_v3_slice30_ready_for_production
+type: closeout
+recorded_at: "2026-12-10T10:22:20+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 30: what stays closed on production, the checkout's plan length, GTM live, and the release steps."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "30"
+  summary: >-
+    Home v3 is ready for the promote, which the owner presses. mootech-fe PR 1017 is merged and staging runs it. Friends
+    in the app, the morning push and the calendar pushes are closed on production until opened, each openable for named
+    members first; friend reading takes the same list; the popup, the new-year page and the ปีชง page were closed
+    already. The checkout states the plan's own length. GTM version 5 is live. Production was not changed, apart from
+    GTM, which the production site loads.
+  seen_on_staging:
+    - "The checkout says 1 เดือน for Mumate + monthly and 1 ปี for Mumate Pro yearly."
+    - "The in-app friend route, both push settings routes and the notification settings answer and show as before: open on staging."
+    - "cron-check agrees again: vercel.json no longer schedules the morning push, which the host's timer table never had."
+  not_seen:
+    - "The closed state was seen in tests only, with the production host set; it is looked at on production after the promote."
+  production_count:
+    - "Members whose gender is OTHER: 8. Three would have had their chart changed; slice 29 prevents it."
+    - "Members whose stored gender and chart gender differ: 7, 6 of them active in 30 days. Their chart changes on first open after the promote, as mootech-fe PR 978 intends."
+  promote_carries:
+    - "fe 17ea30cd to 3c6c4e98f1580f8618675de22af36b20f5143486: home v3, FOMO, the friends page, the notification centre, chat answers as cards, and other people's merges since 2026-11-24."
+    - "bazi 0d546940 to whatever staging runs: 3eadfc3 plus an admin-only printed planner (PRs 91 and 92, not from this workstream), 79d8713 at this writing."
+    - "Migrations 0041 to 0046 are on production already. No new env is needed first."
+  release_steps:
+    - "Before: staging unchanged for 10 minutes and production healthy; the workflow checks both."
+    - "Promote: the owner runs promote-production in mumate-infra."
+    - "After, by the agent: the versions, ops-status, cron-check, the 5xx report; on production with the owner's account, home, a monthly checkout, the friend picker without in-app friends, the notification settings without ปฏิทินดวง and the time; GA Realtime; then the two key events and the Exploration."
+    - "Back: the owner runs rollback-production, which returns to fe 17ea30cd and bazi 0d546940. It is clean while friends in the app stay closed."
+    - "Opening a part: fix its defects, open it for the owner's member id, check it on production, then set on."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.4"
+  slice: "30"
+  repository:
+    head: "8046a0f6facd6e7329c44a32b5dda30c1ce37212"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/10/20261210T090625_mumate_home_v3_rev24_slice30_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1017
+    merge_commit: 3c6c4e98f1580f8618675de22af36b20f5143486
+    base: main
+  gtm: "container GTM-MLZC4FRC version 5: 23 added, 0 changed, 0 removed; gtm.js serves version 5"
+  local_checks:
+    - "359 test files and 4,607 tests pass, 25 files skipped; tsc clean, lint passes, build passes with the VAPID gate, gitleaks finds nothing."
+    - "Thirteen parts of the change were undone one at a time and a test failed each time."
+    - "The push used --no-verify on the owner's word; only verify-architecture fails, on the four known lines."
+  staging: "/api/health sha 3c6c4e9; mumate-2 runs fe 3c6c4e9 and bazi 79d8713, both healthy"
+  production: "fe 17ea30c and bazi 0d54694, ops-status passes"
+  owner_statements:
+    - "คุนเคลียร์ชุดนี้ให้จบ ยังไม่ขึ้น prod นะครั บอะไรต้องขึ้น staging ต้อง merge คุนทำไปก่อนเลย"
+    - "อันนี้ปิดไว้ก่อน ครับ แล้วเดี๋ยวเราเชคระบบ on prod แล้วพร้อมค่อยเปิด"
+
+unresolved:
+  - "The popup's, friend reading's and the pushes' own defects from the review are not fixed; each is fixed before its part opens."
+  - "Opening the morning push also needs its schedule back in vercel.json and a row in mumate-infra cron.tsv; the calendar pushes need their timers."
+  - "Once friends in the app is open on production, going back a version needs a data step first, not yet written."
+  - "GA key events promo_offer_buy and friend_reading_open can only be marked once real events arrive; both belong to parts that stay closed."
+  - "A result whose friend row is deleted hides the birth even for a typed-in friend."
+  - "verify-architecture fails on four fe lines outside this workstream, two of them on payment pages."
+  - "Carried: the owner's own look at slices 25 to 27, D9 to D14, the ปีชง and new-year release day, the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner presses promote-production (slice 13); the agent then checks production."

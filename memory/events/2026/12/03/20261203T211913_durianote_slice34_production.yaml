@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T211913_durianote_slice34_production
+type: closeout
+recorded_at: "2026-12-03T21:19:13+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release the per-photo shortcut to the Pro reference camera.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Each uploaded photo in a writable Pro job detail has a direct camera action. The existing capture creates a related note, publishes it on confirmation and keeps its exact before/after photo pair."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.170"
+  slice: "34"
+  decision: memory/events/2026/12/03/20261203T211414_durianote_slice34_authorized.yaml
+  repository: {project: praneet-durianote, head: 6d8a3cfa30b4ef13af3c79751fde8407375f3545, branch: main}
+  rollback: {branch: codex/repeat-photo-checkpoint, head: 696cf81d2063fc4e274818d5f588f0290a8f2b36, deployment: dpl_BAiuEegLh7YpNcaXJUMezm6GAJx7}
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_J2DCdCtUriykzfw6EjqLh28FxnQz}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_BZB4Extyx1uPzcicYpR9rJVp7nfb}
+  review:
+    - workstreams/praneet-durianote-001/review/slice34-photo-action-390.png
+    - workstreams/praneet-durianote-001/review/slice34-photo-action-320-large.png
+    - workstreams/praneet-durianote-001/review/slice34-photo-comparison-390.png
+  checks:
+    - "197 Bun tests passed. Staging Chrome used a simulated camera and two distinct uploaded photos. The second button matched the reference bytes both in camera and in before/after. The saved row preserved the source work and exact source photo. There was no journal row before confirmation, and the new row became visible in the timeline after save."
+    - "The unfinished photo and Lite had no shortcut. Checked 320, 390, and 1280 CSS pixels plus 320 at 200 percent. The action stayed in its card and met the 44 px minimum. Scoped axe checks on the photo cards and camera returned no violations."
+    - "The live domain served the release bundle. Welcome sign-in control, Pro offer, privacy, terms and Office routes responded, and payment.html returned 404."
+unresolved:
+  - "Physical phone camera permission, capture and the owner's signed-in production flow have not been exercised in this slice."
+  - "KGP UAT and real-payment activation remain in praneet-durianote-payment-001."
+next_action:
+  action: "Owner tries the shortcut in a production Pro journal from a physical phone. Resume Payment Slice 2 on staging after KGP UAT and supported channels are confirmed."

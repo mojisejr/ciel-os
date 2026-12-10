@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T104337_durianote_disease_dev_delivery
+type: closeout
+recorded_at: "2026-11-15T10:43:37+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver disease and pest observations, care and recurrence for dev testing after leaf hierarchy acceptance.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: Added disease stories starting from symptoms without requiring diagnosis or treatment, optional tree/location/suspected cause, shared care methods with optional medicines and actual quantity basis, shared leaf/disease work, first/latest or selected-photo comparison UI, close/archive and linked recurrence. Supply snapshots support multiple ingredients and known FRAC/IRAC labels; copying requires explicit source selection and confirmation. Updated DESIGN.md. This is a dev checkpoint, not full mobile/photo acceptance or authorization for slice 16.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.22"
+  slice: "15"
+  repository:
+    head: ab957166b4ce1910681e092ca9ba267a4510e403
+  product:
+    path: checkouts/praneet-durianote
+    head: 836b5dcf30660a8e0bf016abcb2c79c923349ee8
+  deployment:
+    id: dpl_6dGcb4kzjgsVj4xd3MXS6LcDivvS
+    url: https://durianote-ntt665cqq-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    result: Ready inspected, promoted, then actual dev reloaded through computer use.
+  verification:
+    local: 52 tests and 180 assertions passed; configured full Vite build and diff checks passed. Pure rules verify actual scope, shared edits/unlink, snapshot detachment, unknown groups, recurrence lineage and observation-date photo ordering. Queued protocol-3 writes upgrade to 4 with unchanged command identity, payload and revisions.
+    database: Migration 20261115032122_disease_tracking_15.sql proved together with supabase/tests/15.sql in a rolled-back transaction before applying. Checks covered atomic observation/care, actual whole-plot scope, shared links/unlink, close/recurrence, foreign-tree and lineage-cycle rejection, owner RLS and old-client guard/receipt replay. No media policy or bucket exposure changes.
+    preservation: Fresh private backup contained one journal, 14 items, five links and three photo records. After migration, all original fields and records matched exactly after excluding the four added generated columns. Real book remained readable with seven existing local drafts. All browser-created test stories and supplies stayed in tab-local demo storage.
+    browser: At width 390, exercised symptom-only start, nonchemical care, one work linked to existing leaf story, editing and returning to same disease timeline, multiple-ingredient custom supply, painting with total quantity, explicit copy confirmation including different source/destination plots, close and new recurrence with previous/next navigation. Final demo and real-book browser logs contained no errors. Temporary tabs closed and viewport reset.
+    assets:
+      location: .assets/durianote, ignored owner-controlled evidence
+      files:
+        - 15-before.json
+        - 15-after.json
+        - 15-sql-proof.txt
+        - 15-transaction-proof.sql
+        - 15-disease-mobile.png
+        - 15-copy-source-mobile.png
+        - 15-owner-empty-mobile.png
+unresolved:
+  - Two-date private-photo comparison is implemented and ordering/removal rules are unit-tested, but comparison of two actual owner images has not been browser/device-accepted in this checkpoint. The tab-local demo has no real photo service. Complete this with the owner workflow; do not claim full slice-15 acceptance yet.
+  - Detailed physical Android camera/reopen/orientation/limits/outdoor tests and iPhone proof from 14C remain unproved. The earlier Android screenshot is positive feedback, not blanket acceptance.
+  - Prior limits remain: provisional JPEG/PNG/WebP size/count limits, no HEIC, normalized rather than original images, recoverable removed media without automatic purge, account-scoped local cache not encrypted against the browser profile, physical quota/session-exhaustion proof, no scheduled backup or agreed retention/storage budget, and whole-journal scale.
+  - Protocol 4 rejects new old-client writes while preserving exact receipts and upgrading local pending commands. Web-only rollback cannot restore database/media/queue compatibility. Dashboard migrations remain outside CLI migration history; do not blindly db push.
+  - Prior Security Advisor connector/dashboard access limitation remains; transaction RLS tests do not certify the entire security posture. Complete cross-cycle closure proof with slice 17, not this checkpoint.
+  - HQ records stay on the standing branch for owner review. Further leaf fine-tuning is deferred by owner decision. Slice 16, 17, reminders and billing have not started.
+next_action:
+  action: Owner tries Today > Disease and pests > Found symptoms on mobile, records observation and care with two dated photos, and checks comparison and return flow. Finish remaining photo/device proof and review feedback before closing slice 15 or authorizing slice 16.

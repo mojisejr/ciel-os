@@ -1,0 +1,62 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T120249_mumate_home_v3_slice12_fomo_set5_staging_accepted
+type: closeout
+recorded_at: "2026-12-02T12:02:49+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 12 of plan revision 1.3, FOMO set 5 (16, course progress), delivered on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "12"
+  summary: >-
+    Slice 12 is on staging, and the owner accepted it ("ถ้าขึ้น staging ok"). Two pull requests went in:
+    - mootech-fe PR 1001, merged as c3cf0fb: the course progress card, the 90%-played rule, the progress route,
+      and the server-paid completion reward.
+    - bazi PR 87, merged as 6f2d71a: the course_done_calendar and course_done_life_matrix lines, 30 QI each, once.
+    Migration 0043 runs on staging only. The staging check passed: a skip to the end recorded nothing, a full play
+    recorded episode 1, and the card drew as Figma with the next-episode link.
+    Asked about slice 13, the owner said the release means production and production is not yet ("ถ้า prod ยังนะ").
+    Slice 13 is therefore not started. Production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "12"
+  repository:
+    head: "0a19295c55b10139b796da7d8739179510263e14"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/02/20261202T110805_mumate_home_v3_slice12_fomo_set5_started.yaml
+  previous: memory/events/2026/12/02/20261202T114312_mumate_home_v3_slice12_staging_checked.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1001
+    merge_commit: c3cf0fbb606201bd991b2669373299fab81091df
+    base: main
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/87
+    merge_commit: 6f2d71a7d43bc10ee07184fb827bd002458f6323
+    base: pdf-dev
+  owner_statements:
+    - "ปล่อยที่ว่าคือ prod ? ถ้า prod ยังนะ ถ้าขึ้น staging ok"
+
+unresolved:
+  - "Slice 13 (the one production release) waits for the owner's word. Its list so far:"
+  - "  - fe: a20ee48, 5ab7326, a30e93a and c3cf0fb on top of the earlier home v3 and FOMO merges."
+  - "  - bazi: 6f2d71a and the siamsi-today route."
+  - "  - migrations: 0042 (daily fortune reminder, with its cron) and 0043 (course_progress)."
+  - "  - other lanes' unfinished work on main, such as the friend reading lane's 0041."
+  - "  - The team's staging test comes first."
+  - "The reward amount stays the team's; 30 QI is the staging value."
+  - "The test account keeps one course_progress row on staging."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Hold production. When the owner decides to release, brief slice 13 with the full carried list and the team's staging test."

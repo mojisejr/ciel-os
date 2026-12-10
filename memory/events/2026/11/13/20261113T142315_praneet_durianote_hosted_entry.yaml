@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261113T142315_praneet_durianote_hosted_entry
+type: closeout
+recorded_at: "2026-11-13T14:23:15+07:00"
+recorded_by:
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Checkpoint the deployed entry page pending Google credential setup and acceptance.
+outcome:
+  status: hosted-entry-awaiting-oauth
+  completed:
+    - Created dedicated Vercel and Supabase projects. Configured the subdomain using the A record recommended by Vercel and verified HTTPS 200 and the Google sign-in button.
+    - Applied owner-scoped journals table and verified-Google owner provisioning trigger; Supabase SQL editor reported success. Anonymous REST read with the project's publishable key returned 401.
+    - Owner authorized the existing Praneet Google Cloud project as an alternative to creating a new project after the Google project quota was exhausted. Prepared a separate Web OAuth client form.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "2"
+  repository:
+    head: "9b35123403b6bd69e5dd5e47b5900e391523873d"
+  child_head: "cf23dab4808b5fd6eb65b9c58475b0960727df8f"
+  site: https://durianote.ptplant.com
+unresolved:
+  - Separate Google client creation and provider configuration await owner confirmation. Need successful owner and denied non-owner proof, mobile reopen and history/box/form implementation and acceptance.
+  - No hosted slice delivery or child merge yet. Previous checkpoint's later-slice unknowns remain open.
+next_action:
+  action: Complete the Durianote OAuth client in the existing praneet system one project, enable the Google provider and verify identity and access on device before continuing product features.

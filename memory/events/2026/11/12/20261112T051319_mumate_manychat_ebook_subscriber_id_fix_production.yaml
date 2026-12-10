@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261112T051319_mumate_manychat_ebook_subscriber_id_fix_production
+type: closeout
+recorded_at: "2026-11-12T05:13:19+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: >-
+    Put the subscriber id fix on production after the owner merged it
+    ("merged แล้วครับขึ้นเลย"), tidy up, and close the round.
+  scope:
+    - "mumate-ebook-bot main; mumate-infra promote-ebook-production; local branches and scratch of this round."
+
+outcome:
+  status: in-progress
+  slice: "4"
+  completed:
+    - "mumate-ebook-bot PR 10 merged as 96b3ef1 (seen with git fetch). container-build passed; staging followed it at 22:01Z and bin/release-check.sh reported it healthy from 2026-11-11T22:01:19Z."
+    - "promote-ebook-production run 43109695171 (started 22:11:54Z, after the 10 min staging soak) passed every gate and deployed. Production bin/ebook.sh status: tag 96b3ef111bce…, container running healthy, health reports sha 96b3ef111bce; pending 0 in the last 24 h."
+    - "Tidy: mumate-ebook-bot back on main at 96b3ef1, merged local branch fix/exact-subscriber-id deleted (fix/entry-without-source, PR 6, kept); this session's scratch files (promotion script, PR body, local image server, converted how-to image) deleted by name."
+    - "Round of 2026-11-11/12 in this record set: new how-to image, new delivery text and its typo fix, last-day promotion to 65 non-buyers, the owner's hold on the after-midnight offer, and the subscriber id cause and fix."
+  not_verified:
+    - "A real bot delivery to a buyer whose id used to be rounded; the next such order will show a green card instead of a red one."
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  decision: memory/events/2026/11/11/20261111T050901_mumate_manychat_ebook_rev07.yaml
+  repository:
+    head: "f93d246fc87bba2ef4bc9c8a78700eb556e79ca6"
+    branch: hq/20261111
+    working_tree: this-closeout-only
+  product:
+    repository: mumate-ebook-bot
+    merge: "96b3ef111bce7c0481183a622a583133c8019a1d"
+    pull_request: 10
+    promote_run: 43109695171
+
+unresolved:
+  - "Whether the live flow's funnel External Requests send {{user_id}} unquoted; if so, funnel ids are rounded on arrival (counts only)."
+  - "After midnight the bot still accepts 95 and the flow still says 95 and 'ถึง 11 พ.ย.' (step 1, 2b, FU2, FU3), held on the owner's word until the team decides."
+  - "The unsent broadcast draft (Drafts 31312420) is still in ManyChat; delete it or leave it."
+  - "Owner pays Slip2Go (2026-11-16 23:59) and ManyChat Pro (2026-11-17)."
+  - "Slice 5 waits for the team's Meta token."
+  - "hq/20261111 carries 7 local commits not pushed; the push is the owner's."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    Owner pushes hq/20261111; then the team's after-midnight decision, and
+    slice 5 when the Meta token arrives.
+  acceptance_check:
+    - "Slice 4 acceptance in workstreams/mumate-manychat-ebook-001/slices/4.md."

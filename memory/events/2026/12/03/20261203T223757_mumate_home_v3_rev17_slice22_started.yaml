@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T223757_mumate_home_v3_rev17_slice22_started
+type: decision
+recorded_at: "2026-12-03T22:37:57+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 1.7 and start slice 22: ถามซินแส answers as a formatted card (design D), on staging."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner looked at the chat's raw markdown and chose a screen-only fix ("ทำฝั่งหน้าจออย่างเดียว"). From four
+    rendered designs he picked D ("แบบ D ok เลย"). He asked to see every scenario first, and the agent rendered
+    thirteen shots from the real chat screen, using real staging answers, into a private gallery. He accepted them,
+    including the mascot collapsing once a chat has turns. He asked for it on staging, an update to the team
+    summary, and a closeout for the day ("ผ่านแหละ เอาตามนี้ ก่อนแก้ขึ้น staging แล้ว update artifact งานที่ส่งให้ทีมด้วย
+    ว่าเราทำส่วนนี้เพิ่ม แล้ว closeout ครับพรุ่งนี้มาต่อ").
+  scope:
+    - "mootech-fe: the answer parser and card, 15px text, the failed card, the mascot default, with tests."
+    - "The team summary page gains slice 22 and its test steps."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.7"
+  slice: "22"
+  repository:
+    head: "2ebb36ac7936690acf0af0814127779e12409efa"
+    branch: hq/20261111
+  previous: memory/events/2026/12/03/20261203T215639_mumate_home_v3_round_close_team_summary.yaml
+  samples: ".assets/chat-md-samples (comparisons, gallery shots and the harness)"
+  owner_statements:
+    - "ผมคติดว่าทำฝั่งหน้าจออย่างเดียวนะ ต้องการให้ user เห็นการจัดระเบียบที่ดี กว่านี้ และสวยงาม"
+    - "แบบ D ok เลย"
+    - "ผ่านแหละ เอาตามนี้ ก่อนแก้ขึ้น staging แล้ว update artifact งานที่ส่งให้ทีมด้วยว่าเราทำส่วนนี้เพิ่ม แล้ว closeout ครับพรุ่งนี้มาต่อ"
+
+unresolved:
+  - "Engine findings outside this slice:"
+  - "A phone-number question was not recognised as a number."
+  - "'วันไหนดีสำหรับเซ็นสัญญา' was routed to the card reading."
+  - "The good-day 🔔 box fires on 'สีมงคล'."
+  - "Carried: team decisions D1 to D8, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Build slice 22 in mootech-fe with tests, put it on staging, check it, update the team summary, then close out."

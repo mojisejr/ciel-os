@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T144735_mumate_home_v3_slice19_staging_checked
+type: closeout
+recorded_at: "2026-12-02T14:47:35+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 19 of plan revision 1.5: merged on the owner's word and checked on staging."
+outcome:
+  status: staging-checked-awaiting-owner-acceptance
+  summary: >-
+    A record, not the slice's delivery: the owner has not yet said slice 19 passes. On the owner's word ("merge
+    แล้วเช็กเลย") the agent squash-merged mootech-fe PR 1006 as 5ea0c29, and staging deployed it. Checked in
+    Comet as nonthasak.l, the owner's named test account.
+    - The list reads เพื่อนของคุณ 5 คน, the privacy link opens /v2/privacy/consent, and the invite card reads
+      ชวนเพื่อนเพิ่มอีก 5 ธาตุ.
+    - The match sort reorders 47, 47, 43, 62, 38 into 62, 47, 47, 43, 38.
+    - A typed friend's sheet holds ลบออกจากรายชื่อเพื่อน only.
+    - The friend page shows ความเข้ากันกับคุณ 62%, ดวงคู่ความรัก and ดวงคู่การงาน, and the invite card.
+    - The love button opens the love screen with that friend filled in, and the colleague link fills them too.
+    - POST /api/v2/friends/manage on a typed friend answers 404.
+    The account has no friend in the app, so hide, block, report and ส่วนตัว were not seen on staging. They need
+    two in-app accounts and are covered by tests.
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.5"
+  slice: "19"
+  repository:
+    head: "33352f35dcab5c824edb3fed22b53a196118dc8b"
+    branch: hq/20261111
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1006
+    merge_commit: 5ea0c29
+    base: main
+  staging: "FE 5ea0c29; shots .assets/team-pdf-20261202/friend-detail-staging.png and friend-pair-prefill-staging.png"
+  owner_statements:
+    - "merge แล้วเช็กเลย"
+unresolved:
+  - "The owner's acceptance of slice 19."
+  - "Hide, block, report and ส่วนตัว were not seen on staging (two in-app accounts needed); the team guide can add them."
+  - "Next: slice 20 (the friend-chart allowance and price, which must also stop showing an in-app friend's chart)."
+  - "Carried: the owner's acceptance of slices 14 to 18, the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+next_action:
+  action: "With the owner's word that slice 19 passes, record its delivery and start slice 20."

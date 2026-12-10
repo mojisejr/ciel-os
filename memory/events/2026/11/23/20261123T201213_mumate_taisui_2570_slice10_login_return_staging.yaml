@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T201213_mumate_taisui_2570_slice10_login_return_staging
+type: closeout
+recorded_at: "2026-11-23T20:12:13+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.13: no home-page bounce after LINE login from the page, and a clear word when the 100 QI was already claimed."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the sixth staging round of slice 10, not its delivery. mootech-fe PR 967 (squash-merged
+    as 551371e) shows a loading screen on /v2 in place of home while the page's return marker is set,
+    so a member who logs in from /taisui-2570 is sent back without seeing home. Right after such a login,
+    an already-claimed LINE OA reward opens the bottom sheet once, without confetti, and points to the red
+    packet, which pays the friend 5 to 10 QI. On the owner's request the one staging LINE OA claim row
+    was deleted so he can try the reward again. Staging runs fe 551371e with bazi 0d54694.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.13"
+  slice: "10"
+  repository:
+    head: "ff3c59ab262af5d141725dbcaf0aaa6286cec0ba"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/23/20261123T195931_mumate_taisui_2570_rev013_login_return_and_already.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/967
+    head_sha: "fd5a4ea57aac4310c88931498933a3f28d947d90"
+    merge_commit: "551371e"
+    base: main
+  local_checks:
+    - "mootech-fe: npm test 324 files, 4,064 passed, 0 failed; scripts/taisui-2570.test.ts 40 passed (3 new); tsc clean; lint 0 errors; guard-workflow-integrity and gitleaks green; verify-architecture lists only the four violations already on main."
+    - "The real page code run headless as a member at 360x640 and 390x844: after a login, an 'already' answer opens the sheet with the title, the line and two buttons, no confetti, number or chat link, and the second button lands on the year; without the login marker nothing opens; the paid sheet is unchanged."
+  staging:
+    - "mumate-2 runs mootech-fe 551371e0a9d103027bf1c827f29ed73e139ef9c2-staging (healthy) with bazi 0d546940080d42be96e3ce873386fedc81d4ecbb-staging (docker ps, 2026-11-23 20:11)."
+    - "app.staging.mumate.co/taisui-2570 as a visitor at 360 and 390 px: no page errors, no sideways scroll, and the served bundle carries the paid and the already-claimed sheets."
+    - "pgstaging, on the owner's request ('ปรับให้ผม ยังไม่ได้รับ qi ใน staging'): bazi_qi_claim held one line_oa_add row, the owner's claim from 05:51 today; it was deleted in a transaction guarded to exactly one row, leaving zero. The 100 QI it paid stays in the wallet. No row data left the host (runbook 05)."
+
+unresolved:
+  - "The /v2 loading screen was not seen running: it needs a real LINE login, and /v2 sits behind the team gate. The owner's staging try is its check."
+  - "The owner's staging wallet keeps the first 100 QI, so a second claim shows a balance 100 higher than a fresh member's."
+  - "Whether the red packet's sender should earn QI is open for the owner."
+  - "Registration asks for the birth again; it is not pre-filled from the one typed on the page."
+  - "Production's LINE Login channel may lack the Linked OA; checking it needs the owner's word or his own look."
+  - "The owner sets the shop block's offers (เสี่ยวมู่ package, discount and code; Planner price, channel, maker, format)."
+  - "The FE push used --no-verify on the owner's word ('Yes, --no-verify'); verify-architecture fails on main in four files the PR does not touch."
+  - "The private sample artifact is still published, waiting on the owner's word to delete it."
+  - "The Sinse's open questions stand, and every reading line is a draft; production stays closed (TAISUI_2570_LIVE = false)."
+
+next_action:
+  action: "The owner logs in from app.staging.mumate.co/taisui-2570 again: he should see the loading screen, not home, and then the paid celebration."

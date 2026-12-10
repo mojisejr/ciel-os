@@ -1,0 +1,65 @@
+schema_version: ciel.event.v0.1
+id: evt_20261117T130952_mumate_precache_slice6_started
+type: decision
+recorded_at: "2026-11-17T13:09:52+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: >-
+    Start slice 6 of plan revision 0.4: stop the FE service worker from
+    precaching the whole public folder.
+  scope:
+    - "mootech-fe service worker build configuration and its tests."
+    - "Measurement on staging before and after, then production by the release workflow."
+  out_of_scope:
+    - "Offline page caching, push sending, and any visible change."
+    - "Slices 7 and 8."
+
+outcome:
+  status: decided
+  slice: "6"
+  decision: >-
+    Slice 6 starts under the owner's statement of 2026-11-17, which approved
+    plan revision 0.4 and told the agent to carry on through every slice,
+    including deploy and release where no further decision is needed. No new
+    owner statement was given for this slice; this record applies the earlier
+    one, as the slice 5 decision record said it would.
+  owner_statement: >-
+    อนุมัติแผน 0.4 เริ่มข้อ 1 ใช้เลข 5 หลัก แล้วทำต่อให้เสร็จทุก slice เลยครับ
+    พร้อมทั้ง deploy แล้ว release ให้ผมเลยถ้าไม่ต้องเคาะอะไรแล้วครับผม ลุยได้คับ
+    ติดตรงไหนหยุดถามก่อน
+  conditions:
+    - "Measure before changing; report both numbers."
+    - "Proven on staging before production."
+    - "Stop and ask the owner when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "6"
+  repository:
+    head: b61be0757786e3e8cefd26c33255b9d2b38d4a94
+    branch: hq/20261111
+  basis:
+    - memory/events/2026/11/17/20261117T093212_mumate_incident_repair_plan_authorized.yaml
+    - memory/events/2026/11/17/20261117T130806_mumate_referral_code_space_released.yaml
+  production_at_decision:
+    fe_sha: 373acadc1096c31d3915efe180acc9b4eaede56a
+    bazi_sha: 68751aa95c2d0c829485cfe4537c907e4e2184ef
+  observed_before_start:
+    - "Staging manifest of the current build: 1,520 precache entries, 135.0 MB; 1,315 of them under /images."
+    - "Production already answers /images with Cache-Control public, max-age=604800 and Vary Accept; /icons, /manifest.json and /sw.js answer max-age=0."
+
+unresolved:
+  - "All unresolved items of memory/events/2026/11/17/20261117T130806_mumate_referral_code_space_released.yaml stand."
+  - "Human approval, review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: >-
+    Measure a cold first visit on staging with the current build, restrict the
+    precache to the build's own assets plus the manifest and icons, and prove
+    the change on staging before a production release.

@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T140537_mumate_taisui_2570_deploy_image_retention_pr
+type: closeout
+recorded_at: "2026-11-29T14:05:37+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "An owner-authorized side fix found while refreshing staging for the ปีชง walk: deploy.sh keeps the newest five images per app."
+
+outcome:
+  status: side-fix-pr-ready-for-owner-review
+  slice: "10"
+  summary: >-
+    A record of a side fix, not the slice's delivery. The staging disk filled because deploy.sh kept
+    every tagged image it pulled (recorded at 20261129T135217). The owner asked for deploy.sh to keep the
+    newest five versions. mumate-infra PR 73 adds keep_recent_images to bin/_lib.sh and calls it after a
+    healthy deploy. It keeps the newest five tags of each ghcr.io/mojisejr repository plus every tag .env
+    or a last-good file names, and removes the rest. It never touches other images and never fails a
+    deploy. The PR waits for the owner's review and merge.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "53780b8618d9095eb0925378a5586059dcfff6ad"
+    branch: hq/20261111
+  owner_statements:
+    - "แก้ deploy.sh ให้เก็บ image 5 เวอร์ชันล่าสุดเลย ทำแค่อันนี้ก่อนแล้ว closeout แล้วเปิด PR เฉพาะที่เกี่ยวข้อง ยังไม่ต้อง เปิด hq นะ"
+    - "Yes, --no-verify"
+  mumate_infra:
+    pull_request: https://github.com/mojisejr/mumate-infra/pull/73
+    head_sha: "1d7e2457e9a225c76420d2581ac996cdff76a1fa"
+    branch: fix/deploy-keep-recent-images
+    base: main
+  checks:
+    - "bash scripts/test-all.sh image-retention: the new scripts/image-retention.test.sh passes 12 checks with a fake docker, covering the default of five, last-good tags kept, other and untagged images untouched, an in-use refusal, MUMATE_KEEP_IMAGES=2, and invalid values removing nothing."
+    - "bash scripts/test-all.sh: 25 of 26 files pass; caddy-edge.test.sh fails because Docker Desktop is not running on the Mac. The real checkout was unchanged."
+    - "A preview on mumate-2 with docker rmi replaced by a no-op, nothing deleted: it would remove 10 of the 15 mootech-fe images and keep the newest five; bazi-sft-dataset and mumate-ebook-bot hold one image each and are untouched."
+    - "The pre-push Caddy check needs local Docker, so the push used --no-verify on the owner's word. bin/caddy-validate.sh staging production on mumate-2 at main b45fd75, the branch's base, reports a valid configuration; the PR does not touch Caddy or compose files."
+  host_changes: "None by this PR. The 184 images removed by hand earlier the same day are recorded at 20261129T135217."
+
+unresolved:
+  - "The hosts get the new behaviour only after the merge and a git pull in /opt/mumate on each; the first healthy deploy afterwards trims each host to five images per app."
+  - "bin/staging-db.sh asks for 5.2 GB free while the newest dump is about 10 GB of SQL; not changed by this PR."
+  - "caddy-edge.test.sh needs a local Docker daemon to pass."
+  - "Carried from 20261129T135217: the production discount code, the release day, the teammate's friend reading and migrations before the next promote, the production database size, and the owner's four-path staging walk."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "The owner reviews and merges mumate-infra PR 73, then runs git pull in /opt/mumate on mumate-2 and mumate-prod-1."

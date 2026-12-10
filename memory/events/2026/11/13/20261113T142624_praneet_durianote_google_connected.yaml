@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261113T142624_praneet_durianote_google_connected
+type: closeout
+recorded_at: "2026-11-13T14:26:24+07:00"
+recorded_by:
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Checkpoint hosted sign-in at the physical-device handoff.
+outcome:
+  status: awaiting-owner-mobile-proof
+  completed:
+    - Owner approved creation and connection of a separate Durianote dev web OAuth client in praneet system one. Supabase displays Google enabled and email disabled.
+    - Hosted button opened Google's account chooser. Site URL points to the custom HTTPS host. Checked anonymous REST rejection and tested the authenticated database role with a synthetic non-owner subject in a rolled-back transaction; zero visible journals and no insert/update privilege.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "2"
+  repository:
+    head: "024723e8a5f8e8bbd204e8be2b60e1c7c9d00e12"
+  child_head: "c81afee1fbd2412997e4df09cc3ebefaabc55958"
+  previous_checkpoint: memory/events/2026/11/13/20261113T142315_praneet_durianote_hosted_entry.yaml
+unresolved:
+  - Await owner phone authentication and journal reopen. Account chooser alone does not prove the callback, owner binding or returning session. Non-owner test was a simulated database identity.
+  - Remaining slice 2 features and device checks await this planned gate. Prior later-slice unknowns remain open.
+next_action:
+  action: Owner signs in from the physical phone and reopens the site. Diagnose any callback or journal provisioning failure, then implement and verify remaining slice features.

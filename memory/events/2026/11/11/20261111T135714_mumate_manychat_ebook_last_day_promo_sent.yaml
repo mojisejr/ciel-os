@@ -1,0 +1,54 @@
+schema_version: ciel.event.v0.1
+id: evt_20261111T135714_mumate_manychat_ebook_last_day_promo_sent
+type: closeout
+recorded_at: "2026-11-11T13:57:14+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: >-
+    Send the team's last-day promotion once to contacts who have not paid. The
+    owner set the regular price ("ราคาปกติ คือ 199 ครับ และ broadcast แค่ ครั้งเดียว"),
+    chose the reachable group ("ส่ง 67 คนเลยครับ"), and approved the send after
+    a test in his own chat ("ถูกแล้ว ส่งเลย").
+  scope:
+    - "ManyChat Mumate.co page, read through the Contacts search and the public API; messages sent with /fb/sending/sendContent."
+
+outcome:
+  status: in-progress
+  slice: "4"
+  completed:
+    - "ManyChat Broadcasts reach no one on this page: a draft (Drafts 31312420, not sent) showed '0 subscribers' even with no condition, while the page banner says Meta replaced Recurring Notifications with Marketing Messages here. The send went through the API instead, one message per contact, inside the 24-hour window."
+    - "Audience: 439 contacts, 152 tagged eb_slip_sent, 287 never sent a slip. 77 were in the Messenger 24-hour window; getInfo showed 11 of them tagged eb_slip_sent or bot_paid, so 66 had not paid. One whose last interaction was 23.8 h old was left out, so 65 were sent. The owner's test contact was not in the list."
+    - "Message: the team's text word for word with [ราคาปกติ] filled as 199.- (548 characters), one button '👉 กดเลย' that starts the live flow Bazi E-Book 95 (content20261103141217_754169) at its first step; no message tag. A test reached the owner's chat first and he confirmed the text and the button."
+    - "Sent 2026-11-11 13:56 +07:00, 0.5 s apart: 65 answered HTTP 200 success, 0 failed. Contact ids and results stayed in scratch files outside the repository, deleted after this record."
+  not_verified:
+    - "How many of the 65 buy; the funnel and orders will show it."
+    - "That Broadcasts are blocked because of Marketing Messages; inferred from the banner, the 0 count and a ManyChat community thread."
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  decision: memory/events/2026/11/11/20261111T050901_mumate_manychat_ebook_rev07.yaml
+  repository:
+    head: "b1fe814892a9ba186f91315e5064b0d35d446508"
+    branch: hq/20261111
+    working_tree: this-closeout-only
+
+unresolved:
+  - "After midnight the bot still accepts 95 baht (EBOOK_PRICE=95) and the flow still says 95 and 'ถึง 11 พ.ย.' (step 1, 2b, FU2, FU3), while the promotion says the price becomes 199 with no gift; owner to decide close, change to 199, or extend."
+  - "The unsent broadcast draft (Drafts 31312420) is still in ManyChat; delete it or leave it."
+  - "ManyChat refuses delivery to 5 of 9 paying contacts ('Subscriber does not exist'); a resend is refused the same way, so an admin sends those by hand; ask ManyChat support."
+  - "Owner pays Slip2Go (2026-11-16 23:59) and ManyChat Pro (2026-11-17)."
+  - "Slice 5 waits for the team's Meta token."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    Owner decides what the bot and the flow do after midnight on 2026-11-11.
+  acceptance_check:
+    - "Slice 4 acceptance in workstreams/mumate-manychat-ebook-001/slices/4.md."

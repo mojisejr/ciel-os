@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T131459_mumate_home_v3_slices14_18_merged
+type: closeout
+recorded_at: "2026-12-02T13:14:59+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slices 14 to 18 of plan revision 1.4: merged in order on the owner's word; staging check pending."
+outcome:
+  status: merged-awaiting-staging-check
+  summary: >-
+    A record, not the slices' delivery. On the owner's word ("คุน merged ตามลำดับให้ผมเลย พร้อมกับ เฝ้าให้ด้วย") the
+    agent squash-merged the four mootech-fe pull requests in order.
+    - 1002 merged as 94b969b.
+    - 1003 merged as 38a33ff, after a rebase that kept both test-list lines in vitest.config.mts.
+    - 1004 merged as 818891b, after a clean rebase.
+    - 1005 merged as 06a67d2, after a rebase that kept both schema additions (0044's home_favourite and 0045's
+      three tables) and both test-list lines.
+    Each rebased branch was retested before merging. The four slices' new tests, 29 cases, pass together on the
+    combined code, tsc passes, and npm run build passes. Rebased branches were force-pushed with --no-verify
+    under the round's word.
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "18"
+  repository:
+    head: "6587bc7893bf999549d36ac2e627f9743002a41e"
+    branch: hq/20261111
+  fe:
+    merges:
+      - "https://github.com/mojisejr/mootech-fe/pull/1002 → 94b969b"
+      - "https://github.com/mojisejr/mootech-fe/pull/1003 → 38a33ff"
+      - "https://github.com/mojisejr/mootech-fe/pull/1004 → 818891b"
+      - "https://github.com/mojisejr/mootech-fe/pull/1005 → 06a67d2"
+    base: main
+  owner_statements:
+    - "คุน merged ตามลำดับให้ผมเลย พร้อมกับ เฝ้าให้ด้วย"
+unresolved:
+  - "Staging must serve 06a67d2; then each slice is checked there."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+next_action:
+  action: "Confirm staging serves 06a67d2, test slices 14 to 18 there, then write the summary and the team PDF."

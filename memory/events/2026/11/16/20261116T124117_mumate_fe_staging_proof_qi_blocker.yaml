@@ -1,0 +1,78 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T124117_mumate_fe_staging_proof_qi_blocker
+type: closeout
+recorded_at: 2026-11-16T12:41:17Z
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Prove bounded FE database recovery on isolated staging and identify financial safety blockers before production.
+outcome:
+  status: recorded
+  completed:
+    - Implemented a stable Drizzle-compatible pool facade on postgres 3.4.9, with 5-second query and 15-second whole-transaction bounds, single-flight generation retirement, no automatic write or transaction replay, and rejection of expired transaction handles.
+    - Health SELECT 1 alone opts into safe-read retry; Drizzle wrapped causes and synchronous transaction query arrays are covered. The existing 5-second HTTP health deadline can return a transient 503; the next request recovers without a process restart.
+    - Opened plan revision 0.1 and owner decision; FE work is on isolated fix/db-stall-resilience. No main merge, shared staging release or production release occurred.
+    - Local real-socket suite passed 9 of 9 against PostgreSQL 17.6 and PgBouncer 1.26.1 transaction mode. Synthetic FE payment suite passed 3 of 3 on both paths. Standalone client lifecycle suite passed 11 cases.
+    - On staging host mumate-2, the same committed source passed all 11 lifecycle cases and 12 real-socket/payment cases through isolated transaction-mode PgBouncer. Tests used synthetic databases and no gateway credentials; shared restored member data was not used.
+    - Built the repository Dockerfile on staging from source matching all tracked-file hashes at 5a430dc. The isolated optimized image passed two TLS socket-silencing cycles, each affecting five existing connections with eight concurrent health requests. The sixteen affected requests returned 503 in 5.018 to 5.073 seconds; each next request returned 200 in 0.138 to 0.157 seconds, and subsequent DB probes took 3 to 9 ms.
+    - The image emitted exactly one retire_pool_no_replay event per generation for the two cycles. Container StartedAt remained 12:37:45.744624188Z, RestartCount stayed zero, and health was healthy at uptime 66 seconds. This is recovery without recreation, not a claim of error-free requests during failure.
+    - Removed the named disposable local and staging containers, volumes and networks after proof. Shared staging retained its original FE SHA, returned db ok in 1 ms, and its three pre-existing untracked infra files were unchanged.
+  not_completed:
+    - End-to-end QI safety is blocked by a reproduced pre-existing defect in the deployed Bazi grant implementation; no Bazi fix is authorized by this slice yet.
+    - Push and PR creation did not complete because the repository pre-push architecture gate fails on four unchanged UI violations, reproduced independently on clean main source. The hook was not bypassed.
+    - Production rollout and final slice delivery are not complete.
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: 0c326a68c01d6c8324d464e081e89da7f30c170a
+    branch: hq/20261111
+  application:
+    repository: mootech-fe
+    branch: fix/db-stall-resilience
+    head: 2be82f1927e2f4413ba947be7bfc742e4516f4ef
+    tested_runtime_sha: 5a430dcf7495a729c9898d4ea3fd6934fce73a46
+    later_commits: Only reusable image-proof helper scripts; runtime code unchanged.
+    baseline: 9c456e23e0aed05a4af86e50d05bffe1303cef50
+    staging_proof_image: mumate-fe-resilience-proof:5a430dc
+    image_id_prefix: 79910d84ab74
+    proof_files:
+      - lib/db/resilient-sql.ts
+      - scripts/db-resilient-sql.test.ts
+      - scripts/db-stall-pg.test.ts
+      - scripts/db-stall-money.test.ts
+      - scripts/db-stall-bazi-audit.test.ts
+      - scripts/db-stall-image-proxy.mjs
+      - scripts/db-stall-image-check.py
+      - docs/db-stall-staging-proof.md
+  regression:
+    lint: Zero errors and 134 existing warnings after fixing the audit-test variable name.
+    full_vitest: On 612b5bd, 318 files and 3992 tests passed; 25 files and 225 tests skipped by environment gates. Final 5a430dc runtime changes were subsequently covered by the explicit lifecycle, staging database and image proofs and build. Relevant new database proofs ran explicitly rather than being counted as skipped successes.
+    residual_tsx_lane: Seven files passed during pre-push, including the then-current facade tests; final added Drizzle/array tests also passed explicitly.
+    builds: Local final-runtime npm build and staging Dockerfile build passed, including both secret-leak/inlining canary gates.
+    architecture_baseline: Three banned identity imports in sage/checkout/qrcode and one arbitrary Tailwind default in AppHeader; unchanged from main 9c456e2, where the same verifier exits 1.
+  qi_blocker:
+    deployed_bazi: 366b9437e66511de09eccb49274c5877fff6513b
+    proof: Exact route and applyLedger source loaded from Git into a synthetic two-table PostgreSQL fixture, with DB binding and unrelated first-buy bonus substituted. Two completed duplicate checks were synchronized before writes.
+    results: Sequential duplicate gives 100 QI and one ledger row; two concurrent same-ref requests both return 200 and give 200 QI with two ledger rows. Two audit assertions passed by reproducing the defect, not by proving safety.
+    mechanism: Ledger lookup, wallet update and ledger insert are separate statements, with no unique reason/ref constraint in the pinned schema.
+    scope_request: Asked owner to extend the workstream to atomic idempotent Bazi grants and database constraints before production; no answer had arrived at this checkpoint.
+  production_observation:
+    recurrence: Read-only journal showed another automatic FE recreate at 12:10:15Z, started 12:10:26Z and healthy at 12:10:35Z; this agent did not trigger it.
+    latest_read: Original production SHA remained healthy with DB latency 3 ms at the later check.
+unresolved:
+  - Initial network, driver or Supavisor trigger is still unknown. PgBouncer transaction-mode proof is not a Supavisor-specific fault proof.
+  - The FE financial test models QI engine deduplication; the separate actual-engine audit demonstrates that this assumed contract currently fails under concurrency. Actual customer impact remains unmeasured.
+  - Unknown COMMIT outcome is not rollback. The facade does not provide exactly-once semantics or transparently retry arbitrary customer operations; only audited reads may retry.
+  - The isolated image uses placeholder public keys and is not a promotable release image. A normal reviewed image build and shared staging/release checks remain before production.
+  - Existing architecture violations block branch publication under the repository hook. Resolving that gate must not silently broaden this DB change into UI work or bypass the hook.
+  - Source/dependency scratch, build cache and the proof image remain on staging for reproducibility; disposable databases and running services were removed. No shared staging hold was needed because the proof was isolated.
+  - Other Wake attention on manychat/pay-signals/video overlap and existing uncommitted HQ work remains unchanged. Owner review, production authority and external rules are not inferred beyond the recorded decision.
+next_action:
+  action: Obtain the pending scope decision for atomic idempotent Bazi QI grants, resolve the existing publication gate through reviewed scope, then rerun financial and staging proofs and present the combined evidence before any production release.
+  acceptance_check:
+    - Concurrent and lost-response QI grants apply once atomically with actual engine ledger verification; FE recovery proofs remain green and the repository publication gates pass without bypass.

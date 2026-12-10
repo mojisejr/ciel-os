@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T120936_durianote_interval_tool_dev_closeout
+type: closeout
+recorded_at: "2026-11-19T12:09:36.738016+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Measure two timeline dates and clarify start nodes without duplicate recording actions.
+outcome:
+  status: dev-release-checkpoint
+  summary: Added read-only two-node interval mode with numbered selections and sticky elapsed-day result; Done returns normal details. Phase start is an original dated node tagged จุดเริ่มต้น. Removed inline Record actions; only bottom contextual Record remains. Accepted Home and database unchanged.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.48"
+  slice: "22"
+  repository:
+    head: 8cb2213b3c4cc092c718448f3b9af722224f86a8
+    branch: hq/20261111
+  product_head: f2b170d3931af6c313086f2631628075d75608a1
+  deployment: https://durianote-atshjp2oo-nons-projects-2ee1d9ee.vercel.app
+  screenshots:
+    - .assets/durianote/delivery-048/interval-mobile.jpg
+    - .assets/durianote/delivery-048/start-node-mobile.jpg
+  checks:
+    - 113 tests and538 assertions pass; build, DESIGN validator and whitespace checks pass.
+    - Date-only arithmetic proves reversal, same-day0, month/year/leap boundaries, invalid/unknown/deleted/cross-garden rejection. Render/state test verifies no model mutation, filter preservation and single bottom Record.
+    - Actual dev UI selects20August to23August as3days, replaces second with29September as40days, exits selection and opens original phase-start detail. Final asset index-Bd4p7426.js verified in live DOM, final screenshot shows only bottom Done and one normal Record afterward.
+    - Narrow320px check reports305px content width without horizontal overflow;390px final screenshot inspected. Vercel Ready and dev alias verified.
+unresolved:
+  - Physical Android touch and large-text/keyboard behavior remain owner acceptance checks. No claim of full Slice22 completion.
+  - Prior four staged gardens remain with cleanup manifest; no database writes or removals in this change. Notifications, OCR, billing and export remain deferred.
+  - HQ integration to origin/main remains outstanding on standing branch; unrelated Mumate work is preserved.
+next_action:
+  action: Owner tries interval selection across desired records and reviews phase-start clarity on Android before further refinement.

@@ -1,0 +1,26 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T105417_promptpay_webhook_proof_checkpoint
+type: closeout
+recorded_at: "2026-11-29T10:54:17+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Prove SUAN50 PromptPay payment, expiry and webhook settlement with Computer Use.}
+outcome:
+  status: staging-promptpay-proof-awaiting-browser-signin
+  summary: Per-charge Test webhook routing and provider event verification are deployed. The buyer browser requires Vercel passkey verification before creating the test order.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.138"
+  slice: "25"
+  repository: {project: praneet-durianote, head: d89598535247c183ecf52600b733f832673b37d3}
+  database: {project: uzvbkklvfaqjoulsvzku, function: durianote-promptpay}
+  checks:
+    - Omise Test mode already has a default webhook for another integration. Durianote now sends its staging endpoint per charge and verifies the event and charge via the authenticated Omise API. The default webhook and account signing secret were left in place.
+    - The dashboard editor source matched the checked-in change before staging deployment. The deployed webhook returned 401 INVALID_EVENT for an empty event. 175 automated tests passed.
+    - A synthetic Lite account was created in staging. A protected QA-only preview holds the staging alias during the exercise. Authorized CLI confirmed the QA helper is served. Computer Use reached Verify Your Identity and Use Passkey in Vercel.
+  qa_preview: {environment: preview, id: dpl_DwGZssw2kGPhM7S3kYjEk4poRiDC, restore_alias_to: dpl_3jCTQfBzze55DcNYqi4SxnjApyYx}
+unresolved:
+  - No new provider charge has been created for this proof. Verify actual success, failure and expiry, webhook delivery and replay, and one Pro period in Office before closing 25E.
+  - Restore the original staging deployment alias and retire the synthetic buyer after the exercise.
+  - Omise Live onboarding, production and 25F remain pending. Prior physical-device, social handoff, retention and reserved roster gaps remain recorded.
+next_action:
+  action: Owner completes Vercel passkey in the browser handoff. Resume the buyer checkout, Omise and Office proof on staging.

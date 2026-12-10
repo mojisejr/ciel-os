@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T085804_mumate_home_v3_slice3_started
+type: decision
+recorded_at: "2026-11-30T08:58:04+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 3 of plan revision 0.6: FOMO 11 on the QI chip and FOMO 01's check-in streak line under the greeting, on staging."
+  scope:
+    - "mootech-fe FOMO 11: a +N ฟรี badge on home's QI chip while today's daily QI is unclaimed, N from the catalog's daily_login line. Tapping the chip shows the design's bubble, QI ฟรี +N รอคุณอยู่, and the bubble opens /v2/qi/checkin, where the claim stays."
+    - "mootech-fe FOMO 01: a strip under the greeting, เช็คอินมาแล้ว N วันติด อย่าให้ขาดวันนี้, shown while the streak is at least one day and today is not checked in; it opens /v2/qi/checkin. N uses the check-in screen's own checkinStreak."
+    - "Tests, and a rendered sample for the owner before the pull request; a pull request to main, which staging deploys."
+  out_of_scope:
+    - "01's free-siamsi message, the design's main text for that strip; it reads the free-use quota and joins the same strip in slice 4."
+    - "01's element message (อีกแค่ 1 ธาตุก็ครบ 5 รับ 1,000 QI), which no slice covers."
+    - "Claiming QI from home, and any change to the check-in or QI pages."
+    - "Production; it waits for slice 6."
+
+outcome:
+  status: decided
+  slice: "3"
+  decision: >-
+    The owner chose slice 3 and took the agent's proposal for its wording and behaviour ("โอเค เอาตามคุน").
+    The words are the design's own, from the FOMO page notes for items 11 and 01. A line shows only when the
+    wallet says so, and shows nothing when the wallet cannot be read. Both lines send the member to the
+    check-in screen rather than claiming on home, so the claim, its toasts and its streak bonus stay in one
+    place.
+  owner_statements:
+    - "เริ่มชิ้น 3"
+    - "โอเค เอาตามคุน แล้วมีอย่างอื่นที่ต้องตัดสินใจก่อนทำอีกมั๊ย"
+  conditions:
+    - "Stop and ask when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "3"
+  repository:
+    head: "6f2f897e50b637401ad30c6b04a5e3c6567beedb"
+    branch: hq/20261111
+  code: "mootech-fe origin/main 1ac72b5"
+  design: "Figma FOMO page 55755:7253, notes 11 (55755:8808) and 01; read from an earlier session's metadata, because the Figma tool limit for the owner's seat was reached today and the frames' visuals were not seen."
+  code_read:
+    - "features/v2-qi/qi-model.ts holds checkedInToday and checkinStreak, which QiCheckinScreen already imports; home reuses them."
+    - "features/v2-home/hooks/useHomeQi.ts reads /api/qi-wallet?history=0 for the chip; PromoPopup reads the wallet with its default history."
+    - "Staging /api/qi-catalog earn line daily_login is 5 QI, daily."
+
+unresolved:
+  - "The plan's slice 4 calls FOMO 02 the free uses left, but the design's 02 is a count of today's opens, which no data supports; the free-siamsi line belongs to 01. This goes to the owner when slice 4 starts; the plan is not changed now."
+  - "The wallet route returns the latest 20 rows by default, as the check-in screen reads it, so a long streak with many other rows can read short; home and the check-in screen still agree."
+  - "The frames' visuals were not seen; the sample uses home's existing chip and strip styles for the owner to compare with Figma."
+
+next_action:
+  action: "Build slice 3 on mootech-fe branch feat/home-v3-fomo-qi with tests, and show the owner a playable sample before opening the pull request."

@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T045549_mumate_home_v3_rev05_strip_slice
+type: decision
+recorded_at: "2026-11-30T04:55:49+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the plan before slice 2: no share button yet, and the seven-day strip as its own slice."
+  scope:
+    - "Plan revision 0.5. Slice 2 leaves out แชร์ให้เพื่อน, and ดูดวงฉันแบบเต็ม spans the row."
+    - "New slice 5 is the seven-day strip. Paid members tap a day to switch the card. Free members see only today open and six locked days. The change of day uses framer-motion."
+    - "The release moves from slice 5 to slice 6, and the slice references are updated to match."
+  out_of_scope:
+    - "Starting any slice. This record names none, so it authorizes none."
+    - "Sharing, which stays unsliced: it needs a share image and a landing page for the friend."
+
+outcome:
+  status: plan-revised
+  decision: >-
+    After slice 1 was accepted on staging, the owner asked two things about the design's fortune card. Would
+    แชร์ให้เพื่อน work yet? Did the date strip on top switch the card, and with what motion? The agent
+    answered from the Figma frame and the fe code. home-fortune computes today only. Other days come from
+    the calendar's month data, which refuses free members at the membership gate. The agent then proposed
+    three things: hide the share button until sharing exists; show free members a locked strip with only
+    today open; and build the strip as its own slice with framer-motion, which home already loads. The owner
+    accepted all of it.
+  owner_statements:
+    - "ชิ้นที่สองนี่ ตรง แชร์ให้เพื่อนจะยังใช้ไม่ได้ถุกป่ะ ? แล้วตัวการ์ดอ่ะ มีวันที่ด้านบน ถูกป่ะ มันจะต้องกดแล้วเปลี่ยนการ์ด ตรงนี้ motion เราใช้อะไรอ่ะ ?"
+    - "เอาตามนั้น"
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.5"
+  repository:
+    head: "790547fc290e8c6ed89f9f6a5044a950412d44af"
+    branch: hq/20261111
+  slice1_closeout: memory/events/2026/11/30/20261130T044522_mumate_home_v3_slice1_staging_accepted.yaml
+  design: "Figma g2tyfcBQNU7CNlHBxQr3PL frame 55755:915. The card shows a seven-day strip (อา 14 to ส 20) with grade-coloured dots and เปิดปฏิทินของฉัน, then ดูดวงฉันแบบเต็ม and แชร์ให้เพื่อน side by side."
+  code_read:
+    - "mootech-fe pages/api/home-fortune.ts keys its cache to the Bangkok date of today and takes no date input."
+    - "mootech-fe features/v2-calendar/hooks/fetch-month.ts: the calendar-month BFF answers allowed:false when the membership gate refuses."
+    - "framer-motion ^12.19.2 is in mootech-fe package.json; home's ShortcutBar already imports it. features/v2-shell/components/Reveal.tsx deliberately uses CSS only, for scroll-in reveals."
+
+unresolved:
+  - "Slice 2 needs the owner's go and one decision: whether ดูดวงฉันแบบเต็ม leads to the calendar's page for today or to ดวงของฉัน."
+  - "Slice 5 needs one decision before building: whether a locked day leads to the calendar or the upgrade page. It also needs two checks: whether the calendar's per-day data has the suitable and avoid lines, and which seven days to show (the agent proposes today and the next six)."
+  - "This record carries no parallelism approval, so Wake reports the mootech-fe overlap with other lanes as needing owner confirmation; the slice 2 decision should restate whether the lanes may run together."
+  - "Figma's prototype settings for the strip were not opened, so the motion is the agent's proposal, not the designer's."
+  - "The seven-day strip shows paid calendar data on home; the plan's boundary keeps who sees paid data the owner's call, and this record holds his call for the strip."
+
+next_action:
+  action: "The owner says where ดูดวงฉันแบบเต็ม leads and gives the go for slice 2; the agent records that decision before any slice 2 code."

@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T154620_durianote_capture_menu_approved
+type: decision
+recorded_at: "2026-11-19T15:46:20.920611+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Simplify capture menu presentation to match accepted Home.
+outcome:
+  status: decided
+  summary: Owner authorizes record chooser redesign to remove nested boxes and match accepted Home, with dev deployment.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.51"
+  slice: "22"
+  repository:
+    head: 1f94846c1ec22990379fcc3f2fe65ff27815518e
+    branch: hq/20261111
+  product_head: de9a87f4bd82fa2d3528351e8b2c9be46cf9050f
+  deployment: https://durianote-naqd4q4vv-nons-projects-2ee1d9ee.vercel.app
+  dev: https://durianote.ptplant.com/
+  checks:
+    - 113 tests and538 assertions pass; configured build, DESIGN validator and whitespace checks pass.
+    - Browser list/grid, spray detailed form and previous/current comparison, back, search for กักโศก and observation form verified without saving records.
+    - Mobile320 scroll width305 equals viewport width305;390 screenshot proof. Final deployment checked.
+  screenshots:
+    - .assets/durianote/capture-menu/list.jpg
+    - .assets/durianote/capture-menu/observations.jpg
+unresolved:
+  - Physical Android touch, keyboard and enlarged text acceptance remains with owner.
+  - Broader Slice22 acceptance, staged-data cleanup, notifications, OCR, billing and export remain deferred.
+  - HQ integration remains outstanding. Unrelated work preserved; no database mutation.
+next_action:
+  action: Owner tries redesigned record menu on Android and provides visual feedback.

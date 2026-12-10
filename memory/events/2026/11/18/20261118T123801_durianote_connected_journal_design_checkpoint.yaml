@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T123801_durianote_connected_journal_design_checkpoint
+type: closeout
+recorded_at: "2026-11-18T12:38:01+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver research, design contract and interactive UI proposal for grower-first connected records.
+outcome:
+  status: checkpoint-design-ready
+  summary: Revision0.37 documents first-record value, plot recency from all records, grower-authored titles, explicit recognizable linking, narrative timeline, optional richer fields and future reminders. Interactive fictional prototype and rendered screenshots are ready for review. Production code, database and deployment unchanged.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.37"
+  slice: "16"
+  repository:
+    head: ae030ae2c296d9f765a3110245a52a3311ff2558
+    branch: hq/20261111
+  product:
+    previous_head: 42d3510
+    head: 0dd5c6aaa4f38e4002f520e5ec7d695c2d7b7ce0
+    branch: main
+    change: DESIGN.md only; checked and fast-forwarded locally, no remote or deployment.
+  research: workstreams/praneet-durianote-001/CONNECTED-JOURNAL.md
+  acceptance: workstreams/praneet-durianote-001/SCENARIOS.md
+  prototype:
+    source: .assets/durianote/design-037/connected-journal.html
+    sha256: b18b35d40cecb4feaaea252861c3907c9f519f0b6c1eac295db601b84ed4c25e
+    overview: .assets/durianote/design-037/overview.png
+    components: .assets/durianote/design-037/components.png
+    connection_preview: .assets/durianote/design-037/connection-preview.png
+    retention: Local ignored assets; no session locator recorded.
+  checks:
+    - DESIGN.md strict schema validator passed; referenced primitive files exist.
+    - Prototype script syntax passed; browser error log empty after reviewed path.
+    - Browser observed entry to two-candidate selection, selected connection preview with8day interval, saved narrative timeline and work filter.
+    - Browser observed unsure path to preview then saved record visibly in History; no silent link into existing story.
+    - Browser checked320px narrative and entry with200percent text without horizontal overflow;390px primary connection path and430px unsure path exercised.
+    - Overview and component screenshots inspected at normal desktop width; product source diff limited to DESIGN.md.
+unresolved:
+  - Prototype demonstrates fixed flower-observation context and fictional18Nov2569 data, not automatic semantic matching; photo slots are illustrations, not uploaded crop photos.
+  - Prototype is selected-flow UI review, not complete app. Footer is normal-flow here; Android keyboard, fixed footer, camera, back/scroll restoration and screen-reader checks remain implementation acceptance.
+  - Actual notification delivery, scan/OCR, migration/security/rollback proof and existing photo operational risks remain open; Slice17 whole-round/export and Slice4 reminder work are not delivered here.
+  - Recipe validation currently requires more data than proposed quick capture; implementation must explicitly change and test this. Historical group strings do not prove normalized rotation counts.
+  - Pricing, willingness to pay and improved yields remain unproven. No paid or agronomic recommendation introduced.
+next_action:
+  action: Owner reviews meaning and flow in prototype; then scope the smallest implementation slice with preservation and real Android acceptance. Do not treat this checkpoint as application delivery or Slice16 completion.

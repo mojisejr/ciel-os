@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T155717_welcome_lite_google_staging_proof
+type: closeout
+recorded_at: "2026-11-29T15:57:17+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify the Google buyer and Lite journeys with Computer Use on staging.}
+outcome:
+  status: payment-and-repeat-attribution-verified
+  summary: A newly registered Google buyer completed a 99-baht Omise Test payment after reopening Welcome. Office matched the paid order and Pro expiry. Two visits to the promo correctly appeared as existing-member visits. Fresh Lite signup attribution and the original checkout callback remain open.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.140"
+  slice: "25"
+  repository: {project: praneet-durianote, head: fb524ec14425472b0d6847c38981f21ac62122a5}
+  deployment: {environment: preview, id: dpl_CErir1nXTBUKVSQBbBiJyHJew2eh}
+  order_reference_prefix: "0b3ffea4"
+  checks:
+    - In separate desktop Chrome, chose Pro on Welcome and initiated Google OAuth. The new account registered at 15:37:13 Bangkok time and returned to the journal instead of the offer. Reopening Choose Pro from Welcome produced the signed-in quote and created the 99-baht order at 15:37:57.
+    - The first QR expired. Generated a new QR with the same order reference and confirmed its metadata and amount in Omise Test before using Mark as paid. The buyer payment page and journal showed Pro through 29 December 2026 at 15:46 Bangkok time. Office found the same order, 99 baht, zero discount, one expired attempt and one successful attempt. Office showed 148 baht gross Test payments across the two settled orders. Rechecking with Omise preserved the new buyer's expiry and attempt history.
+    - Opening Start free from SUAN50 carried the exact campaign and visit. The first OAuth attempt returned the already verified buyer. The retry opened a distinct Lite account with a 20-photo quota and no order. Staging SQL proved that the second account existed over 41 hours before its promo click and retained its earlier Facebook OAuth retest signup attribution.
+    - Office Marketing under Facebook showed the target campaign คลิปชั้นยา · ทดสอบมือถือ with zero signups and two confirmed opens after signup. Both visit records carried the expected campaign. Production checkout still returned HTTP 404 and the Preview alias stayed on the same deployment.
+unresolved:
+  - Welcome purchase OAuth returned to the journal instead of the original quote. Buying after returning to Welcome worked; the direct return has not passed.
+  - Both Lite attempts were existing accounts according to the staging records. A genuinely new Google identity through the promo path is needed to prove first-signup attribution.
+  - Native social handoff, a physical bank scan, natural retention, the reserved roster, provider net and bank transfers remain unverified. Omise Live, production and 25F remain separate decisions.
+next_action:
+  action: Fix the Welcome-to-checkout Google return on staging, then verify the unbroken purchase and the promo Lite signup with genuinely unused Google identities. Reconcile the new promo signup against Office first-touch reporting before accepting the journeys.

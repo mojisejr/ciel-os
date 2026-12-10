@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T132819_mumate_home_v3_team_test_pdf_and_summary
+type: closeout
+recorded_at: "2026-12-02T13:28:19+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "The overall summary against the 2026-11-24 meeting and a step-by-step PDF for the team to test on staging."
+outcome:
+  status: team-pdf-ready-awaiting-owner
+  summary: >-
+    A record, not a delivery. The agent wrote a ten-page plain-Thai PDF for พี่พล, พี่นุ้ย, พี่ปอง and the UI team.
+    It covers:
+    - a summary: everything this lane can do without the team is done on staging (100%), about 45% of the
+      meeting's 14 items overall (5 done, 3 partly, 6 not started), and FOMO at 14 of 16 positions;
+    - the meeting table;
+    - what the team can try now;
+    - what waits on the team's items, and from whom;
+    - what the team must decide, and why: money, member-facing copy, privacy (PDPA) or assets the agent
+      cannot make;
+    - step-by-step tests 5.1 to 5.7, each marked as one-person or two-person, with expected results, likely
+      scenarios and staging screenshots.
+    Real friend names and photos are masked in the screenshots. The 45% weights partly-done items as half; it
+    is the agent's estimate, not a measured figure.
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  repository:
+    head: "738c2ce258fd695e15fbf1b150231d6b0da690fb"
+    branch: hq/20261111
+  pdf: ".assets/team-pdf-20261202/MuMate-staging-test-guide-2569-12-02.pdf (gitignored; source guide.html beside it)"
+  owner_statements:
+    - "สรุป รวบยอดทั้งหมดอีกครั้งครับ ... สร้างเป็น pdf เพื่อส่งให้ทีมลอง ทำตามได้เลยครับพร้อม captrue หน้าจอ"
+unresolved:
+  - "The owner sends the PDF to the team; the team's test results come back to the owner."
+  - "The owner's acceptance of slices 14 to 18 on staging."
+  - "Slice 13 (production) stays held until the team tests and the decisions in the PDF's section 4 are made."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+next_action:
+  action: "After the team's test and the owner's word on slices 14 to 18, record their delivery and brief slice 13 with its carried list."

@@ -1,0 +1,72 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T221507_mumate_taisui_2570_slice10_staging_round
+type: closeout
+recorded_at: "2026-11-20T22:15:07+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 of plan revision 0.9: the Sinse's reaction method and a mobile-first pass, on staging for the owner and the Sinse."
+
+outcome:
+  status: staging-trial-in-progress
+  slice: "10"
+  summary: >-
+    A record of the first staging round of slice 10, not its delivery.
+    mootech-fe PR 962 merged into main as 7890f16, and staging runs that
+    image beside bazi 66d292b (bazi PR 84, the reaction layer). The page now
+    shows the Sinse's reactions with pillar and top or bottom character, an
+    8-character chart where the year's 丁 or 未 flies to each character it
+    hits, three-layer member cards of even height, name tags on the wheel,
+    calmer spacing in the four-animal scene and a one-move red packet. The
+    Sinse first said the chart was wrong; the cause was the playable sample,
+    which holds only five saved births and shows the selected chart for any
+    other date. On staging, which calculates live, the Sinse said the chart
+    is right but the reading does not land, the design is too much, and ฮะ
+    needs its knowledge: 午+未 transforms into fire, and 卯 with 未 (the wood
+    vault) gives wood. A follow-up commit, 05e9313 on
+    feat/taisui-he-combos (not pushed), names ฮะ his way with the element
+    each pair turns into and logs LINE's error text on the 100 QI check.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.9"
+  slice: "10"
+  repository:
+    head: 17f20564e353e08803d9b2f696e509957318d628
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/20/20261120T192151_mumate_taisui_2570_rev09_slice10_authorized.yaml
+  design: workstreams/mumate-taisui-2570-001/design/SINSE-REACTIONS.md
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/962
+    head_sha: 2e42947ae038788f08da06621cc1c80b2a6e7cd0
+    merge_commit: 7890f16b991be529c06431af9ec4170a2a323188
+    base: main
+    follow_up_commit: 05e9313d7c0857997492086e50208e1ccf1046a6
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/84
+    merge_commit: 66d292b
+    base: pdf-dev
+  local_checks:
+    - "mootech-fe npm test before the PR 962 push: 324 files, 4,044 passed, 0 failed, 225 skipped."
+    - "scripts/taisui-2570.test.ts and scripts/bazi-fetch-secret.test.ts after 05e9313: 26 passed."
+    - "Staging, headless at 390 px, typed births: 2522-10-08 13:30 male reads 己未 癸酉 戊申 己未 with ผั่ว and the stem clash on 癸 of the month and 未 on hour and year; 2535-01-20 23:30 female reads 辛未 辛丑 乙未 丙子, the pre-Lichun year and the hour from the Sinse's 23:00 sheet rule (the library alone gives 戊子)."
+    - "Staging FE log since the deploy: two 100 QI tries, both '[line-oa-claim] friendship check failed' with LINE status 400; bazi was not reached."
+
+unresolved:
+  - "The Sinse finds the reading does not land and the design too heavy; the owner has asked him for feedback shot by shot."
+  - "100 QI: LINE's friendship check answers 400 on staging. The likely cause, not yet confirmed, is that the LINE Login channel staging uses has no linked Official Account in LINE Developers; 05e9313 logs LINE's error text to settle it. The owner can check the console."
+  - "The 丁辛 stem clash comes from the engine's seven-clash table; whether the Sinse counts it is open."
+  - "The six pairs the engine files as 破 and the Sinse's document names เฮ้ง, and the good-month and careful-month rule, still wait for the Sinse."
+  - "The engine uses Thai clock time without a longitude correction; births near an hour boundary would differ if the Sinse corrects for local solar time."
+  - "The PR 962 push used --no-verify on the owner's word ('ขึ้น staging ให้ผมเลย'), because verify-architecture fails on main in files the PR does not touch."
+  - "Every reading line is an agent draft; production stays closed (TAISUI_2570_LIVE = false) until the Sinse approves and the owner says. Slices 7 and 8 have no closeout yet."
+
+next_action:
+  action: "On the owner's word, push feat/taisui-he-combos (05e9313) and merge it to staging; then read LINE's error text from the next 100 QI try and rework the design from the Sinse's shot-by-shot feedback."

@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T100603_mumate_home_v3_home_done_on_staging_summary
+type: closeout
+recorded_at: "2026-12-01T10:06:03+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Status for the owner: home finished on staging, compared with the 2026-11-24 meeting, before slice 8."
+
+outcome:
+  status: status-summary-recorded
+  summary: >-
+    A record about the workstream, not a delivery. Slices 1 to 7 and the owner's small items (pin sheet wording,
+    header colours, strip colours) are accepted on staging; the owner checked home again and found it fine ("ผม
+    ตรวจละครับ สีโอเค ทุกอย่าง ดูโอเค"). Production is unchanged. Production fe serves 17ea30c; fe main is 24
+    commits ahead of it, and the home commits are only part of that: main also carries ปีชง work (seven commits
+    up to PR 982 and the release fixes), the New Year plan page (/v2/newyear), daily fortune notifications sent
+    for real, the profile gender-edit fix, the friend reading at 30 QI, and a guide fix. One fe image carries all
+    of them, so slice 8 promotes them together unless each is switched off, avoided or held, as the owner decides.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "ba38c580d1c74870800662ace1ef2ece5a37725f"
+    branch: hq/20261111
+  production_fe_health_sha: "17ea30cd7a7611ca6af8743a4d723680b6467290 (public /api/health on bazichart.mumate.co, 2026-12-01)"
+  fe_main: "ee88ad31a9f926d23f2ee0c2cd515784e5a26b83"
+  fe_main_ahead_of_production: >-
+    git log 17ea30c..origin/main lists 24 commits: 11 home v3 commits (PRs 984-994) and the teammate's home round
+    1 (d7df7cf); taisui 3554294, e47544a, cb6cb25, 901dee1, d9ab6fb, 3845555, bb1a82d; newyear d5f20a5;
+    notifications d85008f; profile 806f143; guide 2678f8c; friends 1d8706c. The other lanes' items are named
+    from commit titles only; their readiness is not checked here.
+  meeting_minutes: ".assets/mumate-meeting-20261124/minutes.html (gitignored; task table)"
+  owner_statements:
+    - "โอเค ผมตรวจละครับ สีโอเค ทุกอย่าง ดูโอเค ครับทีนี้ สรุปหน่อยครับ ว่าเราเหลืออะไรอีกบ้างครับ"
+
+unresolved:
+  - "Owner decision: whether his check today counts as the team review he set as the condition for production, or the team still reviews home on staging."
+  - "Owner decision for slice 8: the fe image carries ปีชง, New Year plan, daily fortune notifications, profile, friends and guide work besides home; each needs its owner's ready-or-off answer before the promote. bazi's gap to production is not yet listed."
+  - "Owner decision for slice 8: the daily-fortune cron (/api/cron/daily-fortune every minute) is on fe main and absent from the host cron table; adding it on production starts real daily pushes to members."
+  - "Slice 8 acceptance must add the team-review condition with the plan revision the slice 8 decision raises."
+  - "Wake places mumate-fe-db-resilience-001, mumate-manychat-ebook-001 and mumate-pay-signals-001 in conflict attention (overlapping projects need the owner's word on parallelism); not this lane's work."
+  - "The -50% tag and the design's lime upgrade tag wait for the team; home's analytics events wait for the GA work after the release."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "On the owner's answer about the team review, prepare the slice 8 decision: the plan revision with the team-review condition, the fe and bazi lists of what the promote carries with each item's owner, and the daily-fortune cron question."

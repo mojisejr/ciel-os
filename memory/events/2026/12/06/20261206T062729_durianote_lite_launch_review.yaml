@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261206T062729_durianote_lite_launch_review
+type: closeout
+recorded_at: "2026-12-06T06:27:29+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Close the final Lite launch review and preserve the conditions for public introduction.}
+outcome:
+  status: lite-launch-review-recorded
+  summary: "A scoped code review supports a first Lite group once the owner completes the fresh-account mobile path. The owner will do that test personally and closed the round after examining the SVG format. Native Figma delivery is no longer requested."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.170"
+  repository: {project: praneet-durianote, head: 6d8a3cfa30b4ef13af3c79751fde8407375f3545, branch: main}
+  previous: memory/events/2026/12/05/20261205T153953_durianote_advertising_deferred.yaml
+  lite_release: memory/events/2026/12/01/20261201T164758_durianote_28e_production_owner_accepted.yaml
+  latest_deployment_record: memory/events/2026/12/03/20261203T211913_durianote_slice34_production.yaml
+  checks:
+    - "197 Bun tests passed on an isolated snapshot of product main before the owner narrowed the task to review. The preliminary production probe returned 200 for Welcome, sign-in route, Pro offer, privacy and terms, and 404 for payment."
+    - "Reviewed PKCE entry, online-only journal write retries, account ownership, Lite limits, Office authorization, and shared snapshot expiry and closure. No product code or deployment changed in the review."
+    - "Delivered six local SVG flow maps and 24 prior rendered screenshots labeled Production, Staging or sample. Those screenshots do not establish a new signed-in phone run."
+  findings:
+    - "Fresh Google account provisioning uses the auth.users trigger installed by supabase/admin/provision-owner.sql. The public Google migration replaces its function but does not install the trigger. This is a setup or restore dependency, not an observed failure of the current production database."
+    - "A successful share creation followed by loss of its response can be retried into a second link. The client does not reuse a share-create request identity. The owner can close links in the list. This was identified by static review."
+unresolved:
+  - "Owner will test a new Google account on a physical phone from Welcome through first saved work and an anonymous share viewer. No result is recorded yet."
+  - "The prior privacy release left the public data-controller identity and contact location unspecified. Confirm them before broad promotion."
+  - "Slice 34 physical Pro camera, separate KGP UAT and real-payment activation, ChatGPT plugin, and advertising retain their previous status."
+next_action:
+  action: "Resume only when the owner returns with the phone result or asks to proceed. If the first-use flow passes, introduce Lite on the owner's timing and review sign-ups, first entries and returning usage in Office."

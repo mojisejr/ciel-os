@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T082900_mumate_home_v3_rev23_slice29_started
+type: decision
+recorded_at: "2026-12-10T08:27:11+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.3 and start slice 29: fixes from the review before the release."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner asked for a code review of what a promote would ship. It found four defects that reach members with
+    the promote whatever the switches say, and others that matter only once the popup, friend reading or a push is
+    switched on. He took the first step of the agent's proposal: fix the four and five smaller ones, put them on
+    staging with slice 28's pull request, then report again with what he must decide, the next path and the agent's
+    lean.
+  review:
+    - "Read: mootech-fe 17ea30c to e782a01 and bazi-sft-dataset 0d54694 to f2462dd, by four read-only reviewers; the agent re-read the code behind each finding it reported."
+    - "Eleven staging pages opened with no failed request and no console error; production answers 404 on the taisui and new-year pages."
+    - "Waiting for the owner: the popup's, friend reading's and the pushes' own defects, and the checkout saying 1 ปี for a monthly plan, which production shows today."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.3"
+  slice: "29"
+  repository:
+    head: "15c7f4101e91933e2261ec6afa16ecff65d06731"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T060237_mumate_home_v3_rev22_slice28_started.yaml
+  owner_statements:
+    - "เอางี้ทำ 1 ก่อนแล้ว สรุปรายงาน อีกครั้ง ทั้งเรื่องที่ ต้องเคาะและ ทางไปต่อ พร้อมกับที่คุนเอน นะ"
+
+unresolved:
+  - "The GTM publish waits for the owner."
+  - "The team staging test with two named testers (slice 13 acceptance) has not started."
+  - "How many members have gender OTHER is unknown; it needs a production read on the owner's word."
+
+next_action:
+  action: "Build slice 29, put it on staging with slice 28, and report."

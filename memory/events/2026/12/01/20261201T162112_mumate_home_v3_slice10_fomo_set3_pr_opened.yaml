@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261201T162112_mumate_home_v3_slice10_fomo_set3_pr_opened
+type: closeout
+recorded_at: "2026-12-01T16:21:12+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 10 of plan revision 1.2, FOMO set 3: today's open count and the morning push, pull request opened."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    mootech-fe PR 997 adds "วันนี้มี N คนเปิดดวงแล้ว" under the fortune card, counted from today's rows of the home
+    fortune cache (one row per member per day, so each member once, no new table), shown from two members up.
+    The daily push now says "วันนี้มี 1 เรื่องที่คุณไม่ควรทำเด็ดขาด" on a วันชงดิถี or a lowest facet under 40%, read
+    per member from the engine's man-vs-day on their saved birth; other days keep today's message; both open
+    /v2#today-fortune. A staging-only DAILY_FORTUNE_TEST_ONLY_USER_IDS limits every claim to listed members, and
+    ?any_time=1 claims them now. Slice 10's file said the engine would record opens in a table of its own; the
+    existing fe cache already records them, so no engine change was made. The owner approved rendered samples
+    ("ผ่าน เปิด PR"). Pushed with --no-verify on his word.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.2"
+  slice: "10"
+  repository:
+    head: "f37f9efa406174d17ac90a48d2820674bac0bd62"
+    branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T154429_mumate_home_v3_slice10_fomo_set3_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/997
+    branch: feat/fomo-set3-opens-push
+    head_sha: 0c515698ee2ac9e99dfa48c589c0154a5bd22dfa
+    base: main
+  owner_statements:
+    - "ผ่าน เปิด PR"
+  local_checks:
+    - "163 test files matching home, push and the daily-fortune cron: 1,897 passed, 160 skipped; the new scripts/fomo-set3.test.tsx has 14 cases; env-example drift checks pass."
+    - "tsc --noEmit passes; eslint 0 errors (5 existing <img> warnings in V2HomeScreen.tsx); npm run build compiles, VAPID gate passes."
+
+unresolved:
+  - "The staging push test needs the owner's staging user id in DAILY_FORTUNE_TEST_ONLY_USER_IDS on mumate-2, his phone subscribed to staging push, and a daily_fortune_reminder row for him; the agent sets the env, calls the cron once with ?any_time=1 and shows claimed = 1."
+  - "The push adds one engine call (man-vs-day) per sent member at send time."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges PR 997, confirm staging serves the merge commit, set the staging-only allowlist to his account, send the push once to him alone, and ask him to check the card line and the push."

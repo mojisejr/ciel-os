@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T153932_durianote_slice28b_local_erasure_proof
+type: closeout
+recorded_at: "2026-11-30T15:39:32+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify the administrator erasure procedure without changing unrelated accounts.}
+outcome:
+  status: account-erasure-rehearsed-locally-staging-pending
+  summary: "Implemented and ran the owner workflow against an isolated Postgres database. Hosted staging remains pending because the connector denied access, CLI has no token, and the owner said the locked Mac is unavailable for now."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.153"
+  slice: "28"
+  checkpoint: "28B"
+  repository: {project: praneet-durianote, head: 9443d9ec5e10e6c42343c7cbf57a8bfaf7374884, branch: codex/lite-production-28}
+  operation: supabase/admin/account-erasure.sql
+  runbook: office/privacy-requests.md
+  checks:
+    - "A console-scoped routine verifies the account ID and confirmed email. Initial SQL only defines the routine. It rejects non-rehearsal test addresses, mismatched identities, Office owner, other-owner media and members with orders. Authenticated app role could not invoke it."
+    - "On synthetic data, freeze removed sessions, closed the existing share and prevented a leased push from preparing to send. The routine stopped before token expiry, with outstanding Storage inventory, and during a live push lease. Token expiry, lease timing and provider Storage inventory were simulated."
+    - "The final operation erased the fixture's Auth data, journal, media metadata, share and copied image, appointment, push device and delivery, manual plan/history and account-linked tracking rows. Anonymous reads yielded a missing target link and no photo; the control share stayed active, the control journal and queue stayed accessible, and the Office owner remained present. A repeat returned already_absent."
+    - "The local staging-shaped commerce schema preserved an existing synthetic Test order. All 179 product tests passed. Staging still serves the 28A preview and the production Welcome hash matched. No live account or Storage object was deleted."
+unresolved:
+  - "Real Supabase Auth token revocation, Storage API removal and live staging verification remain pending. The current proof uses the real application SQL with simulated Supabase platform components."
+  - "The identity-confirmation and completion messages exist as an operator draft. No email was sent. The 28A mobile and mail-app checks and definitive controller contact information remain open."
+  - "28C stays pending. The later release still requires the production recovery point, final policy, staging migration reconciliation, native share previews and installed PWA update proof."
+next_action:
+  action: "When the owner restores staging access, provision one disposable account and a control, verify the exact target, run the staged workflow, prove postconditions through hosted Auth/Storage/app surfaces, and report before starting 28C."

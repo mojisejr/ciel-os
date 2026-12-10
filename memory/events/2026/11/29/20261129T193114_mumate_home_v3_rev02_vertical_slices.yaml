@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T193114_mumate_home_v3_rev02_vertical_slices
+type: decision
+recorded_at: "2026-11-29T19:31:14+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Recut the home v3 plan as vertical slices, each ending on production."
+  scope:
+    - "Plan revision 0.2: four slices, each built, tested, checked on staging, released by the owner's promote and checked on production."
+    - "The fortune card's look and its colours become one slice; the FOMO items split by data source; the release-only slice is removed."
+  out_of_scope:
+    - "Starting any slice. This record names none, so it authorizes none."
+
+outcome:
+  status: plan-revised
+  decision: >-
+    The owner asked whether revision 0.1 was cut as vertical slices. The agent found it was not fully: its
+    first four slices stopped at staging behind a final release slice, the card was split by layer, and one
+    slice mixed four FOMO items with different data. The owner told the agent to recut it, and settled that a
+    promote carries all of mootech-fe main as it does today; anything not ready at that time is switched off,
+    avoided or kept at its old version, decided then.
+  owner_statements:
+    - "เรา design แผนเอาไว้เป็ฯ  vertical slice หรือเปล่า ? เชคหน่อย"
+    - "การ promote production เราจะ ทำแบบนั้นแหละ แต่ถ้าเราไม่พร้อมจริงๆ เราค่อยมาปิด อันที่ไม่พร้อม หรือ เลี่ยง หรือใช้อันเดิมอะไรก็ว่าไปที่หลังครับ ปรับเป็ฯ vertical slice แล้ว สรุปอีกรอบ"
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.2"
+  repository:
+    head: "22770c927b527310855ceb8047cba091806972db"
+    branch: hq/20261111
+  supersedes: memory/events/2026/11/29/20261129T192641_mumate_home_v3_workstream_opened.yaml
+
+unresolved:
+  - "Slice 1 needs the owner's go and one decision: empty favourite slots for a new member, as the design shows, or today's four defaults."
+  - "Parallelism stays proposed: the ปีชง lane and the teammate also work in mootech-fe; the slice-1 decision should say whether the lanes may run together."
+  - "The next promote would also carry the teammate's friend reading (PR 976), which fails on production until migration 0041, the bazi friend_reading line and a switch exist; per the owner, that is handled at the promote."
+
+next_action:
+  action: "The owner gives the go for slice 1 and picks empty slots or defaults; the agent then records the slice decision and builds it."

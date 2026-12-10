@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T234557_durianote_slice4b_deployed
+type: closeout
+recorded_at: "2026-11-19T23:45:57.551526+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: One-off appointments linked to original journal work.
+outcome:
+  status: checkpoint-delivered
+  summary: Delivered4B server-owned appointments with Thai B.E. date/time, edit, cancellation, explicit completion, compact home list and original-node deep links. No background push is sent in this checkpoint.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.55"
+  slice: "4"
+  checkpoint: "4B"
+  owner_authorization: Owner explicitly requested continue4B, edit time, cancel, return to original work, test and deploy for Android. Existing plan intent unchanged.
+  repository:
+    head: b8f6855246d648834b08b2044a23254246c58cea
+    branch: hq/20261111
+  product_head: 279c5c68756ced78a92cbd870d63c46e57b5c4f1
+  deployment: https://durianote-o0toywy3d-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - 131 tests and619 assertions pass; configured build, DESIGN validation and whitespace checks pass.
+    - Database migration proved inside rollback transaction before apply; standalone SQL suite passes on installed schema in the correct Durianote project. Synthetic identities and entries rolled back.
+    - SQL proves owner isolation, denied direct and anonymous writes, idempotent retry, stale edit rejection, future date validation, cancellation, completion and source removal cancelling appointments without restore reactivation.
+    - Real deployed UI created appointment, reloaded with durable data, edited20Nov08:00 to21Nov09:30, opened deep link to correct expanded garden node, confirmed opening does not complete, then explicitly completed it.
+    - Second test appointment cancelled and immediately removed from home list; reload retains zero active appointments. Original journal record unchanged. Two inactive test appointment history rows remain.
+    - Form measured305px client/scroll width at320px viewport;390px actual form screenshot recorded. Background home measured6px excess width at320px, outside appointment dialog; no claim of a full-app layout audit.
+    - Vercel Ready and durianote.ptplant.com alias verified. Auth redirect stores only opaque appointment ID until current journal resolves it.
+  screenshots:
+    - .assets/durianote/reminders-4b/form.png
+unresolved:
+  - Owner Android date/time picker, keyboard and install-from-home-screen acceptance remain physical checks. iPhone not tested.
+  - 4C server scheduler, private per-device subscriptions, Web Push and locked-phone receipt remain unimplemented; permission is not delivery proof.
+  - Sign-in return is implemented and account isolation proved in SQL; live Google sign-out/sign-in round trip was not performed during this checkpoint.
+  - Sample notebook does not expose the appointment feature in this checkpoint. Public-trial new Google/photo acceptance,14 retained legacy pending rows, broader22 acceptance and HQ integration remain separate open items.
+next_action:
+  action: Owner tests4B on Android; after acceptance continue4C with subscription isolation and explicit locked-phone delivery proof.

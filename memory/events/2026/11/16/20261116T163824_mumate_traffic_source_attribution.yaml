@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T163824_mumate_traffic_source_attribution
+type: closeout
+recorded_at: 2026-11-16T16:38:24Z
+recorded_by:
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Distinguish external arrivals, bots and internal request loops behind the evening traffic increase.
+outcome:
+  status: source-investigation-recorded
+  summary: External social arrivals and account creation increased before the incident. Threads and Linktree are observed acquisition sources; large cold-cache precaching amplifies visits. Sampled evidence does not establish an infinite loop or exclude all automation. No application or production configuration changed.
+evidence:
+  repository:
+    head: b42cffe3ca9ebe035a1f34aeb7ab81cf74d3e198
+  sources: Bounded production Caddy archives, official APNIC RDAP for ten top public sources, production aggregate SQL through prod-sql.sh in read-only rolled-back transactions, local source and isolated synthetic Chrome worker tests. No raw IPs or customer identifiers retained.
+  ingress: At17:00 Bangkok a dominant source entered from linktr.ee then followed LINE authentication. Threads document referrals numbered42 at17:55,51 at18:05 and37 at18:10 in five-minute windows; redirect pairs are not distinct people. OAuth callbacks to/v2 numbered16,21,25 in those latter windows.
+  network: Ten sampled top addresses belonged to AWN/AIS, TrueMove H, TrueNet or AIS Fibre allocations and covered25854of77150sampled requests. No sampled cloud allocation or recognized browser-automation UA marker; neither establishes human identity.
+  accounts: Bangkok timestamp account aggregates show81new accounts during17:00–17:59 and49during18:00–18:59. New provider rows during17:00–18:30 were Google67 and LINE31. These are database rows, not verified unique humans.
+  amplification: The dominant17:00source fetched exactly1315image paths twice and used Android WebView and Chrome contexts. Two examined Threads iOS cohorts fetched1315images once each. Sampled worker asset repetition peaked at2; no worker-referrer HTTP4xx/5xx appeared, with2status0aborts. Separate browser contexts are a supported explanation, not a proven identity mapping.
+  code_and_browser: FE9c456e2to2f1003e has unchanged worker, registration, precache configuration and public assets. Local compiled worker cold install fetched801images; warm reload and changed worker bytes with identical manifest fetched zero images. Docker adds514WebP siblings to local1006manifest entries, matching production1520entries and1315images. No infinite register/reload or all-route prefetch loop found in inspected code. Home missions send two POSTs per mount; pending payment status has bounded-frequency polling.
+  cache_variation: Worker Accept */* versus ordinary image Accept can miss CacheStorage with Vary Accept. Synthetic proof reproduced this; examined iOS cohorts had35–37images fetched through both paths. Production HTTP cache can absorb fallback, so this is not proof of universal origin refetching.
+  ebook: During16:00–18:30 recorded funnel contacts, new orders, deliveries, order actions, bot events and coupon/referral redemptions were zero. Sampled ebook endpoints were zero. Bot revision96b3ef1 sends ManyChat calls, with no inspected FE fetch loop. Old delivery links lead to/v2/account; eight historical ebook coupon redemptions exist onNov10–15. Initial ManyChat comment replies lack entry telemetry by recorded design.
+unresolved:
+  - Threads origin-only referrers cannot identify the exact post or account; campaign statistics and live ManyChat revisions were not inspected. Owner attribution question remains unanswered.
+  - Carrier addresses, OAuth callbacks and account rows do not exclude bots, proxies, automated signups or shared addresses. Samples do not classify every request.
+  - Separate browser contexts fit doubled downloads; client cache eviction and quotas remain unmeasured.
+  - Traffic rose before18:09first health failure, but the driver/network/pooler stall trigger is still unproven.
+  - Production repair remains deployed-with-followup; prior postrelease12HTTP5xxof68832requests and linked-but-unchecked backup evidence remain unresolved. Generic Bazi write retries outside the repaired QI path remain out of scope.
+  - No precache remedy has been implemented or measured; earlier50–65percent estimate is only a planning target.
+next_action:
+  action: Correlate owner-provided Threads or Linktree campaign timing if available. Present source versus amplification findings; any precache implementation should receive staging cold/warm/upgrade proof while preserving push and money/QI behavior.

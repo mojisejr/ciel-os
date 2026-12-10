@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T235939_durianote_graph_spray_review
+type: closeout
+recorded_at: "2026-11-18T23:59:39+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Prototype zoomable garden graph and detailed spray comparison before implementation.
+outcome:
+  status: design-review-checkpoint
+  summary: Updated plan and DESIGN0.41 for bounded graph presentation and detailed spray retained. Delivered isolated interactive graph with expand/zoom/pan controls/list mode and spray shelf/search/multi-select/copy/previous-current comparison/save-to-node. Researched official performance and accessibility sources. No app code, database, deployment or actual notifications changed.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.41"
+  slice: "20"
+  specification: workstreams/praneet-durianote-001/GRAPH-SPRAY.md
+  repository:
+    head: 1cba611c3fd21fac99bb64f96af6464bd3c8a798
+    branch: hq/20261111
+  product:
+    revision: 15f4ff4
+    change: DESIGN.md only, checked and fast-forwarded into local main.
+  prototype:
+    source: .assets/durianote/design-041/prototype.html
+    sha256: 5e27e0a5e14e57671e5d010bbd2fd3dce90f90b20ceaa0b4d47a3a56be42d579
+    screenshot: .assets/durianote/design-041/graph-mobile.jpg
+    bytes: 31997
+    gzip_bytes: 9672
+    size_boundary: Fragment only; excludes host runtime/icons/browser overhead and future photos. Not an app transfer/RAM/FPS measurement.
+  checks:
+    - JavaScript syntax, strict DESIGN validator and repository whitespace checks passed.
+    - Observed390px phase expansion and zoom100to120percent, overview reset, directional pan transform change; no console errors observed.
+    - Observed shelf keyword filtering and two selections, draft title preserved, quantities90ml and120grams, previous/current values, save focused new graph node and detail showed supplied values.
+    - Observed previous10Nov recipe Copy yielded80ml without editing original snapshot.
+    - Observed320px graph and spray root scroll width equals client width273px within preview wrapper.
+    - Observed7mounted graph buttons after test save; this is tiny-fixture evidence only, not large-data capacity proof.
+  research:
+    - https://reactflow.dev/learn/advanced-use/performance
+    - https://web.dev/articles/animations-guide
+    - https://web.dev/articles/inp
+    - https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements
+    - https://www.w3.org/WAI/WCAG21/Understanding/pointer-gestures
+unresolved:
+  - Owner reviews prototype before implementation19or20; no production implementation authorized in this checkpoint.
+  - Physical Android pinch/pan/keyboard,text enlargement,RAM,battery,frame pacing and large datasets not tested. Budget/INP/frame targets are proposed gates, not achieved benchmark claims.
+  - Prototype has fixed sample month/year and synthetic medicines; no real photos, scheduling, persistence, complete filters, edit/delete recovery or migration proof.
+  - Previous18 and16/16U owner acceptance closeout remains separate; existing photo/outbox/retention/security/cutover risks continue. Real reminders4,OCR,export,billing and paid-value/yield evidence remain future work.
+next_action:
+  action: Owner tries graph expansion/zoom and detailed spray comparison; refine before explicit implementation go-ahead, then validate real Android and bounded large-data performance during20.

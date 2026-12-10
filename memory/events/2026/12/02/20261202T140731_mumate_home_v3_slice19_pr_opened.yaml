@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T140731_mumate_home_v3_slice19_pr_opened
+type: closeout
+recorded_at: "2026-12-02T14:07:31+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 19 of plan revision 1.5: the Figma Friends page; pull request opened."
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    A record, not the slice's delivery. mootech-fe PR 1006 (3751040) builds Figma page Friends on the owner's
+    decisions of 2026-12-02.
+    - List: the privacy link; เพื่อนของคุณ N คน with a ล่าสุด sort; ส่วนตัว in place of the match; in-app
+      friends' birth as day and month only; the invite card.
+    - Manage sheet: hide or unhide my reading, remove, block, report (POST /api/v2/friends/manage, on my own
+      member rows only).
+    - Friend page: the match card, love and work pair readings with the friend filled in (?friend=, existing
+      quota and prices), the invite card, and ส่วนตัว on 403.
+    - Profile: the friends row ordered by match.
+    - A hidden reading or a block stops every server read: pair, colleague, friend chart, the in-app picker and
+      the list.
+    Migration 0046 (friend_privacy, friend_block, friend_report) was applied on staging: mumate-2,
+    mumate_staging, one transaction, all three absent before. Samples rendered from the code beside Figma are
+    at .assets/s19-friends-samples.png. Rows stay as separate cards with a … menu (round 1), not Figma's one
+    divided card. The branch was pushed with --no-verify under the owner's word for this slice.
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.5"
+  slice: "19"
+  repository:
+    head: "dc7d46c8298ffa33489e8c52d6fa67090c0350fa"
+    branch: hq/20261111
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1006
+    branch: feat/friends-page-figma
+    head_sha: 3751040
+    base: main
+  staging_migration: "0046 on mumate-2/mumate_staging: three tables absent before; CREATE TABLE ×3, CREATE INDEX"
+  local_checks:
+    - "73 test files: 784 passed, 37 skipped; new scripts/friends-page-figma.test.tsx (11); seven older assertions updated to the new behaviour."
+    - "tsc passes; eslint 0 errors (2 existing img warnings); npm run build compiles, VAPID gate passes."
+  owner_statements:
+    - "โอเค เริ่มชิ้นที่ 19 ได้เลย"
+unresolved:
+  - "PR 1006 waits for the owner's merge; then a staging check (hide and block need two in-app friends)."
+  - "The bdash review view of friend reports is in the bdash project; not built."
+  - "Slice 20 (the friend-chart allowance and price, 0041, the engine spend line) is next."
+  - "The friend chart reading still shows a member friend's four pillars; slice 20 must apply the in-app rule (never the chart)."
+  - "Carried: the owner's acceptance of slices 14 to 18, the team PDF, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+next_action:
+  action: "After the owner merges PR 1006, check slice 19 on staging; then start slice 20."

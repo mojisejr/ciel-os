@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261205T145810_mumate_home_v3_team_decisions_handed_to_team
+type: closeout
+recorded_at: "2026-12-05T14:58:10+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Hand the release decisions D1 to D8 to the team through the summary page, and record where home v3 stands."
+
+outcome:
+  status: team-decisions-handed-over
+  summary: >-
+    A record about the workstream, not a slice delivery. After a review of the work so far, the owner said the team
+    will settle D1 to D8 ("D1 - D8 เดี๋ยวให้ทีม เคาะ"). He will send them the private summary page.
+    The agent checked the live page, version 1796313329-d896, which is the one it last published. The page already
+    holds:
+    - all 22 slices with their mechanisms;
+    - the ten-phase staging test plan, including the chat phase;
+    - D1 to D14, each with where it is stuck, why it needs a decision, the agent's lean and the reason.
+    No update was needed. The page's link is kept outside this public repository.
+    Wake and local Git show nothing changed since 2026-12-03:
+    - mootech-fe main and staging are still 4a56d02;
+    - bazi pdf-dev is still a42c315;
+    - production is unchanged.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.7"
+  repository:
+    head: "738e40dc73ed462e17bf3ca86f80b34dfe1cbb03"
+    branch: hq/20261111
+  previous: memory/events/2026/12/03/20261203T225534_mumate_home_v3_slice22_on_staging.yaml
+  staging: "/api/health sha 4a56d02 on 2026-12-05"
+  owner_statements:
+    - "D1 - D8 เดี๋ยวให้ทีม เคาะ มีอยู่ในรายงานที่จะให้ทีมดูแล้วใช่ป่าว ? ถ้ายัง updat eแล้วสง artifact งานมาให้ผมหน่อยนะ เดี๋ยวส่งให้ทีมแล้วคุน คุยกับผมต่อ closeout ไว้ด้วย"
+
+unresolved:
+  - "The team's answers to D1 to D8 (D9 to D14 can wait), and their staging test; preparing staging for it is the agent's once the owner names the testers."
+  - "The summary page is private until the owner shares it."
+  - "Engine findings from slice 22 wait for the owner's word."
+  - "A phone number was not recognised."
+  - "'วันไหนดีสำหรับเซ็นสัญญา' was routed to the card reading."
+  - "The good-day 🔔 box fires on 'สีมงคล'."
+  - "Slice 13, the single production release, waits on the decisions and the test."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner sends the summary page to the team and continues the conversation with the agent."

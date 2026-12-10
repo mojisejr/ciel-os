@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261123T195931_mumate_taisui_2570_rev013_login_return_and_already
+type: decision
+recorded_at: "2026-11-23T19:59:31+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Slice 10 under plan revision 0.13: no home-page bounce after LINE login from the page, and a clear word when the 100 QI was already claimed."
+  scope:
+    - "mootech-fe: a loading screen on /v2 while the page's return marker is set; the no-confetti 'already claimed' sheet once after a login started on the page."
+    - "ciel-os: the plan revision and slice 10 acceptance."
+  out_of_scope:
+    - "The LINE login callback URL; changing it broke LINE login on 2026-09-28."
+    - "Any reward for the red packet's sender; that is the owner's to decide, and would change bazi."
+    - "Production; that is slice 9 and the owner's call."
+
+outcome:
+  status: decided
+  slice: "10"
+  # carried unchanged from the revision 0.12 decision for the same lane and slice
+  parallelism: approved
+  decision: >-
+    The owner tried the page on staging as an existing member who was not logged in. After LINE login
+    he saw home and then bounced back to the page, and his already-claimed 100 QI was met with silence.
+    He approved a loading screen in place of home while returning, and a once-only sheet that says the
+    reward was already claimed and points to sending a red packet, which pays the friend 5 to 10 QI.
+  owner_statements:
+    - "ผมอยากให้มันแบบ loading แล้วก็ กลับมาที่หน้า taisui เลยหลัง login เสร็จอ่ะ"
+    - "มันควรจะ มีบอกด้วยว่า คุนเป็นสมาชิกแล้ว เลยไม่ได้รับ qi"
+    - "ทำเลย"
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.13"
+  slice: "10"
+  previous_decision: memory/events/2026/11/23/20261123T191229_mumate_taisui_2570_rev012_qi_celebration.yaml
+  checked_before_build:
+    - "mootech-fe pages/v2/index.tsx: the return effect waits for the /api/user row while V2HomeScreen already renders, which is the bounce."
+    - "mootech-fe taisui-motion.ts: the 'already' claim state hides the toast and shows nothing."
+    - "bazi pdf-dev 0d54694 src/features/taisui/rewards.ts: openPacket pays the receiver 5 to 10 QI, once per sender, at most 3 a day per receiver and 20 a day per sender; the sender is paid nothing."
+
+unresolved:
+  - "Whether the red packet's sender should earn QI, and how much, is open for the owner."
+
+next_action:
+  action: "Build the revision 0.13 changes in one mootech-fe PR and verify them on staging."

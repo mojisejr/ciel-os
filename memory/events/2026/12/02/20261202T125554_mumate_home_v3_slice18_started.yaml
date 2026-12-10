@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T125554_mumate_home_v3_slice18_started
+type: decision
+recorded_at: "2026-12-02T12:55:54+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 18 of plan revision 1.4: the notification centre."
+outcome:
+  status: decided
+  slice: "18"
+  decision: >-
+    Under the owner's word for revision 1.4 ("ทำ 1 - 7", "ของส่วนที่ไม่ต้องรอใครก่อนให้เสร็จ พร้อม test เลย"),
+    slice 18 starts. Slices 17 and 18 share one migration (0045) and one pull request because the centre lists
+    the pushes slice 17 records. Friend requests and the PDPA share sheet stay out; they wait for the team.
+  owner_statements:
+    - "ทำ 1 - 7 =v"
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "18"
+  repository:
+    head: "795cc77f848cecad94cd641480f1aae195e7ad14"
+    branch: hq/20261111
+unresolved:
+  - "Scheduling the calendar pushes on production is slice 13's decision."
+next_action:
+  action: "Build slice 18, test it, and open its pull request."

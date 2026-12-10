@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261119T113338_mumate_chat_refund_remaining_14
+type: closeout
+recorded_at: "2026-11-19T11:33:38+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: "Find every member still charged for a chat answer they did not get, and refund those the evidence supports."
+
+outcome:
+  status: refund-applied
+  summary: >-
+    420 QI returned to 14 members, one 30 QI charge each, from 2026-11-16 to
+    the slice 4 release. Since that release no charge lacks a delivered
+    answer, so nothing after it needed a refund. With the earlier rounds,
+    67 members have now been refunded 2,640 QI in 67 rows.
+  owner_statements:
+    - "Read production"
+    - "ถ้าต้อง คืนก็คืนได้เลยแล้ว closeout ไว้ครับว่าเราคืน"
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.2"
+  repository:
+    head: 7a6319e1df4f6e1ef7e15be6fe7636e0c3cc3f55
+    branch: hq/20261111
+  method: >-
+    Every qi:spend:chat_question row since 2026-11-16 not already refunded
+    was matched to the /api/chat/bazi line in the Caddy access log (docker
+    log plus the archived file read through a read-only mount) whose
+    logged time is nearest. A charge counts as no answer when the nearest
+    response is 223 bytes, 2 to 6 seconds earlier, and no full answer ends
+    at the charge: the member's connection had closed at the first frame
+    and the route still read Bazi to the end and charged.
+  since_release: >-
+    2026-11-18T15:41Z to 2026-11-19T04:25Z: 64 chat charges, each within
+    0.2 s of a delivered response (one 5,190 bytes, the rest above 6,000);
+    no 223 or 228-byte response followed by a charge; no
+    chat_answer_failed line in the FE log.
+  list: ".assets/mumate-chat-failed-answer/refund-list-20261119.txt (gitignored; member ids stay out of the repository)"
+  applied: >-
+    Before: 14 wallets summing 1,765, no qi:ops row for them since
+    2026-11-16, no row with the new reason. One sequential run through
+    Bazi's admin-adjust route, no retries: 14 responses of 200. After: 14
+    rows with reason qi:ops:adjust:refund_chat_no_answer_20261119, sum
+    420, 14 distinct members; wallets sum 2,185.
+  ledger_total: "All refund_chat rows to date: 67 rows, 2,640 QI."
+
+unresolved:
+  - "Not refunded: 3 charges (2026-11-16 and 17) met a 1,479, 1,733 or 2,481-byte response at the same 2-second gap real answers show; read as short real answers, not proven. 90 QI if the owner wants them refunded too."
+  - "An earlier count gave 13 uncertain charges; this pass found 14 at 223 bytes, one of them having a full answer from another member 2.5 s later, and refunded all 14."
+  - "Members who lost a paid credit (not QI) to a failed answer on 2026-11-18 stay unknown; credit use is not in the ledger."
+  - "Silent delivery failures stay undetectable on the server; such members still need a manual refund via LINE OA."
+  - "All unresolved items of the earlier closeouts in this workstream stand. Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: "None for refunds unless a member reports through LINE OA; the round-closing push of hq/20261111 is the owner's."

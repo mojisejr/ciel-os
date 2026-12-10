@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T123241_mumate_home_v3_slice13_promote_decided
+type: decision
+recorded_at: "2026-12-10T12:32:41+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 13: release home v3 and FOMO to production in one promote."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner asked for the teammate's work to be merged so that one promote carries everything. The agent found all of
+    it already merged and on staging, and reported what the promote would carry. The owner then told the agent to
+    release. Given about 11:46 on 2026-12-10 and recorded after the release, because the owner had asked the agent to
+    hold ciel-os commits during a repository sync.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.4"
+  slice: "13"
+  repository:
+    head: "50ec0227addaaf8d481396a53e236d5d6bc24f3f"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T102220_mumate_home_v3_slice30_ready_for_production.yaml
+  owner_statements:
+    - "โอเคตอนนี้ ของ jareonsak มีอะไรบ้าง เอามารวมเลย ได้ป่ะ แล้วเราจะได้ push ขึ้น prod ทีเดียวเลย"
+    - "ถ้าไม่มีอะไรต้องตัดสินใจแล้วให้ขึ้นไปเลยครับ !"
+
+unresolved: []
+
+next_action:
+  action: "Promote the pair staging runs, then check production."

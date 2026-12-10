@@ -1,0 +1,66 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T054512_mumate_manychat_ebook_slip2go_expiry_alerts
+type: closeout
+recorded_at: "2026-12-10T05:45:12+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: >-
+    Find why a paying buyer (order 15) was sent to the admin instead of being
+    delivered (the team's report of 2026-12-09), fix it, and put the bot on
+    production on the owner's word ("แก้เลยแล้วขึ้นเลย", the bot only, not the
+    MuMate app).
+  scope:
+    - "mumate-ebook-bot src and tests; mumate-infra bin/ebook.sh; production ebook orders 15 and 16; read-only checks of Slip2Go and ManyChat."
+
+outcome:
+  status: in-progress
+  slice: "4"
+  completed:
+    - "Cause: the Slip2Go package expired after 2026-11-16 and was not renewed. Every slip from 2026-11-21 to 2026-12-09 (orders 13-16, four different buyers) got 401004, 'Package Expired' per slip2go.com/guide/response, and went to the admin. Order 12 on 2026-11-14 was the last pass."
+    - "Why nobody knew: the bot's 401 alert was only a log line; Discord got cards only for a sale and for a failed delivery. The team's own guess (short account name, masked account number, key) was not the cause."
+    - "Owner renewed on 2026-12-10: the production container's account call returned code 200001, package BASIC-1, expiry 2027-01-09T23:59:59.999Z, about 352 slips, auto-renew off (credit 0)."
+    - "mumate-ebook-bot PR 11 merged as 722d09c. Every slip handed to the admin posts a Discord card (red for a 401 account cause, named in Thai; orange otherwise). Production reads the Slip2Go account every 6 h and posts a red card when the package has expired, expires within 3 days without auto-renew, or has fewer than 20 slips left. mark-paid --no-send records a hand delivery without sending. bun test test/ 77 pass, 2 skipped; tsc clean."
+    - "Staging ran 722d09c healthy from 22:33Z; promote-ebook-production run 48423235381 passed; production health reports sha 722d09c with open true and discord true."
+    - "Orders 15 and 16 (delivered by hand by the admin, tags bot_paid and eb_delivered) recorded on production with mark-paid --no-send after a dry run: paid, delivered, 95; nothing sent to the customers."
+  not_verified:
+    - "A real slip passing again after the renewal; the next buyer will show it."
+    - "A live Discord card from the new code; only tests post them so far."
+    - "The team's own edit to the live flow 'Bazi E-Book 95' (a tag check before the sale) and the coupon sheet with per-person PLUS codes; ManyChat had logged out and neither is in our records."
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  decision: memory/events/2026/11/11/20261111T050901_mumate_manychat_ebook_rev07.yaml
+  repository:
+    head: "ef9b993a87a8ce9876a720c6fa8219660f5d71b5"
+    branch: hq/20261111
+    working_tree: this-closeout-only
+  product:
+    repository: mumate-ebook-bot
+    merge: "722d09c33ae2b137b7b0668bc6f6fca52551fee3"
+    pull_request: 11
+    promote_run: 48423235381
+  related_pull_request:
+    repository: mumate-infra
+    pull_request: 74
+    branch: fix/ebook-mark-paid-no-send
+
+unresolved:
+  - "Orders 13 (2026-11-21) and 14 (2026-12-07) have no bot_paid or eb_delivered tag; the team checks the chats and delivers by hand if needed (past the 24-hour window), then they are recorded with mark-paid --no-send."
+  - "mumate-infra PR 74 waits for the owner's merge and a pull on mumate-prod-1; until then bin/ebook.sh refuses --no-send and the bot CLI runs directly in the container."
+  - "Slip2Go auto-renew is off (needs more than 88 credit); the package expires 2027-01-09 and the watcher warns from 2027-01-06."
+  - "Plan revision 0.8 and its decision (slice 5) are still uncommitted in the working tree, waiting on the owner's parallelism answer."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    The team checks orders 13 and 14 in ManyChat; the owner merges
+    mumate-infra PR 74; watch the next real slip pass with a green card.
+  acceptance_check:
+    - "Slice 4 acceptance in workstreams/mumate-manychat-ebook-001/slices/4.md."

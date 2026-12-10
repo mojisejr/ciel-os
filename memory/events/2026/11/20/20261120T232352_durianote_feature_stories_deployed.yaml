@@ -1,0 +1,41 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T232352_durianote_feature_stories_deployed
+type: closeout
+recorded_at: "2026-11-20T23:23:52.351296+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Deliver scoped farmer-language demonstrations and restored orchard visual.
+outcome:
+  status: deployed-for-owner-review
+  summary: Restored hero illustration without visible AI caption. Replaced full-app frames with seven-item spray comparison, three garden summaries and short timelines, and pin/appointment/record-return demonstration. Added annual-work continuity and kept optional full sample link.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.64"
+  slice: "23"
+  repository:
+    head: e586f0477989d7d42ef57ca305ae108fc7f18916
+    branch: hq/20261111
+  product_commit: 646e4c4471169d7f3b2bfd9aef0cc5eff2e6efcc
+  deployment: https://durianote-glwwdqvlw-nons-projects-2ee1d9ee.vercel.app
+  live_page: https://durianote.ptplant.com/welcome.html
+  checks:
+    - 155 tests pass with730 expectations; full environment production build and git whitespace check pass.
+    - Browser verified search and selection, repeated-group result, all three garden timelines, pin state, appointment preview and return-to-record dialog.
+    - Live browser confirms one hero image, no AI caption and no iframe. Desktop1440 and mobile390 rendered;320px and390px geometry has no horizontal overflow.
+    - Emulated reduced motion gives all three stories opacity1 and no animation; temporary media and viewport overrides reset.
+    - Screenshots saved under .assets/durianote/feature-stories. Production journal and reminder services unchanged.
+  design: checkouts/praneet-durianote/DESIGN.md
+  references: checkouts/praneet-durianote/docs/landing.md
+  lessons:
+    - A landing demo needs a scoped question and answer rather than a full application iframe. Reusing app visual language does not require embedding the whole workflow.
+    - Owner asked to remove only the AI caption, not the orchard illustration; prior interpretation corrected explicitly.
+unresolved:
+  - Physical Android/iPhone and TikTok/Facebook embedded-browser checks remain owner validation; no field performance or conversion claims.
+  - Demo date selectors calculate an illustrative one-off appointment; production uses explicit date/time and has no newly added automatic advance-reminder feature.
+  - Pricing, analytics, indexing and prior legacy pending-data/PWA-icon checks remain unchanged; HQ integration is owner-controlled.
+next_action:
+  action: Owner reviews the live farmer-language scenes and mobile presentation before any further product or marketing changes.

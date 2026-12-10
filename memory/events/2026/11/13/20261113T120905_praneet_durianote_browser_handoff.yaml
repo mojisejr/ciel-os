@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261113T120905_praneet_durianote_browser_handoff
+type: closeout
+recorded_at: "2026-11-13T12:09:05+07:00"
+recorded_by:
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Close the session at the owner's request before the first real browser trial.
+outcome:
+  status: awaiting-browser-trial
+  completed:
+    - Confirmed the child working tree is clean on feat/mobile-journal at f84febe.
+    - Attempted the local server and in-app browser preview. No running preview or browser acceptance was established; the host restricted listening and the browser rejected file navigation.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: "3d3c5742ee5bd99a6ea4f2ec2da283f949d319db"
+  child_head: "f84febe11f0863367f2aa048a940f70ad87e2ebc"
+  previous_checkpoint: memory/events/2026/11/13/20261113T120321_praneet_durianote_local_prototype.yaml
+unresolved:
+  - The HQ registration, plan and events remain uncommitted locally; HQ Git metadata was read-only in this environment. No child remote or deployment.
+  - Real browser reload persistence, mobile layout, installation and offline behavior remain unverified; see the previous checkpoint for remaining feature scope.
+next_action:
+  action: Run bun run serve.ts in checkouts/praneet-durianote on the Mac. Open localhost on the printed port, add a watering entry and box, reload, then open the entry from Today and the plot timeline. Record the observed result.

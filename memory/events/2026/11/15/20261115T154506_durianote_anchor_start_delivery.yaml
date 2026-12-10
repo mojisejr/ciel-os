@@ -1,0 +1,43 @@
+schema_version: ciel.event.v0.1
+id: evt_20261115T154506_durianote_anchor_start_delivery
+type: closeout
+recorded_at: "2026-11-15T15:45:06+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Fix explicit tracking starts and verify the November 11 backdated scenario.
+outcome:
+  status: checkpoint-dev-delivered
+  summary: New generic stories created from an entry now show a selected start-from-this-work choice, Buddhist date and a change-work-date modal before saving; the choice can be cleared. Existing unanchored stories have a direct choose-start action on home cards and story pages. Existing anchors remain tied to the selected record across later or backdated additions. Updated plan, S27 acceptance and DESIGN.md. No existing owner story was assigned a start automatically.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.26"
+  slice: "15"
+  repository:
+    head: 69f27810d841a55d2a07ce90b257ce9374348b29
+  product:
+    path: checkouts/praneet-durianote
+    head: f0c7ca1620df553b288c53c59441cedafd853b6d
+  deployment:
+    id: dpl_6UNgwGNLUYT66FeLmAk8uRtsZpZ6
+    url: https://durianote-q9hdesnll-nons-projects-2ee1d9ee.vercel.app
+    dev: https://durianote.ptplant.com
+    result: Build and promotion succeeded; computer-use verification ran against the promoted dev alias.
+  verification:
+    automated: 57 tests and 207 assertions passed. New cases prove November 11 remains the anchor after November 15 and November 9 additions, rename and record serialization/replay; legacy and opted-out stories remain unanchored. Configured full Vite build and diff checks passed.
+    browser_new: In isolated tab-local demo at mobile width, created a withholding-water note on November 11 and a new tracking story. Saw the selected start choice and November 11 before save; changed to November 10 through the shared modal, then restored November 11 via the main date picker and toggled the choice off/on. Saved and observed four elapsed days on November 15. Added November 15 and November 9 notes; story still displayed November 11 and four days. Reload retained the result.
+    browser_existing: Linked the November 11 record to an existing unanchored demo story; it stayed unanchored. Choosing November 11 then canceling confirmation left it unanchored. Confirming set four days. Also selected November 11 directly from a different home card and verified the updated four-day age without entering settings.
+    browser_edit: Editing the anchored record to November 10 presented the existing change-start confirmation. Canceling confirmation and the edit left November 11 intact.
+    preservation: All test writes were in tab-local demo storage. No owner database records, drafts, photos, migrations or credentials were changed. Browser error logs were empty; test tab closed and viewport reset.
+    design: Reused sage surface, existing tokens, native modal, Thai date picker and shared motion. DESIGN.md remains an intentional prose contract; machine-contract validator reports missing structured metadata, not a UI build failure.
+    screenshot: .assets/durianote/15u-anchor-nov11.png
+unresolved:
+  - Owner still needs mobile acceptance. Their existing withholding-water story is deliberately unchanged; use its new choose-start button and confirm the November 11 record.
+  - Start is the chosen work record date, not a separately stored date. Changing that work date changes the start only after the existing explicit edit confirmation; no date is inferred from free-text notes.
+  - All outstanding 15U scenario/device/photo and operational limits in memory/events/2026/11/15/20261115T152001_durianote_15u_dev_delivery.yaml remain, including private two-date photos, Android/iPhone physical proof, provisional media limits, retention/backup/storage budget, local cache exposure and scale, protocol/migration rollback constraints and Security Advisor access. This checkpoint does not certify those gates.
+  - HQ remains on its standing branch for owner review. Future flower/fruit/close-round slices, reminders and billing remain unstarted.
+next_action:
+  action: Review this checkpoint and fast-forward local product main to the tested commit. Owner selects the November 11 start for their existing story and tries the revised flow on mobile before further work.

@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261208T214123_durianote_slice35_lite_wages_staging
+type: closeout
+recorded_at: "2026-12-08T21:41:23+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Let Lite use the wage book for one worker and connect it to capture.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Lite and Pro can open the wage book without activation. Lite can manage one active worker or team. Standard work capture offers an optional handoff to wages after saving the work."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.174"
+  slice: "35"
+  repository: {project: praneet-durianote, head: b514ec4ee30a2f92304fb8401273f0c3e25952ea, branch: codex/pro-wage-book-35}
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    deployment: dpl_HRqJmGqmnGWLAosCwmoqPP6Gk1EP
+    migration: "20261208143548"
+    rollback_preview: dpl_D6iAoQPswNdqWFghQLWNMJZLQ4g1
+  verification:
+    - "197 product tests passed. Local SQL checked default access, one active Lite worker or team, owned journal and garden scope, history and payment after dismissal, Pro with more than one active worker, and a downgrade with multiple active workers."
+    - "Staging synthetic Lite saved a standard note without wage entry, then saved watering and followed the optional handoff. In-form worker add exhausted the Lite limit both in UI and RPC. Recorded 450 baht wages, 150 baht advance, 100 baht deducted and 350 baht paid. Remaining advance was 50 baht."
+    - "Staging Pro kept multiple existing workers, the add action, and the optional capture handoff. Chrome screens checked at 320, 390, 1280 and 320 CSS pixels with 200 percent text. Axe passed for the checkbox."
+unresolved:
+  - "Owner review on their phone is pending. Production deployment was outside this round."
+next_action:
+  action: "Try a normal note and then a work note with บันทึกแล้วไปลงค่าแรง on staging."

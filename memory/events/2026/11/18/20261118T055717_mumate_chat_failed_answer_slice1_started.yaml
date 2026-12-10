@@ -1,0 +1,68 @@
+schema_version: ciel.event.v0.1
+id: evt_20261118T055717_mumate_chat_failed_answer_slice1_started
+type: decision
+recorded_at: "2026-11-18T05:57:17+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-chat-failed-answer-001
+  lane: chat-failed-answer
+  objective: >-
+    Start slice 1 of plan revision 0.1: mark a failed chat answer in Bazi's
+    stream and charge QI in the FE only for a real answer.
+  scope:
+    - "bazi-sft-dataset: failure frame, cause log line without member content, wording that names no provider."
+    - "mootech-fe: /api/chat/bazi charges only after a completed stream with answer content and no failure frame."
+    - "Tests in both repositories, staging proof, draft pull requests."
+  out_of_scope:
+    - "Refunding earlier charges; the owner keeps that manual and per member on request."
+    - "Prices, free quota, credits, the 35-second bound, and cancelling the AI request after it."
+    - "Releasing to production, which is slice 2."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  decision: >-
+    The owner opened this workstream and told the agent to fix, prove on
+    staging and wait for 19:19 before releasing. That is explicit permission
+    to work while slice 7 of mumate-fe-db-resilience-001 collects evidence on
+    the same repositories. The two touch disjoint files, and the release is
+    serialized after slice 7 reads its stall lines. This is not permission for
+    competing edits or an earlier Bazi release.
+  owner_statements:
+    - "โอเค ไม่ต้องคืนตอนนี้ถ้า user ไม่ได้ทักมา"
+    - "อันไหนที่ลูกค้าไม่ได้คำตอบ จากระบบ จะต้องไม่ตัด QI"
+    - "โอเค เปิด workstream ได้เลย แล้วแก้เลย ทดสอบ บน staging แล้วรอ 19:19 ค่อยปล่อยครับ"
+  conditions:
+    - "The member-facing wording is the owner's to choose; the agent's draft stands only until he changes it."
+    - "No log line or test fixture carries a member question, answer or identifier."
+    - "Stop and ask the owner when blocked or when a new decision appears."
+
+evidence:
+  plan: workstreams/mumate-chat-failed-answer-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: e2561beb3779a86f8eac29692c11de3a58f8b6d5
+    branch: hq/20261111
+  basis:
+    - "bazi-sft-dataset origin/pdf-dev src/features/open-webui/sse-streamer.ts: every failure becomes the fixed text in a normal 200 stream with no log line."
+    - "mootech-fe origin/main pages/api/chat/bazi.ts: feature-consume runs when any byte of the stream arrived."
+    - "Production ledger, read in a rolled-back transaction: one member charged 30 QI at 2026-11-17T12:50:25Z with no answer row; refunded by admin adjust at 2026-11-17T22:46:03Z. About 8 such charges since 2026-11-10, estimated from timing only."
+  production_at_decision:
+    fe_sha: 753a83c4a818a198f7e7fd486b5be9747e6ba50a
+    bazi_sha: f1eada2ce25f9e38e8ed59613396bbe5bcba8d35
+
+unresolved:
+  - "About seven other members were likely charged without an answer since 2026-11-10 (about 210 QI); not refunded by owner decision unless they ask."
+  - "Why the 2026-11-17T12:50:25Z answer failed is unknown; nothing was logged."
+  - "Staging cannot log in, so the FE charge path is proven by tests, not by a staging member session."
+  - "Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: >-
+    Branch from origin/pdf-dev and origin/main, implement with tests, prove on
+    staging, open draft pull requests.

@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261116T120332_mumate_fe_resilience_authorized
+type: decision
+recorded_at: 2026-11-16T12:03:32Z
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: Implement and prove safe FE database stall recovery on staging before production.
+outcome:
+  status: decided
+  decision: Owner approved the summarized workstream and staging proof, with money, QI and data safety as mandatory gates. Production release waits for measured proof and review.
+  parallelism: approved
+  owner_statement: "โอเค เปิด workstream ตามที่สรุปเลย แล้วทำบน staging ให้พิสูจน์ได้ว่าหายค้าง และไม่กระทบเงินหรือ QI ก่อนขึ้น production (ต้องแน่ใจนะว่าข้อมูลจะ ปลอดภัยและไม่กระทบ)"
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: 60d661d798ceedc0d45e6ec22e37ed3efbec1407
+    branch: hq/20261111
+  baseline:
+    fe: 9c456e23e0aed05a4af86e50d05bffe1303cef50
+    staging_bazi: ecd7d3b2d8adafc336371d6206ffbf4d3ff7a846-staging
+    production_fe: unchanged after incident recovery
+  scope: Draft FE PR, branch staging image and synthetic isolated staging proofs; no production mutations or main merge.
+unresolved:
+  - Initial driver/network/pooler trigger is unknown; this slice proves bounded failure and recovery rather than claiming to remove an unproven trigger.
+  - Ordinary staging contains restored customer data and may have live payment credentials; fault tests must use isolated synthetic fixtures and no external provider calls.
+  - A lost COMMIT response has unknown outcome; no generic automatic replay is allowed.
+  - Existing MuMate lane overlaps do not authorize changes to their plans or bazi code; this work uses an isolated FE worktree and disjoint agent-owned files.
+next_action:
+  action: Implement bounded pool and transaction lifecycle, prove socket stalls and financial invariants locally then on isolated staging, and present evidence before production.
+  acceptance_check:
+    - All slice 1 proof gates pass, limitations recorded, production remains unchanged.

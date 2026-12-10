@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T133532_durianote_lite_production_preflight
+type: closeout
+recorded_at: "2026-11-30T13:35:32+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify the Lite and public share release against the live journal while checkout stays closed.}
+outcome:
+  status: lite-production-preflight-for-owner-review
+  summary: "Verified the live owner baseline and prepared a local Lite release build. Production stayed on its current deployment while the usage notice and recovery path remained open."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.150"
+  slice: "28"
+  repository: {project: praneet-durianote, head: d2aa6a111d73a8ef5971546c6255a57cdcf03d9e, branch: codex/lite-production-28}
+  live_web: {head: "51946dc", deployment: dpl_5BAAyQS7YxWKHP5629CwLb55CUg1, origin: "https://durianote.ptplant.com"}
+  staging_proof: memory/events/2026/11/30/20261130T125001_durianote_slice28_timeline_staging.yaml
+  checks:
+    - "Chrome on the live domain completed Google sign-in for the owner, opened existing journals and the owner Office, and showed the existing Pro quota of 1,000 photos. No garden entries or permissions were edited."
+    - "Read-only Supabase production catalog confirmed the existing owner and entitlement objects and one manual Pro grant. The queried campaign, usage, share and checkout tables and the CLI migration history table were absent."
+    - "The Supabase Site URL is the existing production domain. Initiating OAuth on the live project carried the exact same-origin Office path and the test visit query to Google. No redirect settings were changed."
+    - "The local Lite build omits offer and payment pages, retains Office, and sends old finance routes to Overview. Fixture Chrome passed Office and public comparison at 320, 390, 1280 CSS px and 320 px at 170% text. Closed-link state, the Lite CTA, the canonical cover URL and zero payment requests were checked. 179 product tests passed."
+    - "The eight planned migrations ran in a local Postgres rehearsal based on the live revision with synthetic data. Existing journal writes and Pro entitlement, share access and revocation, signup and first-record attribution, and a simulated next-day Office count passed. Six commerce migrations and the Omise function were omitted."
+    - "Supabase Dashboard shows the production organization uses Free and scheduled database backups are unavailable. Vercel still serves the old production build."
+unresolved:
+  - "Slice 25 requires owner review of the proposed usage notice before production tracking starts. The conditional launch instruction is recorded in the plan and the notice is awaiting a decision."
+  - "The production database recovery point has yet to be established or verified. The local migration rehearsal is synthetic and is separate from a recoverable copy of the live data."
+  - "Fresh Google signup from a valid share, first record, Office attribution and actual next-day return have not been checked on the release deployment. LINE and Facebook native previews and already-installed PWA update behavior remain open."
+  - "The earlier staging Dashboard-applied share migrations are pending CLI history reconciliation. Production has no recorded CLI ledger in the inspected database."
+next_action:
+  action: "Once the owner settles the notice, confirm an owner-controlled recovery point, finish release verification, then run the eight approved migrations and promote the Lite release only after the release checks pass. Verify the live Office, existing Pro journal, and the public-link flow with the owner session."

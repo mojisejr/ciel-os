@@ -1,0 +1,58 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T204504_mumate_home_v3_slice1_pr_opened
+type: closeout
+recorded_at: "2026-11-29T20:45:04+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 1 of plan revision 0.4: the favourites box, the pin sheet and long-press drag on home."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  slice: "1"
+  summary: >-
+    A record of the pull request, not the slice's delivery: the slice's acceptance still needs the owner's
+    check on staging, which comes after he merges. mootech-fe PR 984 replaces home's shortcut row with the
+    design's favourites box. New members start with four empty slots, and saved shortcuts are kept. The
+    sheet lists the design's seven features, then the round-1 shortcuts, and allows four at most. A long
+    press lifts an icon over an overlay; dragging moves the others aside, and releasing drops it. The box sits
+    below the fortune card, with the guide card after it. The owner approved a playable sample built from the
+    branch's real code ("ผ่าน เปิด PR").
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "1"
+  repository:
+    head: "18ba4316790711a5345e57545895f8f17e6df995"
+    branch: hq/20261111
+  decision: memory/events/2026/11/29/20261129T195139_mumate_home_v3_slice1_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/984
+    head_sha: 74dd04189d7d1fe1da59ff2b281abe0c59df65e2
+    base: main
+    branched_from: bb1a82d
+  owner_statements:
+    - "ผ่าน เปิด PR"
+    - "Yes, --no-verify"
+  local_checks:
+    - "scripts/home-v3-round1.test.tsx: 28 passed. The tests check every catalog href and icon, parsing, the SSR frame, Figma steps 1 to 6, backdrop cancel, long press, an early move, and broken storage."
+    - "Full npm test: 333 files passed, 25 skipped; 4,293 tests passed, 0 failed. tsc --noEmit clean. npm run build green with the VAPID gate line."
+    - "Headless Chromium at 430 px on the bundled real component: no page errors and no horizontal scroll; a long-press drag of the first icon to the third slot saved the new order."
+    - "Pushed with --no-verify on the owner's word. Lint and test passed in the hook. verify-architecture fails on four files this change does not touch, the same four as PRs 982 and 983."
+
+unresolved:
+  - "The owner merges PR 984, then checks slice 1 on staging on a real phone. Long press in LINE's iOS in-app browser has not been tried."
+  - "The sheet's hint line, the ทางลัดอื่น ๆ heading, the round-1 shortcuts' sub-lines and the short names เบอร์มงคล and แมนิเฟสต์ are the agent's draft wording for the owner to change."
+  - "เสี่ยงเซียมซี carries the design's sub-line ฟรีวันละครั้ง; whether เซียมซีโป๊ยเซียน is free once a day for every level was not checked."
+  - "Five round-1 shortcuts still use emoji icons; no drawn icon exists for them."
+  - "The playable sample is private and kept outside the repository; it is deleted after the slice ships, on the owner's word."
+  - "verify-architecture stays red on main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner merges mootech-fe PR 984; staging deploys main on its own, then the owner checks the favourites box on a phone."

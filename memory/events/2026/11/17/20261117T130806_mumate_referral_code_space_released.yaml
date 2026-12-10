@@ -1,0 +1,110 @@
+schema_version: ciel.event.v0.1
+id: evt_20261117T130806_mumate_referral_code_space_released
+type: closeout
+recorded_at: "2026-11-17T13:08:06+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-fe-db-resilience-001
+  lane: fe-db-resilience
+  objective: >-
+    Slice 5 of plan revision 0.4: widen the referral code space so members
+    without a code stop receiving 503, prove it on staging and release it to
+    production.
+  scope:
+    - "bazi-sft-dataset: new codes are MUMATE plus five digits, growing to six, seven and eight after ten collisions per width; lookups and redeems accept three to eight digits."
+    - "mootech-fe: one shared code pattern for /api/invite-look and the /invite/<code> page."
+    - "Staging proof of each side and of the pair, then production release by the release workflow."
+  out_of_scope:
+    - "Schema change, backfill, or any change to codes already issued."
+    - "Reward rules, QI, payment, and what the member sees on screen."
+    - "The database stalls and the precache load, which are slices 6 to 8."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "5"
+  summary: >-
+    Released. Production runs FE 373acad and Bazi 68751aa, both healthy.
+    The exhausted-code error stopped at the release and 23 five-digit codes
+    were issued in the first eight minutes. The release workflow ended red at
+    its five-minute watch on five 5xx that are not referral requests; no
+    rollback was made. What awaits the owner is the HQ record on the standing
+    branch, not the product change.
+  owner_statements:
+    - "ได้ ข้าม hook ได้ (push the FE branch with --no-verify)"
+    - "คุณ merge แทนได้ (the agent merges the two pull requests)"
+
+evidence:
+  plan: workstreams/mumate-fe-db-resilience-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "5"
+  repository:
+    head: 4bab0096c1738443df2b3f6cc01d97df1509f507
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/17/20261117T093212_mumate_incident_repair_plan_authorized.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/953
+    released_sha: 373acadc1096c31d3915efe180acc9b4eaede56a
+    merge_commit: 863f763df2b3dd008a72185f416c30cda2ab13fe
+    base: main
+    staging_image_build: https://github.com/mojisejr/mootech-fe/actions/runs/44015880716
+    production_image_build: https://github.com/mojisejr/mootech-fe/actions/runs/44016884832
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/74
+    released_sha: 68751aa95c2d0c829485cfe4537c907e4e2184ef
+    merge_commit: 149cb108d7b29872ecb06a5e78ed3df3f8332d54
+    base: pdf-dev
+    branched_from: 799ffc8e35f41d438bac2c0b2081e083d23efce6
+    staging_image_build: https://github.com/mojisejr/bazi-sft-dataset/actions/runs/44006633393
+    production_image_build: https://github.com/mojisejr/bazi-sft-dataset/actions/runs/44007575512
+  local_checks:
+    bazi: "Real PostgreSQL 17 route tests 15 of 15; default gate 107 of 107; tsc clean; eslint clean on changed files. The repository-wide lint still has its 91 baseline errors."
+    fe: "Full vitest with one worker: 319 files passed and 25 skipped, 3,996 tests passed and 225 skipped (the skipped suites need a database and were not run). Lint 0 errors. The pre-push hook passed lint, test and the tsx lane, then stopped at verify-architecture on four violations in files this change does not touch; the output on main at 2f1003e is identical. The owner allowed the push with --no-verify."
+    secrets_scan: "gitleaks clean on both branches."
+  staging_proof:
+    host: mumate-2, database mumate_staging
+    before: "With synthetic rows filling all 900 three-digit codes, the previous Bazi image answered 503 referral_code_exhausted twice."
+    bazi: "With 68751aa a new member got a five-digit code and the same code on repeat; four members asking at once got four distinct codes; lookup of a new code 200, of an old code 200, malformed 400; redeem 200 with referrer 50 and referee 30; repeat and own-code redeem 409; no exhausted log line."
+    fe_before: "FE 2f1003e answered 400 for a five-digit code at /api/invite-look, so the two sides had to ship together."
+    pair: "FE 373acad with Bazi 68751aa, released to staging 2026-11-17T04:22:07Z: /api/invite-look 200 for two five-digit codes and for an old code, 400 for one, two and nine digits and for a letter; /invite/<code> 200 for a new and an old code; /v2/register?ref=<new code> 200."
+    releases:
+      - https://github.com/mojisejr/mumate-infra/actions/runs/44007354367
+      - https://github.com/mojisejr/mumate-infra/actions/runs/44016568049
+    cleanup: "Deleted only rows whose member id starts slice5-: 659 codes, 1 redemption, 1 claim, 2 ledger rows, 2 wallets, leaving the 246 codes the copy had. Removed the task's staging hold. Staging then followed the merged heads (FE 863f763, Bazi 149cb10) at 2026-11-17T05:55:48Z, healthy."
+  production_release:
+    workflow: https://github.com/mojisejr/mumate-infra/actions/runs/44026611778
+    deployed_at: "2026-11-17T05:49:20Z"
+    previous_pair: "FE 2f1003edafc2377a46eb983b5922ecd93e2037b2, Bazi 799ffc8e35f41d438bac2c0b2081e083d23efce6"
+    gates: "Release branches, staging history and production health all passed; allow_unhealthy was not used."
+    verification: "ops-status shows configured, running and health-reported SHAs agreeing for both services."
+    cutover: "19 responses of 502 or 503 between 05:49:00Z and 05:49:10Z while the containers were replaced."
+    watch: "The watch step failed: 5 responses of 5xx among 27,335 requests in the 300 seconds from 05:49:33Z, on /api/user, /api/missions (two), /api/v2/onboarding and /api/auth/member-check. Three of them lasted about five seconds. None was /api/referral. The workflow sent its red alert to Discord."
+    referral_after: "referral_code_exhausted log lines: 148 in the 30 minutes read before the release, 0 from the release to 06:06:53Z. /api/referral at Caddy in the first 6.7 minutes: 38 answers of 200, 7 of 304, no 5xx. Codes in the production table at 05:57Z: 923 in all, 900 with three digits, 23 with five, none of another shape (counts only, read in a rolled-back transaction)."
+    errors_before_and_after: "5xx per minute at Caddy: 42 in the nine minutes 05:40 to 05:48, 7 in the eight minutes 05:50 to 05:57."
+    later_observation: "At 06:05 to 06:06Z, 15 image requests under /images answered 503 after about 20 seconds each. The host has two cores and its load average stayed between 4.9 and 6.1 from 05:57Z to 06:07Z at about 3,300 to 9,800 requests a minute, seven to eight in ten of them under /images. This is the precache load of slice 6, present before the release as well."
+    bazi_stalls: "88 db_query_stall lines in the minute the new container started, then none to two per two minutes; gave_up 0 throughout."
+  housekeeping: "Both local worktrees and local topic branches removed after confirming the commits are on origin main and origin pdf-dev. The remote topic branches remain."
+
+unresolved:
+  - "The release workflow is red at its watch step and a red alert reached Discord. The agent judged the five errors to be the known stall kind and did not roll back; the owner has not reviewed that judgment."
+  - "Rolling back to the previous pair would make the five-digit codes issued since the release fail at lookup and redeem. A rollback of this slice needs a forward fix instead."
+  - "Production now sits behind the release branches on purpose: FE main also holds 028e199 and Bazi pdf-dev also holds the ops discount work merged by the team. The next promote would take them; that is the owner's call."
+  - "Not rendered: the referral screen of a logged-in member at 390 px with a five-digit code, because staging cannot log in. The code field is a flexible truncating span and the entry field has no length limit, read from the source only. Redeem through the FE route with a member session was not exercised; redeem was proven at the Bazi API."
+  - "On staging the /invite page's server-side inviter name came back empty for a code whose lookup returns a name. The line that fetches it was not changed by this slice and the cause was not looked into."
+  - "Members who shared links while they had no code shared /invite/MUMATE, which credits nobody. Those links were not counted and nothing repairs them."
+  - "Database stalls continue and their per-connection cause is not pinned (slices 7 and 8). The precache load continues (slice 6)."
+  - "Four FE architecture violations and 91 Bazi lint errors remain baseline findings, not passing checks. The FE branch was pushed past the hook on the owner's word."
+  - "All unresolved items of memory/events/2026/11/17/20261117T072809_mumate_incident_root_cause_investigation.yaml stand, including unread pooler logs, unverified production backup evidence and uncertified wallet history."
+  - "Wake attention on the overlapping manychat and pay-signals workstreams is unchanged; their uncommitted files in HQ were not touched. Human review and external rules remain unknown unless a repository record establishes them."
+
+next_action:
+  action: >-
+    Start slice 6 with its own decision record citing the owner's statement of
+    2026-11-17: restrict the service worker precache to what the installed
+    app needs, measured against the staging baseline already taken (1,520
+    entries, 135.0 MB).

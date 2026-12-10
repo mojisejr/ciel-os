@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T140544_office_payments_staging
+type: closeout
+recorded_at: "2026-11-29T14:05:44+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify the Office payments destination and show both buyer payment states.}
+outcome:
+  status: office-payments-staged-for-owner-review
+  summary: A primary Payments destination is available on staging with confirmed gross, searchable orders, QR history and an owner-only Omise recheck. Buyer payment was already available from the staging offer and both states were rendered for review.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.139"
+  slice: "25"
+  repository: {project: praneet-durianote, head: aeb4144731890e319ea5dc7d45df20f79ea87fa6}
+  deployment: {environment: preview, id: dpl_CCEnPSSKMMEW5N3m5HQCHnebQbrp, url: 'https://durianote-staging-mojisejr.vercel.app/ops.html#payments'}
+  buyer_offer: 'https://durianote-staging-mojisejr.vercel.app/offer.html?post=d4106579-ee8b-4370-ab54-ff9ecff102fb'
+  database:
+    project: uzvbkklvfaqjoulsvzku
+    migration: supabase/migrations/20261129064751_office_payment_workspace.sql
+    proof: supabase/tests/office-payment-workspace.sql
+  checks:
+    - In signed-in staging Office, selected Payments from the primary navigation and observed 49 baht from one settled order, alongside a pending order. Searched by 219aa95f, opened the only matching order and successfully rechecked its three genuine Omise Test charges. The view retained the open order, 49 baht, Pro until 29 December at 11:40 Bangkok time and the same three attempts. The legacy SUAN50 link opened the filtered report.
+    - The staging SQL owner report returned 4900 satang, one paid order and two listed. Local rollback tests passed for owner access, Bangkok settlement boundary, full totals across pages, search, filter and detail. The new Edge action returned 401 without a user token. All 176 automated tests passed.
+    - Browser-rendered fixture flows passed at widths 320, 390 and 1280 CSS px and at 320 with enlarged text. Checked order details retained after recheck, date-field and action grouping, bottom navigation, and buyer pending and paid states. Design verification passed for tokens, axe, spacing, text and touch targets. Images use synthetic display values and a placeholder QR.
+    - Production checkout returned 404. Staging Preview was updated separately. Product branch is unmerged and the unrelated landing.css edit remains on codex/profile-layout.
+  images:
+    - workstreams/praneet-durianote-001/review/ops-25e-payments-menu-390.png
+    - workstreams/praneet-durianote-001/review/25e-buyer-payment-pending-390.png
+    - workstreams/praneet-durianote-001/review/25e-buyer-payment-paid-390.png
+unresolved:
+  - Provider net and bank transfers display unavailable. No live collection or accounting reconciliation has been tested.
+  - Physical-device UI, bank scan, new Google buyer onboarding through payment, native social handoff, natural retention and the reserved roster remain unverified. The existing event-based webhook remains in use for the shared Test account.
+  - Owner staging review, Omise Live approval, production and 25F remain pending.
+next_action:
+  action: Owner opens Payments from staging Office on mobile and reviews the buyer screenshots. Start 25F only after a separate owner decision.

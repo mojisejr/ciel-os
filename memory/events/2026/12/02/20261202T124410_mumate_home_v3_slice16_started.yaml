@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T124410_mumate_home_v3_slice16_started
+type: decision
+recorded_at: "2026-12-02T12:44:10+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Start slice 16 of plan revision 1.4: the friends list's element filter, private badge and match."
+  scope:
+    - "mootech-fe: GET /api/v2/friends/match (each friend row's newest love reading: percent, grade, element); the list's element chips with counts, the element pill and the เข้ากัน N% pill coloured by score (Figma 55726:1555)."
+  out_of_scope:
+    - "The ส่วนตัว badge: it marks a friend who chose not to share, a choice that exists only with friend requests and the PDPA share sheet, which wait for the team."
+    - "Production; it waits for slice 13."
+
+outcome:
+  status: decided
+  slice: "16"
+  decision: >-
+    Under the owner's word for revision 1.4, slice 16 starts. The match and element come only from a reading the
+    member already ran on that friend row (user_matching.friend_id → member_with_friend.id, log_matching.result).
+    A friend without a reading shows neither, and counts only under ทั้งหมด.
+  owner_statements:
+    - "ทำ 1 - 7 =v"
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.4"
+  slice: "16"
+  repository:
+    head: "3bb0f98296db79cc71159f40619d8fc1c4c7d272"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T124409_mumate_home_v3_slice15_pr_opened.yaml
+
+unresolved:
+  - "The ส่วนตัว badge waits for the team's friend-request and PDPA decisions."
+
+next_action:
+  action: "Build slice 16, test it, and open its pull request."

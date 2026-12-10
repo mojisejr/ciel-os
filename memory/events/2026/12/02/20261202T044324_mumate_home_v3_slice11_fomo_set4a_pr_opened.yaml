@@ -1,0 +1,74 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T044324_mumate_home_v3_slice11_fomo_set4a_pr_opened
+type: closeout
+recorded_at: "2026-12-02T04:43:24+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 11 of plan revision 1.3, FOMO set 4 part 1: friends in the app, 06 and 04, pull request opened; the ดวงสมพงศ์ cards and the compat page background brought to Figma in the same PR on the owner's review."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    mootech-fe PR 998 makes a friend in the app the other member of an invite-code pair, both ways
+    (bazi_referral_redemption), linked as a member_with_friend row with is_member and member_id, made only when
+    the member picks that friend. The client holds the pair id, never a member's user_id. The list and detail
+    routes blank dob and time on every member row, the old v1 rows included, and the compat flow reads a member
+    friend's birth from their own current profile. 06 sits under ดูดวงสมพงศ์ล่าสุด on the love screen and fills
+    the newest friend in; 04 takes the place of the ดวงสมพงศ์ description on home and opens the love screen with
+    that friend. "Not looked back" means not run back: a partner ran ดูดวงคู่รัก on me and I have run none on them
+    since, so no seen table is needed and the partner's result, which carries my birth, is never opened to me.
+    Deviation from the started event: part 1 has no migration; migration 0043 belongs to part 2 with 03's switch.
+    When asked whether 04 and 06 matched Figma, the agent had checked only 06's position, so it compared both
+    frames and fixed the rows. The owner then pointed at the ดวงสมพงศ์ cards and the compat background and asked
+    for an exact check ("เชค figma ให้ละเอียด ถี่ถ้วนก่อนแล้วเอาให้เป๊ะ"). Home's section had the compat page's
+    back layer as its background, one-ring circle files, an extra circle, a top mound Figma does not have, mascots
+    placed by guess and rats leaning the wrong way; Figma's 01_ชวด-ไฟ holds a flame the app's file lacks. The compat
+    page had one of Figma's two background layers and tighter spacing. All are now Figma's values, with Figma's
+    motion data, and pinned by tests. The owner approved the side-by-side renders ("ผ่าน เปิด PR"). Pushed with
+    --no-verify on his word.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "11"
+  repository:
+    head: "b7039b0032899c7874f8265c4c53f439a0aed679"
+    branch: hq/20261111
+  decision: memory/events/2026/12/01/20261201T201000_mumate_home_v3_slice11_fomo_set4_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/998
+    branch: feat/fomo-set4a
+    head_sha: 500043bc792b0f6de2416f0bd297396415f68ca0
+    base: main
+  figma:
+    fomo_04: "55755:9757"
+    fomo_06: "55755:10672"
+    home_section: "55755:1040"
+    love_group: "55755:1054"
+    colleague_group: "55755:1060"
+    compat_page: "480:4549"
+  owner_statements:
+    - "อันนี้เชค ใน figma แล้วยัง ? ว่าตรง ?"
+    - "เชค figma ให้ละเอียด ถี่ถ้วนก่อนแล้วเอาให้เป๊ะ"
+    - "ผ่าน เปิด PR"
+  local_checks:
+    - "50 test files matching home, compat, friends, FOMO and matching: 560 passed, 15 skipped; new scripts/fomo-set4.test.tsx (19) and scripts/somphong-figma.test.ts (9)."
+    - "tsc --noEmit passes; eslint 0 errors, 8 <img> warnings, the same count as before; npm run build compiles, VAPID gate passes."
+    - "Compat page measured at 393 px: from the sparkles, rows, button and link sit at Figma's +112 / +173 / +331 / +407 px."
+    - "Partner and not-run-back queries ran read-only on staging and use the user_matching and member_with_friend user_id indexes."
+
+unresolved:
+  - "The staging check needs the owner's second account, which he has not named, to redeem his invite code and run ดูดวงคู่รัก on him; redeeming grants the usual referral QI on staging."
+  - "Copy kept where a ruling is recorded: ดูฟีเจอร์ทั้งหมด (meeting 2026-10-27) against Figma's ดูบริการทั้งหมด, and the compat page's เลือกคู่รัก / ด้านความรัก; the owner may ask for Figma's wording."
+  - "Other pages that use BG01.png alone (shop, profile, service hub) were not compared with Figma."
+  - "Nothing was checked on a real phone; the renders come from the real components with stub data."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: set 4 part 2 (13 and 03 with migration 0043), the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges PR 998, confirm staging serves the merge commit, then have the owner's second account redeem his invite code and run ดูดวงคู่รัก on him, and ask him to check 04 on home, 06 and the picker, the ดวงสมพงศ์ cards and the compat page."

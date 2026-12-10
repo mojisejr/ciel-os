@@ -1,0 +1,63 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T105500_mumate_home_v3_slice3_staging_accepted
+type: closeout
+recorded_at: "2026-11-30T10:55:00+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 3 of plan revision 0.6: FOMO 11 on the QI chip, FOMO 01's check-in streak strip and the greeting row fix, checked on staging."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "3"
+  summary: >-
+    Slice 3 is on staging. The owner checked it there and accepted it ("ผ่านแล้ว"). He had merged mootech-fe
+    PR 988 into main as 54000c6, whose tree matches the PR head b281472 exactly. Staging rebuilt on its own in
+    about eight minutes, and its /api/health answered with that revision. Home's QI chip wears +5 ฟรี while
+    today's daily QI is unclaimed, the green check-in strip shows under the greeting while the streak is alive,
+    both lead to the check-in screen, and สวัสดีคุณ now sits on the name line so the tools row no longer
+    squeezes it. Production is unchanged: home v3 goes to production in one promote at slice 6.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "3"
+  repository:
+    head: "59a9fc15ae117faccb8c4c3e3089773c44ea02b5"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/11/30/20261130T085804_mumate_home_v3_slice3_started.yaml
+  pr_record: memory/events/2026/11/30/20261130T100124_mumate_home_v3_slice3_pr_opened.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/988
+    head_sha: b281472db4fc76c699ada411065d933460f8301d
+    merge_commit: 54000c6e090ef4a75675f30aca5c91b7e312b348
+    base: main
+  staging:
+    health_sha: 54000c6e090ef4a75675f30aca5c91b7e312b348
+  owner_statements:
+    - "Merged แล้ว"
+    - "ผ่านแล้ว"
+  local_checks:
+    - "git fetch origin main in the fe worktree: 54000c6 is the tip of origin/main, and git diff b281472 54000c6 is empty."
+    - "app.staging.mumate.co/api/health returned sha 54000c6e090ef4a75675f30aca5c91b7e312b348 about 480 s after the merge was seen; staging /api/qi-catalog daily_login is 5 QI."
+    - "The agent did not open the signed-in home page itself; the phone check with the owner's own wallet is the owner's."
+
+unresolved:
+  - "The owner's acceptance gave no detail on which states he saw (badge, bubble, strip, after check-in); if one is off, it is a fix inside this lane before slice 6."
+  - "No analytics event counts taps on the badge or the strip; the event list in lib/analytics/events.ts was not extended without a decision."
+  - "The strip's green and light-blue values follow the orange recipe read off the design; the design's own green and blue frames were not seen."
+  - "The plan's slice 4 names FOMO 02 as free uses left, but the design's 02 is a count of today's opens; the free-siamsi message belongs to 01's strip. This goes to the owner when slice 4 starts."
+  - "The wallet route returns the latest 20 rows by default, so a long streak with many other rows can read short; home and the check-in screen still agree."
+  - "The private samples for slices 1, 2, 3 and 5 and the greeting review page are kept outside the repository; the owner deletes them after the slices ship."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner settles slice 4's scope (the free-siamsi message on 01's strip and the ฟรีวันนี้ badge, and what the plan's FOMO 02 means) and gives its go; the agent records that decision before any code."

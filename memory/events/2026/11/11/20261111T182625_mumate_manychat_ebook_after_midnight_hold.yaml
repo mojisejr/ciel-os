@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261111T182625_mumate_manychat_ebook_after_midnight_hold
+type: closeout
+recorded_at: "2026-11-11T18:26:25+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: >-
+    Record the owner's answer on what happens after midnight on 2026-11-11:
+    "ยังไม่ต้องทำอะไรครับรอทีม บอกมาก่อนตอนนี้เรา set แบบนี้ไปก่อนครับ closeout ครับ".
+  scope:
+    - "No change to the bot, the production env, or any ManyChat flow."
+
+outcome:
+  status: in-progress
+  slice: "4"
+  completed:
+    - "Owner decision: keep the current setup and wait for the team. The bot keeps EBOOK_PRICE=95 and the live flow Bazi E-Book 95 keeps its 95-baht text and 'ถึง 11 พ.ย.' wording past midnight until the team says otherwise."
+    - "Nothing was changed in this round; this event only records the hold."
+  not_verified:
+    - "What the team will decide (close the sale, change to 199, or extend)."
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "4"
+  decision: memory/events/2026/11/11/20261111T050901_mumate_manychat_ebook_rev07.yaml
+  repository:
+    head: "c8997e1d6505bf815912a07a9b4c4e540e9c852b"
+    branch: hq/20261111
+    working_tree: this-closeout-only
+
+unresolved:
+  - "The last-day promotion sent to 65 contacts says the price becomes 199 with no gift after midnight, while the bot still accepts 95 and the flow still offers 95 with the gift; a buyer may point this out. Held on the owner's word until the team decides."
+  - "A 199-baht transfer would be rejected by the bot (amount mismatch) while EBOOK_PRICE=95; an admin handles such a case by hand."
+  - "The unsent broadcast draft (Drafts 31312420) is still in ManyChat; delete it or leave it."
+  - "ManyChat refuses delivery to 5 of 9 paying contacts ('Subscriber does not exist'); a resend is refused the same way, so an admin sends those by hand; ask ManyChat support."
+  - "Owner pays Slip2Go (2026-11-16 23:59) and ManyChat Pro (2026-11-17)."
+  - "Slice 5 waits for the team's Meta token."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    When the team decides the after-midnight offer, the owner gives the word
+    and the bot price (bin/env-set.sh) and the flow text change to match.
+  acceptance_check:
+    - "Slice 4 acceptance in workstreams/mumate-manychat-ebook-001/slices/4.md."

@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T141748_durianote_payment_slice1_staging
+type: closeout
+recorded_at: "2026-12-02T14:17:48+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Deliver the simulated Pro purchase and Office view on staging.}
+outcome:
+  status: slice1-staging-ready-for-owner-review
+  summary: "Staging offers Pro from Welcome, the Lite badge, Account and Access, the second-garden action, the photo quota, the shared timeline and the published promo link. A staging-only simulator resumes the same order and uses the existing transaction to open Pro once. Office can find the order and report aggregate entry sources."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "1"
+  decision: memory/events/2026/12/02/20261202T141543_durianote_payment_slice1_authorized.yaml
+  repository: {project: praneet-durianote, head: 2e09c080c1961afc18d4b7bf2a6e379179e14cde, branch: codex/payment-slice-1}
+  staging: {origin: "https://durianote-share-staging.vercel.app", deployment: dpl_B4mw65aj36EVzDi2BFJguwyBePot, migration: "20261202070210", function: durianote-payment-sim}
+  production_verified: {deployment: dpl_6Mb81CyhMZw7yDDtdqwjC9fMJWfM, payment_route_status: 404}
+  checks:
+    - "190 Bun tests passed. The signed-out offer, badge, paid state and Office layout were exercised at 320, 390 and 1280 CSS px and at 320 with 200 percent text. The offer passed its design contract, axe audit, visible keyboard focus and reduced-motion check."
+    - "Synthetic staging buyers exercised 99 baht and SUAN50 49 baht, the published link's 49 baht quote and Lite attribution, return to an order after closing its tab, failure, expiry, paid access, and replay without changing the amount or the Pro end date. Another account could neither read the order nor use Office reconciliation."
+    - "Opened Account and Access and added a first garden in the synthetic journal. The second-garden action preserves the original tab. A photo-quota fixture confirmed that conflicting attach controls are hidden and continuing without a photo keeps the draft text."
+    - "The staging Office query matched the simulated order amount, status, entry source and entitlement and recorded the two successful test orders at 148 baht total. The browser layout used a replay of those database results. Anonymous access to the staging Office panel returns 401. Production still points at the previous deployment."
+unresolved:
+  - "The real Google authorization redirect was reached and the return-intent logic tested, but selecting a Google account and returning from the provider still await owner browser review. End-to-end staging purchase tests used synthetic authenticated sessions."
+  - "The owner's live Office login was unavailable in the test browser. The database query was exercised with the existing authorized-role context and the UI was replayed with its results. The full quota used synthetic fixture data."
+  - "KGP has yet to confirm this merchant's Payment Link API entitlement, UAT documentation, channels and transaction retention requirements. No real payment provider was exercised."
+next_action:
+  action: "Review the staging purchase from a Lite Google account and inspect its order in Office, then authorize Slice 2 when KGP UAT access and documentation are available."

@@ -1,0 +1,59 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T163645_mumate_taisui_2570_home_v3_gap_review
+type: closeout
+recorded_at: "2026-11-29T16:36:45+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Page-by-page review of the meeting's app work, starting with home: what is done and what remains for home to match the meeting and the Figma file."
+
+outcome:
+  status: review-recorded
+  slice: "10"
+  summary: >-
+    A record of a read-only review, not a delivery; no code changed. The owner asked to review the updated
+    pages one at a time, starting with home, against the meeting and everything linked to home, and to list
+    what is done and what home still needs, checkable on staging. Sources: the meeting minutes, the Figma file
+    Mumate app V3 (Home v3 frame, the FOMO page, the Add Shortcut flow, the Limited time popup), mootech-fe
+    origin/main bb1a82d, and staging /v2 seen in the built-in browser with the owner's own signed-in Plus
+    session, read only.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "10"
+  repository:
+    head: "ca29a134f05c80022f2a588a73f56d1a82fc9a41"
+    branch: hq/20261111
+  owner_statements:
+    - "วิเคราะห์ สิ่งที่เราทำไปแล้ว ทั้งเพื่อนและผมอ่ะ โดนเราวิเคราะห์ ทีละหน้า ที่มีการ update เริ่มจากหน้าแรกก่อน ... สรุปออกมาว่า เราทำอะพไรไปแล้วบ้าง แล้วเหลืออะไรต้องทำบ้างเพื่อให้ หน้านี้ ครบถ้วน 100 % เชคใน staging ได้"
+  design: "Figma file g2tyfcBQNU7CNlHBxQr3PL: Home v3 frame 55755:915, FOMO page 55755:7253 (home items 01-04, 11, 12), Add Shortcut flow 55755:5168, Limited time popup page 55755:3390."
+  code: "mootech-fe origin/main bb1a82d; home v3 round 1 is PR 980 (d7df7cf), whose message lists what it left out."
+  done_on_staging:
+    - "QI chip beside the level badge, reading the wallet."
+    - "Four shortcut slots with defaults (ดวงของฉัน, ปฏิทิน, ดูดวงคู่, แพ็กเกจ) and an edit sheet, stored per device."
+    - "The daily fortune card: grade ring, headline, date, เปิดปฏิทินของฉัน, suitable and avoid."
+    - "The manifest banner inside a promotion carousel, the compatibility section with love and colleague cards, and the bottom bar."
+    - "The Limited time popup code: server prices, a real countdown to the code's end; it stays off until LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE are set, and staging has neither, so it cannot be seen on staging."
+  missing_against_design:
+    - "Fortune card: the seven-day strip, today's lucky colours and the chart's colours, and the two buttons ดูดวงฉันแบบเต็ม and แชร์ให้เพื่อน."
+    - "Shortcuts: the ฟีเจอร์โปรดของฉัน heading with the ใหม่ tag and the 0/4 count, empty + slots for a new member, the place below the fortune card, the six-step pin flow (pinned state, limit of four), the ฟรีวันนี้ badge (FOMO 12); not synced across devices."
+    - "Header: the อัพเกรด pill with the -50% tag on the avatar for members who can upgrade."
+    - "FOMO prompts on home, none built: 01 strip under the greeting, 02 and 03 the open-count lines under the main button, 04 a friend's compatibility result, 11 +5 free on the QI chip; at most three at once, by the design's priority."
+    - "Limited time popup: the artwork (waits on the artist named in the meeting), the decision on when it shows (meeting Q8), and a checkout link that carries its source (meeting item 4)."
+    - "โหมดเซียน and the Sinse booking blocks: hidden or folded into the carousel by an earlier team decision (2026-11-09); whether v3 brings them back is open."
+  differs_from_design_on_purpose:
+    - "The newcomer guide card and the 12-step tour sit on home today; the v3 frame has neither."
+    - "The compatibility button reads ดูฟีเจอร์ทั้งหมด; the frame says ดูบริการทั้งหมด."
+
+unresolved:
+  - "Owner decisions home needs: when the Limited time popup shows (Q8), the offer's package and code for staging and production, whether the fortune card's share button and the lucky colours come in, whether the guide card stays, and whether the FOMO set A is built first as the design suggests."
+  - "Each FOMO line needs real data behind it (the minutes and the design both say so): free siamsi left today, check-in streak, today's open count, friends who opened today, a friend's unseen compatibility result, unclaimed daily QI."
+  - "Carried: the teammate asks at 20261129T163337, the release inputs at 20261129T160052, and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner picks what home must include for 100%; then the remaining home work is planned as its own slice, or handed to the teammate who built round 1."

@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261130T190951_mumate_home_v3_siamsi_sub_pr_opened
+type: closeout
+recorded_at: "2026-11-30T19:09:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "The first small home item before the release slice: the pin sheet line under เสี่ยงเซียมซี."
+
+outcome:
+  status: pr-opened-awaiting-owner-merge
+  summary: >-
+    The pin sheet said ฟรีวันละครั้ง under เสี่ยงเซียมซี to every member, which is true only for FREE members
+    and only until the shared free daily use is spent. The owner took the agent's wording ("ใช้คำนี้เลย"), so the
+    line now says เขย่าเซียมซีรับคำทำนาย and the orange ฟรีวันนี้ badge stays the one live signal. mootech-fe
+    PR 992 is open for his merge, pushed with --no-verify on his word.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "0.9"
+  repository:
+    head: "436de5bcd2146762dee732ca9d66a3fe998db359"
+    branch: hq/20261111
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/992
+    branch: feat/home-v3-siamsi-sub
+    head_sha: aa9eb0de154aa774d2010b014a3a410b134217b1
+    base: main
+  owner_statements:
+    - "ใช้คำนี้เลย"
+    - "Yes, --no-verify"
+  local_checks:
+    - "git grep ฟรีวันละครั้ง on the branch finds nothing."
+    - "npx tsc --noEmit passes; eslint on the touched file reports nothing."
+    - "npm run build compiles; /v2 First Load JS stays 235 kB; the VAPID gate passes."
+    - "The seven scripts/home-v3-*.test.tsx files: 107 tests passed. The full suite was not run for this one-string change."
+
+unresolved:
+  - "Remaining small items, one at a time with the owner: analytics events for FOMO taps, header differences from Figma, the green and light-blue strip colours; then the -50% tag."
+  - "The element line has been seen only in the private sample; the first real member with one to four elements is its first live check."
+  - "verify-architecture stays red on fe main because of four files outside this lane; each fe push from this lane needs the owner's word for --no-verify."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "After the owner merges PR 992, confirm staging serves the merge commit and ask him to check the pin sheet."

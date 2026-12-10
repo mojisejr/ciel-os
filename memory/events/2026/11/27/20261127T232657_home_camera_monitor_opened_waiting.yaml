@@ -1,0 +1,69 @@
+schema_version: ciel.event.v0.1
+id: evt_20261127T232657_home_camera_monitor_opened_waiting
+type: closeout
+recorded_at: 2026-11-27T23:26:57+07:00
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: home-camera-monitor-001
+  lane: single
+  objective: Preserve the local camera-monitor experiment and await the owner's requirements discussion.
+  scope:
+    - Open a paused workstream as explicitly requested by the owner.
+    - Preserve observed equipment details, prototype location, measured limits, and next action.
+  out_of_scope:
+    - Further implementation, live-camera authentication, remote writes, recorder changes, or scheduling.
+outcome:
+  status: recorded
+  summary: Owner requested opening the workstream now and discussing desired behavior tomorrow; further work is paused.
+evidence:
+  plan: workstreams/home-camera-monitor-001/PLAN.md
+  plan_revision: "0.1"
+  repository:
+    head: 2f8be12db933ed521ed1f2fe9f6765ba838ff653
+    branch: hq/20261111
+  owner_request: Open the workstream in advance; discuss what to build and the owner's requirements on the next day.
+  recorder_observation:
+    source: Agent's direct read-only browser inspection during the preceding exploration; not independently repeated at closeout.
+    model: Dahua DH-XVR5104HS-I2
+    firmware: V4.001.0000003.1, build 2021-04-15
+    channels: Channels 2 through 4 displayed live images and reported 1080P; channel 1 reported no format.
+    interfaces: UI showed RTSP port 554 and ONVIF 16.12; device AI mode was SMD.
+    clock: Recorder displayed 2026-11-26 while the client date was 2026-11-27; clock accuracy remains unresolved.
+  prototype:
+    location: /Users/non/camera-prototype
+    start: Run start.command in that directory, then open localhost port 8765.
+    files: app.py, index.html, README.md, start.command, yolox_nano.onnx, YOLOX-LICENSE.txt
+    source_state: Machine-local files outside HQ, not a committed product repository or backed-up deliverable.
+    behavior: >-
+      Flask dashboard uses Dahua CGI JPEG snapshots, not RTSP video. Target 2 fps
+      detection on one selected channel (default 2), other channels at approximately
+      0.67 fps. OpenCV YOLOX-Nano CPU inference limited to two threads; person/car/
+      motorcycle classes, confidence 0.4, two-frame confirmation and class-level
+      20-second absence debounce. Credentials remain in process memory.
+    checked: >-
+      Local page rendered; synthetic notification appeared in the page. Official
+      YOLOX public sample detected a car at confidence 0.8. Invalid Host and missing
+      mutation token requests returned 403. Camera authentication and operating-system
+      notifications were not tested. Server stopped after the owner deferred work.
+  preliminary_measurement:
+    machine: MacBook Air M2, 8 CPU cores, 8 GB RAM
+    workload: 60 synthetic black frames at target 2 fps, inference only, 30.7 seconds
+    mean_inference_ms: 51.3
+    p95_inference_ms: 141.3
+    average_cpu_percent_of_one_core: 8.8
+    end_resident_memory_mb: 41
+    baseline: System swap was approximately 4 GB before setup; this is not prototype-attributable memory.
+unresolved:
+  - Live-camera CGI access, real detection quality, end-to-end latency, and actual camera/browser CPU and memory costs are unverified.
+  - Resident memory under pressure does not measure total allocation; synthetic inference excludes camera fetching, browser load, and battery or thermal impact.
+  - Presence detection does not yet distinguish entry from exit or apply an entrance zone; class debounce may suppress a second same-class visitor.
+  - Browser notification permission, background tab throttling, macOS Focus, and sleep behavior need an actual user test.
+  - Prototype is a low-frame-rate snapshot viewer with no persistent recordings; desired smoothness and retention remain undecided.
+  - Recorder clock discrepancy and channel 1 availability remain unresolved; no settings were changed.
+  - Product repository, project registration, and durable prototype backup await the owner's scope decision.
+next_action:
+  action: Remain paused until the owner returns, intended for 2026-11-28; run focused Wake, read the plan and local prototype, then align requirements before proposing further implementation.
+  acceptance_check:
+    - Focused Wake reports home-camera-monitor-001 paused and recovers the evidence limits and next discussion.

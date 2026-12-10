@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261202T054916_mumate_home_v3_slice11_part1_verified_on_staging
+type: closeout
+recorded_at: "2026-12-02T05:49:16+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 11 of plan revision 1.3, FOMO set 4 part 1: the in-app birth fix merged and verified on staging."
+
+outcome:
+  status: part1-verified-on-staging-awaiting-owner-acceptance
+  summary: >-
+    A record, not the slice's delivery: part 2 (13 and 03) is still to come, and the owner has not yet said the
+    part passes. The owner merged mootech-fe PR 999 as 5ab7326. Staging followed main on its own and runs
+    5ab7326 since 2026-12-01T22:47:51Z. Reopened as the first test account, the look-back result reads
+    เพื่อนในแอป under the friend's photo and in อ่านเพิ่ม, and the reader's own birth still shows. The route's answer
+    for the friend side holds only inApp, displayName, dayGanzhi, elementTh, stageTh and nisai, with no birth date
+    anywhere in it. Advanced mode is members-only, and the free test account cannot open it, so the chart cards
+    were not seen; the route sends no chart for the friend. The colleague lane's fix is covered by tests only;
+    no colleague reading was run. The agent logged the test account out of staging and closed its tab in the
+    owner's Chrome.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.3"
+  slice: "11"
+  repository:
+    head: "6635697c8a655557eb2950c28e6703e94b1efbd2"
+    branch: hq/20261111
+  previous: memory/events/2026/12/02/20261202T053830_mumate_home_v3_slice11_set4a_staging_04_lookback.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/999
+    head_sha: d66786a
+    merge_commit: 5ab73266363969495cfcabaf552d1bd745eb8ace
+    base: main
+  staging:
+    deploy_line: "2026-12-01T22:47:51Z staging/mumate-2 ok FE_TAG=5ab7326…-staging BAZI_TAG=782d76a…-staging by=staging-follow"
+    checks:
+      - "Result screen: friend birth absent, เพื่อนในแอป twice (hero, อ่านเพิ่ม), own birth present."
+      - "GET /api/v2/matching/<id>: friend.inApp true; pairMatch.persons.b keys inApp, displayName, dayGanzhi, elementTh, stageTh, nisai; no 1992-08-22 or 14:15 in the body."
+      - "Advanced toggle: members-only popup for the free test account; not seen."
+  owner_statements:
+    - "Merged แล้ว"
+
+unresolved:
+  - "The owner's own word that part 1 passes on staging."
+  - "The colleague lane's in-app handling is covered by tests only."
+  - "Two test members, their readings and referral QI stay on staging unless the owner asks to remove them."
+  - "Carried: set 4 part 2 (13 and 03 with migration 0043), set 5, slice 13's release list, the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "With the owner's word that part 1 passes, brief set 4 part 2 (13 on the result and 03's opt-in switch with migration 0043) and show samples."

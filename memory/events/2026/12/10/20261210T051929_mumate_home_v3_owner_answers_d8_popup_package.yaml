@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T051929_mumate_home_v3_owner_answers_d8_popup_package
+type: closeout
+recorded_at: "2026-12-10T05:19:29+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record the owner's answer to D8 and the agent's check of which package the Limited time popup should sell."
+
+outcome:
+  status: owner-answered-d8
+  summary: >-
+    A record about the workstream, not a slice delivery, and it authorizes no slice.
+    - D8: the owner says friend reading opens for use, and 30 QI per reading is correct. The code already charges
+      FRIEND_READING_QI = 30 (mootech-fe features/v2-friends/reading-policy.ts). Production still runs fe 17ea30c,
+      which has neither friend reading nor the popup, so the switch FRIEND_READING_ENABLED=on is set with the slice 13
+      release and its promote. Setting it on production before then changes nothing.
+    - D2, the package: the owner asked the agent to check which package the popup should sell. The Figma frame
+      55755:3712 draws a struck ฿199, an offer price of ฿99, 50% off and a 15:00 countdown. Of the membership packages
+      on sale on production (read-only, bin/prod-sql.sh dry run), only V2_PRO_MONTHLY lists at ฿199; the others are
+      V2_PLUS_MONTHLY ฿99, V2_PLUS_YEARLY ฿790 and V2_PRO_YEARLY ฿1,590. So the frame depicts Pro monthly, and the
+      popup's package line would read "Mumate Pro รายเดือน". The agent recommends LIMITED_OFFER_PACKAGE=V2_PRO_MONTHLY.
+      The owner has not yet confirmed it, nor the price, code and expiry.
+    - The frame's ฿99 offer price equals the regular price of Plus monthly, so during the offer Pro monthly costs the
+      same as Plus monthly.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.0"
+  repository:
+    head: "c019782bbf1db2480e4c8df14b3f64c61151a5f6"
+    branch: hq/20261111
+  previous: memory/events/2026/12/09/20261209T193140_mumate_home_v3_slice26_on_staging.yaml
+  owner_statements:
+    - "เปิดให้ใช้เลยครับ ดูดวงเพื่อน 30qi ถูกต้องแล้ว"
+    - "package รายเดือนที่ขายอ่ะครับ ในป้าย เขียนว่าอะไรนะ ? คุนลองเชค หน่อย ว่า มันควรจะเป็น pack ไหน"
+  checks:
+    - "Figma Mumate app V3, node 55755:3712 (Limited time popup, live state)."
+    - "Production payment_package, PRO and PLUS rows, read-only through bin/prod-sql.sh (dry run, rolled back)."
+    - "git ls-tree of fe 17ea30c has no features/v2-friends/reading-policy.ts and no pages/api/v2/limited-offer.ts."
+
+unresolved:
+  - "D2: the owner confirms V2_PRO_MONTHLY, the offer price (Figma ฿99), and the discount code with its expiry; the code must be limited to that package."
+  - "D4: a popup-only discount code with no code change (agent's lean) or a stored source, which needs a migration and a payment-lane change."
+  - "The in-app friend label rule: strip every bold label (agent's lean) or keep slice 26's rule."
+  - "The team staging test with two named testers (slice 13 acceptance) has not started."
+  - "At release: FRIEND_READING_ENABLED=on, the production timers at the D6 times, a re-run of the 0042 backfill INSERT, and the promote the owner presses."
+  - "Carried: HEIC phone model and error text, the owner's own look at slices 25 and 26 on staging, D9 to D14, the staging leftover friend 183aa56e, ปีชง release day and TAISUI_2570_LIVE, and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner confirms the popup package, price and code, and answers D4 and the label rule; then the team staging test and slice 13."

@@ -1,0 +1,81 @@
+schema_version: ciel.event.v0.1
+id: evt_20261129T050834_mumate_taisui_2570_review_after_team_merges
+type: closeout
+recorded_at: "2026-11-29T05:08:34+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Record the review of mootech-fe main after a teammate's six merges, against the 2026-11-24 team meeting."
+
+outcome:
+  status: review-recorded
+  summary: >-
+    A record, not a delivery. After fe PR 975 a teammate merged six PRs (976-981) to mootech-fe main. They
+    do not overwrite the ปีชง work: they touch only two of its files, pages/v2/index.tsx and
+    lib/analytics/events.ts, and only add lines. The owner then asked for a whole-system check against the
+    team meeting of 2026-11-24 (design/TEAM-MEETING-2026-11-24.md) and a code review. Four read-only
+    review agents covered the six PRs and this lane's PR 975. The material findings below were checked
+    again against the code. The review found three real defects in this lane's page, and two teammate
+    features that cannot work on staging yet: the daily fortune notification and paid friend readings.
+    Production still runs fe 17ea30c (PR 970), so the next promote carries PRs 971-981 together.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.15"
+  repository:
+    head: "93c89ed715c2c1b21e6c9675d2bdd8a150d60632"
+    branch: hq/20261111
+  meeting: workstreams/mumate-taisui-2570-001/design/TEAM-MEETING-2026-11-24.md
+  owner_statements:
+    - "วิเคราะห์ ทั้งระบบ ว่าทำงานตรงตามที่ ทีมวางแผนไว้ทั้งหมดหรือไม่ครับ ... ทำ code review หน่อย"
+    - "โอเค closeout เก็บข้อมูล ที่เรา research มาไว้หน่อยครับ"
+  fe_main: "d5f20a5a841a830c3efd0a7a36ad9f4a7a00860a"
+  teammate_commits:
+    - "1d8706c99fdb7425f8bfca178d8fcb848956e624 friend reading (976)"
+    - "2678f8cdb71c7445802ff97d5c1ba128bcae95a8 newcomer guide fix (977)"
+    - "806f143bc2ba0c4dc5006c56f3e1d1a448e9449d gender sync (978)"
+    - "d85008fbc7d989408f68b9aff3baab38f53a5099 daily fortune notification (979)"
+    - "d7df7cf00be4e0cc1e11b79b19c5aadd68eab99e home v3 round 1 (980)"
+    - "d5f20a5a841a830c3efd0a7a36ad9f4a7a00860a New Year plan page (981)"
+  observed:
+    - "Staging (mumate-2) runs fe d5f20a5 healthy; /api/health on production reports sha 17ea30c."
+    - "Staging database has neither friend_reading_slot (migration 0041) nor daily_fortune_reminder (0042)."
+    - "Staging systemd timers include push-reminders and manifest-morning but no daily-fortune; the new schedule exists only in vercel.json, which DigitalOcean does not run."
+    - "No pushed bazi branch defines the QI spend line friend_reading that the friend reading route charges."
+    - "Production answers 404 for /taisui-2570 and /v2/newyear."
+  meeting_match:
+    - "1 home v3: partly. QI chip, 4 shortcut slots and a text Limited time popup exist. The new tag, the +5 mission badge, colour-coded prompts and the artwork do not."
+    - "2-3 friend reading and the new friends list: partly. Pro reads 10 friends free, then 30 QI. The share-link rule (both read free once the friend signs up) and Pro-only detailed compatibility are not built."
+    - "4 analytics: partly. The popup reports views and clicks, but the checkout link carries no source, so a purchase cannot be tied to it. The GA (not set) pages are untouched."
+    - "5 gender and birth edited in one place: done."
+    - "6 daily notification: code exists but sends nowhere (timer and table missing). Manifest is not replaced. The push text has no free-uses-left countdown."
+    - "7 ปีชง: the meeting asks are on staging under revisions 0.14 and 0.15. The small game on the count (Q6) is not built; the release date, the real Pro code and the Sinse's approval remain open."
+    - "8 count wording: the page still carries this lane's wording, not the copywriter's."
+    - "10 Planner, 11-12 AI cost and new quotas, 14 love cards: nothing in code. 9 broadcasts: outside the repository, not checked."
+    - "13 New Year: partly. Built as a bonus of the yearly plans rather than a separate purchase; a JPEG save exists; PDF and email do not."
+  code_decisions_to_confirm:
+    - "Friend reading: Free and Plus get no free reads; 30 QI on every view outside a Pro slot; a signed-up friend takes one of Pro's 10 slots; slots are permanent. The commit says the owner set the Pro rule on 2026-11-27; not verified here."
+    - "Daily notification: free for 7 days from signup; default 07:00, selectable 06:00-10:00; the migration backfill enrols every existing push subscriber."
+    - "Home popup: once per browser session, shown to every logged-in member including paid ones, and it takes the check-in popup's slot."
+    - "New Year: unlocked by any yearly plan. The commit says the owner chose this; not verified here. Admin-granted members stay locked, and one yearly member can unlock any typed birth."
+    - "Gender: edits are free and unlimited; birth edits keep the engine's existing quota; chart history is kept."
+
+unresolved:
+  - "ปีชง defect: when GET /api/taisui/me fails or times out, offerKind treats the reader as a seller target, so a Pro member can see the Pro offer (taisui-motion.ts offerKind)."
+  - "ปีชง defect: a birth typed before login is read from the tab when the saved chart answers 409, so the member wall never shows and the birth is never saved to the account."
+  - "ปีชง defect: save-birth writes whenever the user row is incomplete, and incomplete includes a missing gender, so a member with a birth date but no gender can have it replaced."
+  - "ปีชง minor: a stale return marker can leave /v2 on a loading spinner when useV2Home and the V2HomeRoute effect disagree on what a missing chart is; a failed packet call is cached as final; the ปีชง and New Year returns race when both are set."
+  - "Daily notification: needs migration 0042, a mumate-cron-daily-fortune timer in mumate-infra, and owner calls on Manifest, the backfill opt-in and the all-notifications switch, which does not stop it. A missed minute skips the day."
+  - "Friend reading: needs migration 0041 and the engine spend line; it has no production switch, so it goes live with the next promote. A double tap or a failed subscription read can charge a Pro member for a free view."
+  - "New Year: the button shows the list price while a configured code charges less; part of the locked plan reaches the browser; a new member logging in from the page can land on registration. The shared APPROVED switch approves the ปีชง text too."
+  - "Home popup: paid members see offers they may not be able to buy, and one data-exposure concern about the offer is held with the owner rather than written in this public repository."
+  - "Migrations 0041 and 0042 say production is Supabase; whether that comment is stale was not checked."
+  - "The teammate's findings belong to their own work; this lane fixes only its own three defects."
+  - "ciel-os hq/20261111 holds this lane's records unpushed; the owner pushes it."
+
+next_action:
+  action: "On the owner's word, fix the three ปีชง defects in one fe PR and put it on staging; the owner passes the teammate's findings on and decides the rules listed under code_decisions_to_confirm before any production promote."

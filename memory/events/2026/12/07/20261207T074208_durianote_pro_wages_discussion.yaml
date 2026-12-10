@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261207T074208_durianote_pro_wages_discussion
+type: closeout
+recorded_at: "2026-12-07T07:42:08+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Keep the optional wage-book proposal for a later product discussion.}
+outcome:
+  status: pro-wages-discussion-deferred
+  summary: "The owner raised สมุดค่าแรง as a possible Pro feature, with note-taking as the primary flow and wage entry always optional. Research and a first design were discussed. The owner asked to retain the proposal and return to it later."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.170"
+  repository: {project: praneet-durianote, head: 6d8a3cfa30b4ef13af3c79751fde8407375f3545, branch: main}
+  previous: memory/events/2026/12/06/20261206T062729_durianote_lite_launch_review.yaml
+  reference_system:
+    project: praneet-web
+    head: eed6c63e40ca13adc5b0801c39de9219f844e8f9
+    source: lib/orchard.ts
+    plan: workstreams/praneet-orchard-001/slices/2.md
+    pay_rounds: workstreams/praneet-orchard-001/slices/11.md
+  research:
+    - "Praneet Ops keeps one day wage per worker and date across several day-rate tasks, captures the rate used, separates piece or hourly payouts, and keeps missing amounts visible. Paid rounds link payments to source work."
+    - "Farmbrite offers timesheets in Premium. Harvest lets users drill from cost summaries into source entries. These examples informed placement and traceability."
+  proposal_for_later:
+    - "Keep normal note saving independent of wages. Offer an optional action from a saved record with date and orchard prefilled, plus a Today entry point for batch entry."
+    - "Start with day or half-day wages and a flat amount per job. Show due, paid and outstanding by person or team, with source notes. Record payment after it occurs."
+    - "A rate change must preserve earlier amounts. Paid history survives note edits. Unknown amounts stay separate from confirmed zero. Keep worker names and wages private to the journal owner and outside public shares."
+unresolved:
+  - "Pro packaging and initial scope are proposals. Confirm actual pay methods, settlement frequency and a representative orchard pay cycle before planning implementation."
+  - "Hourly pay, advances, cross-orchard allocation and the placement of the wage entry point remain open."
+  - "Lite launch verification and prior deferred work remain as recorded in the launch review."
+next_action:
+  action: "When the owner reopens the topic, walk through one real pay cycle and decide whether Today or the pay-period summary should lead. Await an owner decision before opening an implementation slice."

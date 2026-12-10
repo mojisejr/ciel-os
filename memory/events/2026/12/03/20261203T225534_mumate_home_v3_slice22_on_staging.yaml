@@ -1,0 +1,71 @@
+schema_version: ciel.event.v0.1
+id: evt_20261203T225534_mumate_home_v3_slice22_on_staging
+type: closeout
+recorded_at: "2026-12-03T22:55:34+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 22, ถามซินแส answers as a formatted card (design D), delivered on staging; close the day."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "22"
+  summary: >-
+    Slice 22 is on staging. The owner accepted design D across the full scenario gallery before the build ("ผ่านแหละ
+    เอาตามนี้"), and asked for it on staging and a closeout. mootech-fe PR 1010, squash-merged as 4a56d02, changes:
+    - features/v2-chat/answer-format.ts parses bold, lists and headings, and drops an unclosed ** while streaming;
+    - AnswerCard renders text only, never HTML, with lead, section heading, label chips, number circles and times
+      kept whole;
+    - ChatScreen puts the persona's avatar and name above a full-width card. Text is 15 px. A failed answer gets a
+      soft warning card. The mascot collapses once the chat has turns, unless the member chose.
+    The engine, the good-day reminders, history, guards and QI charges are unchanged.
+    The owner's word for the round ("push + merge เลย") covered the --no-verify push and the merge. The hook failed
+    on two files:
+    - quota-indicator-ui, 3 cases, which also fail on main;
+    - v1-header-upgrade-closed, 1 case, which passes alone, 5 of 5, on this branch and on main.
+    Staging serves 4a56d02. Read-only, in the owner's browser on the staging test account:
+    - the five answers in its history render as cards;
+    - no raw * or ** remains, and there are 11 label chips;
+    - the mascot is collapsed with no stored choice.
+    The team summary page now has slice 22, a chat test phase (phase 10) and the engine findings.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "1.7"
+  slice: "22"
+  repository:
+    head: "fa0287b0b4bc1f25aec632fba1b2f3a435b534a9"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/03/20261203T223757_mumate_home_v3_rev17_slice22_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1010
+    merge_commit: 4a56d02cd6e27d31ef588b2f14161ec758eabfab
+    base: main
+  local_checks:
+    - "scripts/chat-answer-card.test.tsx 12 cases and chat-visible-area pass; tsc, eslint and npm run build (VAPID gate) pass."
+    - "The exact code was rendered at 390 px beside the approved gallery."
+  staging: "/api/health sha 4a56d02"
+  owner_statements:
+    - "ผ่านแหละ เอาตามนี้ ก่อนแก้ขึ้น staging แล้ว update artifact งานที่ส่งให้ทีมด้วยว่าเราทำส่วนนี้เพิ่ม แล้ว closeout ครับพรุ่งนี้มาต่อ"
+    - "push + merge เลย (answer: push with --no-verify and merge)"
+
+unresolved:
+  - "No new question was asked on staging after the deploy; streaming and failed states are covered by tests and the gallery."
+  - "Engine findings outside this slice:"
+  - "A phone number was not recognised."
+  - "'วันไหนดีสำหรับเซ็นสัญญา' was routed to the card reading."
+  - "The good-day 🔔 box fires on 'สีมงคล'."
+  - "While collecting the gallery's answers, the staging test account spent its free chats and some QI."
+  - "fe tests: v1-header-upgrade-closed failed once under the full suite but passes alone; quota-indicator-ui still fails on main."
+  - "Team decisions D1 to D8 before the release; the team's staging test has not started."
+  - "Carried: the ปีชง release inputs (20261129T160052), the teammate asks (20261129T163337), and the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "Next session: the owner decides on the team test and D1 to D8, then slice 13; the engine findings wait for his word."

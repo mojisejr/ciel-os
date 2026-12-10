@@ -1,0 +1,35 @@
+schema_version: ciel.event.v0.1
+id: evt_20261120T041927_durianote_ops_import_prepared
+type: closeout
+recorded_at: "2026-11-20T11:19:27+07:00"
+recorded_by:
+  human: owner
+  agent: codex
+workstream:
+  id: praneet-durianote-001
+  lane: single
+  objective: Replace owner test records with real Ops history for three gardens, excluding nursery.
+outcome:
+  status: import-prepared-not-applied
+  summary: Owner authorized reset and import. Saved owner-scoped database item/reminder/link backup and photo metadata; extracted Ops source and prepared a candidate transformation. No production commit was issued. Browser transport failed during rollback-only validation, so validation result remains unknown.
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.55"
+  repository:
+    head: 7df351b026f52f406d10f560cf44d863e9024655
+    branch: hq/20261111
+  product_head: f58401b6ba89e0561ae654031e8e089f4c2e29d6
+  private_artifacts: Ignored .assets/durianote/ops-import-20261120 contains source snapshots, owner backup, photo metadata, mapping report, candidate changes and rollback-only SQL. These contain private orchard data and must not be committed.
+  observations:
+    - Source extraction contains243 work rows and23 diary rows; candidate includes only P-1, P-2 and P-3.
+    - Candidate contains134 entries comprising117 work projections,14 diary entries and3 legacy treatments;24 legacy recipes were attached to uniquely matched work records. Shelf contains28 source items.
+    - Candidate removes known fixtures from active view using recoverable entry removal and hides excluded plots. Ten original non-fixture entries remain pending owner classification.
+    - Saved85 database item rows,3 reminder rows and4 photo metadata rows. Photo binaries were not exported or deleted.
+    - Source Ops was read only. No application code, account credentials, push subscriptions or other users were changed.
+unresolved:
+  - Await owner answer whether original garden records outside the known seed are also tests; do not delete or overwrite ambiguous originals by assumption.
+  - Browser connection closed during rollback-only test; re-establish access and inspect result/state before retrying. No commit SQL has been prepared or executed.
+  - Candidate needs final semantic review, dry-run validation and live readback before import can be reported complete. Unknown phases and chemical groups are not inferred.
+  - Prior closeout's iPhone/new-account/photo acceptance, legacy pending rows,320px overflow and HQ integration remain outside this data task.
+next_action:
+  action: Resolve original-record classification, restore browser access, validate candidate against current owner revisions, apply one bounded reversible batch and verify three gardens and imported work in the live app.
