@@ -3,9 +3,9 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.4
+**Plan revision:** 2.5
 **Execution phase:** 24
-**Execution state:** executing
+**Execution state:** idle
 **Parallelism:** proposed
 
 ## Goal and owner agreement
@@ -197,9 +197,13 @@ Before the release the owner asked for a code review of everything a promote wou
 
 The owner answered the five release questions. GTM is published now. The team staging test is dropped: neither the team nor he can do it, so member feedback after the release takes its place ("คนทดสอบ ผมว่าข้ามไปเลยดีกว่า ... เดี๋ยวรอ user feedback ละกัน"). The promote goes first with the popup, friend reading and the new pushes closed, and anything else that can be closed, checked on production and opened after is closed too ("ส่วนอื่นๆ ด้วยก็ได้นะ ถ้าปิด แล้ว ทดสอบ on prod แล้วค่อยเปิดได้ก็จะดีเหมือนกัน"). The checkout's plan length is corrected and the members with gender OTHER are counted before the release. What can wait waits. Slice 30 carries it and ends with the agent saying whether production is ready; the promote stays the owner's.
 
+## Revision 2.5 (owner, 2026-12-10)
+
+Home v3 is released (slice 13). The parts slice 30 keeps closed had no slice of their own, and the plan would have ended with them still closed. The owner added one: "เพิ่มเลย". It is slice 31, and it comes after slice 13, so it is now the last. It starts on the owner's word.
+
 ## Not yet sliced
 
-These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
+These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision.
 
 - อัพเกรด pill with -50%: needs the offer's package and code.
 - FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
@@ -237,3 +241,4 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [29. Fixes from the review before the release](slices/29.md)
 - [30. Ready for production: what stays closed, the checkout's plan length, GTM live](slices/30.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
+- [31. Open the closed parts on production, one at a time](slices/31.md)

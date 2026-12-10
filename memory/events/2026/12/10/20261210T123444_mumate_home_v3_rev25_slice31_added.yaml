@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T123444_mumate_home_v3_rev25_slice31_added
+type: decision
+recorded_at: "2026-12-10T12:34:44+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Add a slice for opening the parts that are closed on production."
+
+outcome:
+  status: plan-revised
+  summary: >-
+    The plan moves to 2.5 with slice 31, opening the closed parts on production one at a time, as its last slice.
+    Without it the workstream would have left Wake once slice 13's closeout reached main, with those parts still
+    closed. The owner added the slice; he did not start it, so this event authorizes no slice. The order inside it is
+    the agent's earlier lean, with friends in the app placed before the pushes, and the owner may change it.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.5"
+  repository:
+    head: "c5176a3620e3279dae049e5a05582ba70c9d65ae"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T123243_mumate_home_v3_slice13_on_production.yaml
+  owner_statements:
+    - "เพิ่มเลย"
+
+unresolved:
+  - "Every unresolved item of 20261210T123243 still stands, except that opening the closed parts now has a slice."
+
+next_action:
+  action: "The owner says when slice 31 starts; its first part is the Limited time popup."
