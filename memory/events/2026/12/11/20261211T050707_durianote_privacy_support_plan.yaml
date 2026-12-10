@@ -1,0 +1,24 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T050707_durianote_privacy_support_plan
+type: closeout
+recorded_at: "2026-12-11T05:07:07+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Prepare the owner-review plan for privacy and support.}
+outcome:
+  status: plan-ready-for-owner-review
+  summary: "Revision 0.185 adds Slice 37 for signup privacy acknowledgement, LINE and in-app feedback, member-ID lookup, and a staging rehearsal of the existing account-deletion request flow."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.185"
+  slice: "37"
+  repository: {project: ciel-os, head: 192f4dc7a5ca9af8bec4febd27c57ed95a0ede00, branch: codex/durianote-privacy-support}
+  hq_review: {number: 111, url: "https://github.com/mojisejr/ciel-os/pull/111", observed_head: 192f4dc7a5ca9af8bec4febd27c57ed95a0ede00}
+  checks:
+    - "The public Privacy and Terms pages returned HTTP 200. The local product shows a verified-email account-deletion request path."
+    - "The MuMate settings implementation shows the signed-in member's own UUID, with clipboard and manual fallback. The proposed Durianote Office lookup uses exact matching."
+    - "CIEL Wake recognizes the revised split plan and Slice 37 is idle."
+unresolved:
+  - "The official LINE link or QR, the publishable controller identity and contact location, and the retention period for closed support cases remain to be verified with the owner."
+  - "Product implementation, a staging release, and production release have not been authorized by the planning checkpoint."
+next_action:
+  action: "Request owner review of Slice 37, then begin the staging work on approval. Continue using email where the official LINE destination is not yet verified."
