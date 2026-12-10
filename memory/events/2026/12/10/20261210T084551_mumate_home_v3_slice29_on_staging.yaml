@@ -1,0 +1,71 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T084551_mumate_home_v3_slice29_on_staging
+type: closeout
+recorded_at: "2026-12-10T08:45:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 29, the fixes from the review before the release, delivered on staging together with slice 28's app code."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "29"
+  summary: >-
+    mootech-fe PR 1016 (slices 28 and 29) and bazi-sft-dataset PR 90 (slice 29) are merged and staging runs both.
+    The four defects that would have reached members with the promote, and the five smaller ones, are fixed: the chat
+    page on older iOS, an in-app friend's birth in a result that outlives the friend row, the QI guide taking QI for
+    a line that grants nothing, gender OTHER changing the chart, results with a friend who hid or blocked the member,
+    the friend picker's scroll, the course-finished screen, numbered chat answers, and the memory a large HEIC photo
+    takes. Both PRs were merged with a merge commit; earlier slices were squashed.
+  seen_on_staging:
+    - "The QI guide's five lines that grant nothing are links to their features, and the route refuses the five codes."
+    - "The friend picker is one scroll box; made shorter by hand, it scrolls to the last saved friend with full-height rows."
+    - "The scripts the chat page loads hold no lookbehind, and the page opens with a stored answer."
+  not_seen:
+    - "An older iPhone, a deleted or hiding in-app friend, a member with gender OTHER, a finished course, a numbered chat answer, and a large HEIC photo were not tried on staging; tests cover them."
+  slice_28:
+    - "The app code is on staging. The GTM tag is in the workspace, unpublished; it waits for the owner."
+    - "The GA key events promo_offer_buy and friend_reading_open, and the Exploration, wait for real events after the promote."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.3"
+  slice: "29"
+  repository:
+    head: "565759ae7ea7c09636b9e58198fbf8c2098de2ce"
+    branch: hq/20261111
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261111
+  decision: memory/events/2026/12/10/20261210T082900_mumate_home_v3_rev23_slice29_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1016
+    merge_commit: 33ed24fe213c7ece8fc059234aeae42834b2bc3b
+    base: main
+  bazi:
+    pull_request: https://github.com/mojisejr/bazi-sft-dataset/pull/90
+    merge_commit: 3eadfc3da184a86ef2da31bfc60c141f42d8c344
+    base: pdf-dev
+  local_checks:
+    - "fe: 358 test files and 4,596 tests pass, 25 files skipped; tsc clean, eslint 0 errors on touched files, build passes with the VAPID gate."
+    - "Fifteen fe fixes were removed one at a time and a test failed each time; the bazi limit likewise."
+    - "bazi: tsc clean; nine reading-content tests fail with and without this change."
+  staging: "/api/health sha 33ed24f; the mumate-2 containers run fe 33ed24f and bazi 3eadfc3, both healthy"
+  owner_statements:
+    - "เอางี้ทำ 1 ก่อนแล้ว สรุปรายงาน อีกครั้ง ทั้งเรื่องที่ ต้องเคาะและ ทางไปต่อ พร้อมกับที่คุนเอน นะ"
+
+unresolved:
+  - "Waiting for the owner: the GTM publish; two testers for the team staging test (slice 13 acceptance); whether the promote goes first with the popup, friend reading and the push timers off; a read-only production count of members with gender OTHER."
+  - "The popup's, friend reading's and the pushes' own defects from the review are not fixed; each must be fixed before its switch goes on."
+  - "Production's checkout says 1 ปี for a monthly plan today."
+  - "Rolling the fe back after the release would show in-app friends' birth again; it needs a data step first, not yet written."
+  - "A result whose friend row is deleted now hides the birth even for a typed-in friend."
+  - "verify-architecture still fails on four fe lines outside this workstream, so a push needs --no-verify on the owner's word."
+  - "Carried: the owner's own look at slices 25 to 27, D9 to D14, the ปีชง and new-year release day, the unpushed ciel-os hq/20261111."
+
+next_action:
+  action: "The owner answers the open decisions; then the team staging test and slice 13."
