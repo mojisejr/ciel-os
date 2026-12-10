@@ -1,0 +1,38 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T153726_mumate_home_v3_rev26_slice32_started
+type: decision
+recorded_at: "2026-12-10T15:37:26+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.6 and start slice 32: three faults met on production."
+
+outcome:
+  status: decided
+  summary: >-
+    The team met three faults on production: the day page's back button, the sliding banner on home, and home's scroll
+    just after it opens. The owner put them ahead of slice 31, and allowed staging and then production if nothing
+    serious is found; if production cannot be done, the agent says why first.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.6"
+  slice: "32"
+  repository:
+    head: "b0142897fff5089f3b669615224d6b3e3b7d46b9"
+    branch: hq/20261210
+  previous: memory/events/2026/12/10/20261210T123444_mumate_home_v3_rev25_slice31_added.yaml
+  owner_statements:
+    - "จัดการกับ 3 cases นี้ก่อน แล้วค่อย ทำเพิ่ม หรือ เปิด feature ครับ update workstream"
+    - "แก้ แล้วขึ้น staging แล้วไป prod เลยก็ได้ครับถ้าไม่มีอะไรซีเรียส"
+    - "ถ้าเกิดว่า คุน research แล้วเจอว่า ขึ้น prod เลยไม่ได้ ให้คุน บอกผมก่อน พร้อมเหตุผล"
+
+unresolved:
+  - "Slice 31 waits behind this slice."
+
+next_action:
+  action: "Build slice 32, put it on staging, and promote it if nothing serious is found."

@@ -3,9 +3,9 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.5
+**Plan revision:** 2.6
 **Execution phase:** 24
-**Execution state:** idle
+**Execution state:** executing
 **Parallelism:** proposed
 
 ## Goal and owner agreement
@@ -201,6 +201,10 @@ The owner answered the five release questions. GTM is published now. The team st
 
 Home v3 is released (slice 13). The parts slice 30 keeps closed had no slice of their own, and the plan would have ended with them still closed. The owner added one: "เพิ่มเลย". It is slice 31, and it comes after slice 13, so it is now the last. It starts on the owner's word.
 
+## Revision 2.6 (owner, 2026-12-10)
+
+The team met three faults on production: the back button on the day page, the sliding banner on home, and home not scrolling to its end just after it opens. The owner put them ahead of slice 31: "จัดการกับ 3 cases นี้ก่อน แล้วค่อย ทำเพิ่ม หรือ เปิด feature". Slice 32 carries them to staging and, if nothing serious is found, to production; if something is, the agent tells the owner why first. Slice 31 stays the last.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision.
@@ -241,4 +245,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [29. Fixes from the review before the release](slices/29.md)
 - [30. Ready for production: what stays closed, the checkout's plan length, GTM live](slices/30.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
+- [32. Three faults met on production: the day page's back button, the sliding banner, home's scroll](slices/32.md)
 - [31. Open the closed parts on production, one at a time](slices/31.md)
