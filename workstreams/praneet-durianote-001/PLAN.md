@@ -5,7 +5,7 @@
 **Execution lane:** single
 **Plan revision:** 0.186
 **Execution phase:** 37
-**Execution state:** idle
+**Execution state:** executing
 **Parallelism:** none
 
 ## Goal
