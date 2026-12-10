@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T044627_mumate_home_v3_owner_answers_opening_parts
+type: decision
+recorded_at: "2026-12-11T04:46:27+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record the owner's answers on opening the parts that are still closed on production."
+
+outcome:
+  status: owner-answers-recorded
+  summary: >-
+    A record, not a delivery, and it starts no slice. After a read-only check of production the owner answered three
+    of the open questions:
+    - The popup's 14 days count from the day the popup opens, not from the release on 2026-12-10.
+    - Friends in the app may open without telling members first.
+    - The ปีชง page waits for the planner; he expects to open it once the planner is ready.
+    He asked for an explanation of the pushes, of the new-year page's problems and of D9 to D14 before deciding them.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.6"
+  repository:
+    head: "38862c74d9b6c40ce9c1b836d60e6258210eecb7"
+    branch: hq/20261210
+  previous: memory/events/2026/12/10/20261210T165327_mumate_home_v3_slice32_on_production.yaml
+  owner_statements:
+    - "1. นับจากวันที่เปิด pop up"
+    - "2. เปิดไปเลย"
+    - "4. วันเปิดชง เดี๋ยว planner พร้อมผมว่าน่าจะได้เปิด รอก่อน"
+    - "โอเค ผมลอง บนมือถือละ ผมว่า ทุกอย่างโอเคละ"
+  observed:
+    - "mootech-fe origin/main 31680cc: the new-year page has had no commit since the teammate's PR 981. Its prose comes from the same approved tables as the ปีชง page, so it has no separate text waiting for the Sinse; on 2026-12-11 the agent had told the owner it did."
+
+unresolved:
+  - "The Manifest push when the morning push opens, who fixes the new-year page and when it opens, and D9 to D14."
+  - "Friends in the app still needs slice 31's step for going back a version before it opens."
+
+next_action:
+  action: "The owner answers the remaining questions and says when slice 31 starts."
