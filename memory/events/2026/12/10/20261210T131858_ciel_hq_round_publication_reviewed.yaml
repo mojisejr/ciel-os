@@ -1,0 +1,39 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T131858_ciel_hq_round_publication_reviewed
+type: closeout
+recorded_at: "2026-12-10T13:18:58+07:00"
+recorded_by:
+  agent: codex
+workstream:
+  id: ciel-pr-workflow-policy-001
+  lane: single
+  objective: Prepare the HQ round for public delivery with a sanitized Git history.
+
+outcome:
+  status: recorded
+  summary: >-
+    The public copy preserves the order of the HQ round and its decisions and
+    closeouts. It omits email addresses, internal artifact links and eight
+    review images. The original HQ history and working stash were backed up
+    locally.
+
+evidence:
+  repository:
+    head: "4714234f06df9c5daaf11a272d19aa11f34f5a74"
+    branch: codex/hq-20261111-public
+  pull_request:
+    number: 109
+    url: https://github.com/mojisejr/ciel-os/pull/109
+    base: main
+    head: codex/hq-20261111-public
+  checks:
+    - Bun typecheck and all 57 tests passed.
+    - Wake validated the events and reconciled the public Git checkpoint.
+    - The public commit range passed the credential, privacy and whitespace scans.
+
+unresolved:
+  - Slice 31 remains pending a separate owner decision to start.
+  - Work preserved in the local stash remains outside the public revision.
+
+next_action:
+  action: Merge the authorized revision after the pull request checks pass, then synchronize each checkout independently.
