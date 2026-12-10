@@ -3,9 +3,9 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.6
+**Plan revision:** 2.7
 **Execution phase:** 24
-**Execution state:** idle
+**Execution state:** executing
 **Parallelism:** proposed
 
 ## Goal and owner agreement
@@ -205,12 +205,23 @@ Home v3 is released (slice 13). The parts slice 30 keeps closed had no slice of 
 
 The team met three faults on production: the back button on the day page, the sliding banner on home, and home not scrolling to its end just after it opens. The owner put them ahead of slice 31: "จัดการกับ 3 cases นี้ก่อน แล้วค่อย ทำเพิ่ม หรือ เปิด feature". Slice 32 carries them to staging and, if nothing serious is found, to production; if something is, the agent tells the owner why first. Slice 31 stays the last.
 
+## Revision 2.7 (owner, 2026-12-11)
+
+The owner answered the questions that were left after the release (records 20261211T044627 and this revision's):
+- D9, friend requests: build it now, review and test it, and let the next release carry it closed, so no time is lost; he may try it on staging first. Slice 33. Figma had drawn it already (page Notifications 55717:177576): signing up with a member's code raises the request, and accepting it means choosing what that friend sees.
+- D10, reports of behaviour: a simple table in bdash, which one person the owner names reads each week. Slice 35.
+- D14, the "อัพเกรด -50%" pill: it leads to the popup's ฿99 offer. Slice 34.
+- D11 stays 30 QI, D12 stays love only, and D13 (FOMO 09 and 14) is cut.
+- Friends in the app may open without telling members first, and the popup's 14 days count from the day it opens.
+- The Manifest push and the morning push both stay; they do different work.
+- The new-year page is the teammate's to finish. The ปีชง page waits for the planner.
+
+Slice 33 starts now. Slices 34 and 35 follow it, and slice 31 stays the last.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision.
 
-- อัพเกรด pill with -50%: needs the offer's package and code.
-- FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
 - โหมดเซียน with the Sinse blocks, hidden by the team on 2026-11-09.
 
 ## Slices
@@ -246,4 +257,7 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [30. Ready for production: what stays closed, the checkout's plan length, GTM live](slices/30.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
 - [32. Three faults met on production: the day page's back button, the sliding banner, home's scroll](slices/32.md)
+- [33. Friend requests, and choosing what a friend sees (built, kept closed)](slices/33.md)
+- [34. The อัพเกรด -50% pill on home](slices/34.md)
+- [35. Reports of behaviour in bdash](slices/35.md)
 - [31. Open the closed parts on production, one at a time](slices/31.md)
