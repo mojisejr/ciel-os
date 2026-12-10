@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.2
-**Execution phase:** 22
+**Plan revision:** 2.3
+**Execution phase:** 23
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -189,6 +189,10 @@ The owner wants GA in place before the release ("ก่อนขึ้นผม�
 - Key events: sign_up, promo_offer_buy and friend_reading_open.
 - The agent works in the owner's GTM and GA through his browser, and asks before each GTM publish.
 
+## Revision 2.3 (owner, 2026-12-10)
+
+Before the release the owner asked for a code review of everything a promote would ship ("ทำ code review เพื่อสรุปว่า ณ implement ปัจจุบัน ของ staging ถ้าขึ้น prod แล้วจะไม่มี bug ที่ไม่คาดคิด"). Four reviewers read it and the agent checked each finding. The owner took the first step of the agent's proposal ("เอางี้ทำ 1 ก่อนแล้ว สรุปรายงาน อีกครั้ง"): fix the four defects that would reach members with the promote whatever the switches say, and five smaller ones, and put them on staging together with slice 28. Slice 29 carries it, before the release. The defects that only matter once the popup, friend reading or a push is switched on wait for his next decision.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -226,4 +230,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [26. Release fixes D1 and D5: no ดิถี line for in-app friends, the package on the popup](slices/26.md)
 - [27. In-app friends: no bold chart labels at all](slices/27.md)
 - [28. GA before the release: every app event reaches GA, page titles, home taps](slices/28.md)
+- [29. Fixes from the review before the release](slices/29.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
