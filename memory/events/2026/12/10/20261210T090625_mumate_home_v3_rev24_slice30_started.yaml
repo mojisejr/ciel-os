@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T090625_mumate_home_v3_rev24_slice30_started
+type: decision
+recorded_at: "2026-12-10T09:06:25+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.4 and start slice 30: ready for production."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner answered the five release questions: publish GTM now; drop the team staging test and rely on member
+    feedback; promote with the popup, friend reading and the new pushes closed, and close anything else that can be
+    checked on production first; correct the checkout's plan length; count the members with gender OTHER on production.
+    What can wait waits. The agent may merge and deploy to staging, must not promote, and reports readiness at the end.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.4"
+  slice: "30"
+  repository:
+    head: "ebfc43438638ada2b27e760700df0c411b45bc61"
+    branch: hq/20261111
+  previous: memory/events/2026/12/10/20261210T084551_mumate_home_v3_slice29_on_staging.yaml
+  owner_statements:
+    - "1 ทำเลย"
+    - "2 คนทดสอบ ผมว่าข้ามไปเลยดีกว่า ทีมไม่สะดวกละ ผมก็ไม่สะดวก"
+    - "3 อันนี้ปิดไว้ก่อน ครับ แล้วเดี๋ยวเราเชคระบบ on prod แล้วพร้อมค่อยเปิด จริงๆ ส่วนอื่นๆ ด้วยก็ได้นะ"
+    - "4. โอเค แก้เลยให้ตรง"
+    - "5 นับก่อนแบบคุนบอกแหละ"
+    - "คุนเคลียร์ชุดนี้ให้จบ ยังไม่ขึ้น prod นะครั บอะไรต้องขึ้น staging ต้อง merge คุนทำไปก่อนเลย"
+
+unresolved:
+  - "The popup's, friend reading's and the pushes' own defects; each is fixed before it opens."
+
+next_action:
+  action: "Build slice 30, put it on staging, and report readiness."

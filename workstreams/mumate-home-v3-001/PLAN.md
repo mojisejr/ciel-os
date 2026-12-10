@@ -3,8 +3,8 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.3
-**Execution phase:** 23
+**Plan revision:** 2.4
+**Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** proposed
 
@@ -193,6 +193,10 @@ The owner wants GA in place before the release ("ก่อนขึ้นผม�
 
 Before the release the owner asked for a code review of everything a promote would ship ("ทำ code review เพื่อสรุปว่า ณ implement ปัจจุบัน ของ staging ถ้าขึ้น prod แล้วจะไม่มี bug ที่ไม่คาดคิด"). Four reviewers read it and the agent checked each finding. The owner took the first step of the agent's proposal ("เอางี้ทำ 1 ก่อนแล้ว สรุปรายงาน อีกครั้ง"): fix the four defects that would reach members with the promote whatever the switches say, and five smaller ones, and put them on staging together with slice 28. Slice 29 carries it, before the release. The defects that only matter once the popup, friend reading or a push is switched on wait for his next decision.
 
+## Revision 2.4 (owner, 2026-12-10)
+
+The owner answered the five release questions. GTM is published now. The team staging test is dropped: neither the team nor he can do it, so member feedback after the release takes its place ("คนทดสอบ ผมว่าข้ามไปเลยดีกว่า ... เดี๋ยวรอ user feedback ละกัน"). The promote goes first with the popup, friend reading and the new pushes closed, and anything else that can be closed, checked on production and opened after is closed too ("ส่วนอื่นๆ ด้วยก็ได้นะ ถ้าปิด แล้ว ทดสอบ on prod แล้วค่อยเปิดได้ก็จะดีเหมือนกัน"). The checkout's plan length is corrected and the members with gender OTHER are counted before the release. What can wait waits. Slice 30 carries it and ends with the agent saying whether production is ready; the promote stays the owner's.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision, placed before the last slice.
@@ -231,4 +235,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [27. In-app friends: no bold chart labels at all](slices/27.md)
 - [28. GA before the release: every app event reaches GA, page titles, home taps](slices/28.md)
 - [29. Fixes from the review before the release](slices/29.md)
+- [30. Ready for production: what stays closed, the checkout's plan length, GTM live](slices/30.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
