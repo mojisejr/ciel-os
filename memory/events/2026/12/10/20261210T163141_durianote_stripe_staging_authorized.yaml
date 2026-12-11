@@ -1,0 +1,18 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T163141_durianote_stripe_staging_authorized
+type: decision
+recorded_at: "2026-12-10T16:31:41+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Verify Stripe-hosted Checkout on staging.}
+outcome:
+  status: decided
+  summary: "The owner replaced KGP with Stripe and authorized Slice 2 on staging using Stripe-hosted Checkout for both card and PromptPay."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "2"
+  repository: {project: praneet-durianote, head: 5643fab}
+unresolved:
+  - "Sandbox payment and Office reconciliation are required. Production payment activation is a separate decision."
+next_action:
+  action: "Connect hosted test Checkout, verify the account-facing return and webhook, and reconcile both channels in Office."

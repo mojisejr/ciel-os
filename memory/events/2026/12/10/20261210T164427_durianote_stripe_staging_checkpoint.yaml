@@ -1,0 +1,26 @@
+schema_version: ciel.event.v0.1
+id: evt_20261210T164427_durianote_stripe_staging_checkpoint
+type: closeout
+recorded_at: "2026-12-10T16:44:27+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Verify Stripe-hosted Checkout on staging.}
+outcome:
+  status: staging-awaiting-sandbox-verification
+  summary: "Stripe-hosted Checkout, return status and Office reconciliation were deployed to staging. End-to-end Stripe Sandbox transactions are outstanding."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "2"
+  repository: {project: praneet-durianote, head: 68a4ec9194832f101ca60aebee30e2d8e8a8a8ee, branch: codex/stripe-checkout-staging}
+  staging: https://durianote-share-staging.vercel.app
+  checks:
+    - "200 product Bun tests and four Stripe Edge tests passed. The Edge tests use the Stripe SDK verifier and fixture API responses."
+    - "The Stripe migration was applied to staging and recorded. Hosted SQL regression tests verified ownership, amount match, no grant before payment, no extension after replay, and 198 THB for two 99 THB fixture orders in Office. Fixtures were rolled back. The existing Office regression passed."
+    - "The hosted payment return route was rendered at 320, 390 and 1280 pixels and at 320 pixels with 200 percent text. Browser tests used fixture payment responses for the paid, pending and canceled states and the hosted redirect. Welcome, offer, payment, privacy, and the Office shell returned 200. The anonymous Office panel returned 401."
+    - "The test-only Stripe Dashboard destination is active for the four Checkout events. Staging responds without attempting to take a payment while the test API key is absent. The production payment path returned 404."
+unresolved:
+  - "The Stripe Sandbox API key and the webhook signing secret must be saved by the owner in staging Edge Function Secrets. The existing live account status and production activation are separate from this slice."
+  - "Card and PromptPay need to be paid at the actual hosted Checkout. Verify signed delivery from Stripe, replay of the same event, one entitlement per order, the two matching Office entries, and failed and expired provider cases."
+  - "Staging had earlier migration-history gaps. Only the new Stripe migration was applied and recorded."
+next_action:
+  action: "Complete the Sandbox secret handoff, run card and PromptPay Checkout with clean staging test buyers, and reconcile the actual Stripe payments in Office before requesting Slice 2 acceptance."
