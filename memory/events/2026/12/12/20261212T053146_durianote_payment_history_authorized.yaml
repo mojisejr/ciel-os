@@ -1,0 +1,18 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T053146_durianote_payment_history_authorized
+type: decision
+recorded_at: "2026-12-12T05:31:46+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Buy a month and check order history on staging.}
+outcome:
+  status: decided
+  summary: "Owner authorized Slice 3 after HQ PR 110 merged. Start from current Lite with privacy and support. Staging only."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "3"
+  repository: {project: praneet-durianote, head: 64594e78fc099328a49f4a7d965813175ab0ec23}
+unresolved:
+  - "Separate Sandbox signing secret rotation permission required. No Live or public rollout."
+next_action:
+  action: "Integrate the verified Checkout change, check migration compatibility and verify owner-only payment history."
