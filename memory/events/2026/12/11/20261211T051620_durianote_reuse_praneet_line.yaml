@@ -1,0 +1,23 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T051620_durianote_reuse_praneet_line
+type: closeout
+recorded_at: "2026-12-11T05:16:20+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Confirm the LINE destination for Slice 37.}
+outcome:
+  status: plan-ready-for-owner-review
+  summary: "The owner chose the existing Praneet LINE Official Account for Durianote support. Revision 0.186 records the confirmed destination and retains Slice 37 as idle."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.186"
+  slice: "37"
+  repository: {project: ciel-os, head: b551b721805dec9df64bad3ac1a0f5f6e2cf04a9, branch: codex/durianote-privacy-support}
+  hq_review: {number: 111, url: "https://github.com/mojisejr/ciel-os/pull/111", observed_head: b551b721805dec9df64bad3ac1a0f5f6e2cf04a9}
+  checks:
+    - "The public shop contact in praneet-web/lib/shop.ts at eed6c63 identifies Praneet LINE OA @xpm7982c."
+    - "Rendered and decoded the existing SVG from praneet-office/posts/video/brand-outro at 2e1810c. Its payload equals the shop link, which returned HTTP 200."
+unresolved:
+  - "The staging chat and QR flow still need a phone check after implementation. The proposed chat text contains no account data."
+  - "The public controller identity, contact location, and support retention still need owner confirmation."
+next_action:
+  action: "Review and authorize Slice 37 staging implementation using the verified Praneet LINE destination."

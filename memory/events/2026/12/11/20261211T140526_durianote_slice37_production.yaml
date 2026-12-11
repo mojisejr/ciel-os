@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T140526_durianote_slice37_production
+type: closeout
+recorded_at: "2026-12-11T14:05:26+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release Slice 37 on the Lite production site.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "The live Lite domain now has the versioned notice before Google, the approved controller and Khun Nuad contact, guest help, member Feedback and Office tracking. The Pro offer stays visible with checkout disabled."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.187"
+  slice: "37"
+  decision: "memory/events/2026/12/11/20261211T140020_durianote_khun_nuad_lite_release_authorized.yaml"
+  repository: {project: praneet-durianote, head: 64594e78fc099328a49f4a7d965813175ab0ec23, branch: main}
+  hq_review: {number: 111, url: "https://github.com/mojisejr/ciel-os/pull/111", observed_head: f5c94e265d745fd711db97067aaa40227e740f21}
+  production: {origin: "https://durianote.ptplant.com", deployment: dpl_62S21mxkhnzDNP76gobxSxpaWZwo, notice_version: "37.1"}
+  database: {migrations: ["20261210223740", "20261211001000"], checkout_orders_present: false}
+  rollback: {deployment: dpl_ykycyMky6Aj81zHcnc8G5Mza4Qqy, head: 5643fabd35b4383bbdb0eefc2979358d33567208}
+  checks:
+    - "202 Bun tests passed. The protected production candidate was built from Lite main without the Stripe code or its migration. Protected checks confirmed public routes, an anonymous Office API 401 and Payment 404. Policy and Support HTML matched their build artifacts."
+    - "Confirmed the old live domain before promotion and the new deployment after. Tested the exact release assets for Welcome, direct login, a share-entry fixture and Office. Live Chrome at 390 px verified the full policy, approved contact, safe cancel and real Google authorization on the canonical PKCE return. The 320 px check used 200 percent text."
+    - "Live public Support showed LINE and QR. The Pro preview displayed a disabled coming-soon button and Payment returned 404. All 43 current PWA precache URL requests succeeded."
+    - "Verified both exact production migration versions, the active 90-day Feedback retention job, and denial of anonymous or direct access as applicable. In a rolled-back production database probe, the notice and duplicate submission succeeded once, a member could not read the queue, and an operator could find and resolve that case."
+    - "Captured checksummed logical schema and data copies and a fresh native production archive in owner-controlled FileVault storage. The fresh archive contains Auth, journal, items and Storage metadata. The prior restore-tested archive remains readable. The fresh copy was not restored in this release."
+    - "The local-only product main was fast-forwarded to the exact deployed commit."
+unresolved:
+  - "Live smoke reached Google authorization without completing the first sign-in of a real account. Actual mobile LINE draft, Clipboard, second-device QR and a PWA upgrade on an already-installed device remain owner device checks."
+  - "Check the first real support case in Office and review the operating periods for external correspondence and manual recovery copies before scaling. The new scheduled retention is scoped to in-app Feedback."
+  - "Payment workstream PR 110 records Stripe Sandbox card, PromptPay, webhook and Office evidence. Live account readiness, payout, refunds and production activation remain separate. Rotate the Sandbox webhook signing secret before further routine Sandbox use."
+next_action:
+  action: "Use Lite and observe real onboarding and support cases. Review the Stripe Sandbox closeout, then authorize limited Stripe Live validation separately when ready."
