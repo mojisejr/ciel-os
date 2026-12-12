@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T220004_durianote_finance7b_staging
+type: closeout
+recorded_at: "2026-12-12T22:00:04+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Office finance book on staging before the Live pilot.}
+outcome:
+  status: staging-checkpoint
+  summary: "Delivered the Office finance book on staging for owner review before the separately gated Live pilot."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.10"
+  slice: "7"
+  sub_slice: "7B"
+  repository: {project: praneet-durianote, head: 14de154148710ad77bbcaeea8e477b387c2c4a03}
+  hq_review: {number: 125, url: https://github.com/mojisejr/ciel-os/pull/125, base: main, observed_head: 1752cf591b15775f5cfee2e091bf1ae5b61a00d2}
+  review: workstreams/praneet-durianote-payment-001/review/slice7b.md
+  staging: https://durianote-share-staging.vercel.app/ops.html#finance
+  migrations: ["20261212144214","20261212145342"]
+  checks:
+    - Application build and 230 tests passed. CIEL typecheck and 57 tests passed.
+    - Local and staging SQL rollback covered access, money, versioning and private proof.
+    - Staging browser at 320, 390, 1280 and enlarged text used a simulated session, masked staging sales, isolated expenses and simulated Stripe status.
+    - December Sandbox returned 24 paid orders and 8564 THB after refunds. Fees known for two orders totaled 29.33 THB.
+unresolved:
+  - "19 Stripe and 3 legacy Omise orders await review. No bank payout or live provider verification."
+  - "Owner device and notice review, retention and erasure, permissions, accounting documents, backup restore and remaining Slice 7 checks precede Live."
+next_action:
+  action: "Owner to try the ledger on staging. Resolve remaining Slice 7 evidence before a separate Live decision."
