@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T224806_durianote_payment_erasure_review
+type: closeout
+recorded_at: "2026-12-12T22:48:06+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Finish paid erasure and prepare a closed Stripe Live webhook.}
+outcome:
+  status: staging-checkpoint
+  summary: "Reviewed paid-account separation, expiry handling and closed Stripe signature checks passed on fixtures. Staging schema test rolled back. No sale or Live installation."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.12"
+  slice: "7"
+  scope: erasure_and_webhook
+  repository: {project: praneet-durianote, head: c5bb8078aeff654db2d4d25dc3520f65cf748386}
+  hq_review: {number: 127, url: https://github.com/mojisejr/ciel-os/pull/127, base: main, observed_head: 5d4726d6f572e3d902849a33faa459ea306a90dd}
+  review: workstreams/praneet-durianote-payment-001/review/slice7-erasure-webhook.md
+  checks:
+    - "10 SQL suites and local app build passed. Bun 230, Deno 17, CIEL typecheck and 57 tests passed."
+    - "Two test receipts retained 907 THB gross, 12 THB refund, 13 THB fees and promo quota after simulated erasure. Tested review drift, dispute, replay, access and scoped disposal."
+    - "Staging migration 20261212153704 with finance suite rolled back. Rechecked 34 orders, zero detached. Production only lists the push function."
+unresolved:
+  - "Confirm deployment and secret scope. Live destination, durable handling, actual deliveries and bank payout unverified."
+  - "Use document-specific retention, verified Storage removal and a fresh restore checkpoint before real erasure. No real deletion performed."
+  - "Owner mobile checks and one historical Omise Test recheck pending. Pilot needs separate authorization."
+next_action:
+  action: "Install reviewed migration on staging and prepare the closed production receiver after authorization. Keep checkout and promo clocks off."

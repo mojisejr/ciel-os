@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T165536_durianote_timeline_direct_staging
+type: closeout
+recorded_at: "2026-12-12T16:55:36+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Arrange work directly on the garden timeline on staging.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Staged long-press ordering and phase changes directly on the garden timeline."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.188"
+  slice: "40"
+  repository: {project: praneet-durianote, head: 1b03472ab77b95920bd1478a5da8c59e11a34541}
+  hq_review: {number: 120, url: https://github.com/mojisejr/ciel-os/pull/120, base: main, observed_head: bb5b5f60fd1967a40ffa90ca9829c5c9526bf18d}
+  product_branch: codex/inline-timeline-40
+  staging: https://durianote-share-staging.vercel.app/
+  preview: https://durianote-rcsv05nh3-nons-projects-2ee1d9ee.vercel.app
+  earlier_staging: https://durianote-4zktjhksd-nons-projects-2ee1d9ee.vercel.app
+  review: workstreams/praneet-durianote-001/review/slice40-direct-choose-390.png
+  checks:
+    - "Product 221 tests passed, HQ 57 tests passed, diff checks clean. No migrations. No personal badge simulation in this release."
+    - "Staging QA account on Chrome touch emulation. Short tap, ordinary scroll, hold and details entry. Dragged within five same-day rows, saved, reloaded, matched share picker. Filter temporarily revealed four hidden siblings. Arrow, reset, Escape and cancel tested."
+    - "Phase drag, date warning and undo on first preview. Rechecked tap destination, warning, cancel and edge scrolling on final version. Inspected 320, 390, 1280 and narrow 200 percent text layouts."
+unresolved:
+  - "Owner physical phone trial pending, Chrome touch emulation only. One new synthetic QA account retained."
+  - "Physical daily notification delivery and earlier permissions advisories, migration and notice differences remain open before production. Payment 7 paused."
+next_action:
+  action: "Owner tries the direct gestures on staging and reviews PR 120. Production needs separate approval."

@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T192656_durianote_payment7_rehearsal
+type: closeout
+recorded_at: "2026-12-12T19:26:56+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Rehearse attribution, promotion controls and payment operations on staging.}
+outcome:
+  status: staging-checkpoint
+  summary: "Rehearsed sandbox sales controls and two Stripe payments while orders were paused. Reopened staging only."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "7"
+  repository: {project: praneet-durianote, head: cfc222a4cbeb400edefd2a6d012549f76b49dfae}
+  hq_review: {number: 122, url: https://github.com/mojisejr/ciel-os/pull/122, base: main, observed_head: 7daca8775cfb141e3dc83496fcb4b5a0a50b3adc}
+  review: workstreams/praneet-durianote-payment-001/review/slice7.md
+  staging: https://durianote-share-staging.vercel.app/ops.html#promotions
+  migration: "20261212120331"
+  qa: {bun: 224, stripe_deno: 13, sql_suites: 11, hq: 57}
+  sandbox_thb: {card: 79, promptpay: 828, gross_delta: 907, discount_delta: 182, checked_fees: 29.33}
+  office: Owner UI verified both orders with Stripe. Nineteen sandbox orders from thirteen buyers for the Thai day.
+  design: Chrome 320, 390, 1280 and large text at 320. Split schedule inputs after visual inspection.
+unresolved:
+  - "No account linkage for Lite. Per-clip signup and return are unavailable. No fresh Google or next-day device acceptance in this run."
+  - "Refunds, disputes and erasure guard rehearsed with fixtures. Paid erasure stays blocked for review. No bank transfer proof or production restore."
+  - "Four additional Supabase function exposure warnings reviewed for role boundaries. Seventeen older orders lack fee observations."
+  - "No production, real purchases, promotion start, publication, invitation or advertising."
+next_action:
+  action: "Review staging and the privacy measurement choice, then resolve remaining Slice 7 evidence and rules before a separate Slice 8 decision."

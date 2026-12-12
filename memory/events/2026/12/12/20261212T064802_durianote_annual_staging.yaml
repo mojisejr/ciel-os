@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T064802_durianote_annual_staging
+type: closeout
+recorded_at: "2026-12-12T06:48:02+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Verify Pro purchases and manual renewal on staging.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Annual 990 THB and monthly 99 THB one-time Sandbox Checkout on staging. Manual renewal preserves the remaining term. In-app expiry notices and opt-in renewal dispatch are ready for owner review."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "4"
+  repository: {project: praneet-durianote, head: 3c65175a6237c0a747bcb0744308f029a8906e1e}
+  hq_review: {number: 113, stacked_on: 112, observed_head: 6238a29932ced9f5f579815acc3c3e97c3143495}
+  product_branch: codex/payment-renewal-staging
+  staging: https://durianote-share-staging.vercel.app/offer.html?from=account&months=12
+  preview: https://durianote-dx389lpav-nons-projects-2ee1d9ee.vercel.app
+  review: workstreams/praneet-durianote-payment-001/review/slice4-term-review-390.png
+  checks:
+    - "Applied only 20261211232546 to uzvbkklvfaqjoulsvzku after a rolled-back trial. Verified ledger, deployed Stripe and push endpoints and enabled only the staging renewal job. Vercel inspection confirmed READY preview. Closed Lite build with dummy values excluded payment.html."
+    - "Chrome mobile emulation. Annual card 62a658f6 from Welcome and PromptPay 311e0646 via account paid 990 THB each on 12 Dec 2026. Both granted before buyer return, receipts 200, expire 12 Dec 2027 at 06:34 Bangkok. Monthly renewal de3065d3 extended the first through 12 Jan 2028 at 06:34. Stale second tab required a fresh quote and produced no fourth payment."
+    - "Office date filter for 12 Dec 2026 went from 198 THB on two orders to 2277 THB on five. Verified all three via Office Stripe Test status controls and compared unchanged details, one attempt per paid order. Declined cf83bb92 stayed Lite and resumed identical unpaid Checkout after cancellation. Foreign receipt 404, non-operator reconciliation 403."
+    - "208 Bun checks and 8 Deno Stripe checks including annual signed replays. SQL annual-renewal on local and hosted staging rolled back. Month/year combinations, Bangkok month ends and leap day, special accounts, expired attempt switch, late renewal, two gardens, 21 photos, two workers and retained wages. Local regression fixtures for Lite garden and push used existing operator and corrected fixture owner context. HQ check passed 57 tests."
+    - "Rendered Welcome, term selector, history and account on 320, 390, 1280 and 320 with 200 percent text. Inspected keyboard switching and reduced motion. Simulated profile dates for D8, D7, D3, D1 and expired. Checked device opt-in and disable with simulated browser subscription and staging RPCs. Two-device claim, duplicate suppression, pre-send recheck after renewal and worker click tested. Signed idle probe from staging DB returned 200 with zero claims."
+  rollback: "Restore prior preview durianote-9hsh9dm33-nons-projects-2ee1d9ee.vercel.app to the staging alias, suspend durianote-staging-renewal if needed and preserve the settlement endpoint, key and additive ledger for open sessions."
+unresolved:
+  - "Physical phone notification and a scheduled delivery to a real device remain unverified. The staging job checks every 15 minutes from 08:00 to 20:45 Bangkok, one attempt to the most recently opted-in eligible device. Appointment dispatch unchanged."
+  - "Annual replay and expired session proofs used signed fixtures and SQL, not a Dashboard replay or waiting for real expiry. Three QA accounts and their orders remain on staging. Owner handles new Google accounts."
+  - "Prior migration ledger gaps and notice differences remain. Production, Live, promotions and refunds outside scope. Product branch local. Merge HQ 112 first and verify base of 113 before merging."
+next_action:
+  action: "Owner tries staging annual checkout and reminder settings. Await acceptance and a separate decision before Slice 5 SUAN79."

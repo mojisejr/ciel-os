@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T222831_durianote_payment_preflight_review
+type: closeout
+recorded_at: "2026-12-12T22:28:31+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Verify payment readiness without enabling Live or filing tax returns.}
+outcome:
+  status: staging-checkpoint
+  summary: "Reconciled pending Stripe Sandbox orders, corrected the simulated receipts on staging and verified a closed rehearsal on a restored copy. No Live activation."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.11"
+  slice: "7"
+  scope: preflight
+  repository: {project: praneet-durianote, head: 166f476b4b32bdc8e5a166a7e51f9693cc1293b2}
+  hq_review: {number: 126, url: https://github.com/mojisejr/ciel-os/pull/126, base: main, observed_head: 57e735b751efbdd4b6b126f126855467422ed22c}
+  review: workstreams/praneet-durianote-payment-001/review/slice7-preflight.md
+  staging_migration: "20261212152154"
+  checks:
+    - "Office verified 19 pending Stripe Sandbox bills. All 21 December Stripe orders show 8317 THB with 472.22 THB fees. Excluded 3 confirmed simulator attempts totaling 247 THB."
+    - "Local restore and separate object verification passed for 66 files. The closed local rehearsal rejected both monthly and annual orders. No production deployment."
+    - "The Live account reports charges and payouts enabled, cards and PromptPay active, manual payouts and no event destinations."
+    - "Bun 230, Deno 13, build, eight rollback suites, closed preflight, expanded paid-account simulation, CIEL typecheck and 57 tests passed."
+unresolved:
+  - "One November legacy Omise Test status recheck failed. No payout verification or proof of money in the bank."
+  - "Paid erasure still requires human review. Rehearsal-only detachment is not a production retention path. Settle minimum evidence, permissions and expiry before handling real requests."
+  - "Restore excludes provider configuration, Vault and cron. Verify a fresh recovery point, mobile flows and the separate closed Live integration before authorizing any pilot."
+next_action:
+  action: "Finish the paid-account evidence separation and owner mobile checks. Keep production closed and seek separate pilot approval. Track filings on their applicable schedule."

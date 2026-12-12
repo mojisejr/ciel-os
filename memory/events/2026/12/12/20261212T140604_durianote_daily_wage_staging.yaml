@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T140604_durianote_daily_wage_staging
+type: closeout
+recorded_at: "2026-12-12T14:06:04+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify one daily wage across multiple garden jobs on staging.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Staged one daily base per worker across plots. A second job keeps the existing amount. Full-day adjustment and premiums require deliberate input. Closed rounds keep their original job list."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.186"
+  slice: "37"
+  repository: {project: praneet-durianote, head: edd56c8905826fecf73bc67d7f34b8de7a5a90b8}
+  hq_review: {number: 118, url: https://github.com/mojisejr/ciel-os/pull/118, base: main, observed_head: a040ffa06868baa826bcf42a9266b911587b90bd}
+  product_branch: codex/wage-day-37
+  staging: https://durianote-share-staging.vercel.app/
+  preview: https://durianote-mh82ai6rf-nons-projects-2ee1d9ee.vercel.app
+  review: workstreams/praneet-durianote-001/review/slice37-link-390.png
+  checks:
+    - "Applied only 20261212064953 on staging following rollback rehearsal. Registered that version and repeated daily-wages.sql. Advisor keys unchanged at 62. Scope was wages only."
+    - "Synthetic Pro in Chrome went from history to a half day at 200 THB. Linked another plot without charging again. Confirmed full day at 400 over three jobs, added 100, withheld 150, recorded net 350. Repeated on a second work date. Late fourth link preserved the paid round and a 50 premium became the sole outstanding amount."
+    - "Lite staging concurrent requests produced one base and one premium. Exact retries returned those rows. UI linked three jobs on one plot. SQL covered stale quotes, old rates, duplicate names, unpriced, zero, flat teams, inactivity, garden access, moved or removed entries, cross-owner denial and public summary with AI question excluding wage fields."
+    - "Chrome widths 320, 390, 1280 and 320 with 34px root. Checked keyboard submit, reduced motion, back and minimum 44px targets on link form. Final wording for paid base rechecked in preview. Synthetic data only."
+    - "214 product tests and nine local SQL suites passed. HQ typecheck and 57 tests passed. Journal foreign keys cascade through wage records. No new storage outside this chain."
+  rollback: "Return staging alias to durianote-662zutyh1-nons-projects-2ee1d9ee.vercel.app and keep additive fields and ledger rows. Reconcile existing premiums in the current ledger before paying on an older UI."
+unresolved:
+  - "Owner trial pending. Two staging QA accounts remain. No physical device, fresh Google login, live disbursement or account deletion ran. Concurrency used parallel requests."
+  - "One premium per worker per job. Two detached legacy daily rows observed on staging stay excluded. Review those manually if encountered."
+  - "Existing web-push.sql fails at line 42 on both baseline and candidate with the prior user context. A temporary copy clearing test claims before the system update passed. Revisit fixture in Slice 39."
+  - "Production and Stripe Live unchanged. Payment 7 stays paused with earlier migration history and privacy notice differences unresolved."
+next_action:
+  action: "Owner tries Slice 37 and reviews PR 118. After acceptance proceed to Slice 38 on staging, then 39 and 40 before Payment 7."

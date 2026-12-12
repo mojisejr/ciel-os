@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T170848_durianote_lite_daily_production
+type: closeout
+recorded_at: "2026-12-12T17:08:48+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release daily garden tools on production with sales closed.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Released 37 through 40 on the Lite production baseline. Sales stayed closed. Provider accepted one test for the owner."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.189"
+  slice: "40"
+  repository: {project: praneet-durianote, head: ccc0084a4a58ee9831854d49ff3893401cd5d587}
+  hq_review: {number: 121, url: https://github.com/mojisejr/ciel-os/pull/121, base: main, observed_head: 2f67207ee7a0d424e455f1a0cc2d83a085821259}
+  production: https://durianote.ptplant.com/
+  deployment: https://durianote-505nbax81-nons-projects-2ee1d9ee.vercel.app
+  product_base: 64594e7
+  trial: 1b03472
+  changes: "Production main fast-forwarded locally. Isolated daily reminders from staging renewals, retained the one-device test action. Applied and recorded only 20261212064953, 20261212074430 and 20261212100314 after a rollback rehearsal. Cron durianote-production-daily scans 11:00 through 11:14 UTC, separate from appointments."
+  checks:
+    - "Product 213 tests and HQ 57 tests passed. Six local SQL suites including 43 simulated subscriptions on isolated PostgreSQL with the production login trigger. Preserved existing wage amounts and paid links in transaction, matched controls after commit. No automatic daily opt-in."
+    - "Lite settings and test action at 320 with enlarged text, 390 and 1280 on built assets with synthetic RPC. Live app and worker matched build. Welcome to login showed the privacy dialog. Welcome and offer show coming soon, payment.html returns 404. No Stripe deployment or payment migrations."
+    - "Signed daily queue probe HTTP 200 outside window with zero claims. One generic test through the existing queue to the owner's single active appointment subscription, accepted HTTP 201 at 17:08 Thai time on first attempt. Owner already logged work today. No changes to journal or subscription choices."
+    - "Supabase security advisors 36 to 38, authenticated functions for day order and push topics. Anonymous execution denied. Reviewed journal ownership, garden scope, device session and service role restrictions."
+  rollback: "Promote durianote-ls9guz4m2-nons-projects-2ee1d9ee.vercel.app, suspend only durianote-production-daily, retain additive tables and check premium balances before using an older wage UI. Prior sender matches 64594e7."
+unresolved:
+  - "Physical receipt, tap-through and a real no-entry 18:00 run on installed iOS and Android remain unconfirmed. Prior staging fixtures retained. No full restore rehearsal in this release."
+  - "Payment 7 and Stripe Live paused. Before integrating paid renewals, reconcile production daily 20261212100314 with staging 20261212073719, the earlier migration and privacy notice differences and the two authenticated advisor warnings."
+next_action:
+  action: "Owner confirms the device notification and opens settings to try an opt-in daily reminder on a day with no work logged. Review HQ PR 121."

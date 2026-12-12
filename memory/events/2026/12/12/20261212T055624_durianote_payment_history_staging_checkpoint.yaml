@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T055624_durianote_payment_history_staging_checkpoint
+type: closeout
+recorded_at: "2026-12-12T05:56:24+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Verify monthly Pro and buyer history on the current Lite baseline.}
+outcome:
+  status: staging-awaiting-sandbox-verification
+  summary: "HQ PR 110 merged. Current Lite plus Stripe Test and owner-only payment history deployed to staging. This checkpoint leaves Slice 3 open. No new hosted payment, credential rotation or production deployment."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "3"
+  repository: {project: praneet-durianote, head: e4afb661c16f319f3d0eb63f7b2317d0ae7ca0e3, branch: codex/payment-history-staging}
+  staging: https://durianote-share-staging.vercel.app
+  frontend_revision: 238067fdab65c571c665de7c8ecf448bbb1fb2b8
+  checks:
+    - "204 product tests, 6 Deno Stripe handler tests and 57 HQ tests passed. Local Lite build included support and the public share shell, excluded payment.html. Handler rejects a different project, non-test keys and other origins. Production payment route returned 404."
+    - "Compared private column shapes and function bodies with a local PG17 build using stubbed Supabase services. Verified the existing hosted Google journal trigger separately. Tested the upgrade in a rollback transaction, applied and recorded only 20261211223310 on staging and deployed durianote-stripe to staging."
+    - "Buyer history SQL verified ownership, foreign cursors, anonymous and Office denial, pagination and expired access. The extended stripe-checkout.sql passed locally and on staging. Two synthetic settlements matched both buyer histories and the Office increment of 198 THB. Replay did not extend Pro. Fixtures rolled back."
+    - "Welcome and offer displayed the notice and reached Google with the correct staging redirect. Dismissal, guest support QR, deletion mail link, terms and signed help worked. A synthetic Lite buyer persisted the first garden note and saw the 99 THB quote. An existing signed-in user saw the same open order from offer and history without starting payment."
+    - "Mobile Chrome emulation and desktop at 320, 360, 390, 393, 430, 768, 1280 and 320 with doubled text. Real empty history and mocked multi-order history, receipt retry, partial/full refund, keyboard and paging. No page overflow, no axe findings in the tested history region. The no-order local payment screen passed the design audit at 390."
+  rollback: "If the new UI regresses, restore the prior staging Preview alias to durianote-id30r1j0p-nons-projects-2ee1d9ee.vercel.app. For the receipt handler revert to the Slice 2 implementation in staging only. Preserve existing orders and the additive migration."
+unresolved:
+  - "The Sandbox webhook signing secret previously appeared in a Dashboard result. Await explicit permission to rotate and replace it on staging before new provider tests. Prior Slice 2 payments are not Slice 3 proof."
+  - "Still need two fresh real Google sign-ins, Stripe-hosted card and PromptPay, signed delivery and replay including closed return, decline, cancel, expiry, receipt and Office checks with a control Pro account. Refund status is read on demand when expanding a Stripe payment. No physical phone proof."
+  - "Ten synthetic staging sign-ins remain, including test Pro access and journal data. No orders attached. Exclude from usage analysis. No account deletion authorized."
+  - "Prior staging ledger has 18 missing entries. Do not batch apply them. Preserve the staging policy version and reconcile the push_tick difference separately. Production order RPC absence was not independently rechecked against its database in this pass."
+next_action:
+  action: "Get owner authorization for Sandbox webhook secret rotation, verify replacement on staging, then complete the fresh Google and Checkout tests against Office before owner review."

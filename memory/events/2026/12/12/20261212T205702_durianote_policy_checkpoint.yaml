@@ -1,0 +1,25 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T205702_durianote_policy_checkpoint
+type: closeout
+recorded_at: "2026-12-12T20:57:02+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Confirm measurement, refund review and paid-account erasure rules before Live.}
+outcome:
+  status: policy-checkpoint
+  summary: "Recorded three owner decisions in HQ. Amended acceptance for Slices 7, 8 and 11. No change to app or customer data."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.9"
+  slice: "7"
+  repository: {project: praneet-durianote, head: cfc222a4cbeb400edefd2a6d012549f76b49dfae}
+  hq_review: {number: 123, url: https://github.com/mojisejr/ciel-os/pull/123, base: main, observed_head: 6d42d848df0fa573252a6402d472666475532447}
+  decision: memory/events/2026/12/12/20261212T205619_durianote_payment_policy.yaml
+  product_review: supabase/admin/account-erasure.sql stops at ERASURE_ORDER_REVIEW_REQUIRED for existing orders.
+  prior_rehearsal: workstreams/praneet-durianote-payment-001/review/slice7.md
+  checks: 57 HQ tests passed.
+unresolved:
+  - "Paid erasure remains gated. Verify document types, retention basis and expiry before implementing a separate financial record."
+  - "No new Google or physical next-day proof, no production restore or bank payout evidence. Prior staging fee and function warnings remain in rehearsal review."
+  - "No Live, campaign linkage, refund, erasure, public post or advertising approved."
+next_action:
+  action: "Prepare the minimum retention matrix, rehearse paid deletion with synthetic records, and finish outstanding staging evidence before seeking a separate Live decision."

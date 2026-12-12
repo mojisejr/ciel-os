@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T061901_durianote_payment_history_sandbox_verified
+type: closeout
+recorded_at: "2026-12-12T06:19:01+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Verify Stripe Sandbox purchases, payment history and Office with the current Lite app.}
+outcome:
+  status: sandbox-verified-google-check-pending
+  summary: "Owner authorized Sandbox webhook rotation and staging-only verification. Both 99 THB test orders granted Pro once before buyer return. Payment verification is complete. Fresh Google accounts remain outside this proof."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "3"
+  repository: {project: praneet-durianote, head: e4afb661c16f319f3d0eb63f7b2317d0ae7ca0e3, branch: codex/payment-history-staging}
+  hq_review: {number: 112, url: "https://github.com/mojisejr/ciel-os/pull/112", observed_head: e560754241a9406be1889386a6cffd5bcc639d84}
+  prior_checkpoint: memory/events/2026/12/12/20261212T055624_durianote_payment_history_staging_checkpoint.yaml
+  staging: https://durianote-share-staging.vercel.app
+  checks:
+    - "Selected the named Durianote sandbox, verified the staging webhook URL, rolled its signing secret with immediate expiry after owner MFA and replaced only STRIPE_TEST_WEBHOOK_SECRET in durianote-staging. Confirmed changed digest and 200 on a resent expired Sandbox event before testing."
+    - "Two separate synthetic Lite accounts. Welcome card 0626e5b2 paid 99 THB at 06:09:52 Bangkok on 12 Dec 2026. Account PromptPay 4cf8e122 paid 99 THB at 06:10:40 using Stripe's QR simulator. Return navigations blocked until both histories and Pro access were independently observed. Both payment pages showed the expected Pro result when reopened."
+    - "Original checkout.session.completed and one manual replay per order all returned 200. Concurrent buyer status requests and Office checks on each left the single attempt, paid timestamp and expiry unchanged through 12 Jan 2027 at the corresponding time. Pro controls unchanged. Office on 12 Dec rose from zero to 198 THB for two orders. The month total including Slice 2 was 396 THB."
+    - "Both buyer histories showed one matching paid row. Each Stripe receipt opened with 200, Durianote and 99.00. Foreign receipt requests returned 404, foreign cursors yielded no rows, and both buyer attempts at Office-only reconciliation returned 403."
+    - "Unpaid c4f21330 stayed Lite after a declined card, cancellation and resuming the identical open Checkout. Expiring the test QR alone left Checkout open. Expiring that Sandbox Checkout through Workbench yielded an expired attempt with no paid time, grant or increase in Office. The unpaid order remains retryable. Verified support ID copy and signed feedback form visibility."
+    - "Viewed staged buyer history with Sandbox data at 320, 390, 1280 and 320 with doubled text in Chrome emulation. Both methods had no horizontal overflow, a receipt link at least 44 px high and a summary at least 72 px high. HQ typecheck and 57 tests passed."
+  rollback: "No application deployment or schema change in this verification. Retain the new signing secret on any staging UI rollback. If it must change, rotate again rather than restoring the superseded credential."
+unresolved:
+  - "Fresh real Google login on both new Lite and Pro paths remains unconfirmed. Existing login, pre-Google notices, synthetic buyers and provisioning SQL are separate evidence. No physical phone or provider refund trial."
+  - "Three additional synthetic buyers and their test orders remain on staging for review. Exclude all QA fixtures from usage reporting. An expired attempt can coexist with the unpaid order heading until the user starts another attempt."
+  - "Carry forward prior staging migration ledger gaps and the push_tick and notice differences. This run did not access production or Stripe Live. No paid launch or live settlement evidence."
+next_action:
+  action: "Confirm fresh Google login on staging for first Lite note and Pro quote, then request owner acceptance before Slice 4 annual purchase and renewal work."
