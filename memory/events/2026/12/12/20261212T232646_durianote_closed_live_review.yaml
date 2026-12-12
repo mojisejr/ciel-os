@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T232646_durianote_closed_live_review
+type: closeout
+recorded_at: "2026-12-12T23:26:46+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Install production payments with sales and promotions locked.}
+outcome:
+  status: production-closed-checkpoint
+  summary: "Installed production Office, locked checkout and promotion schedules, and configured restricted Stripe Live reconciliation after restore rehearsal."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.13"
+  slice: "7"
+  scope: closed_production
+  repository: {project: praneet-durianote, head: 43cc9111ca096a5529c2df6bf527fc26b5e161ed}
+  hq_review: {number: 128, url: https://github.com/mojisejr/ciel-os/pull/128, base: main, observed_head: 7056aa258f7a723a11241065578de8b373740a7a}
+  review: workstreams/praneet-durianote-payment-001/review/slice7-production-closed.md
+  checks:
+    - "Private restore compared 3 books, 395 items, 33 photos and existing plans. Verified 67 checksums including database archive. Backup excludes Vault, cron and provider configuration."
+    - "Bun 220, Deno 8, two offline SQL suites, HQ typecheck and 57 tests passed. Card and PromptPay fixtures settled once under replay."
+    - "Production migration 20261212160500. No orders or attempts, sales and campaigns locked with no starts. Public payment route 404 and anonymous Office 401."
+    - "Stripe Live destination active, four checkout events, read-only key and signing secret confirmed. Invalid signature 400, begin 404, unsigned Office check 401."
+unresolved:
+  - "No Live payment, genuine Stripe delivery, expanded session read or bank payout proven. No Checkout creation permission."
+  - "Review terms, document retention, mobile support, refund and dispute handling, and separate legacy Omise Test follow-up. Restore checkpoint and Storage verification required before actual erasure."
+next_action:
+  action: "Review PR and prepare separate pilot decision. Keep production closed and campaign dates unset until authorized."
