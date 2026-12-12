@@ -1,0 +1,57 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T062552_mumate_home_v3_slices33_34_on_production_closed
+type: closeout
+recorded_at: "2026-12-13T06:25:52+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 33, friend requests, delivered: on staging, and on production closed, together with slice 34's pill."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "33"
+  summary: >-
+    The promote the owner asked for put fe 455c7ab on production: slice 33's friend requests and slice 34's pill,
+    both closed. Members see nothing new. FRIEND_REQUESTS_OPEN is not set there, so friend requests stay closed and
+    their table is not read; no offer is set there, so the pill does not show. Slice 33 was not tried with real
+    accounts; its plan left that to the owner, and he did not ask for it before the promote.
+  seen_on_production:
+    - "promote-production passed every gate and deployed; its five-minute watch counted 0 5xx in 331 requests."
+    - "/api/health answers sha 455c7ab with the database ok; /v2 answers 200; /api/v2/limited-offer answers no offer."
+  not_seen:
+    - "Friend requests with two real accounts, on staging or on production."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.8"
+  slice: "33"
+  repository:
+    head: "deb949aec5aa9f8a922dad3c3ee4e14ddbb9df53"
+    branch: hq/20261210
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261210
+  decision: memory/events/2026/12/11/20261211T045805_mumate_home_v3_rev27_slice33_started.yaml
+  previous: memory/events/2026/12/13/20261213T061751_mumate_home_v3_rev28_slice31_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1019
+    merge_commit: ee90d90b98f8f751bef2a47109bd3b500c04936b
+    base: main
+  production_before: "fe 31680cc014aabed9ee983317e6e23665fe89f34b"
+  production_after: "fe 455c7ab4c4022321213787b97d13de7e77e756c9 (PRs 1019 and 1020); bazi 79d8713 unchanged"
+  promote: https://github.com/mojisejr/mumate-infra/actions/runs/49039250778
+  owner_statements:
+    - "promote แล้วเริ่ม 31 ได้"
+
+unresolved:
+  - "Migration 0047 has not run on production; it must before FRIEND_REQUESTS_OPEN is set there."
+  - "Two behaviours around what friends see are for the owner to decide before friend requests open."
+  - "Reloading staging's database from a production backup removes friend_share until production has it."
+  - "Both sides must accept, which departs from Figma; the fourth share switch and the 30-day line are left out."
+
+next_action:
+  action: "Slice 31 part 1: the popup and pill fixes go to a pull request on the owner's word for the push."
