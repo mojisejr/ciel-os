@@ -3,8 +3,8 @@
 **Workstream:** `praneet-durianote-payment-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.13
-**Execution phase:** 7
+**Plan revision:** 0.14
+**Execution phase:** 8
 **Execution state:** executing
 **Parallelism:** none
 
@@ -91,3 +91,7 @@
 ## ข้อตกลง 0.13 · ติดตั้ง production ขณะปิดขาย
 
 เจ้าของอนุมัติให้สำรอง ซ้อมกู้ ติดตั้งฐานข้อมูล Office และ Payment และเชื่อม Stripe Live รวมถึงจัดการค่าลับเฉพาะงานนี้ [Slice 7](slices/7.md) ต้องปิดรับออเดอร์ทุกช่องทางและพักโปรโมชันต่อไป ห้ามนำร่องหรือโอนเงินจนกว่าจะตัดสินใจแยกตาม [Slice 8](slices/8.md)
+
+## ข้อตกลง 0.14 · ตรวจความพร้อมก่อนนำร่อง
+
+เริ่ม [Slice 8](slices/8.md) เฉพาะตรวจบัญชี Stripe Live และความพร้อมของระบบ พร้อมสรุปเรื่องที่ต้องตัดสินใจก่อนเชิญผู้ซื้อ คงการปิดขายและเวลาโปรเดิม การรับเงินจริงวงจำกัดต้องรออนุมัติขอบเขตแยก การเปิดสาธารณะอยู่ใน Slice 10
