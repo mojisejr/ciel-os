@@ -1,0 +1,22 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T073927_durianote_annual_accepted
+type: closeout
+recorded_at: "2026-12-12T07:39:27+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Deliver accepted Slice 4 staging evidence to HQ main.}
+outcome:
+  status: ready-for-owner-merge
+  summary: "Owner accepted Slice 4 on staging and requested a mergeable review. PR 112 reached main. PR 113 was already merged into the history review branch, so PR 114 carries that history to main."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "4"
+  repository: {project: praneet-durianote, head: 3c65175a6237c0a747bcb0744308f029a8906e1e}
+  verification: memory/events/2026/12/12/20261212T064802_durianote_annual_staging.yaml
+  hq_review: {number: 114, base: main, observed_head: 24cf99cd463de3b62436a7e44a905afd5f921eb5}
+  checks:
+    - "PR 112 merge 24c157f8 has the same tree as ee9efd0d. PR 113 merge 24cf99cd has the same tree as 473af715. Diff checked and HQ tests passed."
+unresolved:
+  - "Carry forward the staging limitations from the verification event, including physical push delivery and fresh Google login. No production or Stripe Live changes."
+next_action:
+  action: "Owner merges PR 114 into main. Await explicit authorization before starting Slice 5 SUAN79."
