@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T063415_durianote_lite_privacy_release_preflight
+type: closeout
+recorded_at: "2026-12-11T06:34:15+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Check the Slice 37 Lite candidate before production.}
+outcome:
+  status: production-preflight-awaiting-notice-facts
+  summary: "Prepared a local Lite-only candidate from production main. No production deployment, database mutation, or change to sales access occurred. The release notice still lacks the controller identity and contact location."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.186"
+  slice: "37"
+  repository: {project: praneet-durianote, head: 65c407b12f91a81e9cf083236fd4ece8a9aaba4b, branch: codex/slice37-lite-release}
+  hq_review: {number: 111, url: "https://github.com/mojisejr/ciel-os/pull/111", observed_head: ed10dc5c10d1f583b2ebd634420cc10e63a9b0ed}
+  production_unchanged: {deployment: dpl_ykycyMky6Aj81zHcnc8G5Mza4Qqy, head: 5643fabd35b4383bbdb0eefc2979358d33567208}
+  legal_source: "https://www.ccit.go.th/pdpa/document/law_pdpa_2562.pdf#page=11"
+  checks:
+    - "202 Bun tests passed. Isolated browser checks intercepted OAuth and showed the notice before requests from Welcome, direct login, a share entry fixture and Office. Returning-browser local state did not bypass the notice. The full policy link remained reachable."
+    - "The Lite build refused to enable Slice 37 on production without the policy details. An isolated test build included Support and the offer preview and omitted the payment page. Its notice used synthetic facts and was never uploaded."
+    - "An isolated staging SQL transaction accepted both notice versions and rolled back. Read-only production SQL found the owner role helper and pg_cron, and no Slice 37 or Stripe migration, order table, or support retention job."
+    - "The live canonical production deploy was unchanged. Privacy, Terms and Office returned 200, while Support and Payment returned 404."
+unresolved:
+  - "Supply the controller identity and publishable contact location required by Section 23, and verify the statement about backup and separate support-channel retention."
+  - "Staging still has the real new Google return and provisioning, mobile LINE and Clipboard, second-device QR, and physical Storage checks recorded in the prior checkpoint."
+  - "Production migration, recoverability spot check, protected deployment, promotion and public smoke are pending. Stripe Live remains outside this release."
+next_action:
+  action: "Fill the verified notice facts, then continue the isolated production preflight, apply only the reviewed privacy migrations, and promote the tested Lite deployment with Checkout closed."

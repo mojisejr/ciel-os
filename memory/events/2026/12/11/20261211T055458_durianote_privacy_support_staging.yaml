@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T055458_durianote_privacy_support_staging
+type: closeout
+recorded_at: "2026-12-11T05:54:58+07:00"
+recorded_by: {agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Verify the Slice 37 privacy and support review on staging.}
+outcome:
+  status: staging-review-ready
+  summary: "The staging-only build has the privacy acknowledgement, support page, feedback and Office workflow. The owner approved retention for 90 days after resolution. This is a staging review checkpoint with the remaining acceptance checks listed below."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.186"
+  slice: "37"
+  repository: {project: praneet-durianote, head: 4e8f67cec5c79444098f955d9189ffc623bc54a3, branch: codex/durianote-privacy-support-staging}
+  hq_review: {number: 111, url: "https://github.com/mojisejr/ciel-os/pull/111", observed_head: 4cd413abc37ad30639e42d8015731e1c8cfed014}
+  staging:
+    origin: "https://durianote-share-staging.vercel.app"
+    migration: "20261210223740"
+    deployment: "dpl_6oVLd1L4RD7YefDTsKxdgtS5YKR7"
+  checks:
+    - "200 product tests passed. The stage build was visually checked at 320, 390 and 1280 px and at 320 px with 200% text. Axe reported zero WCAG A/AA violations for the tested public support page and notice."
+    - "Welcome, a synthetic share, and the offer reached real Google OAuth with the staging PKCE callback; share attribution was present. Synthetic Lite and Pro sessions each acknowledged once and reopened without repeating the notice."
+    - "Guests had LINE, QR and email only. Synthetic Lite and Pro each copied their own UUID. The QR in the rendered staging screenshot decoded to the verified Praneet OA. Desktop LINE opened its web destination."
+    - "A lost response after the server accepted Feedback preserved the input. Retrying used the same request key, and Office received one record. A regular user could neither view the queue nor close the case. Computer Use searched an exact synthetic UUID, read the case, and marked it handled in Office."
+    - "The staging database transaction rehearsal tested the 91/89-day retention boundary and an open case. Erasure tested the verified-email and session-wait guard, then removed synthetic journal/photo metadata/share/reminder/acknowledgement and feedback records, leaving a control account intact. The rehearsal rolled back."
+    - "Stripe Sandbox still quotes 99 THB and links to support. No Stripe Live or production deployment was performed."
+unresolved:
+  - "An actual new Google account has not completed the return and account provisioning in this round. The three entry points were verified to the Google sign-in screen and signed-in behavior was tested with two synthetic sessions."
+  - "The physical LINE mobile chat draft and scan from a second device, plus Clipboard in the actual LINE in-app browser, still need owner device checks."
+  - "The erasure rehearsal used synthetic photo metadata and no real Storage objects. The 28B process remains the source for the physical object and token-wait checks."
+  - "Provide the publishable legal controller name and contact location. Confirm actual production payment retention and applicable retention for other external support and backups before publishing the final privacy notice."
+next_action:
+  action: "Review staging on mobile, confirm the new Google and LINE device checks, and provide the remaining privacy notice details before considering production."

@@ -1,0 +1,23 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T062121_durianote_privacy_reconciliation
+type: closeout
+recorded_at: "2026-12-13T06:21:21+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Reconcile the archived privacy release with the current wage and daily plans.}
+outcome:
+  status: historical-record-reconciled
+  summary: "Owner requested merges of #130 and #111. Preserved the privacy branch as historical evidence without replacing the current wage slice 37 or the phase 40 plan."
+evidence:
+  repository: {project: praneet-durianote, head: 43cc9111ca096a5529c2df6bf527fc26b5e161ed}
+  hq_review: {number: 111, url: https://github.com/mojisejr/ciel-os/pull/111, base: main, observed_head: 9dfa8afde132514280e6495c8ba85f5bb23e7284}
+  payment_plan_merge: 1fcea02dea98723a2ec9e1c353a0e116ebb6bd22
+  archive: workstreams/praneet-durianote-001/review/privacy-support-20261211.md
+  original_release: memory/events/2026/12/11/20261211T140526_durianote_slice37_production.yaml
+  checks:
+    - "All eight original events match 42f5ac7f byte for byte. Current product and payment plans and numbered slices unchanged relative to #130."
+    - "Product main contains the privacy release 64594e7. CIEL typecheck and 57 tests passed."
+unresolved:
+  - "No new device or production checks. Original mobile support and daily notification follow-ups retain their separate evidence."
+  - "Payment stays closed. Neither merge authorizes campaign implementation or paid checkout."
+next_action:
+  action: "Use the archived reference for historical privacy decisions and the current numbered slices for work on the active plans."
