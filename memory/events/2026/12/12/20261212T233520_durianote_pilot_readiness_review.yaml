@@ -1,0 +1,26 @@
+schema_version: ciel.event.v0.1
+id: evt_20261212T233520_durianote_pilot_readiness_review
+type: closeout
+recorded_at: "2026-12-12T23:35:20+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Assess Stripe Live readiness before a separately authorized pilot.}
+outcome:
+  status: pilot-readiness-reviewed
+  summary: "Merchant capabilities active. Production checkout remains locked. Owner decision needed before a first sale."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.14"
+  slice: "8"
+  scope: pilot_readiness_only
+  repository: {project: praneet-durianote, head: 43cc9111ca096a5529c2df6bf527fc26b5e161ed}
+  hq_review: {number: 129, url: https://github.com/mojisejr/ciel-os/pull/129, base: main, observed_head: 6b824720e68ec0d2e3fb62ff3a463ee9c6df5992}
+  review: workstreams/praneet-durianote-payment-001/review/slice8-readiness.md
+  checks:
+    - "Stripe Live showed payments, payouts, cards and PromptPay enabled. No active tasks. THB payout schedule manual with a seven-day delay."
+    - "Production had zero orders, signup to payment closed, promos inactive. Payment page 404, invalid signature 400, anonymous Office 401."
+    - "HQ typecheck and 57 tests passed. No changes to product, provider settings or production data."
+unresolved:
+  - "No approved cohort, amounts or window. No first payment or bank transfer. Existing key cannot create Checkout."
+  - "Resolve terms, mobile support, receipt and retention rules, scoped Checkout, stopping new purchases, refund and dispute follow-up before accepting money. Legacy Omise Test review remains separate."
+next_action:
+  action: "Review the proposed terms with the owner and rehearse private access in staging before requesting separate Live activation."
