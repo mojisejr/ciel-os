@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T061751_mumate_home_v3_rev28_slice31_started
+type: decision
+recorded_at: "2026-12-13T06:17:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.8: promote slices 33 and 34 closed, and start slice 31 with the popup and the pill."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner asked why the parts that work on staging are not opened at once. The agent answered that the review
+    before the release found defects in each part that reach members only once it opens, and that slice 31 fixes each
+    before it opens. The owner told the agent to promote and start slice 31. The agent pressed promote-production;
+    slices 33 and 34 go to production closed. Slice 31 starts with the Limited time popup and the pill. Slice 35 waits
+    for the owner to name who reads the reports.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.8"
+  slice: "31"
+  repository:
+    head: "98db7e3947a15b67996b1d0fc36e39e2d2370291"
+    branch: hq/20261210
+  previous: memory/events/2026/12/13/20261213T055437_mumate_home_v3_slice34_on_staging.yaml
+  promote: https://github.com/mojisejr/mumate-infra/actions/runs/49039250778
+  promote_checks:
+    - "fe 31680cc to 455c7ab carries only mootech-fe PRs 1019 and 1020; bazi stays 79d8713."
+    - "release-check.sh on staging passed for both tags; staging had run them healthy for more than a day."
+    - "Production's /api/v2/limited-offer answered no offer before the promote."
+    - "Friend requests read the friend_share table only once FRIEND_REQUESTS_OPEN is set, so migration 0047 can wait until that part opens."
+  owner_statements:
+    - "ทำไมเราไม่เอาของที่ใช้ได้ ขึ้นไปเลยอ่ะครับ ? หรือว่าผมต้องเคาะอะไรก่อน ?"
+    - "promote แล้วเริ่ม 31 ได้"
+
+unresolved:
+  - "Opening friend requests waits on two privacy behaviours for the owner to decide, and on migration 0047 on production."
+  - "Creating the ฿100 offer code on production is the owner's word, when the popup opens."
+  - "Who reads the reports each week (slice 35) is the owner's to name."
+
+next_action:
+  action: "Check production after the promote; then fix the popup's defects (countdown, Pro and bought members, the price paid, named-member opening) and put them on staging."

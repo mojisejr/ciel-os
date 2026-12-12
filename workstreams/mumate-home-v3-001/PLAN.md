@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.7
+**Plan revision:** 2.8
 **Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** proposed
@@ -217,6 +217,12 @@ The owner answered the questions that were left after the release (records 20261
 - The new-year page is the teammate's to finish. The ปีชง page waits for the planner.
 
 Slice 33 starts now. Slices 34 and 35 follow it, and slice 31 stays the last.
+
+## Revision 2.8 (owner, 2026-12-13)
+
+Slices 33 and 34 were accepted on staging. The owner asked why the parts that work on staging are not opened at once. The agent answered that the review before the release found defects in each of them that only reach members once a part opens, and that slice 31 fixes each before it opens. The owner then said: "promote แล้วเริ่ม 31 ได้".
+- The promote carries slices 33 and 34 to production closed.
+- Slice 31 starts now, with the Limited time popup and the pill first. Slice 35 waits until the owner names who reads the reports, and may be done while slice 31 runs. Slice 31 stays the last.
 
 ## Not yet sliced
 
