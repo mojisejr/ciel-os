@@ -4,7 +4,7 @@
 **State:** active
 **Execution lane:** single
 **Plan revision:** 0.6
-**Execution phase:** 5
+**Execution phase:** 6
 **Execution state:** executing
 **Parallelism:** none
 
