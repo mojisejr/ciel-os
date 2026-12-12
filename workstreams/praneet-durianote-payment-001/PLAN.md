@@ -3,7 +3,7 @@
 **Workstream:** `praneet-durianote-payment-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.11
+**Plan revision:** 0.12
 **Execution phase:** 7
 **Execution state:** executing
 **Parallelism:** none
@@ -83,3 +83,7 @@
 - [9. มอบ Pro หนึ่งปีให้ชาวสวนรุ่นแรก](slices/9.md)
 - [10. เปิดขายสาธารณะด้วยเรื่องจริงในสวน](slices/10.md)
 - [11. เลือกคลิปทดลองโฆษณาและวัดผล 90 วัน](slices/11.md)
+
+## ข้อตกลง 0.12 · ก่อนเปิดนำร่อง
+
+หลัง #126 ให้ [Slice 7](slices/7.md) จบทางลบบัญชีผู้ซื้อที่ผ่านการตรวจโดยผู้ดูแล และเตรียม Stripe Live กับ webhook แบบปิดขาย การเตรียมนี้แทนข้อจำกัดอ่านอย่างเดียวเฉพาะขอบเขตที่เจ้าของอนุญาต แยกการติดตั้งและคีย์จริงออกจากการเปิดรับเงิน ยังไม่เริ่ม [Slice 8](slices/8.md) หรือเวลาของโปรโมชัน
