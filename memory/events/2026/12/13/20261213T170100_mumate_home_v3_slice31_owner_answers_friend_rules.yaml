@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T170100_mumate_home_v3_slice31_owner_answers_friend_rules
+type: decision
+recorded_at: "2026-12-13T17:01:00+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record the owner's answers on friend reading's release, the friend birth lock, the two D9 privacy behaviours and the weekly report's readers."
+
+outcome:
+  status: owner-answer-recorded
+  summary: >-
+    A record, not a delivery. The owner chose to make friend reading ready first and open it on production together
+    with the limited-time offer, which stays open for his test account only until then. He took the agent's lean on
+    every question: an opened friend's birth is locked; friend requests count only friends who accepted and share
+    their element toward the five-element goal, and hide a pair result once that friend is removed. He and the team
+    members who can open bdash read the weekly reports (D10, slice 35). The friend reading fixes are committed on a
+    local fe branch and not yet pushed.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.8"
+  slice: "31"
+  repository:
+    head: "6cbda980e85af8f456404713c5b37d935e510ea4"
+    branch: hq/20261210
+  previous: memory/events/2026/12/13/20261213T152129_mumate_home_v3_slice31_fixes_on_production.yaml
+  product_branch: fix/friend-reading-free-gaps
+  product_commit: "829ab678"
+  decisions:
+    - "Friend reading and the limited-time offer open to everyone on production together, once friend reading is ready."
+    - "Friend birth lock: once a friend is opened (free allowance or 30 QI), the date, known time and gender cannot change; the name can. To read someone else the member adds a new friend."
+    - "D9, five-element goal: count only friends who accepted the request and share their element."
+    - "D9, pair results: a pair result already read is hidden once that friend is removed from the list."
+    - "D10, weekly reports: read by the owner and the team members who have bdash access."
+  checks:
+    - "fe fix/friend-reading-free-gaps: friend-reading-route 39 passed; a new real-postgres file (6 cases) and friend-write-db (8) passed on a throwaway copy of the testenv schema with 0041; nine mutants each reddened a test; tsc clean; lint 0 errors; gitleaks on the diff and the new file found nothing."
+    - "Full fe vitest: 4668 passed, 244 skipped, 1 failed — v1-header-upgrade-closed, a file this change does not touch, which passed 5 of 5 run on its own. Production build exit 0."
+  owner_statements:
+    - "ผมว่าคุนแก้ดูดวงเพื่อนให้พร้อมก่อน ที่ดู 30qi ใช่ป่ะ เดี๋ยวเราจะขึ้นพร้อม pop up เลย"
+    - "รายงานรายสับดาผมเป็ฯคนอ่าน แล้วก็คนในทีมที่เข้าถึง bdsash ได้เป็นคนอ่านนั่นแหละ"
+    - "AskUserQuestion: ล็อกวันเกิดหลังเปิด · นับเฉพาะที่ยอมรับ+แชร์ธาตุ · ลบเพื่อนแล้วซ่อนผล"
+
+unresolved:
+  - "The fe branch is local: pushing it needs --no-verify (verify-architecture fails on four old lines on main), which needs the owner's word this round."
+  - "A request still alive after the five-minute reservation window can overlap the one that took its reservation over: the engine's once check is not atomic, so in that narrow window a second charge or a lost reservation is possible. Not observed; the owner has not been asked to accept it."
+  - "The two D9 behaviours are decided but not built; friend requests also still need migration 0047 on production before FRIEND_REQUESTS_OPEN is set."
+  - "Friends in the app (rollback data step) and the pushes remain in slice 31."
+  - "Carried: the staging test code and offer keys stay set; bazi pdf-dev has 9 failing tests not caused by this work; GA's double page_view; hq/20261210 is unpushed."
+
+next_action:
+  action: "The owner says whether to push the fe branch with --no-verify and open its pull request; then merge, staging check, promote closed, open friend reading for his account, then open it and the offer to everyone on his word."
