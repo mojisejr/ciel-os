@@ -1,0 +1,38 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T080705_durianote_gift_8a_staging
+type: closeout
+recorded_at: "2026-12-13T08:07:05+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Exercise Pro gifts on staging before any paid bonus offer.}
+outcome:
+  status: staging-checkpoint
+  summary: "8A is available for owner testing. Office previews shared and single-use Pro gifts. Welcome and profile lead to an account and term confirmation. Gift claims are separate from sales."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "8"
+  sub_slice: "8A"
+  decision: evt_20261213T074546_durianote_gift_8a_decision
+  repository: {project: praneet-durianote, head: c49928880c5bcc6ca2c0cae4bd3053ce3c5791f0}
+  product_review: {number: 2, url: https://github.com/mojisejr/praneet-durianote/pull/2, base: main, observed_head: c49928880c5bcc6ca2c0cae4bd3053ce3c5791f0}
+  hq_review: {number: 132, url: https://github.com/mojisejr/ciel-os/pull/132, base: main, observed_head: 4f6b6c2a769865afc299c1c43d73b7c211302fd0}
+  walkthrough: workstreams/praneet-durianote-payment-001/review/gift-8a/README.md
+  staging:
+    office: https://durianote-share-staging.vercel.app/ops.html#promotions
+    preview: https://durianote-ntdtfxj71-nons-projects-2ee1d9ee.vercel.app
+    overlay: docs/gift-8a-staging.patch
+    sandbox_base: 14de154148710ad77bbcaeea8e477b387c2c4a03
+    database: "durianote-staging only. Both 20261213075000 and 20261213075600 present. Final counts 0 campaigns and 0 claims."
+  checks:
+    - "Product build and 223 tests passed. Preserved the previous sandbox Stripe UI and functions. Staging build and 233 tests passed. Reapplying the documented overlay reproduced the deployed web sources byte for byte."
+    - "Staging SQL rollback checks passed for operator access, dates, pause, cancellation, void and reissue, bound codes, account changes, repeated codes, Lite eligibility, permanent Pro, stacked terms, profile expiry and photo quota. Office counts matched and no paid order was created by gifts. First purchase remained eligible. Simulated paid renewal after gift applied once on duplicate success. Annual renewal regression passed."
+    - "Two overlapping authenticated-role transactions on the staging database competed for one slot. One claimed, one full, one grant and zero orders. Removed synthetic fixtures."
+    - "Real signed-out Chrome at staging received ready and invalid from the preview RPC. The link fragment was removed, the notice preceded Google and preview consumed nothing."
+    - "Chrome on the alias with simulated login and service replies covered Office creation, link copy, return to profile, confirmation, reopening, duplicate manual entry with Enter and counts. Checked 320, 390, 1280 and 320 with doubled text, reduced motion and 44 px targets. 28 rendered captures. HQ typecheck and 57 tests passed."
+  rollback: "Pause any opened gifts in Office. Restore the previous staging alias target durianote-aucxqpl2b-nons-projects-2ee1d9ee.vercel.app. Preserve granted terms and audit rows. Restoring the web alone does not pause claims."
+unresolved:
+  - "Owner review and real Google round trip with a test recipient on a physical phone pending. No external payment, invitation, production deployment or public sale."
+  - "The historical Stripe sandbox base remains local and differs from the private main branch. The staging overlay requires that checkout. Reconcile before any production proposal."
+  - "Office currently shows the latest 100 campaigns, 25 unused personal codes per campaign and 10 recent receipts. Do not distribute at scale before reviewing these limits."
+next_action:
+  action: "Owner tries 8A in staging, reviews product PR 2 then HQ PR 132. Obtain a separate go-ahead for 8B and its paid offer terms."
