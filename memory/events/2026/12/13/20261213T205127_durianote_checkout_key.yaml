@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T205127_durianote_checkout_key
+type: closeout
+recorded_at: "2026-12-13T20:51:27+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Prepare the private pilot while keeping all purchases disabled.}
+outcome:
+  status: checkout-credential-installed-sales-closed
+  summary: "The owner approved the restricted Checkout key separately and completed Stripe verification. Added the key to production Edge Function Secrets. No sales activation, buyer assignments, public deployment or live checkout."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.17"
+  slice: "8"
+  sub_slice: "8D-preparation"
+  preceding: evt_20261213T193316_durianote_reader_recovery
+  repository: {project: praneet-durianote, head: 525774ba0b477b4fd459ce31c6b48e545dc0904f}
+  product_review: {number: 7, url: https://github.com/mojisejr/praneet-durianote/pull/7, base: main, observed_head: 525774ba0b477b4fd459ce31c6b48e545dc0904f}
+  hq_review: {number: 137, url: https://github.com/mojisejr/ciel-os/pull/137, base: main, observed_head: 1154a61e738bff2565c127daa7306f4e6c6ee104}
+  checks:
+    - "Stripe restricted Checkout Sessions Write only. Supabase confirmed creation of STRIPE_LIVE_CHECKOUT_KEY. CLI confirmed the three live secret names. Reader and webhook credentials were left in place."
+    - "Production read-only SQL confirmed accepting, SUAN79 and SUAN69 false. No orders, PromptPay attempts, pilot windows, seats or gifts. Six closure constraints validated. Pilot action unavailable to anonymous and ordinary authenticated callers."
+    - "Eight production checks passed. Unsigned webhook returned 400, anonymous pilot and Office actions 401, legacy begin and payment page 404, welcome, offers and Office pages 200."
+unresolved:
+  - "Live session creation, settlement, webhook replay, entitlement and bank reconciliation require a separately authorized pilot. Keep six historical sandbox bills separate."
+  - "Pilot UI and notices remain under review. Owner phone check and document type and retention review are pending. Preserve the reader origin and the copy fallback for readers without JavaScript."
+next_action:
+  action: "Review both PRs and verify the closed candidate on a phone. Obtain explicit approval of the two buyers, methods, cap, time window and stop owner before any real purchase. Keep public sales and both promotions disabled."

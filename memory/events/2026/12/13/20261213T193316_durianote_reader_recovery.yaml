@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T193316_durianote_reader_recovery
+type: closeout
+recorded_at: "2026-12-13T19:33:16+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Preserve working public links on locked releases and record pilot terms.}
+outcome:
+  status: share-reader-restored
+  summary: "Owner approved a production reader configuration repair only. The existing Lite source remains public and sales are closed. Separately updated pilot review text for a first response within three business days of receipt and proof for each settled bill. Owner will check a phone. The restricted creator key is approved separately from activation."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.17"
+  slice: "8"
+  sub_slice: "8D-preparation"
+  preceding: evt_20261213T173158_durianote_pilot_preflight
+  repository: {project: praneet-durianote, head: 525774ba0b477b4fd459ce31c6b48e545dc0904f}
+  product_review: {number: 7, url: https://github.com/mojisejr/praneet-durianote/pull/7, base: main, observed_head: 525774ba0b477b4fd459ce31c6b48e545dc0904f}
+  hq_review: {number: 137, url: https://github.com/mojisejr/ciel-os/pull/137, base: main, observed_head: 2c59a47b7d56281f12137ceb12d730e379ad137d}
+  production:
+    previous: dpl_FZYWf5oXhFHZMBaEJhMjNviJWbz7
+    public: dpl_EaNE28uurTN4gHmWyLLZFoXbXrno
+    source: 43cc9111ca096a5529c2df6bf527fc26b5e161ed
+    scope: "Set production DURIANOTE_SHARE_ORIGIN to the canonical HTTPS site. No customer, campaign, database, or payment changes in this deployment. Retire older candidates without this runtime value."
+  checks:
+    - "An active reader RPC and a plain 503 from api/share-story.js identified a missing server origin. Candidate served valid link 200, malformed 404 and payment.html 404. Compared nine HTML documents and twelve renamed assets after normalizing hashes and deployment metadata."
+    - "After promotion the original URL returned 200. Local Chrome and WebKit mobile contexts rendered 20 records and eight images, comparison spanned 17 days without overflow. Suppressed visit registration. Invalid link 404. Payment page and legacy begin 404, anonymous pilot and Office 401, unsigned webhook 400."
+    - "Pilot branch only, 240 Bun tests, profile and notice fixture run at four viewport settings. CIEL typecheck and 57 tests passed."
+unresolved:
+  - "Shares without a question require JavaScript as specified in praneet-durianote-001 slice 32. AI tools may need the copy fallback. No customer link stored."
+  - "Checkout Sessions Write is authorized for the dedicated Stripe Live creator only. At checkpoint production secret names showed only reader and webhook. No buyer or window approval. Verify document type and retention with accountant, phone with owner, and live settlement after separate approval. Keep six legacy sandbox bills separate."
+next_action:
+  action: "Complete restricted credential setup with the owner. Use a fresh candidate with reader configuration and approved copy before considering a private opening. Keep public checkout and both acquisition offers closed."
