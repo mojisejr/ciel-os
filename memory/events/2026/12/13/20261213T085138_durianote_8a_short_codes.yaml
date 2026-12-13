@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T085138_durianote_8a_short_codes
+type: closeout
+recorded_at: "2026-12-13T08:51:38+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Make personal Pro gifts easy to copy and type before merging 8A.}
+outcome:
+  status: staging-checkpoint
+  summary: "Owner requested a follow-up before merging 8A. Office can copy either code or link. New personal codes use eight unambiguous symbols after DN. The profile accepts lower case and omitted dashes. Legacy codes retain their original spelling."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "8"
+  sub_slice: "8A"
+  preceding: evt_20261213T080705_durianote_gift_8a_staging
+  repository: {project: praneet-durianote, head: 0329143be4eb0060459727581aa52af9992f3d8d}
+  product_review: {number: 2, url: https://github.com/mojisejr/praneet-durianote/pull/2, base: main, observed_head: 0329143be4eb0060459727581aa52af9992f3d8d}
+  hq_review: {number: 132, url: https://github.com/mojisejr/ciel-os/pull/132, base: main, observed_head: f6dbb3df177d0d91441dbe5ead5ebc685e1220a0}
+  walkthrough: workstreams/praneet-durianote-payment-001/review/gift-8a/README.md
+  preview: https://durianote-58x32w3rw-nons-projects-2ee1d9ee.vercel.app
+  office: https://durianote-share-staging.vercel.app/ops.html#promotions
+  checks:
+    - "Both builds succeeded. Product tests 224/224 and staging tests 234/234. Sandbox archive plus the documented overlay reproduced the deployed web sources."
+    - "Staging migration 20261213084700 rehearsed in rollback then applied. Gift and renewal SQL passed, including short and legacy formats, reference, ambiguity, 8 account or 20 guest misses in 10 minutes, isolation and timeout. Counts before and after were one campaign, one code and no claims."
+    - "Chrome visited staging with short dashless and legacy synthetic vouchers. Both preview RPCs returned ready and reached the Google notice without a claim. Fixtures removed."
+    - "Simulated signed-in sessions and service replies exercised both clipboard values, denied clipboard fallback, hidden personal code on reopen, manual check with Enter and no overflow or undersized targets at 320, 390, 1280 and doubled text at 320."
+  rollback: "Pause distribution before reverting the staging alias. The previous UI cannot read short codes. Keep the new database reader, existing hashes and grants."
+unresolved:
+  - "Personal codes are shown once. Use the retained link or void an unused voucher and issue another if lost. The Office list limits and local Stripe sandbox baseline from the preceding checkpoint still apply."
+  - "Real Google return and physical device review pending. No production change, merge or live sale."
+next_action:
+  action: "Owner tests the copy buttons and manual entry on staging, then reviews product PR 2 before CIEL PR 132. 8B is separate."
