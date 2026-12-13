@@ -1,0 +1,33 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T052619_durianote_closed_pilot_release
+type: closeout
+recorded_at: "2026-12-14T05:26:19+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Publish the reviewed pilot build with purchases disabled and check the public experience.}
+outcome:
+  status: pilot-web-released-sales-closed
+  summary: "The owner approved deployment and verification. Published the merged web build with notice 37.2, preserving Lite, the public reader and all payment locks. No database migration, key change, invitation, gift, checkout or campaign activation."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.17"
+  slice: "8"
+  sub_slice: "8D-preparation"
+  preceding: evt_20261213T205127_durianote_checkout_key
+  repository: {project: praneet-durianote, head: aef579c6ec03f62188073482b6a19be1032df9b9}
+  integrated: {product_pr: 7, hq_pr: 137, hq_main: 5f2360e0310c67bf7c841829aaa0cfebe4d59f9f}
+  hq_review: {number: 138, url: https://github.com/mojisejr/ciel-os/pull/138, base: main, observed_head: c34e665f267564924b6d0cdac70ec4d24a9e829b}
+  production:
+    rollback: dpl_EaNE28uurTN4gHmWyLLZFoXbXrno
+    public: dpl_2kYJecCzULBW16BazzeVFNQpSipE
+    build: "Clean product main archive. Preserved the public Lite settings and added VITE_PRO_PILOT only. Staged with skip-domain and promoted the same build."
+  checks:
+    - "240 product tests passed. Candidate HTTP checks included a valid reader, invalid link, disabled payment page and protected Office endpoint. Candidate browser checks used the candidate shell because the reader function retrieves its shell from the canonical domain, which still served the earlier release."
+    - "Mocked private profile, bills, code confirmation and help with candidate assets in Chrome and WebKit at 320, 390, 1280 and 321 with enlarged text. Mock Office checks passed at 320, 390 and 1280. No customer session or real bill."
+    - "Production domain matched the promoted deployment, nine HTML files, 37 script and style assets and the service worker. Chrome at 390 and WebKit at 320 loaded the live share with 20 records, eight images, photo expansion and 17-day comparison. Suppressed visit tracking. Invalid link returned 404."
+    - "On the canonical site both browsers reached the disabled 99 baht offer from Welcome, payment terms, privacy, support and Office shell. The pre-login notice included Stripe and cancelled before Google. No payment page even via direct link. Anonymous Office panel, pilot and live actions returned 401. Unsigned webhook returned 400, legacy begin returned 404."
+    - "Production read-only SQL before and after matched at 20261213103500 with six validated constraints, zero orders, attempts, windows, buyers and gifts. Accepting, SUAN79 and SUAN69 all false."
+unresolved:
+  - "Simulated phone sizes only. The owner will check a physical phone. Confirm receipt type, retention and delivery process before charging. Keep historical sandbox bills separate."
+  - "Live checkout, duplicate webhook handling on paid bills, Pro grants, buyer gifts and bank reconciliation await a separately authorized pilot. Shares without a question still require JavaScript."
+next_action:
+  action: "Collect two consenting Lite buyers privately. Verify accounts and obtain explicit approval for one card and one PromptPay purchase at 99 baht each, 198 baht total, a Bangkok window of at most 48 hours and a stop owner. Keep all sales and promotions off pending that approval."
