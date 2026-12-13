@@ -1,0 +1,27 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T144300_durianote_sandbox_walk
+type: closeout
+recorded_at: "2026-12-13T14:43:00+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Prepare one owner-led promotion walk on staging.}
+outcome:
+  status: staging-walkthrough-prepared
+  summary: "Owner selected temporary Lite for one previously gifted, unpaid test account. Kept Office access, journals, claims and prior invoices. Staging intake still paused. Only a single SUAN79 test order may be created for the selected buyer when the conflicting offer is paused and the owner starts the sandbox."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.16"
+  slice: "8"
+  sub_slice: "8C+"
+  preceding: evt_20261213T141010_durianote_promo_stage
+  repository: {project: praneet-durianote, head: 36120bc8bf13f8d55075af13e735551f2549c974}
+  product_review: {number: 5, url: https://github.com/mojisejr/praneet-durianote/pull/5, base: main, observed_head: 36120bc8bf13f8d55075af13e735551f2549c974}
+  hq_review: {number: 135, url: https://github.com/mojisejr/ciel-os/pull/135, base: main, observed_head: 8d5e4db622caadc791c7a2a51da5681d09bd770f}
+  preview: https://durianote-qj86xa9bh-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - "Restored twelve staging tables to local PostgreSQL and matched row counts. Scoped recovery archive and restore-walk.sql in owner-controlled Durianote Recovery storage. Normal Sandbox UI from the same three overlays. 244 tests passed and served bundles matched."
+    - "Time-limited staging-only overrides of pilot_gate, check_launch_gate and pilot_status use private office_walk_1213. The spent slots remain intact. Tested owner access, Lite profile, competing offer, unrelated account and regular price denial, single 79 order and retry, original functions and gift restoration in rollback before and after setup. No new Stripe checkout initiated."
+    - "Active cron job dn-office-walk-stop every five minutes restores prior database functions and original gift end and closes intake after 2026-12-14 14:42:23 Bangkok. Private cutoff rejects new starts independently. Four prior SUAN79 settlements total THB 316, two via Reel 01."
+unresolved:
+  - "Owner has not completed the browser walkthrough or issued the new test order. The server limits this review to SUAN79 despite other choices in the sandbox UI. No Live approval."
+next_action:
+  action: "Walk through conflict, pause SUAN11, verify SUAN79, enable test intake, copy Facebook Reel 01, use the selected Lite buyer for Sandbox, reconcile, pause and restore. Check gift and original function fingerprints and return staging alias to the prior 8C+ preview after the walk or cutoff."
