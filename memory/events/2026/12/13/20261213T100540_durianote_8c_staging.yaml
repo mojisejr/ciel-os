@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T100540_durianote_8c_staging
+type: closeout
+recorded_at: "2026-12-13T10:05:40+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Prove restricted intake and independent settlement on staging.}
+outcome:
+  status: staging-checkpoint
+  summary: "8A and 8B reached both main branches and the four merged topic branches were removed. The 8C staging round has two settled invoices, THB 198 total and intake paused. Production and Live remain closed."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.15"
+  slice: "8"
+  sub_slice: "8C"
+  preceding: evt_20261213T094936_durianote_8c_decision
+  repository: {project: praneet-durianote, head: 7dc8dda53e67735e6de28fdeb5a6bc86d506746a}
+  product_review: {number: 4, url: https://github.com/mojisejr/praneet-durianote/pull/4, base: main, observed_head: 7dc8dda53e67735e6de28fdeb5a6bc86d506746a}
+  hq_review: {number: 134, url: https://github.com/mojisejr/ciel-os/pull/134, base: main, observed_head: b65b5a37ef968e60dfc5244d33877189f8cf4f8d}
+  walkthrough: workstreams/praneet-durianote-payment-001/review/pilot-8c/README.md
+  preview: https://durianote-4xjfhbruf-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - "Migration 20261213095100 on staging. Backed up billing schema and eight affected tables outside Git, verified archive hashes, restored table definitions and data into isolated PostgreSQL 17 without provider-specific pg_attver settings. All eight counts matched, including 36 orders and 38 attempts. All six prior pending invoices remained pending."
+    - "Rollback SQL passed before and after applying. Two synthetic invitees, one outside buyer. Account switch, direct API attempts, annual, promo, pause, cutoff, quota, repeat and pending settlement exercised. A pre-Stripe legacy order with test=false was verified by its Omise test charge prefix and left untouched."
+    - "Stripe hosted Sandbox Checkout. Browser returns intercepted before app refresh. Card and simulated PromptPay each settled once while paused, with Pro through 13 Jan 2027. Resumed the same PromptPay session after a browser harness interruption, briefly re-enabling only the two invited accounts. Read-only pilot-observe.sql verified THB 198, two attempts, no duplicate. SUAN11 unused."
+    - "Chrome mobile emulation showed Lite after denial. Outside account added a garden, saved and reopened a note, confirmed QR rendering, LINE destination and clipboard value. Privileged aggregate RPC exercised under operator role. Office UI used a simulated sign-in with those totals. Responsive checks at 320, 390, 1280 and 320 with doubled text included opened controls and the notice."
+    - "Rebuilt sandbox web sources from the product archive and two review patches. Web tree and Office handler matched deployed sources. Product tests 227, sandbox 239, Deno 23 including closed Live boundary. Both builds passed. No new advisor hit naming pilot objects. Public offer still showed coming soon and payment.html returned 404."
+  rollback: "Keep intake paused, poll and reconcile existing invoices and keep the webhook and ledger intact. The 8B alias alone cannot restore normal sandbox sales. See product docs/pilot-8c.md."
+unresolved:
+  - "No physical iPhone connected. Google account selection, in-device checkout and history, owner Office login and LINE handoff or QR scan are pending. Synthetic staging sessions used test journals. Both rehearsal slots are spent."
+  - "Only a scoped staging restore was done. No new production backup or restore. The existing closed Live handler is for verification only. Review minimum creator access, evidence retention and pilot conditions before 8D."
+next_action:
+  action: "Review product 4 and CIEL 134. Verify the mobile checklist and arrange a separate device rehearsal. Obtain explicit approval of invitees, offer, time and cap before any live pilot."
