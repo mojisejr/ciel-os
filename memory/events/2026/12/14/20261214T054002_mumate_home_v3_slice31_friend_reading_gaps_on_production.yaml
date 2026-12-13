@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T054002_mumate_home_v3_slice31_friend_reading_gaps_on_production
+type: decision
+recorded_at: "2026-12-14T05:40:02+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record friend reading's two free-reading gaps fixed, checked on staging and promoted, still closed on production."
+
+outcome:
+  status: owner-answer-recorded
+  summary: >-
+    A record, not a delivery. On the owner's word the agent pushed mootech-fe PR 1024, the owner merged it, the agent
+    checked it on staging with the owner's signed-in test account, and promoted it on his word. A friend whose payment
+    is still running is no longer read as opened, and an opened friend's birth is locked while the name can change.
+    Members see no change: friend reading is still closed on production and the offer is still open for the owner's
+    test account only.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.8"
+  slice: "31"
+  repository:
+    head: "6632f13047b11bab549e66cd79238944f5f17e57"
+    branch: hq/20261210
+  previous: memory/events/2026/12/13/20261213T170100_mumate_home_v3_slice31_owner_answers_friend_rules.yaml
+  pull_requests:
+    - "https://github.com/mojisejr/mootech-fe/pull/1024"
+  product_head: "a6aa03f27e60bd64852feaf1fd43b3740b99438f"
+  engine_head: "c206ea3cce8bd523f59f4bb57704b63a4ddded4f"
+  checks:
+    - "Before the PR: the new real-database test file passed 6 of 6, the route tests 39, nine deliberate code breaks each turned a test red, tsc clean, build exit 0; the full suite had one failure in an untouched file that passed 5 of 5 alone."
+    - "Staging, owner's test account: an opened friend's birth and gender edits answered 409 opened, a name edit answered 200 and was put back; an unopened friend's birth edit answered 200 and was put back; every field matched its value before the check."
+    - "Staging, a pending reservation inserted by hand for one unopened friend: the plan read 30 QI, opening answered 409 plan changed with no reading and the QI balance unchanged, a birth edit was refused; the row was deleted and the friend read as included again."
+    - "Not checked live: two truly simultaneous paid opens, which would have used up the test account's remaining included readings, and the Thai lock message on screen (covered by a unit test)."
+    - "The first promote run stopped at its gate because staging had run the new build for only 6 of the required 10 minutes; it changed nothing. The second run succeeded with 0 5xx of 106 requests in the five-minute watch."
+    - "Production after the promote: fe a6aa03f, bazi c206ea3, both healthy; FRIEND_READING_ENABLED, FRIEND_REQUESTS_OPEN and IN_APP_FRIENDS_OPEN unset; LIMITED_OFFER_OPEN holds one member id."
+  owner_statements:
+    - "Push and open PR"
+    - "Merged, check staging ได้เลย"
+    - "Promote"
+
+unresolved:
+  - "Before friend reading opens on production, the agent must confirm friend_reading_slot exists in the production database; not checked."
+  - "Opening friend reading and the offer to everyone together, and resetting the offer code's end to that day plus 14 days, wait for the owner's word; the owner's account tries friend reading on production first."
+  - "A narrow double charge remains possible when a request stalls past 5 minutes and then finishes while a new one runs; not observed, and the owner has not been asked to accept it."
+  - "The two D9 decisions (count only accepted, sharing friends; hide a pair result once the friend is removed) are recorded and not built; migration 0047 must run on production before FRIEND_REQUESTS_OPEN."
+  - "The throwaway local database mumate_fr31 can now be dropped."
+  - "The staging test code and offer keys stay set; HQ is unpushed."
+
+next_action:
+  action: "On the owner's word, confirm friend_reading_slot on production and set FRIEND_READING_ENABLED to his id so he can try friend reading there."
