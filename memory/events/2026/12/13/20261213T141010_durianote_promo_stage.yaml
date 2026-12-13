@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T141010_durianote_promo_stage
+type: closeout
+recorded_at: "2026-12-13T14:10:10+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Validate the promotion office on staging without opening intake.}
+outcome:
+  status: staging-checkpoint
+  summary: "Owner approved staging only. Applied placement migration and assigned the closed sandbox preview to the staging alias. Existing SUAN79 and SUAN11 schedules overlap and remain unchanged for comparison. No homepage placement. No new invoices or active sales."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.16"
+  slice: "8"
+  sub_slice: "8C+"
+  preceding: evt_20261213T134220_durianote_promotion_review
+  repository: {project: praneet-durianote, head: 36120bc8bf13f8d55075af13e735551f2549c974}
+  product_review: {number: 5, url: https://github.com/mojisejr/praneet-durianote/pull/5, base: main, observed_head: 36120bc8bf13f8d55075af13e735551f2549c974}
+  hq_review: {number: 135, url: https://github.com/mojisejr/ciel-os/pull/135, base: main, observed_head: f5b045bd5cf11e72c116855c2189485cd49a2283}
+  preview: https://durianote-egqao0pqx-nons-projects-2ee1d9ee.vercel.app
+  office: https://durianote-share-staging.vercel.app/ops.html#promotions
+  checks:
+    - "Scoped schema and ten table dumps retained in owner recovery storage. SHA256 checks passed. Table definitions and data restored to isolated PostgreSQL 17 without provider pg_attver attributes. Ten counts matched."
+    - "Rehearsed 20261213132500 in rollback then installed on staging. Before and after, transactional operator tests covered create, pause, resume, gift close, medium reports, blocked legacy featured toggle, conflicting monthly offers in both directions and pilot write denial. No test codes persisted. Existing 38 orders, 40 attempts and six pending unchanged. pilot-observe.sql confirmed two prior Sandbox settlements, THB 198 total, paused."
+    - "244 overlay tests passed and Vercel preview built. Staging HTML matched with preview script appended and Office bundles matched. Anonymous panel and operator RPCs returned 401. Public status was pilot with intake and discounts off and no featured offer. No advisor finding naming the new objects."
+    - "Isolated UI test of the built assets using a simulated session and redacted operator aggregates. Search, filters, conflict and create controls, six media links for each of three campaigns, copy, reports and disabled pilot controls passed. No measured overflow on the list at 320, 360, 393, 430, 768 and 1280 or doubled text at 320."
+  rollback: "Return only the staging alias to the prior 8C preview referenced in evt_20261213T100540_durianote_8c_staging. Preserve the placement guards, paused intake and all existing orders."
+unresolved:
+  - "Owner Chrome stopped at privacy acknowledgement. Owner sign-in UI and physical phone remain to be verified. Public checkout and homepage scheduling stay blocked in the pilot. Switching and active homepage scheduling were tested locally only."
+  - "Keep the two overlapping plans dormant. Decide which monthly offer to keep before any opening. Remaining device, recovery, creator access and separate Live approvals from 8C still apply."
+next_action:
+  action: "Owner review on staging. Leave intake paused. Obtain owner decision before changing schedules, issuing codes or starting 8D."

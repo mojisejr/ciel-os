@@ -1,0 +1,26 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T151615_durianote_promotion_manager
+type: closeout
+recorded_at: "2026-12-13T15:16:15+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Resume Step 03 with complete promotion terms and controls in Office.}
+outcome:
+  status: staging-editor-review
+  summary: "Owner confirmed the management redesign after the old form obscured terms and quotas. A single Manage action now shows the offer, saved status, usage and appropriate controls for discounts, bonuses and gifts. The order gate is separate. Scoped to the preview."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.16"
+  slice: "8"
+  sub_slice: "8C+"
+  preceding: evt_20261213T144300_durianote_sandbox_walk
+  repository: {project: praneet-durianote, head: 410bb4d52a3814f00c4642654034b3be1a9397e4}
+  product_review: {number: 5, url: https://github.com/mojisejr/praneet-durianote/pull/5, base: main, observed_head: 410bb4d52a3814f00c4642654034b3be1a9397e4}
+  hq_review: {number: 135, url: https://github.com/mojisejr/ciel-os/pull/135, base: main, observed_head: bb0cfbe7332c2bab9b0e210c12d5a016811bc19f}
+  preview: https://durianote-1tg8jr5jp-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - "234 default tests and 246 overlay tests passed. Both builds passed. Local Chrome reviewed both discounts, monthly bonus and gift at seven widths from 320 to 1280 and doubled text at 320. Simulated saves verified reasons, retained precision, gate isolation, Lite-only gifts and conflict blocks in both directions."
+    - "Staging alias served matching Office bundles. Anonymous panel returned 401. Authenticated Chrome opened both discounts, paused SUAN11 and an individual Lite-only gift. SUAN79 showed 200 total, 4 paid, 0 reserved, 196 remaining, ending before 31 December 2026 00:50 Bangkok. Saved controls matched read-only staging checks."
+unresolved:
+  - "Owner Step 03 review and the single-buyer test remain pending. No campaign mutation, intake change, test invoice or production action in this update. Mobile widths simulated."
+next_action:
+  action: "Resume at SUAN79 Manage. Confirm with owner before proceeding to intake. The existing buyer trial expires on 14 December 2026 at 14:42:23 Bangkok. Follow the preceding event for reconciliation, gift and function restoration checks and staging alias return."

@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T134220_durianote_promotion_review
+type: closeout
+recorded_at: "2026-12-13T13:42:20+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: Review social offers and prevent competing monthly promotions.}
+outcome:
+  status: local-review-checkpoint
+  summary: "Prepared the Office sandbox integration, channel links, comparison, explicit code replacement and single-slot planner for review. Standard direct pricing. No staging or production change, no campaigns issued or activated."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.16"
+  slice: "8"
+  sub_slice: "8C+"
+  preceding: evt_20261213T132500_durianote_social_office
+  repository: {project: praneet-durianote, head: 36120bc8bf13f8d55075af13e735551f2549c974}
+  product_review: {number: 5, url: https://github.com/mojisejr/praneet-durianote/pull/5, base: main, observed_head: 36120bc8bf13f8d55075af13e735551f2549c974}
+  hq_review: {number: 135, url: https://github.com/mojisejr/ciel-os/pull/135, base: main, observed_head: 6e5ec57f5bcf9bcac0aa0df3732d925a2b0b2251}
+  walkthrough: docs/promotion-office.md
+  checks:
+    - "232 product tests passed. Reconstructed three sandbox overlays from the index. The web sources matched the UI run, 244 tests and the closed-pilot preview build passed."
+    - "Chrome with synthetic identities and mocked RPCs. Checked list, create, copy, results, intake isolation, conflict, read failure and retry, explicit social priority, annual direct offer, cancel and confirm switch. No observed overflow at 320, 360, 393, 430, 768 or 1280. Included 320 with doubled text. List at 393 passed token, axe and computed gates."
+    - "PostgreSQL 17 local synthetic dependencies. Checked operator denial, pilot restriction, overlapping and adjacent slots, removal, quota fallback, gift exclusion and stale writes. Two concurrent connections attempting to resume different monthly offers left one enabled and the other rejected."
+  rollback: "The overlays are opt-in. Keep the existing 8C deployment and paused intake. There was no remote migration."
+unresolved:
+  - "The new UI and placement migration still require approval for staging, snapshot, existing offer checks and real operator verification. Six predefined media keys. The campaign review with the owner is procedural."
+  - "8C remains paused with both rehearsal slots spent per the preceding 8C record. Device, Google, history, LINE and operator checks, recovery and minimum Live access remain before a separately authorized pilot. No dates, paid gift terms or recipients approved."
+next_action:
+  action: "Review both PRs and obtain separate staging approval. Keep the pilot closed. Review actual channel prices with the owner before any publication."
