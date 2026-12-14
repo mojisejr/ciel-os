@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T114542_mumate_home_v3_slice36_on_staging
+type: closeout
+recorded_at: "2026-12-14T11:45:42+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 36: the friend page as in Figma friends-02-detail, with design C before a reading is opened."
+
+outcome:
+  status: on-staging-awaiting-owner-check
+  slice: "36"
+  summary: >-
+    The friend page now uses the ดวงฉัน layout: the blue card with the character and four skill bars, the match
+    card, the pair readings, ทำนายพื้นฐาน, the invite card, removing the friend and sharing. Before opening, the unlock
+    card sits in the blue card with a list of what the full reading holds, and nothing of the reading is sent. The
+    owner merged mootech-fe PR 1025 and staging runs it. The agent checked it there with the owner's staging
+    account. The owner has not checked it yet, so this records the slice on staging and does not deliver it.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.9"
+  slice: "36"
+  repository:
+    head: "f20eeac59944be22fc430ff15dfa8a5fcdcb3ff3"
+    branch: hq/20261210
+  decision: memory/events/2026/12/14/20261214T105232_mumate_home_v3_rev29_slice36_started.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1025
+    merge_commit: f7ea54cf431749cb86946a381b743cf31f3f4f4b
+    base: main
+  checks:
+    - "npm test 4,675 passed and 0 failed; lint 0 errors; tsc clean; build and its secret check passed; gitleaks found nothing in the diff."
+    - "Seven mutants each turned a test red, among them a quote carrying a skill score, domain-power's pillar basis passed on, and an in-app friend given a day-pillar character."
+    - "The push used --no-verify on the owner's word: verify-architecture fails on the same four lines already on main."
+  staging: "deploy-history shows fe f7ea54cf deployed by staging-follow at 2026-12-14T04:43:59Z; mumate-fe-1 is healthy. FRIEND_READING_ENABLED is on for everyone on staging."
+  staging_checks:
+    - "A friend not yet opened: the blue card holds the unlock card with the Plus allowance (1 of 3 used) and a free button; the list of what the reading holds is shown; no skill bars and no reading on the page. The match card shows 62 percent. The pair cards, invite card, remove link and share button follow in Figma's order. Nothing was pressed."
+    - "The friend already opened: pressing the button read it again for free (ดูซ้ำฟรี — ไม่หักชี). The page shows the friend's own character with three element icons, the tagline, four skill bars with grades and ⭐ จุดแข็ง, then personality, habit, love, work, อาชีพเด่น and two cautions, with no raw ** on the page."
+    - "The remove sheet opened with the friend's name and was cancelled; nothing was deleted."
+    - "Share answered failed in the browser pane, which has no Web Share and refuses clipboard writes. Sharing calls the same shareAsInvite the other pages use, so it is unchecked on a phone."
+  owner_statements:
+    - "Push --no-verify"
+    - "Merged now!"
+
+unresolved:
+  - "The owner checks the friend page on staging beside Figma, including sharing from a phone."
+  - "The pair cards show no price: the pair reading runs on the compatibility quota, not a QI price. This differs from what the agent told the owner before the slice started (30 QI)."
+  - "New copy for the owner to check: the share text, the unlock list, and the remove sheet's line. The remove line says the reading disappears from the list. An opened friend's free allowance is not given back when that friend is removed."
+  - "No in-app friend exists on the owner's staging account, so the in-app view is covered by tests only."
+  - "The caution summary shared with ดวงฉัน can leave a fragment that names pillar characters, for example a six-combine note with two branch characters. It is not a bold label, so an in-app friend sees it too. This was true of the earlier page as well."
+  - "Opening friend reading and the offer to everyone stays in slice 31, after slice 36 is on production."
+  - "The narrow double-charge window is still not accepted by the owner; D9 is not built and migration 0047 must run before FRIEND_REQUESTS_OPEN."
+  - "HQ is unpushed."
+
+next_action:
+  action: "The owner checks the friend page on staging; on his word, promote to production and record slice 36's delivery."
