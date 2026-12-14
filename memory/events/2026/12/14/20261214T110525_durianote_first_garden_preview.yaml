@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T110525_durianote_first_garden_preview
+type: closeout
+recorded_at: "2026-12-14T11:05:25+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Guide a first-time Lite visitor to a named garden ready for a first note.}
+outcome:
+  status: staging-checkpoint
+  summary: "41A is staged for a guided user walkthrough. The Welcome page distinguishes free entry and the example. The new notebook prioritizes naming a garden, then shows its name and opens work selection. Owner acceptance is pending."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.191"
+  slice: "41"
+  sub_slice: "41A"
+  preceding: evt_20261214T105701_durianote_41a_staging
+  repository: {project: praneet-durianote, head: 392411b01970e1133891af89d2174665c68aed75}
+  product_review: {number: 8, url: https://github.com/mojisejr/praneet-durianote/pull/8, base: main, observed_head: 392411b01970e1133891af89d2174665c68aed75}
+  hq_review: {number: 140, url: https://github.com/mojisejr/ciel-os/pull/140, base: main, observed_head: a86775773463abd603f5f14b9f485a8a6f898b69}
+  staging: https://durianote-share-staging.vercel.app/welcome.html
+  preview: https://durianote-ojawp5pnz-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - "CIEL check passed with 57 tests. App build and 242 tests passed. Sandbox build and 248 tests passed. Compared changes in six web files against the 410bb4d staging base with sandbox-8b-base, pilot-8c and promotion-office patches, retaining the sandbox renewal shortcut."
+    - "Verified preview Supabase target and pilot=true, accepting=false before alias assignment. Welcome, Office and offer returned 200. Production still resolves to dpl_2kYJecCzULBW16BazzeVFNQpSipE. No change to production, database or sale controls."
+    - "Staged Welcome at 393x852 passed six tokens, axe, spacing, typography and touch checks. Chrome at 390 and 1280 and WebKit at 320 with doubled root font completed the route without measured horizontal overflow. Checked campaign parameters, return, pre-Google notice and cancellation."
+    - "Simulated Lite session and intercepted writes on staging assets. Cancel and blank name made no writes. Retry retained the long name. Double submission made one plot write. Reload and first-work used its ID. Unit tests cover returning, hidden, multiple and read-only gardens."
+  rollback: "Reassign only the staging alias to durianote-kr5nst91f-nons-projects-2ee1d9ee.vercel.app if needed."
+unresolved:
+  - "Real Google sign-in, device keyboard and persistence with an owner-chosen new staging account await review. This is not evidence of real grower adoption."
+  - "A deliberately invalid share query returned 503 before and after the alias switch. No valid share tested in 41A. Check separately before a share trial."
+  - "41B–D and production require separate approval. Payment 8D stays paused and sales closed."
+next_action:
+  action: "Guide the owner through 41A step 01 on mobile. Ask where they would start their own notebook or view a sample, then wait for the response."
