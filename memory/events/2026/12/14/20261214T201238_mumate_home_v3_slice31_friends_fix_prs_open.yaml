@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T201238_mumate_home_v3_slice31_friends_fix_prs_open
+type: closeout
+recorded_at: "2026-12-14T20:12:38+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 31 part 3: the fixes and D9 rules before friends in the app and friend requests open, as pull requests, and migration 0047 on production."
+
+outcome:
+  status: prs-open-awaiting-owner-merge
+  summary: >-
+    mootech-fe#1026 makes the friend routes send no member friend's birth province or account dates, never the row's
+    copy of a gone friend's birth, stops offering accounts deleted or paused in the engine, skips a hidden friend in
+    "opened today", makes two quick picks one row, hides a removed friend's pair result (D9) and adds the approved
+    remove-sheet line. bazi-sft-dataset#94 counts the five-element goal only from friends who accepted and share their
+    element once FRIEND_REQUESTS_OPEN is on (D9). Migration 0047 ran on production (friend_share, 0 rows); nothing
+    reads it until the switch is set. No switch was changed.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.11"
+  slice: "31"
+  repository:
+    head: "0b6cd69dbd1457669317bb7287bd7d4863458a26"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T195412_mumate_home_v3_rev211_friends_open_with_requests.yaml
+  pull_requests:
+    - "mootech-fe#1026 fix/in-app-friends-open 519a1fc8, base main"
+    - "bazi-sft-dataset#94 fix/element-goal-accepted-friends 8e6a870, base pdf-dev"
+  checks:
+    - "fe scripts/in-app-friends-open-db.test.ts: 6 cases on a throwaway postgres (testenv schema plus 0041-0047), with production's switches; ten mutants each turned it red."
+    - "fe full suite as the gate runs it: 4,675 passed, 250 skipped, 1 failed (v1-header-upgrade-closed, known flaky, 3 of 3 alone)."
+    - "fe friend database files on a seeded private copy: all pass; six payment/discount/consent/membership files fail the same way on main's code there, so environmental."
+    - "fe release-review-fixes R3 now expects 404 for a removed friend's pair result, because D9 replaced 'the reading stays'."
+    - "fe lint 0 errors on changed files, tsc clean, build exit 0 with the VAPID check; gitleaks no leaks; pushed with --no-verify on the owner's approval."
+    - "bazi tests/element-goal-friends-pg.test.ts: 7 passed; six mutants red; tsc clean; eslint clean; guide-missions and referral-route 10 passed."
+    - "Production 0047: dry run, then --commit; friend_share and idx_friend_share_member present, 0 rows."
+    - "The shared local test postgres crashed twice on CREATE DATABASE and recovered by itself; the agent stopped using it and ran a private instance in the scratchpad."
+
+unresolved:
+  - "The bazi switch FRIEND_REQUESTS_OPEN is new: on staging it must be set to on after #94 deploys (fe treats unset as open there); on production it is set with the fe one."
+  - "Once requests open, members whose invitees have not accepted see fewer elements on the goal until they do; bonuses already paid stay."
+  - "Friends in the app and friend requests will not be seen with a real pair before they open."
+  - "promo_offer_buy and friend_reading_open are not yet key events in GA."
+  - "HQ is unpushed."
+
+next_action:
+  action: "The owner merges mootech-fe#1026 and bazi-sft-dataset#94; then the agent checks staging, promotes, and sets IN_APP_FRIENDS_OPEN and FRIEND_REQUESTS_OPEN to on."
