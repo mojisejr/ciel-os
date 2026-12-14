@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T195419_durianote_41bc_walkthrough
+type: closeout
+recorded_at: "2026-12-14T19:54:19+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Close the owner walkthrough of entry confirmation and recovery on staging.}
+outcome:
+  status: staging-walkthrough-closed
+  summary: "Owner completed steps 01–09 for 41B and 41C. The submitted note recovered after reconnect and reload, the saved entry appeared once, both photos persisted and the wage balance matched. Slice 41D remains open for a separate decision."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.193"
+  slice: "41"
+  sub_slice: "41B–41C"
+  preceding: evt_20261214T125411_durianote_confirm_retry_stage
+  repository: {project: praneet-durianote, head: 2ee83d8163e448427516ea2ceed891c1930810cb}
+  product_review: {number: 9, url: https://github.com/mojisejr/praneet-durianote/pull/9, base: main, observed_head: 2ee83d8163e448427516ea2ceed891c1930810cb}
+  hq_review: {number: 141, url: https://github.com/mojisejr/ciel-os/pull/141, base: main, observed_head: 73ca6f059b278bd3944fb2fa2e2a1ba2bd6ef8c5}
+  staging: https://durianote-share-staging.vercel.app/
+  owner_walkthrough:
+    - "01–04. Verified garden and date, reviewed water quantity per zone with start time omitted, returned to edit before confirmation, saved and checked the timeline."
+    - "05–07. Owner saw the offline warning, reconnected, refreshed the same tab, resumed the intact draft, saved and confirmed the draft was gone and the entry was unique."
+    - "08–09. Two attached images opened enlarged and survived reload. Owner recorded wages against the saved job and confirmed the payable balance and absence of duplicate work."
+  checks:
+    - "Staging alias remained on the reviewed preview dpl_HWFTD3K9LWoAcKLwWwK5fohuGC6c. Product 251 tests and sandbox 257 tests passed again. Earlier simulated failure cases are recorded in the preceding checkpoint."
+    - "41D planning only. Product supabase/migrations/20261128224250_office_retention.sql and web/ops-retention.js separate activation during signup days 0–6 from return on days 1–7 or 1–30 after first write. Office owners and example.invalid users are excluded. Staging counts have not been reconciled."
+unresolved:
+  - "Recovery covers submitted new drafts for up to 24 hours in the same tab, account and journal when session storage is available. Reconnect before reload. Unsent photos stay in memory. Partial upload and lost acknowledgement were simulated."
+  - "Use the verified sandbox overlay for staging because historical patches drifted. The previously observed response for an invalid share link is separate. Keep production and payment intake unchanged."
+  - "41D, real grower observation and production approval remain separate. No user data reset or new tracking at closeout."
+next_action:
+  action: "Review product 9 and HQ 141 for owner merge. On approval for 41D, compare Office with eligible non-buyer test accounts and repeat first-use and returning Lite and Pro paths before offering a release decision."

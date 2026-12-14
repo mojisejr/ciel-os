@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T125411_durianote_confirm_retry_stage
+type: closeout
+recorded_at: "2026-12-14T12:54:11+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Offer 41B and 41C for a guided owner review on staging.}
+outcome:
+  status: staging-checkpoint
+  summary: "Merged 41A product 8 and HQ 140. Staged confirmation details and interrupted-entry recovery. Kept owner data for the returning grower path. No database reset, production release or payment change."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.193"
+  slice: "41"
+  sub_slice: "41B–41C"
+  preceding: evt_20261214T124305_durianote_entry_recovery
+  repository: {project: praneet-durianote, head: 2ee83d8163e448427516ea2ceed891c1930810cb}
+  product_review: {number: 9, url: https://github.com/mojisejr/praneet-durianote/pull/9, base: main, observed_head: 2ee83d8163e448427516ea2ceed891c1930810cb}
+  hq_review: {number: 141, url: https://github.com/mojisejr/ciel-os/pull/141, base: main, observed_head: 6e0cb7a59391095e99441114e974c5c133262628}
+  staging: https://durianote-share-staging.vercel.app/
+  preview: https://durianote-o8rljoxzi-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - "CIEL typecheck and 57 tests passed. Product build and 251 tests passed. Prior 41A sandbox overlay plus the scoped app changes built with 257 tests passing. Confirmed preview backend and normalized app and journal bundles before moving the staging alias."
+    - "After alias switch, Welcome, Office and offer returned 200. Staging sale status pilot true and accepting false. Production unchanged at dpl_2kYJecCzULBW16BazzeVFNQpSipE."
+    - "Chrome and WebKit mobile fixtures on both local build and staging assets. Network interception for identity, notebook, pictures and wages. Eleven cases passed including a short note, 45 minutes per zone with blank start, long name and 200 percent type at 320px, retry, reload, lost acknowledgement, discard, photo retry, wage handoff and returning Lite and Pro. Additional staging fixture opened the saved work in timeline, returned and found it in history."
+  rollback: "Point only the staging alias back to durianote-ffgu8olz1-nons-projects-2ee1d9ee.vercel.app."
+unresolved:
+  - "Owner phone review pending. New submitted drafts only, same authenticated tab and journal, session storage permitting, expires after 24 hours. Photos remain in memory. Reload requires online access. No claim of offline editing or real server fault injection."
+  - "The historical Sandbox patches no longer apply directly to current main. Retained the verified 41A staging tree for this preview. Invalid share response remains separate. 41D and live intake remain deferred."
+next_action:
+  action: "41B step 01. Owner uses existing staging garden to find water entry and verify garden and date before filling it. Wait for confirmation at each step."
