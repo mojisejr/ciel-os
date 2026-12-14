@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T122625_durianote_41a_walkthrough
+type: closeout
+recorded_at: "2026-12-14T12:26:25+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Close the owner's first-use walkthrough on staging and review the next two steps.}
+outcome:
+  status: staging-walkthrough-closed
+  summary: "Owner accepted 41A on staging. They completed the first entry and saw the reminder offer. Keep the existing entry picker and first-save view. The 41B and 41C findings are proposals only. No production, payment or app changes at this checkpoint."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.192"
+  slice: "41"
+  sub_slice: 41A
+  preceding: evt_20261214T120325_durianote_first_worker_retry
+  repository: {project: praneet-durianote, head: d2de46d492a092ce8f124a473f50e834f0214851}
+  product_review: {number: 8, url: https://github.com/mojisejr/praneet-durianote/pull/8, base: main, observed_head: d2de46d492a092ce8f124a473f50e834f0214851}
+  hq_review: {number: 140, url: https://github.com/mojisejr/ciel-os/pull/140, base: main, observed_head: dc9e86b1d44fe0a04e9cbf604afc48df493b8e6d}
+  staging: https://durianote-share-staging.vercel.app/
+  checks:
+    - "Owner on Lite confirmed Welcome, back navigation, the notice before Google, first garden, optional worker, return to first job, pinning wages, first save and reminder offer. Their screenshot showed the stage before a garden existed. The earlier simulated roster failure remains a separate regression case."
+    - "Reran 245 product and 251 sandbox tests with zero failures. Prior build and worker checks are in the preceding event."
+    - "Review only. Staging assets with intercepted account and journal requests, no real writes. Chrome and WebKit mobile fixtures included Lite, Pro, short text, search, no start time, 45 minutes per zone, skipped extras and history after reload. One accepted write per case, including retry with the same command after a simulated failed request."
+    - "41B. The water form defaulted to hours per zone. Confirmation omitted quantity and unit. The detail and history views showed the correct 45 minutes after explicitly choosing minutes. See web/water-quantity.js and web/journal.js."
+    - "41C. After a simulated failed save the input survived in-tab retry. A separate reload before retry returned to first work with zero writes and an empty quantity on reopening. The online path treats incomplete photo uploads and wage entry separately in web/journal.js."
+unresolved:
+  - "41B and 41C await a staging decision. Check returning accounts and optional inputs. Review the failed-save reload warning or recovery, partial photo upload, and immediate wage entry before accepting 41C. Do not assume offline persistence."
+  - "41D and the grower trial are pending. Existing invalid share response on staging is separate from 41A. Keep production and payment intake unchanged."
+next_action:
+  action: "Owner review of product 8 and HQ 140. Propose 41B showing supplied quantity and unit before confirmation, then 41C recovery checks, followed by the 41D Office and end-to-end review."

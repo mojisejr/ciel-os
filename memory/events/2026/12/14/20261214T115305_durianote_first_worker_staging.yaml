@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T115305_durianote_first_worker_staging
+type: closeout
+recorded_at: "2026-12-14T11:53:05+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Let first-time growers add a worker then return to their garden before the first note.}
+outcome:
+  status: staging-checkpoint
+  summary: "Staged revised 41A. Worker setup is optional after the first garden. Save leads back to the first entry action. Wage book moved from above the date to configurable shortcuts. Owners can opt in when a slot is free. Settings and work entry paths remain."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.192"
+  slice: "41"
+  sub_slice: "41A"
+  preceding: evt_20261214T114502_durianote_first_worker
+  repository: {project: praneet-durianote, head: 7c2f9fba318f759781bc91948a784ecf6f4012d8}
+  product_review: {number: 8, url: https://github.com/mojisejr/praneet-durianote/pull/8, base: main, observed_head: 7c2f9fba318f759781bc91948a784ecf6f4012d8}
+  hq_review: {number: 140, url: https://github.com/mojisejr/ciel-os/pull/140, base: main, observed_head: 8ddd80ecba287c90e2f15c58983fd19a0ba44430}
+  staging: https://durianote-share-staging.vercel.app/
+  preview: https://durianote-9akgictyy-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - "CIEL check 57 tests. Product build and 244 tests passed. Preserved prior sandbox overlay with 250 tests and preview build passing. Verified staging backend, closed pilot and unchanged production deployment dpl_2kYJecCzULBW16BazzeVFNQpSipE."
+    - "Staging assets with simulated Lite and Pro accounts and intercepted RPCs. Chrome and WebKit at 320 with doubled root type and at 390. Cancel, save once, retry, team, same garden ID, optional pin, full slots, reopen, settings access, reorder by drag and by menu, remove and repin passed. Chrome 360 with unavailable wage service and 1280 skipping worker setup still reached the first entry chooser. No measured horizontal overflow."
+    - "WebKit team select measured 31px before correction and 52px after. Stable-state axe checks of invitation, form, return and shortcuts found no violations on WebKit 390 and Chrome 320. Staging Welcome passed design checks at 393x852."
+  rollback: "Restore staging alias only to durianote-ojawp5pnz-nons-projects-2ee1d9ee.vercel.app. No database changes."
+unresolved:
+  - "Owner already verified Welcome through Google on staging. Real mobile worker save and shortcut persistence await owner test. After step 04 pause before step 05. Leave both PRs in draft."
+  - "Unrelated invalid share response from the previous checkpoint remains unverified for valid links. Keep Payment 8D paused. No production approval."
+next_action:
+  action: "Ask the owner to retry 04 on the same garden, add a test worker and check the return to first work. Wait before continuing."
