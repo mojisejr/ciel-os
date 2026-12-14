@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T195412_mumate_home_v3_rev211_friends_open_with_requests
+type: decision
+recorded_at: "2026-12-14T19:54:12+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.11: fix friends in the app and open it together with friend requests, relying on review and tests."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner has no second account and asked to release on code review and tests. An independent review, checked
+    by the agent in the code, found that opening friends in the app with friend requests closed makes all invite-code
+    pairs friends without asking, permanently (a pair linked then is 'linked' and can never decline), and that the
+    friend list and detail routes send a friend's birth province, and a deleted friend's copied birth date and time.
+    The owner approved the agent's whole set: fix first, build the two D9 rules, open both parts together.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.11"
+  slice: "31"
+  repository:
+    head: "3c7896e7fffb6c2880980f2dbaac47246768dde1"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T191153_mumate_home_v3_slice31_in_app_friends_open_for_owner.yaml
+  review_findings:
+    - "lib/v2/friend-share.ts pairOpenSql returns true while FRIEND_REQUESTS_OPEN is unset; requestState makes a pair linked before requests 'linked', and answerRequest refuses to decline it."
+    - "pages/api/member-with-friend/index.ts sends place_name of an in-app friend, and for a row whose friend's user row is gone falls back to the stored (copied) dob and time."
+    - "partnersSql joins only the user table; an account deleted in the engine stays offered and linkable."
+    - "listFriendsOpenedToday ignores the hide switch; linkInAppFriend can make two rows on two quick taps."
+  tests_run:
+    - "fe f7ea54cf: 23 test files, 304 tests passed, 5 of them on a throwaway postgres with 0041-0047 (dropped after)."
+  approved_ahead:
+    - "Run migration 0047 on production while the fe change is a draft pull request."
+    - "Promote that change, then set IN_APP_FRIENDS_OPEN=on and FRIEND_REQUESTS_OPEN=on."
+    - "Push fe with --no-verify this round (verify-architecture fails on four old lines on main)."
+    - "Accept and watch the narrow double-charge window; keep the pair cards without a price; keep the staging test code."
+    - "Part 4, the pushes, follows; then slice 35."
+  owner_statements:
+    - "เราปล่อยไปก่อนเลย แล้วรอดูคนใช้จริงว่าจะติดปัญหาอะไรหรือเปล่า"
+    - "อนุมัติทั้งชุด"
+
+unresolved:
+  - "Friends in the app and friend requests will not be seen with a real pair before they open; real use is the check."
+  - "Deploying an fe older than 2026-12-10 by hand would show in-app friends' birth (revision 2.10)."
+  - "promo_offer_buy and friend_reading_open are not yet key events in GA."
+  - "HQ is unpushed."
+
+next_action:
+  action: "Build the fe change for friends in the app and the D9 rules, test it, and open it as a draft pull request."

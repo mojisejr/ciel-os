@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.10
+**Plan revision:** 2.11
 **Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** proposed
@@ -235,6 +235,15 @@ Friend reading was opened on production for the owner's account only. He saw tha
 Friend reading and the offer are open to everyone. Before opening friends in the app, the agent found that slice 31's data step for going back a version no longer guards anything. It was written when going back would have reached the app from before 2026-12-10, which shows an in-app friend's birth. The rollback now goes back one step only, to a version that hides it, and every version on production since 2026-12-10 hides it. The owner dropped the step: "ตัดออก เปิดให้ผมก่อน".
 - Friends in the app opens for the owner's account first, then for everyone on his word, like the other parts.
 - Deploying an app older than 2026-12-10 by hand would show that birth again; that is recorded as a risk, not built.
+
+## Revision 2.11 (owner, 2026-12-14)
+
+The owner has no second account, so friends in the app cannot be seen with a real friend on his account. He asked to rely on code review and tests and release. The review found that opening it while friend requests stay closed makes every invite-code pair friends without asking either side, for good, and that the friend routes still leak a deleted friend's birth and every friend's birth province. The agent proposed one set and the owner approved all of it: "อนุมัติทั้งชุด".
+- Friends in the app opens together with friend requests, after one fe change fixes the leaks, builds the two D9 rules and adds the remove sheet's line that a used free reading is not given back.
+- For friends in the app and friend requests, review and tests stand in for seeing them on the owner's account.
+- Approved ahead: migration 0047 on production while that change is a draft, its promote, IN_APP_FRIENDS_OPEN and FRIEND_REQUESTS_OPEN set to on, and pushing fe with --no-verify this round.
+- The narrow double-charge window is accepted and watched. The pair cards keep no price; the staging test code stays.
+- Part 4 follows: the host has no schedule for the morning fortune, good-day and caution-day pushes yet.
 
 ## Not yet sliced
 
