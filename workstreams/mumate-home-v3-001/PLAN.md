@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.9
+**Plan revision:** 2.10
 **Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** proposed
@@ -229,6 +229,12 @@ Slices 33 and 34 were accepted on staging. The owner asked why the parts that wo
 Friend reading was opened on production for the owner's account only. He saw that the friend page does not look like Figma: it is the teammate's earlier page, with slice 20's price added. The agent rendered three samples on the real page, using real engine output for an invented friend. The owner chose design C for the state before a reading is opened: "C".
 - Slice 36 rebuilds the friend page as in Figma, with design C before opening.
 - Friend reading and the offer open to everyone only after slice 36 is on production. Opening them stays in slice 31, and slice 31 stays the last.
+
+## Revision 2.10 (owner, 2026-12-14)
+
+Friend reading and the offer are open to everyone. Before opening friends in the app, the agent found that slice 31's data step for going back a version no longer guards anything. It was written when going back would have reached the app from before 2026-12-10, which shows an in-app friend's birth. The rollback now goes back one step only, to a version that hides it, and every version on production since 2026-12-10 hides it. The owner dropped the step: "ตัดออก เปิดให้ผมก่อน".
+- Friends in the app opens for the owner's account first, then for everyone on his word, like the other parts.
+- Deploying an app older than 2026-12-10 by hand would show that birth again; that is recorded as a risk, not built.
 
 ## Not yet sliced
 

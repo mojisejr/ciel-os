@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T191023_mumate_home_v3_rev210_in_app_friends_data_step_dropped
+type: decision
+recorded_at: "2026-12-14T19:10:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.10: drop slice 31's data step for going back a version, and open friends in the app for the owner's account first."
+
+outcome:
+  status: decided
+  summary: >-
+    Slice 31 asked for a data step, tried on staging, before friends in the app opened, so that going back a version
+    would show no friend's birth. The agent found the step no longer guards anything: the rollback goes back one step
+    only, to .env.last-good (fe a6aa03f), and every fe on production since 2026-12-10 blanks an in-app friend's birth
+    (fe a20ee487, #998). The owner dropped the step and asked for the part to open on his account first.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.10"
+  slice: "31"
+  repository:
+    head: "7855c13e30d870787b7705e276a11cfe57b0e415"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T122149_mumate_home_v3_slice31_friend_reading_and_offer_open.yaml
+  checks:
+    - "mumate-infra bin/rollback.sh restores .env.last-good, one step; a second run does not go further back."
+    - "fe a6aa03f contains a20ee487 (git merge-base --is-ancestor)."
+    - "The member-with-friend list and detail routes blank dob for member rows; the love and work results keep an allowlist of partner keys; friend reading has no chart for an in-app friend."
+    - "Production holds 16 member-linked friend rows of 4,322 (count only); they exist whether or not the part opens."
+  owner_statements:
+    - "ตัดออก เปิดให้ผมก่อน"
+
+unresolved:
+  - "Deploying an fe older than 2026-12-10 by hand would show in-app friends' birth; no data step guards it."
+  - "A narrow double charge remains possible when a request stalls past 5 minutes and then finishes while a new one runs; the owner has not been asked to accept it."
+  - "Parts 3 and 4 of slice 31 and friend requests (D9, migration 0047) are not open."
+  - "HQ is unpushed."
+
+next_action:
+  action: "Set IN_APP_FRIENDS_OPEN to the owner's member id on production and check friends in the app on his account."
