@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.8
+**Plan revision:** 2.9
 **Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** proposed
@@ -224,6 +224,12 @@ Slices 33 and 34 were accepted on staging. The owner asked why the parts that wo
 - The promote carries slices 33 and 34 to production closed.
 - Slice 31 starts now, with the Limited time popup and the pill first. Slice 35 waits until the owner names who reads the reports, and may be done while slice 31 runs. Slice 31 stays the last.
 
+## Revision 2.9 (owner, 2026-12-14)
+
+Friend reading was opened on production for the owner's account only. He saw that the friend page does not look like Figma: it is the teammate's earlier page, with slice 20's price added. The agent rendered three samples on the real page, using real engine output for an invented friend. The owner chose design C for the state before a reading is opened: "C".
+- Slice 36 rebuilds the friend page as in Figma, with design C before opening.
+- Friend reading and the offer open to everyone only after slice 36 is on production. Opening them stays in slice 31, and slice 31 stays the last.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision.
@@ -266,4 +272,5 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [33. Friend requests, and choosing what a friend sees (built, kept closed)](slices/33.md)
 - [34. The อัพเกรด -50% pill on home](slices/34.md)
 - [35. Reports of behaviour in bdash](slices/35.md)
+- [36. The friend page as in Figma (design C)](slices/36.md)
 - [31. Open the closed parts on production, one at a time](slices/31.md)

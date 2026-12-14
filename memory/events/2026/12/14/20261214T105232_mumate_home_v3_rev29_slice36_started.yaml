@@ -1,0 +1,48 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T105232_mumate_home_v3_rev29_slice36_started
+type: decision
+recorded_at: "2026-12-14T10:52:32+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.9 and start slice 36: the friend page as in Figma, with design C before opening."
+
+outcome:
+  status: decided
+  summary: >-
+    With friend reading open on production for his account only, the owner saw that the friend page does not match
+    Figma friends-02-detail. The agent rendered three samples on the real page and leaned to C. The owner chose C and
+    started slice 36 with the agent's defaults: the pair cards show the real price, there is no pillar table, and the
+    unlock card uses the sample's wording. Opening friend reading and the offer to everyone stays in slice 31, after
+    slice 36 is on production.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.9"
+  slice: "36"
+  repository:
+    head: "04eb829378fd06ce21eb818cbd30913b7595559d"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T103458_mumate_home_v3_slice31_friend_reading_open_for_owner.yaml
+  figma: "friends-02-detail (55726:2066), page Friends (55717:240)"
+  sample_checks:
+    - "The samples were built on staging's ดวงฉัน page, from real engine output for an invented friend; no member's data is in them."
+    - "Design B would send the reading to the browser before payment and blur it, so it could be read without paying; C sends nothing before opening."
+    - "Figma prices the pair cards at 10 QI, while the app charges 30 QI for a pair reading; the slice shows the real price."
+  owner_statements:
+    - "มันเหมือน ui มัน ไม่ตรงกับ figma ป่ะ ?"
+    - "C"
+    - "Start slice 36"
+
+unresolved:
+  - "Opening friend reading and the offer to everyone waits for slice 36 on production and the owner's word."
+  - "A narrow double charge remains possible when a request stalls past 5 minutes and then finishes while a new one runs; not observed, and the owner has not been asked to accept it."
+  - "The two D9 decisions are recorded and not built; migration 0047 must run on production before FRIEND_REQUESTS_OPEN."
+  - "HQ is unpushed."
+
+next_action:
+  action: "Build slice 36 in mootech-fe and put it on staging for the owner to check beside Figma."
