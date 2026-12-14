@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T120306_mumate_home_v3_slice36_on_production
+type: closeout
+recorded_at: "2026-12-14T12:03:06+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 36, the friend page as in Figma, delivered: checked on staging by the owner and promoted to production."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "36"
+  summary: >-
+    The owner checked the friend page on staging and asked for the promote. promote-production put fe f7ea54cf on
+    production. Friend reading is still open on production for the owner's account only, so other members still see
+    the page without the open button, as before. Opening it to everyone stays in slice 31.
+  seen_on_production:
+    - "promote-production passed every gate; the deploy step read fe configured and running f7ea54cf, healthy, /health sha f7ea54cf4317; bazi c206ea3 unchanged."
+    - "Its five-minute watch counted 0 5xx in 1,089 requests."
+    - "After the promote FRIEND_READING_ENABLED and LIMITED_OFFER_OPEN each hold one member id; FRIEND_REQUESTS_OPEN and IN_APP_FRIENDS_OPEN are unset."
+  not_seen:
+    - "The agent did not open the friend page on production: the app's production address does not resolve from the agent's browser, and opening a reading there would use the owner's allowance."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.9"
+  slice: "36"
+  repository:
+    head: "b1fec574e5ce94d24149663b71dbcb7c7576b2a2"
+    branch: hq/20261210
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261210
+  decision: memory/events/2026/12/14/20261214T105232_mumate_home_v3_rev29_slice36_started.yaml
+  previous: memory/events/2026/12/14/20261214T114542_mumate_home_v3_slice36_on_staging.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1025
+    merge_commit: f7ea54cf431749cb86946a381b743cf31f3f4f4b
+    base: main
+  production_before: "fe a6aa03f27e60bd64852feaf1fd43b3740b99438f"
+  production_after: "fe f7ea54cf431749cb86946a381b743cf31f3f4f4b (PR 1025); bazi c206ea3 unchanged"
+  promote: https://github.com/mojisejr/mumate-infra/actions/runs/49215628608
+  owner_statements:
+    - "Checked, promote"
+
+unresolved:
+  - "Copy the owner has not commented on: the share text, the unlock list, and the remove sheet's line. Removing an opened friend does not give the free allowance back, and the remove sheet does not say so."
+  - "The pair cards show no price: the pair reading runs on the compatibility quota, not a QI price."
+  - "The in-app friend view is covered by tests only; sharing from a phone was checked by the owner, not by the agent."
+  - "The caution summary shared with ดวงฉัน can leave a fragment that names pillar characters, which an in-app friend also sees."
+  - "Opening friend reading and the offer to everyone stays in slice 31: FRIEND_READING_ENABLED=on, LIMITED_OFFER_OPEN=on, offer code ends_at = opening day + 14, on the owner's word."
+  - "The narrow double-charge window is still not accepted by the owner; D9 is not built and migration 0047 must run before FRIEND_REQUESTS_OPEN."
+  - "fe verify-architecture still fails on four old lines on main, so pushes need --no-verify on the owner's word."
+  - "HQ is unpushed."
+
+next_action:
+  action: "On the owner's word, open friend reading and the offer to everyone together (slice 31)."
