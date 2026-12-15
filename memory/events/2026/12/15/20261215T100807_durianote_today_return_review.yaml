@@ -1,0 +1,25 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T100807_durianote_today_return_review
+type: closeout
+recorded_at: "2026-12-15T10:08:07+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Record the owner's Step 07 return-path check on staging.}
+outcome:
+  status: staging-return-reviewed
+  summary: "The owner confirmed the return to the original screen on staging and requested both related merges. The guided 41D review continues."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.196"
+  slice: "41"
+  sub_slice: "41D"
+  preceding: evt_20261215T094932_durianote_entry_return_staged
+  repository: {project: praneet-durianote, head: 70e8d0521f98b0783ebbc78f9e5d0aae0b0ded1e}
+  product_review: {number: 11, url: https://github.com/mojisejr/praneet-durianote/pull/11, base: main, observed_head: 70e8d0521f98b0783ebbc78f9e5d0aae0b0ded1e}
+  hq_review: {number: 143, url: https://github.com/mojisejr/ciel-os/pull/143, base: main, observed_head: f4e7830d0305d4c90c5223f13aad5f946690b032}
+  checks:
+    - "Both draft heads matched local Git, with clean merge status against main and scoped diffs. Product suite rerun passed 252 tests."
+unresolved:
+  - "Owner confirmation covers the return just tried. Timeline return and Back still need the owner's walkthrough. Attribution and cohort limitations remain."
+  - "No production rollout, account reset or paid launch."
+next_action:
+  action: "Use the same staging account to open the garden timeline, save a short note, check the return and go Back to Today. Then continue Step 08."
