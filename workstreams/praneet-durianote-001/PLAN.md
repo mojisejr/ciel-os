@@ -1,18 +1,22 @@
 # Durianote — สมุดของคนสวน
 
 **Workstream:** `praneet-durianote-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 0.198
+**Plan revision:** 0.199
 **Execution phase:** 41
-**Execution state:** executing
+**Execution state:** idle
 **Parallelism:** none
 
 ## Goal
 
 ไม่ลืมอดีต รู้ปัจจุบัน ทันอนาคต: ให้เจ้าของสวนที่ดูแลและสั่งคนงานเองจดงานหรือสิ่งที่เห็นด้วยคำของตัวเอง แล้วรู้ว่าแต่ละสวนทำอะไรไปกี่วัน ย้อนรายการยา/กลุ่มก่อนตัดสินใจ และกลับมาดูผลตามนัดของตัวเอง ไม่กำหนดวิธีทำสวนแทน ไม่บังคับจดทุกวันหรือสร้างรอบ/รุ่น/เรื่องก่อนเห็นประโยชน์
 
-## Current agreement · revision 0.198 · เผยแพร่ประสบการณ์ใช้งานครั้งแรก
+## Current agreement · revision 0.199 · พักการเพิ่มฟีเจอร์
+
+จัดคิวให้ [Payment 8D](../praneet-durianote-payment-001/slices/8.md) เปิดขายปกติ และ [Marketing 1](../praneet-durianote-marketing-001/slices/1.md) เตรียม Reel ก่อน งาน 41 ไม่เปิดพัฒนาขนาน ทบทวนจากปัญหาที่กระทบการใช้งานจริง
+
+## Prior agreement · revision 0.198 · เผยแพร่ประสบการณ์ใช้งานครั้งแรก
 
 อนุมัติให้ตรวจและเผยแพร่เว็บ [41A–41E](slices/41.md) จาก main เมื่อผ่านเกณฑ์ โดยคง Lite และปิดรับเงิน ตรวจซ้ำที่โดเมนจริง แยกการชวนผู้ทดลองผ่าน Facebook ส่วนตัวของเจ้าของและการอนุมัติรับเงินวงจำกัดออกจากการเผยแพร่เว็บ
 

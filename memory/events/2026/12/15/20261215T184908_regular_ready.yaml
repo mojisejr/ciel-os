@@ -1,0 +1,25 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T184908_regular_ready
+recorded_at: "2026-12-15T18:49:08+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+type: closeout
+workstream: {id: praneet-durianote-payment-001, lane: single, objective: regular_ready}
+outcome:
+  status: prepared-for-review
+  summary: "Regular pricing prepared independently from marketing. No activation at this checkpoint."
+evidence:
+  plan: workstreams/praneet-durianote-payment-001/PLAN.md
+  plan_revision: "0.19"
+  slice: "8"
+  repository: {project: praneet-durianote, head: 1729276d3ca48f45091f280651368badc6b9e5d1}
+  product_review: {number: 13, url: https://github.com/mojisejr/praneet-durianote/pull/13, base: main, observed_head: 1729276d3ca48f45091f280651368badc6b9e5d1}
+  hq_review: {number: 148, url: https://github.com/mojisejr/ciel-os/pull/148, base: main, observed_head: 4795b98f546665d11e113a5807e7560a88624740}
+  checks:
+    - "Verified Stripe Live charges, payouts, card and PromptPay active and the enabled production destination with all four Checkout events. Supabase CLI confirmed live handler and restricted secret names."
+    - "Production preflight had no orders, attempts, windows, seats or gifts. Fresh custom database archive verified and restored locally with the proposed migration still closed. No storage objects changed."
+    - "Isolated schema restore without users and fixture-only rollback covered monthly and annual on both methods, duplicates, stale tabs, cross-account isolation, expiry, renewal, pauses, payment history and Office totals. Open and stop procedures exercised offline."
+    - "259 Bun tests and 14 Deno checks passed. Chrome and WebKit simulated guests, memberships, paused, pending, return and one submission at 320, 390, 1280 and narrow 200% text. No customer transaction."
+unresolved:
+  - "Owner handles delivery and retention of receipts. Real Checkout and bank deposit evidence must come from actual customers. No physical-device proof."
+next_action:
+  action: "Review and integrate the PRs, publish with sales off, verify then activate only regular prices under the owner decision."
