@@ -1,0 +1,54 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T103251_mumate_home_v3_closed
+type: closeout
+recorded_at: "2026-12-15T10:32:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Deliver slice 31, the plan's last slice, and close the workstream after slice 35 as revision 2.12 decided."
+
+outcome:
+  status: ready-for-owner-merge
+  summary: >-
+    Every part that slice 31 had to open on production is open: the friend reading and the offer, friends in the app
+    with friend requests, the morning fortune push and the two calendar pushes for everyone, and GA key events for
+    promo_offer_buy and friend_reading_open. Slice 35 was delivered just before this event. Revision 2.12 said the
+    workstream closes after slice 35 with slice 31's delivery closeout, so this event closes mumate-home-v3-001.
+    Reopening it needs a new plan revision and an owner decision.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.12"
+  slice: "31"
+  repository:
+    head: "c665679d9c6251852f4f1dc6a46a5b20082acf1e"
+    branch: hq/20261210
+  previous: memory/events/2026/12/15/20261215T103250_mumate_home_v3_slice35_delivered.yaml
+  decision: memory/events/2026/12/15/20261215T093316_mumate_home_v3_rev212_slice35_starts.yaml
+  slice31_records:
+    - memory/events/2026/12/14/20261214T122149_mumate_home_v3_slice31_friend_reading_and_offer_open.yaml
+    - memory/events/2026/12/15/20261215T061308_mumate_home_v3_slice31_friends_open_pushes_owner_only.yaml
+    - memory/events/2026/12/15/20261215T092246_mumate_home_v3_slice31_pushes_open_everyone.yaml
+    - memory/events/2026/12/15/20261215T092437_mumate_home_v3_slice31_ga_key_events.yaml
+  delivery:
+    pull_request:
+      repository: github.com/mojisejr/ciel-os
+      base: main
+      head: hq/20261210
+  production:
+    - "fe 5daa815d, bazi f1a80ef (promote-production run 49454230403), all healthy on 2026-12-15."
+
+unresolved:
+  - "Around 2026-12-17, check that (not set) stays under 2% in GA."
+  - "Friends in the app and friend requests have not been seen with a real pair yet; watch the first requests and the friend routes' errors."
+  - "The double-charge risk the owner accepted on 2026-12-14 is still being watched."
+  - "Production has 0 friend reports; the app sends no reason with a report."
+  - "The staging database copy expired on 2026-12-13, and bin/prod-sql.sh on mumate-2 cannot reach it."
+  - "HQ is unpushed; this closeout reads awaiting-owner-merge until hq/20261210 reaches main."
+
+next_action:
+  action: "The owner pushes hq/20261210 and merges it into main; the workstream then reads as finished."
