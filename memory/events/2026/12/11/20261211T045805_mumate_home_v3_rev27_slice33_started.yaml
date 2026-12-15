@@ -1,0 +1,40 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T045805_mumate_home_v3_rev27_slice33_started
+type: decision
+recorded_at: "2026-12-11T04:58:05+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Revise the home v3 plan to 2.7 and start slice 33: friend requests, built and kept closed."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner answered what was left after the release. Friend requests (D9) are built, reviewed and tested now, kept
+    closed, and carried by the next release; he may try them on staging first. D10, D11, D12 and D14 follow the agent's
+    lean, and D13 is cut. The Manifest push and the morning push both stay. The new-year page is left to the teammate.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.7"
+  slice: "33"
+  repository:
+    head: "851145cd3aaab4c8c3a7d4fc6d7d7a9164f31334"
+    branch: hq/20261210
+  previous: memory/events/2026/12/11/20261211T044627_mumate_home_v3_owner_answers_opening_parts.yaml
+  owner_statements:
+    - "ข้อ 3 อ่ะได้สองอันก็ไม่น่าจะเป็นอะไรนะผมว่า ... ทำงานคนละอย่างอยู่แล้ว"
+    - "ข้อ 5 อันนี้คุนปล่อยไว้ก่อน ของเอ็ม เดี่ยวให้เอ็มมาจัดการ"
+    - "ข้อ D9 อันนี้คนเขียน code ไว้ก่อนแล้ว reiview ให้เรยีบร้อย test ให้ผ่าน แล้วยังไม่ต้องเปิด เดี๋ยวเราจะลอง test บน staging ก่อน ... ผมเลยอยากให้คุนทำๆ ไว้เลย จะได้ไม่เสียเวลา ... โดยมี code นี้ขึ้นไปด้วย แต่ปิดไว้"
+    - "D10 เอาตามนี้ / D11 เอาตามนี้ / D12 เอาตามคุน / D13 ตัดออกไปก่อน / D14 เอาตามนี้"
+
+unresolved:
+  - "Who reads the reports each week (D10) is the owner's to name."
+  - "Slices 34, 35 and 31 wait behind this slice."
+
+next_action:
+  action: "Build slice 33 closed, review and test it, and open its pull request."

@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T080246_mumate_home_v3_slice31_three_prs_open
+type: decision
+recorded_at: "2026-12-13T08:02:46+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record slice 31's three pull requests, open for the owner's merge: the popup follow-up and friend reading's charge fixes."
+
+outcome:
+  status: owner-answer-recorded
+  summary: >-
+    A record, not a delivery. On the owner's word the three local branches were pushed and opened. mootech-fe PR 1022
+    lets the offer survive the 7-day hide and a reload until the member closes it; it should merge before the offer
+    opens to everyone. mootech-fe PR 1023 and bazi-sft-dataset PR 93 make friend reading charge no more than the screen
+    showed, and at most once per friend; bazi goes first or together. Friend reading stays closed on production.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.8"
+  slice: "31"
+  repository:
+    head: "49c173088b7f963504c62a1dc7927e4c371d2a49"
+    branch: hq/20261210
+  previous: memory/events/2026/12/13/20261213T075427_mumate_home_v3_slice31_offer_on_production_owner_only.yaml
+  pull_requests:
+    - "https://github.com/mojisejr/mootech-fe/pull/1022"
+    - "https://github.com/mojisejr/mootech-fe/pull/1023"
+    - "https://github.com/mojisejr/bazi-sft-dataset/pull/93"
+  checks:
+    - "PR 1022 (24acfd0c): npm test 4,663 passed, 238 skipped; lint 0 errors; build green with the VAPID gate; gitleaks clean."
+    - "PR 1023 (46a1eabe): npm test 4,662 passed, 238 skipped; lint 0 errors; build green with the VAPID gate; gitleaks clean."
+    - "PR 93 (953e896): engine tests 12 passed; tsc clean; gitleaks clean. The full run has 9 failures in 6 files that fail the same way on origin/pdf-dev."
+    - "Each fix removed in turn turned its test red."
+  owner_statements:
+    - "Push all 3"
+
+unresolved:
+  - "The fe pushes used --no-verify on the owner's word; verify-architecture still fails on four lines already on main."
+  - "bazi pdf-dev has 9 failing tests in 6 files locally (newdata-lookup, reading-topic-route, two real-case files, source-integration, topic-knowledge-overlay-snapshot), not caused by this work."
+  - "Opening the offer to everyone, and resetting the code's end to that day plus 14 days, waits for the owner's word."
+  - "Friend reading's parallel requests and birth edits after opening, friends in the app, the pushes and friend requests remain in slice 31; slice 35's weekly reader is the owner's to name."
+
+next_action:
+  action: "The owner merges PR 1022, PR 93 and PR 1023; then check them on staging and promote on his word."

@@ -1,0 +1,46 @@
+schema_version: ciel.event.v0.1
+id: evt_20261211T053830_mumate_home_v3_slice33_pr_open
+type: decision
+recorded_at: "2026-12-11T05:38:30+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Checkpoint of slice 33: friend requests are written, reviewed and tested, and wait for the owner's merge."
+
+outcome:
+  status: owner-answer-recorded
+  summary: >-
+    A record, not a delivery. The owner allowed this push to skip the local gate, which fails on four lines that were
+    already on main. The pull request is ready for review; nothing is merged or deployed. Migration 0047 ran on
+    staging only.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.7"
+  repository:
+    head: "c9b268276f7ca24e113f094e16cae5544457edf6"
+    branch: hq/20261210
+  previous: memory/events/2026/12/11/20261211T045805_mumate_home_v3_rev27_slice33_started.yaml
+  pull_request_url: https://github.com/mojisejr/mootech-fe/pull/1019
+  pull_request_head: "93693eeafe6ca9aa2d6536d68676710d7d1d0604"
+  owner_statements:
+    - "push ได้เลย"
+  checks:
+    - "npm test: 4634 passed, 238 skipped; the new database spec was run against a throwaway local Postgres"
+    - "lint 0 errors, build green, gitleaks found no leaks"
+    - "18 deliberate breaks of the rules each turn a test red"
+    - "staging: friend_share created and read back, 0 rows"
+
+unresolved:
+  - "Not yet tried with real accounts on staging."
+  - "Migration 0047 must run on production before FRIEND_REQUESTS_OPEN is set there; unset keeps the part closed and its table unread."
+  - "Reloading staging's database from a production backup removes friend_share until production has it; run 0047 again after a reload."
+  - "Two existing behaviours around what friends see are for the owner to decide before friend requests open."
+  - "Both sides must accept, which departs from Figma; the fourth share switch and the 30-day line are left out."
+
+next_action:
+  action: "The owner merges the pull request, then tries friend requests on staging with two accounts."

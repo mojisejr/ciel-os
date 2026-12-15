@@ -1,0 +1,55 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T061308_mumate_home_v3_slice31_friends_open_pushes_owner_only
+type: closeout
+recorded_at: "2026-12-15T06:13:08+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 31 parts 3 and 4: open friends in the app together with friend requests to everyone, and open the pushes for the owner's account first."
+
+outcome:
+  status: friends-open-pushes-open-for-owner
+  summary: >-
+    On the owner's word the agent merged mootech-fe#1026, bazi-sft-dataset#94, mootech-fe#1027 (after taking main into
+    it; the only conflict was the vitest include list, both lines kept) and mumate-infra#75. Staging followed main and
+    passed its checks; the agent pressed promote-production, and production runs fe 5daa815d and bazi 80c629b.
+    IN_APP_FRIENDS_OPEN and FRIEND_REQUESTS_OPEN are on for everyone in fe, and FRIEND_REQUESTS_OPEN is on in bazi.
+    The three push timers are installed on both hosts. DAILY_FORTUNE_PUSH_OPEN and CALENDAR_PUSH_OPEN hold the owner's
+    id only.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.11"
+  slice: "31"
+  repository:
+    head: "aab6c9ce5b037100258c16ef36a72a5efbd236f1"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T202200_mumate_home_v3_slice31_pushes_prs_open.yaml
+  pull_requests:
+    - "mootech-fe#1026 merged as cf97b1a6"
+    - "bazi-sft-dataset#94 merged as 80c629b"
+    - "mootech-fe#1027 merged as 5daa815d"
+    - "mumate-infra#75 merged as 83588ef"
+  checks:
+    - "#1027 after taking main: tsc clean; five related test files 100 passed; its image build passed before merge."
+    - "Staging (fe 5daa815d-staging, bazi 80c629b-staging, infra 83588ef): FRIEND_REQUESTS_OPEN=on in bazi.env (backup bazi.env.bak-20261214T224035Z); cron-check agrees, fe 6 jobs and bazi 5; cron-install put on the three timers; daily-fortune 200 each minute, sent=0; calendar-good-day and calendar-caution-day run by hand, 200, skipped outside their hour; settings page and health 200, member routes 401 without a session; 0 error lines in 5 minutes."
+    - "promote-production run 49414506187 succeeded; fe and bazi healthy."
+    - "Production env (backups fe.env.bak-20261214T230546Z, -2, and bazi.env.bak-20261214T230546Z): the containers read on, on and on; the two push switches read the owner's id (hash bfd5c59cb045, length 36)."
+    - "Production cron-check agrees, cron-install exit 0; daily-fortune runs answered 200 with failed=0."
+    - "release-watch 300 s: 0 5xx of 747 requests."
+    - "Read-only on production: the owner has 1 push device, a morning fortune time of 07:00, no calendar_push row (good day on, caution day off by default), no notifications_all row (all on); friend_share has 0 rows."
+
+unresolved:
+  - "The pushes are open for the owner only; opening them to everyone waits for his check on his phone and his word."
+  - "Friends in the app and friend requests were not seen with a real pair; watch the first requests and the friend routes' errors."
+  - "Members whose invitees have not accepted see fewer elements on the five-element goal until they do; bonuses already paid stay."
+  - "The double-charge risk the owner accepted on 2026-12-14 is still being watched."
+  - "promo_offer_buy and friend_reading_open are not yet key events in GA."
+  - "HQ is unpushed."
+
+next_action:
+  action: "The owner checks the 07:00 morning fortune push on his phone (and the good-day push at 20:00 if tomorrow is a good day for him); on his word the agent sets DAILY_FORTUNE_PUSH_OPEN and CALENDAR_PUSH_OPEN to on."

@@ -3,9 +3,9 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.5
+**Plan revision:** 2.12
 **Execution phase:** 24
-**Execution state:** idle
+**Execution state:** executing
 **Parallelism:** proposed
 
 ## Goal and owner agreement
@@ -201,12 +201,61 @@ The owner answered the five release questions. GTM is published now. The team st
 
 Home v3 is released (slice 13). The parts slice 30 keeps closed had no slice of their own, and the plan would have ended with them still closed. The owner added one: "เพิ่มเลย". It is slice 31, and it comes after slice 13, so it is now the last. It starts on the owner's word.
 
+## Revision 2.6 (owner, 2026-12-10)
+
+The team met three faults on production: the back button on the day page, the sliding banner on home, and home not scrolling to its end just after it opens. The owner put them ahead of slice 31: "จัดการกับ 3 cases นี้ก่อน แล้วค่อย ทำเพิ่ม หรือ เปิด feature". Slice 32 carries them to staging and, if nothing serious is found, to production; if something is, the agent tells the owner why first. Slice 31 stays the last.
+
+## Revision 2.7 (owner, 2026-12-11)
+
+The owner answered the questions that were left after the release (records 20261211T044627 and this revision's):
+- D9, friend requests: build it now, review and test it, and let the next release carry it closed, so no time is lost; he may try it on staging first. Slice 33. Figma had drawn it already (page Notifications 55717:177576): signing up with a member's code raises the request, and accepting it means choosing what that friend sees.
+- D10, reports of behaviour: a simple table in bdash, which one person the owner names reads each week. Slice 35.
+- D14, the "อัพเกรด -50%" pill: it leads to the popup's ฿99 offer. Slice 34.
+- D11 stays 30 QI, D12 stays love only, and D13 (FOMO 09 and 14) is cut.
+- Friends in the app may open without telling members first, and the popup's 14 days count from the day it opens.
+- The Manifest push and the morning push both stay; they do different work.
+- The new-year page is the teammate's to finish. The ปีชง page waits for the planner.
+
+Slice 33 starts now. Slices 34 and 35 follow it, and slice 31 stays the last.
+
+## Revision 2.8 (owner, 2026-12-13)
+
+Slices 33 and 34 were accepted on staging. The owner asked why the parts that work on staging are not opened at once. The agent answered that the review before the release found defects in each of them that only reach members once a part opens, and that slice 31 fixes each before it opens. The owner then said: "promote แล้วเริ่ม 31 ได้".
+- The promote carries slices 33 and 34 to production closed.
+- Slice 31 starts now, with the Limited time popup and the pill first. Slice 35 waits until the owner names who reads the reports, and may be done while slice 31 runs. Slice 31 stays the last.
+
+## Revision 2.9 (owner, 2026-12-14)
+
+Friend reading was opened on production for the owner's account only. He saw that the friend page does not look like Figma: it is the teammate's earlier page, with slice 20's price added. The agent rendered three samples on the real page, using real engine output for an invented friend. The owner chose design C for the state before a reading is opened: "C".
+- Slice 36 rebuilds the friend page as in Figma, with design C before opening.
+- Friend reading and the offer open to everyone only after slice 36 is on production. Opening them stays in slice 31, and slice 31 stays the last.
+
+## Revision 2.10 (owner, 2026-12-14)
+
+Friend reading and the offer are open to everyone. Before opening friends in the app, the agent found that slice 31's data step for going back a version no longer guards anything. It was written when going back would have reached the app from before 2026-12-10, which shows an in-app friend's birth. The rollback now goes back one step only, to a version that hides it, and every version on production since 2026-12-10 hides it. The owner dropped the step: "ตัดออก เปิดให้ผมก่อน".
+- Friends in the app opens for the owner's account first, then for everyone on his word, like the other parts.
+- Deploying an app older than 2026-12-10 by hand would show that birth again; that is recorded as a risk, not built.
+
+## Revision 2.11 (owner, 2026-12-14)
+
+The owner has no second account, so friends in the app cannot be seen with a real friend on his account. He asked to rely on code review and tests and release. The review found that opening it while friend requests stay closed makes every invite-code pair friends without asking either side, for good, and that the friend routes still leak a deleted friend's birth and every friend's birth province. The agent proposed one set and the owner approved all of it: "อนุมัติทั้งชุด".
+- Friends in the app opens together with friend requests, after one fe change fixes the leaks, builds the two D9 rules and adds the remove sheet's line that a used free reading is not given back.
+- For friends in the app and friend requests, review and tests stand in for seeing them on the owner's account.
+- Approved ahead: migration 0047 on production while that change is a draft, its promote, IN_APP_FRIENDS_OPEN and FRIEND_REQUESTS_OPEN set to on, and pushing fe with --no-verify this round.
+- The narrow double-charge window is accepted and watched. The pair cards keep no price; the staging test code stays.
+- Part 4 follows: the host has no schedule for the morning fortune, good-day and caution-day pushes yet.
+
+## Revision 2.12 (owner, 2026-12-15)
+
+Every part of slice 31 is open on production. Before slice 35 the owner approved three points: "อนุมัติ 1 - 3".
+- Slice 35's readers are the ones he named on 2026-12-13 (D10): he and the team members who can open bdash, not one named person. Slice 35 starts now.
+- The workstream closes after slice 35: the closeout that delivers slice 31, still the last slice, is recorded once slice 35 is done.
+- mumate-fe-db-resilience-001 and mumate-pay-signals-001, which overlap this lane on mootech-fe and bazi-sft-dataset, are paused, so this lane runs alone.
+
 ## Not yet sliced
 
 These wait on new backend work, the teammate's work, or an owner decision. Each becomes a slice only on an owner decision.
 
-- อัพเกรด pill with -50%: needs the offer's package and code.
-- FOMO 09 (shop stock and viewers) and 14 (chat session timer): parked by the owner; the shop sells digital plans and chat is billed per question.
 - โหมดเซียน with the Sinse blocks, hidden by the team on 2026-11-09.
 
 ## Slices
@@ -241,4 +290,9 @@ These wait on new backend work, the teammate's work, or an owner decision. Each 
 - [29. Fixes from the review before the release](slices/29.md)
 - [30. Ready for production: what stays closed, the checkout's plan length, GTM live](slices/30.md)
 - [13. Release home v3 and FOMO to production in one promote](slices/13.md)
+- [32. Three faults met on production: the day page's back button, the sliding banner, home's scroll](slices/32.md)
+- [33. Friend requests, and choosing what a friend sees (built, kept closed)](slices/33.md)
+- [34. The อัพเกรด -50% pill on home](slices/34.md)
+- [35. Reports of behaviour in bdash](slices/35.md)
+- [36. The friend page as in Figma (design C)](slices/36.md)
 - [31. Open the closed parts on production, one at a time](slices/31.md)

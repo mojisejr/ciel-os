@@ -1,0 +1,75 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T091813_mumate_bdash_v2_slice5_authorized
+type: decision
+recorded_at: "2026-12-15T09:18:13+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-bdash-v2-001
+  lane: single
+  objective: >-
+    Raise the plan to 0.5 and authorize slice 5: the question card on bdash
+    แชตถามอะไร offers a CSV download of the consent-based questions, built
+    beside the other MuMate work.
+  scope:
+    - "Plan 0.5 slice 5 as written in workstreams/mumate-bdash-v2-001/slices/5.md: one bazi pull request to pdf-dev."
+  out_of_scope:
+    - "/ops and its write paths; mootech-fe; mumate-infra; any database, env or consent change; questions of members who have not consented, which are not stored; answers, which are not stored."
+
+outcome:
+  status: decided
+  slice: "5"
+  parallelism: approved
+  parallelism_basis: >-
+    The owner said "ทำขนาน". The slice touches only src/app/bdash,
+    src/lib/bdash and tests/bdash-* in bazi-sft-dataset. On 2026-12-15 that
+    repository had no open pull request and those paths were last changed on
+    2026-11-11; mumate-home-v3-001 and mumate-taisui-2570-001 use other paths.
+    The branches share pdf-dev, so a merge here rides the next
+    promote-production with whatever else is on it.
+  decision: >-
+    On 2026-12-15 the business team (Kittipon) asked for a feature to pull out
+    what people ask น้องเสี่ยวมู่ and export it. The agent reported what exists
+    (a card with the 100 newest questions and no download; a .jsonl export on
+    /ops behind the ops secret) and asked whether to open slice 5 in this
+    workstream for a CSV download button and build it in parallel. The owner
+    answered "เปิดเลย ทำขนาน". This reverses plan 0.4's "no export on bdash";
+    labelling and deleting stay on /ops.
+  agent_choice_not_owner_answer: >-
+    The owner was shown these leans and answered the opening question only, so
+    they are the agent's choices and his to overturn on the pull request: the
+    file starts at 2026-10-24 09:15 +07, after the model rewrite reached
+    production; no grouping by person; four columns (date and time, topic,
+    assistant, question); a row cap with a note when it cuts; revise this plan
+    rather than open a new workstream.
+
+evidence:
+  plan: workstreams/mumate-bdash-v2-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "5"
+  repository:
+    head: "1524df7e2160c00f853c53425d8974644df6d7f9"
+    branch: hq/20261210
+    working_tree: this-decision-and-plan-only
+  related:
+    - memory/events/2026/10/22/20261022T140839_mumate_bdash_v2_slice4_delivered.yaml
+    - memory/events/2026/10/24/20261024T140906_mumate_pdpa_production_released_cleanup_pending.yaml
+
+unresolved:
+  - "Production counts of questions and consenting members were not read; the row cap is chosen without them."
+  - "A downloaded file leaves the system. Nothing enforces that the team keeps it internal; the card says so in words only."
+  - "A model rewrite lowers but does not remove the chance a personal detail is kept (recorded 2026-10-24)."
+  - "Whether the team wanted every chatter's words is not confirmed. Members who switched the AI item off have no stored text."
+  - "Questions recorded before the salt was set on 2026-10-24 carry subjects made with another key, so the card and the file cannot show them in any case."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    Build slice 5 on a bazi topic branch from origin/pdf-dev in its own
+    worktree, check the file against a direct count on a disposable database,
+    render the card at 390 and 1280 px in light and dark, and open one draft
+    pull request to pdf-dev.
+  acceptance_check:
+    - "Slice 5 acceptance in workstreams/mumate-bdash-v2-001/slices/5.md."

@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T122149_mumate_home_v3_slice31_friend_reading_and_offer_open
+type: closeout
+recorded_at: "2026-12-14T12:21:49+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 31, parts 1 and 2: open the limited-time offer and friend reading to every member on production, together."
+
+outcome:
+  status: owner-answer-recorded
+  summary: >-
+    A record, not a delivery: slice 31 still has friends in the app and the pushes to open. On the owner's word the
+    limited-time offer (part 1) and friend reading (part 2) opened to every member on production on 2026-12-14 at
+    about 12:16 +07. The 100-baht code now ends 14 days later. fe stayed on f7ea54cf and is healthy, and the
+    five-minute watch counted no 5xx.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.9"
+  slice: "31"
+  repository:
+    head: "a9ac1ab08cb6334084b4fb5a818d58a53529b74e"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T120306_mumate_home_v3_slice36_on_production.yaml
+  product_head: "f7ea54cf431749cb86946a381b743cf31f3f4f4b"
+  engine_head: "c206ea3cce8bd523f59f4bb57704b63a4ddded4f"
+  opened:
+    - "Part 1, the limited-time offer: opened to everyone 2026-12-14."
+    - "Part 2, friend reading: opened to everyone 2026-12-14."
+  checks:
+    - "The offer code, read and changed with bin/prod-sql.sh (dry run first, then --commit --expect 1): status ACTIVE, used 0 times, end moved from 2026-12-27 07:37 to 2026-12-28 12:16 +07. Its name is read on the host and kept out of this record."
+    - "bin/env-set.sh set LIMITED_OFFER_OPEN and FRIEND_READING_ENABLED to on in the production fe env, each with a backup (fe.env.bak-20261214T051620Z and -2), then fe was recreated with --profile full and is healthy."
+    - "After the restart the container reads both switches as on for everyone; FRIEND_REQUESTS_OPEN and IN_APP_FRIENDS_OPEN are unset."
+    - "release-watch.sh: 0 5xx of 764 requests in the 300 seconds after opening. In the first six minutes no friend reading was opened and the code was not used."
+    - "Not checked: a member's screen on production after opening. The production app address does not resolve from the agent's browser, and an opened reading would use a member's allowance."
+  owner_statements:
+    - "Open to everyone"
+
+unresolved:
+  - "A narrow double charge remains possible when a friend reading request stalls past 5 minutes and then finishes while a new one runs. It was listed as not accepted right before the owner said to open; he has not said he accepts it."
+  - "Once real events arrive, promo_offer_buy and friend_reading_open are to be marked key events in GA (slice 31 acceptance)."
+  - "Rollback for either part: set its switch back to the owner's member id (or unset) with bin/env-set.sh and recreate fe; the backups above hold the earlier values."
+  - "Friends in the app (part 3), the pushes (part 4) and friend requests remain closed in slice 31; D9 is not built and migration 0047 must run before FRIEND_REQUESTS_OPEN."
+  - "Slice 36 copy the owner has not commented on: the share text, the unlock list, and the remove sheet, which does not say an opened friend's free allowance is not given back."
+  - "The staging test code and offer keys stay set; HQ is unpushed."
+
+next_action:
+  action: "Watch the first real friend readings and offer purchases, then mark the two GA key events."

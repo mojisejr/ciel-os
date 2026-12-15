@@ -1,12 +1,19 @@
 # CIEL-OS template — a clean, reusable copy of this HQ's engine
 
 **Workstream:** `ciel-os-template-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
+
+
+## Revision 0.2: paused (owner, 2026-12-15)
+
+The owner: "อื่นๆ ที่ไม่เคลื่อนไหว ปิดทั้งหมด เดี๋ยวค่อยเปิดมาใหม่"
+
+Paused by the owner: no record for over 30 days (last 2026-10-05). Nothing here is withdrawn; an owner decision reopens it.
 
 ## Objective and owner agreement
 

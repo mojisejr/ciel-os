@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T191153_mumate_home_v3_slice31_in_app_friends_open_for_owner
+type: closeout
+recorded_at: "2026-12-14T19:11:53+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 31 part 3: open friends in the app on production for the owner's account only."
+
+outcome:
+  status: open-for-owner-awaiting-pair
+  summary: >-
+    IN_APP_FRIENDS_OPEN on production now holds the owner's member id, the same id that opened friend reading and the
+    offer for him earlier (matched by hash, never printed). fe was recreated and is healthy. The in-app friends API
+    answers 200 with no friends for him, which is correct: his account has no invite-code pair on production, as
+    inviter or invitee. So the list, the picker and linking have not been seen with a real friend yet; that needs a
+    second account to redeem his code, or him to redeem someone's.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.10"
+  slice: "31"
+  repository:
+    head: "8ede7c411c8de1aaab9278b2563b067e79301f15"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T191023_mumate_home_v3_rev210_in_app_friends_data_step_dropped.yaml
+  production:
+    fe: f7ea54cf
+    env_change: "bin/env-set.sh env/fe.env IN_APP_FRIENDS_OPEN (added, length 36); backup fe.env.bak-20261214T121050Z"
+    container: "mumate-fe-1 healthy after recreate; printenv hash matches the owner id's hash"
+    switches_after: "FRIEND_READING_ENABLED on, LIMITED_OFFER_OPEN on, IN_APP_FRIENDS_OPEN owner only; FRIEND_REQUESTS_OPEN, DAILY_FORTUNE_PUSH_OPEN and CALENDAR_PUSH_OPEN unset"
+  checks:
+    - "GET /api/v2/friends/in-app with the owner's session: 200, friends 0, ranWithMe 0, no birth field in the body."
+    - "prod-sql dry run, counts only: the owner has 0 referral redemptions as referrer and 0 as referee, and 0 member-linked friend rows; 273 redemptions in total."
+    - "The friends page renders his 5 typed-in friends as before; the offer popup shows on it with 13 days left."
+  owner_statements:
+    - "ตัดออก เปิดให้ผมก่อน"
+
+unresolved:
+  - "Friends in the app is not yet seen with a real pair on production; opening it for everyone waits on that check and the owner's word."
+  - "Deploying an fe older than 2026-12-10 by hand would show in-app friends' birth; no data step guards it (revision 2.10)."
+  - "A narrow double charge remains possible when a request stalls past 5 minutes and then finishes while a new one runs; the owner has not been asked to accept it."
+  - "promo_offer_buy and friend_reading_open are not yet key events in GA."
+  - "Part 4, the pushes, and friend requests (D9, migration 0047) are not open."
+  - "HQ is unpushed."
+
+next_action:
+  action: "Have a second account redeem the owner's invite code on production, then check the picker, linking and the friend's hidden birth on his account."

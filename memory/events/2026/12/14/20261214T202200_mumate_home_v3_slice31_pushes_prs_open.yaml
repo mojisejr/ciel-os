@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T202200_mumate_home_v3_slice31_pushes_prs_open
+type: closeout
+recorded_at: "2026-12-14T20:22:00+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 31 part 4: make every push stop when notifications are off or the account is gone, and give the three pushes their schedules in the app and on the host, as pull requests."
+
+outcome:
+  status: prs-open-awaiting-owner-merge
+  summary: >-
+    "เปิดการแจ้งเตือนทั้งหมด" and the Push channel switch were saved only on the phone, so turning them off stopped no
+    push, and no push checked account deletion. mootech-fe#1027 saves both switches on the server as consent kind
+    notifications_all and checks it, with bazi_account_deletion pending or purged, where every push loads a member's
+    devices. It also puts daily-fortune and calendar-days good_day / caution_day back in vercel.json. mumate-infra#75
+    adds the matching cron.tsv rows and timers. No release switch was changed; on production each route answers "not
+    open" until its switch is set.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.11"
+  slice: "31"
+  repository:
+    head: "9dd1193f23733fbfb51916d3e344c17db4ec63f7"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T201238_mumate_home_v3_slice31_friends_fix_prs_open.yaml
+  pull_requests:
+    - "mootech-fe#1027 fix/pushes-open 3f906dfa, base main"
+    - "mumate-infra#75 feat/push-crons-open 0904a56, base main"
+  checks:
+    - "fe scripts/push-allowed-db.test.ts: 5 cases on a throwaway postgres; mutants PA1-PA4 each red."
+    - "fe five new settings-screen cases in scripts/daily-fortune-reminder.test.tsx; mutants NS1-NS5 each red."
+    - "fe full vitest run: 4,682 passed, 249 skipped; the only 4 failures were do-cron-source on the new paths, fixed, 15 of 15; tracked-file scan tests passed again after commit."
+    - "fe tsc clean, eslint 0 on changed files, npm run build exit 0, gitleaks no leaks; pushed with --no-verify on the owner's approval."
+    - "infra bin/cron-check.sh --static agrees; scripts/cron.test.sh all passed (55 checks); gitleaks on the changed files no leaks."
+
+unresolved:
+  - "On each host the fe image with the new vercel.json must be deployed before git pull and bin/cron-install.sh, or cron-check reports a difference."
+  - "Not seen on a real phone; the owner checks on his own device once the two push switches are set to his id."
+  - "The consent page's last-edited date also moves when a member flips the notification switch."
+  - "mootech-fe#1026 and bazi-sft-dataset#94 still wait for the owner's merge; friends in the app and friend requests are not open yet."
+  - "promo_offer_buy and friend_reading_open are not yet key events in GA."
+  - "HQ is unpushed."
+
+next_action:
+  action: "The owner merges mootech-fe#1026, bazi-sft-dataset#94, mootech-fe#1027 and mumate-infra#75; then the agent checks staging, promotes, opens friends in the app and friend requests, installs the push timers, and sets the two push switches to the owner's id."

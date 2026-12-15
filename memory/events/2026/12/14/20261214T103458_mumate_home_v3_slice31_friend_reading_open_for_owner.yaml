@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T103458_mumate_home_v3_slice31_friend_reading_open_for_owner
+type: decision
+recorded_at: "2026-12-14T10:34:58+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record friend reading opened on production for the owner's test account only."
+
+outcome:
+  status: owner-answer-recorded
+  summary: >-
+    A record, not a delivery. On the owner's word the agent confirmed the friend reading table on production and set
+    FRIEND_READING_ENABLED to the owner's member id only, the same id the offer switch holds, then recreated fe.
+    Signed in as the owner, every friend reads as included with 0 of 3 Plus readings used and the friend page shows
+    the reading button. No reading was opened, so no included reading or QI was used. Other members still see friend
+    reading closed.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.8"
+  slice: "31"
+  repository:
+    head: "c177d95d6f0d74ee2340f0e55268d10dfd1d0d46"
+    branch: hq/20261210
+  previous: memory/events/2026/12/14/20261214T054002_mumate_home_v3_slice31_friend_reading_gaps_on_production.yaml
+  product_head: "a6aa03f27e60bd64852feaf1fd43b3740b99438f"
+  engine_head: "c206ea3cce8bd523f59f4bb57704b63a4ddded4f"
+  checks:
+    - "Production database, read-only through prod-sql.sh: friend_reading_slot exists with 5 columns."
+    - "env-set.sh backed up fe.env and set FRIEND_READING_ENABLED to a 36-character value whose hash matches LIMITED_OFFER_OPEN's; no value was printed."
+    - "fe recreated with --profile full on a6aa03f, healthy; the container holds the 36-character switch."
+    - "Owner's production session in the browser pane: 5 friends, each GET answered 200 available, plan included at 0 QI, allowance Plus 0 of 3; the friend page reads 'ดูดวงเพื่อนฟรี 3 คน (ใช้ไป 0/3 คน)' with the reading button."
+    - "Not checked: opening a reading on production, left to the owner because it uses his own included reading; another member's view, since only the owner's account is available (the id-list switch is covered by unit tests)."
+  owner_statements:
+    - "Yes, my account only"
+    - "Signed in"
+
+unresolved:
+  - "The owner opens a friend reading on production himself before friend reading and the offer open to everyone."
+  - "Opening friend reading and the offer to everyone together (FRIEND_READING_ENABLED=on, LIMITED_OFFER_OPEN=on) and resetting the offer code's end to that day plus 14 days wait for the owner's word."
+  - "A narrow double charge remains possible when a request stalls past 5 minutes and then finishes while a new one runs; not observed, and the owner has not been asked to accept it."
+  - "The two D9 decisions are recorded and not built; migration 0047 must run on production before FRIEND_REQUESTS_OPEN."
+  - "The staging test code and offer keys stay set; HQ is unpushed."
+
+next_action:
+  action: "The owner tries a friend reading on production; on his word the agent opens friend reading and the offer to everyone and resets the offer code's end date."

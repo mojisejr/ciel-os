@@ -1,12 +1,19 @@
 # MuMate FE — recover stalled database connections safely
 
 **Workstream:** `mumate-fe-db-resilience-001`
-**State:** active
+**State:** paused
 **Execution lane:** fe-db-resilience
-**Plan revision:** 0.4
+**Plan revision:** 0.5
 **Execution phase:** 3
-**Execution state:** executing
+**Execution state:** idle
 **Parallelism:** proposed
+
+
+## Revision 0.5: paused (owner, 2026-12-15)
+
+The owner: "อนุมัติ 1 - 3"
+
+Paused so mumate-home-v3-001 runs alone on mootech-fe and bazi-sft-dataset (point 3 of the owner's approval). The slice 7 closeout that classifies the production stall lines was due from 2026-11-18 and was never written; resuming starts there. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Goal and owner agreement
 

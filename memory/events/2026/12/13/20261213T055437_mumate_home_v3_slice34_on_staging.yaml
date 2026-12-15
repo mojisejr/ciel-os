@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T055437_mumate_home_v3_slice34_on_staging
+type: closeout
+recorded_at: "2026-12-13T05:54:37+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 34, the อัพเกรด -50% pill on home, delivered on staging; it opens on production with the popup in slice 31."
+
+outcome:
+  status: ready-for-owner-merge
+  slice: "34"
+  summary: >-
+    mootech-fe PR 1020 is merged and staging runs it. A staging-only test offer was set so the pill could be seen:
+    Mumate Pro monthly at ฿99 instead of ฿199, through a code that exists only in the staging database and ends
+    14 days after it was made. The owner looked on staging and accepted it. Production has no offer set, so the
+    promote carries the pill closed.
+  seen_on_staging:
+    - "/api/v2/limited-offer on staging answers Mumate Pro รายเดือน, ฿199 → ฿99, 50% off, leading to checkout."
+    - "The owner looked at the pill and the popup on staging himself."
+  not_seen:
+    - "The agent cannot sign in on staging, so it did not see the pill there itself; the screens were checked locally beside Figma before the merge."
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.7"
+  slice: "34"
+  repository:
+    head: "445cf30d5ca3853bffbfc8d20ef9665f2ce1223c"
+    branch: hq/20261210
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261210
+  decision: memory/events/2026/12/11/20261211T055603_mumate_home_v3_slice34_started.yaml
+  previous: memory/events/2026/12/11/20261211T062931_mumate_home_v3_slice34_pr_open.yaml
+  fe:
+    pull_request: https://github.com/mojisejr/mootech-fe/pull/1020
+    merge_commit: 455c7ab4c4022321213787b97d13de7e77e756c9
+    base: main
+  staging: "/api/health sha 455c7ab; mumate-fe-1 runs 455c7ab and is healthy"
+  staging_offer: >-
+    One discount code added to the staging database (FIXED ฿100, V2_PRO_MONTHLY only, once per member, ends
+    2026-12-26 06:10 +07:00), and LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE added to the staging fe env through
+    bin/env-set.sh, with backups. The code's name is kept out of records.
+  owner_statements:
+    - "merge แล้ว ตั้งเลย"
+    - "ผมว่าทุกอย่างน่าจะโอเคแล้วนะ"
+
+unresolved:
+  - "The popup's countdown never shows: the offer drops the code's end date because it arrives as a date, not as text. It must be fixed in slice 31 before the popup opens."
+  - "The staging test offer stays set until slice 31, so the popup shows to every free and Plus member on staging. Removing the two env keys and pausing the code ends it."
+  - "Slice 33 has no closeout; the owner has not tried friend requests on staging, which its plan leaves optional."
+  - "Migration 0047 has not run on production."
+  - "Carried: two privacy behaviours of friend requests for the owner to decide before they open; GA's double page_view; verify-architecture's four old fe lines; the unpushed ciel-os hq/20261210."
+
+next_action:
+  action: "Prepare the promote that carries slices 33 and 34 closed: migration 0047 on production and then the promote, each on the owner's word."

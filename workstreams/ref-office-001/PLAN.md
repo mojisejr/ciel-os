@@ -1,12 +1,19 @@
 # ref-office — ออฟฟิศรับงานบรรณานุกรม APA บน Fastwork
 
 **Workstream:** `ref-office-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 0.2
+**Plan revision:** 0.3
 **Execution phase:** 4
 **Execution state:** idle
 **Parallelism:** none
+
+
+## Revision 0.3: paused (owner, 2026-12-15)
+
+The owner: "อื่นๆ ที่ไม่เคลื่อนไหว ปิดทั้งหมด เดี๋ยวค่อยเปิดมาใหม่"
+
+Paused by the owner: no record for over 30 days; the shop listing stays as it is, and a first order reopens it. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Objective and owner agreement
 

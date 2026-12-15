@@ -1,12 +1,19 @@
 # MuMate — ปีชง 2570 ของคุณ (Tai Sui 2027)
 
 **Workstream:** `mumate-taisui-2570-001`
-**State:** active
+**State:** paused
 **Execution lane:** taisui-2570
-**Plan revision:** 0.15
+**Plan revision:** 0.16
 **Execution phase:** 1
-**Execution state:** executing
+**Execution state:** idle
 **Parallelism:** proposed
+
+
+## Revision 0.16: paused (owner, 2026-12-15)
+
+The owner: "mumate-taisui อันนี้ก็น่าจะเสร็จแล้ว คุนดูแล้ว ปิดเลยถ้าปิดได้"
+
+Not finished, so it cannot be closed: /taisui-2570 answers 404 on production, and slices 10 and 9 wait on the owner's production discount code (TAISUI_PRO_CODE), the release day and the PR that turns TAISUI_2570_LIVE on. No record since 2026-11-29. Paused; resume at slice 10. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Goal and owner agreement
 

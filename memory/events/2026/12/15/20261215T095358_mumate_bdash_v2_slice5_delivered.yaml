@@ -1,0 +1,78 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T095358_mumate_bdash_v2_slice5_delivered
+type: closeout
+recorded_at: "2026-12-15T09:53:58+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-bdash-v2-001
+  lane: single
+  objective: >-
+    Slice 5 delivered: the question card on bdash แชตถามอะไร offers a CSV
+    download of the consent-based questions, on production since 2026-12-15
+    09:46 +07.
+  scope:
+    - "Slice 5 of plan 0.5: bazi-sft-dataset PR 95 (commit 6835e6c, merge f9b35f3), staging, production release and checks."
+  out_of_scope:
+    - "/ops; mootech-fe; mumate-infra; any database, env or consent change."
+
+outcome:
+  status: ready-for-owner-merge
+  done:
+    - "Built on topic branch feat/bdash-question-download from pdf-dev 80c629b in its own worktree: GET /bdash/chat/export, the export query and CSV builder, an uncached read-only loader, the button and its note."
+    - "The owner, while the build ran: the team will likely give the file to their own AI to analyse; and 'deploy แล้ว push ส่วนนี้ขึ้นไปก่อน ... ออก prod ไปเลยหลังจากที่เสร็จแล้ว เฉพาะส่วนนี้ ... อย่าให้ชนนะ ถ้าชน บอกก่อน อย่าเพิ่ง deploy prod'."
+    - "The agent pushed the branch, opened PR 95 as a draft, waited for its image check, marked it ready and merged it with a merge commit at 09:29 +07."
+    - "Staging-follow deployed fe 5daa815d / bazi f9b35f3 at 2026-12-15T02:35:04Z, both healthy; staging-pair --soak 10 passed at 02:45:13Z; 0 bazi error lines in 15 minutes."
+    - "Collision check before promote: production ran fe 5daa815d / bazi 80c629b, the heads the home-v3 lane released that morning; the compare 80c629b...f9b35f3 holds only PR 95 (2 commits, 9 files under src/app/bdash, src/lib/bdash and tests/bdash-*); fe going out = 0; prod-1 mumate-infra was already at origin/main f0b5d4d; no staging-hold; no migration, no env."
+    - "Runbook 01 readiness on prod-1: every line healthy; 0 5xx of 6,208 requests in 30 minutes; 3 db_query_stall and 0 gave_up in 2 hours; health journal clean; 09:45 +07, not the evening peak."
+    - "promote-production run 49449433647 pressed by the agent on the owner's word, succeeded: deploy-history 2026-12-15T02:46:39Z ok FE_TAG=5daa815d BAZI_TAG=f9b35f3 by=mojisejr; both healthy; the fe container was not restarted; the run's watch reported 0 5xx of 980 requests in 300 s."
+    - "The throwaway local database, the worktree and the local topic branch are removed."
+  acceptance:
+    - "Row count equals a direct count: met on a disposable Postgres through the code's SQL. Production counts not read."
+    - "No subject, member id or name; no row from a member who has not accepted the current version: met in tests."
+    - "No row before 2026-10-24 09:15 +07: met in tests."
+    - "401 without the bdash passkey: observed on staging and on production, for a browser request and for a script; another path on that host answers 404."
+    - "Reads well at 390 and 1280 px, light and dark: rendered locally at 1280 light and 390 dark only, no sideways scroll; the other two were not rendered."
+    - "bdash adds no table and writes nothing: met; the runner refuses a write in tests."
+    - "The owner shows the business team: open."
+
+evidence:
+  plan: workstreams/mumate-bdash-v2-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "5"
+  decision: memory/events/2026/12/15/20261215T091813_mumate_bdash_v2_slice5_authorized.yaml
+  repository:
+    head: "f43372600faa86a1979d31c3560bcbd7438cf317"
+    branch: hq/20261210
+    working_tree: this-record-only
+  delivery:
+    target_branch: main
+    topic_branch: hq/20261210
+  checks:
+    - "vitest: 30 passed on the three files needing no database; 10 passed on the three bdash Postgres files; tsc and eslint clean on the touched paths."
+    - "Whole suite: 13 tests in 8 files fail, the same 13 on the base commit 80c629b; none is a bdash file. Run with dependencies borrowed from another worktree."
+    - "Staging copy of 2026-12-05, totals only: ai_question_log 6,155 rows, 5,859 in its last 30 days, 1,849 subjects; 5,803 members' latest ai_training answer accepts 2026-10.2. A 90-day file is far under the 20,000 cap."
+  related:
+    - "bazi-sft-dataset PR 95 (merge f9b35f39560079abe8d6e00d1559901df5f8e640)"
+    - "mumate-infra promote-production run 49449433647"
+
+unresolved:
+  - "Nobody has downloaded a file through the door yet: the agent used no passkey on staging or production. The first real click is the owner's or the team's. Workaround if it fails: the /ops export still works."
+  - "Eight requests got 502 at 02:46:27Z, the second bazi was swapped (/api/missions, /api/qi-catalog, /api/qi-entitlements through fe). None before or after. A bazi release in a busy hour costs about a second of these; not caused by this change."
+  - "The owner expects the team to give the file to their own AI. Whether an outside AI tool fits the consent wording, and what the card should say about it, is the owner's decision. The card now says only ใช้ภายในทีมเท่านั้น, wording drafted by the agent."
+  - "Agent choices the owner has not answered by name: file starts 2026-10-24 09:15 +07; no grouping by person; 20,000-row cap; four columns."
+  - "A model rewrite lowers but does not remove the chance a personal detail is kept. The passkey is shared, so the log line bdash_question_export cannot say who downloaded."
+  - "The remote branch feat/bdash-question-download still exists on GitHub."
+  - "One db_query_stall with retry on a fresh pool right after bazi started; that family belongs to mumate-fe-db-resilience-001."
+  - Human approval, review, and external rules remain unknown unless a repository record establishes them.
+
+next_action:
+  action: >-
+    The owner or the business team opens production bdash แชตถามอะไร, presses
+    ดาวน์โหลด CSV once, and says whether the file is what they wanted; the owner
+    decides the wording about outside AI tools.
+  acceptance_check:
+    - "A file downloads with Thai text intact and the four columns."
+    - "After the HQ standing branch merges, Wake shows mumate-bdash-v2-001 finished with slice 5 delivered."

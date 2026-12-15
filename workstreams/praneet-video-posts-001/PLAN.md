@@ -1,12 +1,19 @@
 # Praneet — turn a conversation and knowledge into videos, then learn from the posts
 
 **Workstream:** `praneet-video-posts-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 1.6
+**Plan revision:** 1.7
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** proposed
+
+
+## Revision 1.7: paused (owner, 2026-12-15)
+
+The owner: "praneet-studio-pilot และอื่นๆ ที่ ไม่ได้ update มานานแล้ว หรือว่าไม่ได้ทำต่อ ให้หยุดไว้ก่อน จะได้ไม่ขึ้นมากวน"
+
+Paused by the owner: not continued since 2026-11-30, and its overlap on praneet-office and praneet-web no longer needs confirming. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Goal and owner agreement
 

@@ -3,7 +3,7 @@
 **Workstream:** `mumate-bdash-v2-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.4
+**Plan revision:** 0.5
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -54,6 +54,14 @@ review, label and export them. In a syncup the same day the owner decided
   questions only from members who accepted the new version.
 - **The topics card goes up now**, not after two or three weeks.
 - Labelling, deleting and exporting stay on `/ops`.
+
+On 2026-12-15 the business team (Kittipon) asked to pull out what people ask
+น้องเสี่ยวมู่ and export it to read ("อยากเอ็กซ์พอร์ตออกมาดู"). The question
+card shows only the 100 newest questions, and the `/ops` export needs the ops
+secret, which also labels and deletes, and gives a training file with no dates.
+The owner decided (plan 0.5): **bdash offers a download of the same questions
+the card shows**, built beside the other MuMate work ("เปิดเลย ทำขนาน").
+Labelling and deleting stay on `/ops`.
 
 ## Project links
 
@@ -142,7 +150,9 @@ read-only:
     shows them only as totals.
   - bdash stores no question or answer text. Its question card reads the
     team's consent-based `ai_question_log`, shows no subject, and has no
-    label, delete or export.
+    label or delete.
+  - The question card offers a CSV download of the questions it can show. The
+    file carries no subject, member id or name, and is for the team's own use.
 - **Samples.** The approved samples are on a private claude.ai page, kept out
   of this public repository.
 
@@ -152,6 +162,7 @@ read-only:
 - [2. Five menus, the range bar and card C](slices/2.md)
 - [3. Who paid, do they buy again, and the mascot in the header](slices/3.md)
 - [4. What chat is asked about](slices/4.md)
+- [5. Download the questions](slices/5.md)
 
 ## Boundaries
 

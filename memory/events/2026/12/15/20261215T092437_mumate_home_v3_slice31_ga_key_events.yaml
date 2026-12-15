@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T092437_mumate_home_v3_slice31_ga_key_events
+type: closeout
+recorded_at: "2026-12-15T09:24:37+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Slice 31 acceptance: mark promo_offer_buy and friend_reading_open as key events in GA once real events have arrived."
+
+outcome:
+  status: ga-key-events-marked
+  summary: >-
+    On the owner's word the agent opened the mumate.co GA4 property (Admin, Data display, Events) in the built-in
+    browser. Both events already appear under recent events from the Mumate stream, and the agent starred them, so the
+    property's key events are now friend_reading_open, promo_offer_buy, purchase and sign_up. This is a record, not the
+    workstream's final delivery: slice 35 remains.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.11"
+  slice: "31"
+  repository:
+    head: "b0bdcba02712ba78af535f8cfadde31f9a1e9df7"
+    branch: hq/20261210
+  previous: memory/events/2026/12/15/20261215T092246_mumate_home_v3_slice31_pushes_open_everyone.yaml
+  checks:
+    - "GA Admin, Events, key events tab after the change: friend_reading_open (Mumate), promo_offer_buy (Mumate), purchase (no stream data), sign_up (Mumate); 4 items."
+    - "Both events are sent through lib/analytics/track.ts with the parameters listed in lib/analytics/events.ts (promo_offer_buy: offer; friend_reading_open: basis, friend)."
+
+unresolved:
+  - "Key events count from the moment they are marked; earlier promo_offer_buy and friend_reading_open events do not count as key events in reports."
+  - "Around 2026-12-17, check that (not set) stays under 2% in GA."
+  - "Slice 31 is the plan's last slice in file order, so its delivery closeout would end the workstream while slice 35 is still open; that closing needs the owner's word."
+  - "Friends in the app and friend requests were not seen with a real pair; watch the first requests and the friend routes' errors."
+  - "The double-charge risk the owner accepted on 2026-12-14 is still being watched."
+  - "Wake reports the mootech-fe / bazi-sft-dataset overlap with another active workstream as needing the owner's confirmation."
+  - "HQ is unpushed."
+
+next_action:
+  action: "Start slice 35 (reports of behaviour in bdash) for the readers the owner already decided."

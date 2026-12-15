@@ -1,0 +1,54 @@
+schema_version: ciel.event.v0.1
+id: evt_20261213T075427_mumate_home_v3_slice31_offer_on_production_owner_only
+type: decision
+recorded_at: "2026-12-13T07:54:27+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record slice 31 part 1 on production, open for the owner's test account only, and part 2 committed locally."
+
+outcome:
+  status: owner-answer-recorded
+  summary: >-
+    A record, not a delivery. PR 1021 was merged, checked on staging and promoted to production. On the owner's word
+    the 100-baht code was created on production (name kept out of this public record) and the offer keys were set
+    with the new switch naming only his test account. That account sees the popup with its countdown and a 99-baht
+    checkout; visitors who are not signed in get no offer. Opening it to everyone waits for his word. Friend reading's
+    charge fixes (part 2) are committed on local branches, not pushed.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.8"
+  slice: "31"
+  repository:
+    head: "eedb906e3945f050b6942b50ff07b92badd7e254"
+    branch: hq/20261210
+  previous: memory/events/2026/12/13/20261213T072625_mumate_home_v3_slice31_offer_pr_open.yaml
+  pull_request: "https://github.com/mojisejr/mootech-fe/pull/1021"
+  product_head: "17a95e14a64c28e7a09eb897994ca6a01848b85f"
+  checks:
+    - "Staging on 17a95e1: the owner's test account saw the offer with a non-null end, the popup counted down, and checkout applied the code for 99 baht (not paid). Anonymous answer private, no-store, offer null."
+    - "Promote run 49047465253 succeeded: production fe 455c7ab to 17a95e1, bazi unchanged, 0 5xx of 384 requests in the five-minute watch."
+    - "Production reads before the write: the test account has a live Plus and no live Pro, the code name was unused in both code tables, and the Pro monthly package is active at 199."
+    - "The code was created with bin/prod-sql.sh, dry run then --commit --expect 1: fixed 100 baht off Pro monthly, once per member, ending 2026-12-27 07:37 +07 until the opening day resets it."
+    - "Production fe env got LIMITED_OFFER_OPEN (the member list, set first), LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE with bin/env-set.sh, then fe was recreated and healthy."
+    - "On production the test account saw the offer and a 99-baht checkout (not paid). Its first load after the promote showed no popup, because the browser still held the old cached no-offer answer; a reload showed it."
+    - "Part 2, local only: mootech-fe fix/friend-reading-charge 46a1eabe (the route charges no more than the screen showed and asks the engine for once) and bazi fix/qi-spend-once 953e896 (an opt-in spend charged at most once per code and ref, net of refunds). fe full suite 4,662 passed, 238 skipped; bazi engine tests 12 passed; each fix removed in turn turned its test red."
+  owner_statements:
+    - "merge แล้ว เช็กเลย"
+    - "แล้วถ้าพร้อมคุนจัดการเรื่อง code 100 ให้ผมเลยได้หรือเปล่า แล้วลุยต่อได้เลยครับ ติดตรงไหนหรือผมต้องตัดสินใจอะไรบอก"
+
+unresolved:
+  - "Opening the offer to everyone (LIMITED_OFFER_OPEN=on) is the owner's word; on that day the code's end is reset to the opening day plus 14 days."
+  - "The popup follow-up (fix/offer-popup-session 24acfd0c: the 7-day hide no longer hides the offer, and the offer shows again until it is closed) is local and should merge before opening to everyone."
+  - "Part 2 needs pushes and pull requests in two repositories; bazi must reach production before or with the fe change for once to take effect (an older engine ignores the key)."
+  - "Members who loaded the home page in the last minutes before the promote may hold the old cached no-offer answer for a few minutes."
+  - "The staging test code and offer keys stay set."
+  - "Friends in the app, the pushes and friend requests are the rest of slice 31; who reads the reports each week (slice 35) is the owner's to name."
+
+next_action:
+  action: "The owner looks at the offer on production with his test account, and allows the pushes of the popup follow-up and part 2."
