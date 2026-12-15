@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T093640_mumate_manychat_ebook_closed
+type: closeout
+recorded_at: "2026-12-15T09:36:40+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-manychat-ebook-001
+  lane: single
+  objective: "Close the e-book sale workstream at slice 4 and land its last open change."
+
+outcome:
+  status: ready-for-owner-merge
+  summary: >-
+    Slices 1 to 4 are delivered: the e-book sells through ManyChat with slip checks and delivery on production, with the
+    paid and unpaid numbers on bdash. On the owner's word the agent checked and merged mumate-infra#74 (bin/ebook.sh
+    mark-paid --no-send, an optional flag that changes nothing without it) and pulled it on both hosts. This closeout
+    delivers slice 4 as the plan's last slice under revision 0.8.
+
+evidence:
+  plan: workstreams/mumate-manychat-ebook-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "4"
+  repository:
+    head: "81ec215ca84b15b39b6259ff6aea73def335e83a"
+    branch: hq/20261210
+  previous: memory/events/2026/12/15/20261215T093639_mumate_manychat_ebook_rev08_ends_at_slice4.yaml
+  checks:
+    - "mumate-infra#74 on its head: ebook, ebook-release, ebook-rollback, ops-status-ebook and staging-follow-ebook tests all ok; bash -n clean; merged as f0b5d4d."
+    - "mumate-prod-1 and mumate-2 pulled to f0b5d4d; bin/ebook.sh usage lists --no-send (mark-paid)."
+    - "bin/ebook.sh status on production: container running, health ok, db ok."
+  delivery:
+    pull_request:
+      base: main
+      head: hq/20261210
+
+unresolved:
+  - "Orders 13 (2026-11-21) and 14 (2026-12-07) had no bot_paid or eb_delivered tag at the last record; the team checks the chats, and bin/ebook.sh mark-paid <id> --no-send now records them without a message."
+  - "Slip2Go auto-renew is off; the package expires 2027-01-09 and the watcher warns from 2027-01-06."
+  - "Slice 5 (Meta ad data) is out of this plan; it returns only as new work."
+
+next_action:
+  action: "None. The workstream finishes once HQ reaches origin/main."

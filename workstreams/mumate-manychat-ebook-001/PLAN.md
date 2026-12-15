@@ -3,7 +3,7 @@
 **Workstream:** `mumate-manychat-ebook-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.7
+**Plan revision:** 0.8
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -184,10 +184,15 @@
 - แก้โฆษณา (ยกเว้นหยุดชุดแอดใน slice 5 ตั้งแต่ revision 0.7)
 - แก้ flow จริงก่อน slice ปล่อยจริง (slice 3 ตั้งแต่ revision 0.5)
 
+## Revision 0.8 (owner, 2026-12-15)
+
+เจ้าของถือว่างานนี้จบแล้วที่ slice 4: "mumate-manychat-ebook-001 น่าจะจบไปตั้งนานแล้วนะ" และให้ปิดงานที่ไม่เคลื่อนไหว "เดี๋ยวค่อยเปิดมาใหม่"
+- slice 5 (ข้อมูลแอดจาก Meta และหยุดแอดที่ต้นทุนเกิน) ไม่เคยเริ่ม รอ token จากทีมมาตั้งแต่ revision 0.7 จึงออกจากรายการ slice ไฟล์เดิมอยู่ใน Git ที่ revision 0.7 ถ้าจะทำ ให้เปิดเป็นงานใหม่เมื่อได้ token และเจ้าของสั่ง
+- mumate-infra PR 74 (`bin/ebook.sh mark-paid --no-send`) merge แล้วและ pull บนทั้งสองเครื่องแล้ว
+
 ## Slices
 
 - [1. โครงแอปและทางทดสอบบน staging](slices/1.md)
 - [2. ตรวจสลิปและส่งของบน staging](slices/2.md)
 - [3. ปล่อยจริงบน production](slices/3.md)
 - [4. ข้อมูลคนจ่ายและไม่จ่าย แล้วเปิดให้ทุกคน](slices/4.md)
-- [5. ข้อมูลแอดจาก Meta และหยุดแอดที่ต้นทุนเกิน](slices/5.md)
