@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T132818_durianote_first_use_live
+type: closeout
+recorded_at: "2026-12-15T13:28:18+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Publish the accepted first-use web experience with sales closed.}
+outcome:
+  status: first-use-web-released-sales-closed
+  summary: "Published the reviewed 41A–41E web build on the production domain. Lite is available. No payment activation, database migration, edge deployment, user reset, outreach or code grant."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.198"
+  slice: "41"
+  sub_slice: "41A–41E web release"
+  preceding: evt_20261215T132717_durianote_first_use_publish
+  repository: {project: praneet-durianote, head: b54b9c396244cc95af4fd1457963431d78a0acd3}
+  integrated: {product_pr: 12, hq_pr: 146, hq_main: cd66aa1a4ae6d919b076b8bf9a30f4197afee8e3}
+  hq_review: {number: 147, url: https://github.com/mojisejr/ciel-os/pull/147, base: main, observed_head: 2779a71985466b439d4880a4c00bf0545a8ed6b3}
+  production:
+    public: dpl_5jCjmC4AeBa4uDdbc8rAHV6A7V1J
+    rollback: dpl_2kYJecCzULBW16BazzeVFNQpSipE
+    build: "Production archive from merged main with unchanged public feature settings and notice 37.2. Checked without domain assignment before promotion. The only edge diff targets a staging origin."
+  checks:
+    - "258 product tests passed with frozen dependencies. Candidate 13 entry/navigation and 4 share paths passed with mock accounts, RPC and image storage, including Lite and Pro. Reran isolated after clearing a test variable that preloaded an additional entry. Simulated profile, support and Office tests passed after providing the local fixture URL and QR decoder."
+    - "Production matched 9 HTML files, 38 scripts and styles, service worker and all 50 cache paths. Signed-out Chrome and WebKit opened Welcome, notice before Google, the disabled 99 baht offer through Welcome, sample timeline, Office, terms, privacy and support. Six Google authorize redirects targeted production with Google sign-in intercepted."
+    - "Both browsers loaded a signed-out share, 20 records, 8 images, expansion and 17-day difference with visit tracking intercepted. Invalid link and direct payment returned 404. Unauthenticated Office panel returned 401. Four additional mobile runs against production assets with synthetic private data passed for first use, timeline, photo and share."
+    - "Read-only production checks matched before and after. Migration 20261213103500, six validated constraints, no orders, attempts, windows, seats or gifts. Accepting, SUAN79 and SUAN69 remained false."
+unresolved:
+  - "Browser simulations are not physical phone tests or actual customer writes. Previous 41D cohort and attribution limitations remain. No real grower results or payment proof inferred."
+  - "Owner controls the Facebook post. Keep two prospective buyers separate from the five-person Lite learning group. Confirm receipt arrangements, buyer eligibility and explicit pilot window approval before charging. No invitation, gift, checkout or campaign was issued."
+next_action:
+  action: "Give the owner a draft for a personal Facebook invitation. Let respondents try Lite first. Privately shortlist one card and one PromptPay volunteer for a separately approved 8D pilot."
