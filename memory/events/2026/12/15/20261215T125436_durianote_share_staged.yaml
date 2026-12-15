@@ -1,0 +1,31 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T125436_durianote_share_staged
+type: closeout
+recorded_at: "2026-12-15T12:54:36+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Make sharing long timelines practical before launch.}
+outcome:
+  status: staging-checkpoint
+  summary: "The owner confirmed timeline return, History and basic sharing in 41D. Staging now exposes Share on the timeline and record, supports shortcuts and individual exclusions, and prepares photos before preview. The owner walkthrough is pending."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.197"
+  slice: "41"
+  sub_slice: "41E"
+  preceding: evt_20261215T123929_durianote_share_selection
+  repository: {project: praneet-durianote, head: 5070eef58f7e26bc408f6b2a83f43d8ef8ca6da6}
+  product_review: {number: 12, url: https://github.com/mojisejr/praneet-durianote/pull/12, base: main, observed_head: 5070eef58f7e26bc408f6b2a83f43d8ef8ca6da6}
+  hq_review: {number: 146, url: https://github.com/mojisejr/ciel-os/pull/146, base: main, observed_head: 9035e3939fcd6f94151e5e2e827ee8714fea5707}
+  canonical: https://durianote-share-staging.vercel.app
+  deployment: dpl_48vE7Hg374m8Wxz9XJ6GATmKUGqC
+  rollback: "Restore staging alias to dpl_2qTqhYDzFHmibodizzK3JRTdXNQd. No schema, account or production changes."
+  checks:
+    - "258 product and 263 staging overlay tests passed. Preserved the existing preview flags. Local design audit passed, including contrast and touch checks. Checked timeline controls in Chrome and WebKit at six widths from 320 to 1280 with normal and doubled text."
+    - "Local synthetic jobs covered one, 30 and 90 entries. At 90 the full photos exceeded the cap. Choosing smaller copies retained 90 images and 89 notes after one exclusion. Preview to edit returned to the same scroll offset. WebKit passed using an existing plain WebP when encoding was unavailable."
+    - "Staging frontend with mocked RPC and storage passed four sharing cases in Chrome and WebKit, Lite and Pro, including a pending photo, omitted job, creation and closure. Corrected the fixture which initially served JSON in place of the image. Passed 13 entry and navigation regressions, public routes, Office denial, preflights and six pre-Google checks."
+    - "Separate rollback transaction with fictional rows on staging exercised the create, image, public read and close portion of supabase/tests/public-story-links.sql. No persistent shared link. Staging accepting false. Production remained dpl_2kYJecCzULBW16BazzeVFNQpSipE."
+unresolved:
+  - "Owner to check the live account and recipient flow on device before merge. Hosted UI cases used synthetic responses. No claim of an end-to-end device share with live data. Long ranges still need one photo metadata lookup per entry with up to four concurrent requests."
+  - "Tip is per journal in browser storage. Clearing site data or switching browsers can show it again. Review personal text and photos before sharing. Keep the earlier 41D attribution and cohort limits, grower pilot and live checkout separate."
+next_action:
+  action: "Open the existing staging garden timeline with at least two dated jobs and tap Share next to Record. Stop at range selection for the next walkthrough step."
