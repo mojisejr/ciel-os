@@ -1,0 +1,48 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T123318_mumate_home_v3_offer_now_25_percent
+type: closeout
+recorded_at: "2026-12-15T12:33:18+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record the owner's change to the home Limited time offer after the workstream closed: 25% off in place of 50%."
+
+outcome:
+  status: offer-discount-changed
+  summary: >-
+    The owner asked to change the popup's price from 50% off to 25% off and picked the home Limited time offer (Mumate
+    Pro monthly, 199 baht) over the sign-up popup on ดวงของฉัน. The offer's price comes from the discount code named by
+    LIMITED_OFFER_CODE, so the agent changed that code on production from a fixed 100 baht off to a fixed 50 baht
+    off. The price is now 149 baht, which the popup and the อัพเกรด pill show as 25%. Nothing else on the code
+    changed: package, one use per member, and the end at 2026-12-28 12:16 Bangkok time are the same. No code changed
+    and nothing was deployed. This is a record about the closed workstream, not a new slice.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.12"
+  repository:
+    head: "d92870e5330453afc02cee27e83008c3550c52b8"
+    branch: hq/20261215
+  previous: memory/events/2026/12/15/20261215T103251_mumate_home_v3_closed.yaml
+  owner_statements:
+    - "ปรับจาก ลด 50 ไปเป็น 25%"
+    - "Picked: โปรหน้าแรก Pro (popup + pill, 199 → 149)"
+  checks:
+    - "Before: the code was FIXED 10000 satang off V2_PRO_MONTHLY, ACTIVE, max one use per member, 10 uses, all in the 24 hours since the offer opened; each paid 9900 of a 19900 list price."
+    - "bin/prod-sql.sh --commit --expect 1, guarded on kind FIXED, value 10000 and this package only: 1 row, committed; value read back 5000."
+    - "The offer route sends Cache-Control private, no-store, and checkout prices again through the same priceFor before charging, so no one is charged 99 baht after the change."
+    - "The code string is not in this record or the repository; it lives only in the production env."
+
+unresolved:
+  - "The 10 members who already paid 99 baht keep that price; the code allows one use per member, so they cannot use it again."
+  - "The sign-up popup on ดวงของฉัน (Mumate+ 99 → 49 with DESTINY49) still says ลด 50% เดือนแรก; the owner did not ask to change it."
+  - "To undo: set the same code's value back to 10000 with the same guarded write."
+  - "Notice for the Codex lanes: the Codex worktree durianote-payment-publish holds the local main branch, 38 commits behind origin/main after ciel-os PR 144. Other checkouts cannot switch to main, so this one works detached or on hq branches, and Wake reads home-v3, bdash-v2 and manychat-ebook as merged-needs-sync until main is synced there. The agent left that worktree untouched."
+  - "HQ is unpushed."
+
+next_action:
+  action: "None in this lane. Reopening home v3 needs a new plan revision and an owner decision."
