@@ -3,7 +3,7 @@
 **Workstream:** `mumate-home-v3-001`
 **State:** active
 **Execution lane:** home-v3
-**Plan revision:** 2.11
+**Plan revision:** 2.12
 **Execution phase:** 24
 **Execution state:** executing
 **Parallelism:** proposed
@@ -244,6 +244,13 @@ The owner has no second account, so friends in the app cannot be seen with a rea
 - Approved ahead: migration 0047 on production while that change is a draft, its promote, IN_APP_FRIENDS_OPEN and FRIEND_REQUESTS_OPEN set to on, and pushing fe with --no-verify this round.
 - The narrow double-charge window is accepted and watched. The pair cards keep no price; the staging test code stays.
 - Part 4 follows: the host has no schedule for the morning fortune, good-day and caution-day pushes yet.
+
+## Revision 2.12 (owner, 2026-12-15)
+
+Every part of slice 31 is open on production. Before slice 35 the owner approved three points: "อนุมัติ 1 - 3".
+- Slice 35's readers are the ones he named on 2026-12-13 (D10): he and the team members who can open bdash, not one named person. Slice 35 starts now.
+- The workstream closes after slice 35: the closeout that delivers slice 31, still the last slice, is recorded once slice 35 is done.
+- mumate-fe-db-resilience-001 and mumate-pay-signals-001, which overlap this lane on mootech-fe and bazi-sft-dataset, are paused, so this lane runs alone.
 
 ## Not yet sliced
 
