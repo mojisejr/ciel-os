@@ -1,12 +1,19 @@
 # Praneet Office — reference-character map lab
 
 **Workstream:** `praneet-character-map-lab-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 0.4
+**Plan revision:** 0.5
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** proposed
+
+
+## Revision 0.5: paused (owner, 2026-12-15)
+
+The owner: "อื่นๆ ที่ไม่เคลื่อนไหว ปิดทั้งหมด เดี๋ยวค่อยเปิดมาใหม่"
+
+Paused by the owner: no record for over 30 days. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Goal and owner agreement
 

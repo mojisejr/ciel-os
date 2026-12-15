@@ -1,12 +1,19 @@
 # CIEL — Owner Operating Contract
 
 **Workstream:** `ciel-owner-operating-contract-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 0.2
+**Plan revision:** 0.3
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
+
+
+## Revision 0.3: paused (owner, 2026-12-15)
+
+The owner: "อื่นๆ ที่ไม่เคลื่อนไหว ปิดทั้งหมด เดี๋ยวค่อยเปิดมาใหม่"
+
+Paused by the owner: no record for over 30 days (last 2026-10-20); slice 3 was never authorized. OWNER.md itself is unchanged and still applies. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Objective and owner agreement
 

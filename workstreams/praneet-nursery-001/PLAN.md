@@ -1,12 +1,19 @@
 # ปราณีต พันธุ์ไม้ — ขายส่งต้นทุเรียนเป็น lot ผ่าน timeline ที่ลูกค้าเห็นของจริง
 
 **Workstream:** `praneet-nursery-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 2.4
+**Plan revision:** 2.5
 **Execution phase:** 2
 **Execution state:** idle
 **Parallelism:** none
+
+
+## Revision 2.5: paused (owner, 2026-12-15)
+
+The owner: "อื่นๆ ที่ไม่เคลื่อนไหว ปิดทั้งหมด เดี๋ยวค่อยเปิดมาใหม่"
+
+Paused by the owner: no record for over 30 days. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Goal and owner agreement
 

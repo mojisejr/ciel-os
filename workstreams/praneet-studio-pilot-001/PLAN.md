@@ -1,12 +1,19 @@
 # Praneet Studio — ทดลองผลิตคลิปจากช่องต้นแบบหนึ่งตอน
 
 **Workstream:** `praneet-studio-pilot-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** 1
 **Execution state:** idle
 **Parallelism:** none
+
+
+## Revision 0.2: paused (owner, 2026-12-15)
+
+The owner: "praneet-studio-pilot และอื่นๆ ที่ ไม่ได้ update มานานแล้ว หรือว่าไม่ได้ทำต่อ ให้หยุดไว้ก่อน จะได้ไม่ขึ้นมากวน"
+
+Paused by the owner: not continued since 2026-11-27, and its overlap on praneet-office no longer needs confirming. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Agreement
 

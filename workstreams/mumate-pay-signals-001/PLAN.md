@@ -1,12 +1,19 @@
 # MuMate — record the moment a member decides to pay or not, so the team can answer "ทำยังไงให้ลูกค้าจ่ายเงิน" with evidence
 
 **Workstream:** `mumate-pay-signals-001`
-**State:** active
+**State:** paused
 **Execution lane:** single
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
+
+
+## Revision 0.2: paused (owner, 2026-12-15)
+
+The owner: "อนุมัติ 1 - 3"
+
+Paused so mumate-home-v3-001 runs alone on mootech-fe and bazi-sft-dataset (point 3 of the owner's approval). No record since 2026-10-31; slice 1 never started. Nothing here is withdrawn; an owner decision reopens it.
 
 ## Objective and owner intent
 
