@@ -1,0 +1,30 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T094932_durianote_entry_return_staged
+type: closeout
+recorded_at: "2026-12-15T09:49:32+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Restore the source after recording work during 41D.}
+outcome:
+  status: staging-checkpoint
+  summary: "The owner verified Lite sign-in and adding a garden in Steps 05–06. Step 07 saved the first task but automatically opened its detail sheet. The staging fix restores the originating page with a short confirmation and prevents replay of completed forms."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.196"
+  slice: "41"
+  sub_slice: "41D"
+  preceding: evt_20261215T093815_durianote_return_after_save
+  repository: {project: praneet-durianote, head: 70e8d0521f98b0783ebbc78f9e5d0aae0b0ded1e}
+  product_review: {number: 11, url: https://github.com/mojisejr/praneet-durianote/pull/11, base: main, observed_head: 70e8d0521f98b0783ebbc78f9e5d0aae0b0ded1e}
+  hq_review: {number: 143, url: https://github.com/mojisejr/ciel-os/pull/143, base: main, observed_head: 8697cc8e01ae598c6da27c723899ab7d2f95a784}
+  canonical: https://durianote-share-staging.vercel.app
+  deployment: dpl_2qTqhYDzFHmibodizzK3JRTdXNQd
+  rollback: "Restore the canonical staging alias to dpl_CbFRpxC1u4ztgkvkRZ1rg2bJzbcT. No schema or account changes."
+  checks:
+    - "Product 252 tests and staging overlay 257 tests passed with test defaults. Built with existing Preview features and checked the deployed navigation asset and alias. The first private build lacked Preview flags and was never assigned to staging."
+    - "Chrome and WebKit mobile layouts on the staging frontend with synthetic RPC responses. Covered first and later work, timeline Back and Forward, shelf selection, cancelled confirmation, editing from history, wage intent, failed saves, refresh, retry and pending photo. Checked 320px and 200 percent text. All 16 staging cases passed, including clean reruns of five Chrome checks after a teardown hang. Two additional long-timeline runs restored scroll at 655px in both engines."
+    - "Verified public routes, private Office API denial, invalid share 404, Stripe and legacy preflights, privacy before Google and callback destinations. Staging accepting was false. Production deployment remained dpl_2kYJecCzULBW16BazzeVFNQpSipE."
+unresolved:
+  - "Owner to review the return path on device before Step 08. First-entry retest used a fixture to preserve the existing account. No claim of full device coverage or a new live data write."
+  - "Prior attribution and cohort limitations remain. No new tracking, user reset, live sales, production release or grower pilot."
+next_action:
+  action: "Repeat Step 07 from Today with a different short note on the same staging account. Verify the saved task, garden and date with no detail sheet. Then check timeline return before resuming Step 08."
