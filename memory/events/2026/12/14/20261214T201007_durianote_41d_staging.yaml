@@ -1,0 +1,36 @@
+schema_version: ciel.event.v0.1
+id: evt_20261214T201007_durianote_41d_staging
+type: closeout
+recorded_at: "2026-12-14T20:10:07+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Reconcile Office and prepare a guided end-to-end rehearsal on staging.}
+outcome:
+  status: staging-checkpoint
+  summary: "Office counts reconciled. Staging share reader restored. Owner walkthrough pending. Production unchanged and sales remain closed."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.194"
+  slice: "41"
+  sub_slice: 41D
+  preceding: evt_20261214T200724_durianote_office_rehearsal
+  repository: {project: praneet-durianote, head: c274a667f3c5b39f4554f326a450bb9e30ee39fa}
+  hq_review: {number: 142, url: https://github.com/mojisejr/ciel-os/pull/142, base: main, observed_head: 64faff11c4cb5832a8b50efaf81e539ebdd84cb6}
+  staging: https://durianote-share-staging.vercel.app/
+  preview: https://durianote-4ws97xjxg-nons-projects-2ee1d9ee.vercel.app
+  checks:
+    - "Reused the 41BC sandbox build with DURIANOTE_SHARE_ORIGIN on this preview only. Missing links now return 404 instead of 503. An active test share opened anonymously in Chrome and WebKit with image enlargement and Lite entry. Suppressed analytics in the browser rehearsal."
+    - "Staging Office API denied unauthenticated access. Compared usage and retention reports to independent SQL on Bangkok 2026-12-14. All 10 combinations matched across 1/7/14/30/90 days with 7/30 days of follow-up. Exclude incomplete follow-up from eligible counts."
+    - "Office distinct active/writers/readers and joined/garden/first entry among signups were 1/1/1 and 0/0/0 on Dec 8–14, 2/1/2 and 1/1/1 on Dec 1–14. On 90 days only 3 of 5 signups eligible for seven-day activation given coverage since Nov 28. One of those three created a garden and wrote."
+    - "Usage, retention, daily wages, public stories and Lite garden checks with temporary fixtures rolled back. No test accounts left from these checks."
+    - "Bun product 251 passed and sandbox 257 passed. Mobile browser rehearsal with simulated login and RPCs covered notice/back, optional worker, new Lite garden, watering, history, prior Lite and Pro, retry, draft recovery, photo and wage. Repeated 11 scenarios after alias change. Checked 320px with enlarged text and 390px. Office mobile rendering used actual report aggregates with simulated admin access."
+  measurement:
+    direct: "Aggregate signup, garden, first entry and later reading or writing within the supported windows."
+    observe: "Independent signup, help needed, finding an old entry, using a share, returning without prompting, and questions raised by the grower require observation."
+    unavailable: "No reliable individual Welcome source, reuse of a specific entry, exact next-day return or share-to-signup journey in these reports. Staging totals do not measure a future five-grower pilot."
+  rollback: "Previous staging alias target durianote-o8rljoxzi-nons-projects-2ee1d9ee.vercel.app lacks the share origin."
+unresolved:
+  - "Legacy office-campaign-sources.sql expects signup attribution and failed. Linking was paused in 20261130232417_share_copy_retention_and_lite_privacy.sql. Do not infer campaign conversion or enable new tracking."
+  - "Carry the staging share origin forward when redeploying. No global environment or product code changes."
+  - "Real administrator sign-in, mobile device and fresh Google walkthrough pending. Separate the future seven-day Lite trial from paying users."
+next_action:
+  action: "Guide the owner through staging Office overview for seven days first. Pause after each step. Keep production unchanged and sales closed."

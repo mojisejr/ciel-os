@@ -1,0 +1,26 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T091726_durianote_staging_entry_review
+type: closeout
+recorded_at: "2026-12-15T09:17:26+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Deliver the consolidated staging entry while continuing the guided 41D review.}
+outcome:
+  status: staging-entry-reviewed
+  summary: "Owner completed Step 04 and requested merge of the staging consolidation. Review of the remaining 41D journey continues after merge."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.195"
+  slice: "41"
+  sub_slice: "41D"
+  preceding: evt_20261215T065324_durianote_staging_consolidated
+  repository: {project: praneet-durianote, head: 05ae82c448677ec576a2f134a685fd3cda68c197}
+  product_review: {number: 10, url: https://github.com/mojisejr/praneet-durianote/pull/10, base: main, observed_head: 05ae82c448677ec576a2f134a685fd3cda68c197}
+  hq_review: {number: 142, url: https://github.com/mojisejr/ciel-os/pull/142, base: main, observed_head: c4caeb6cbdb6f3fba790770669e46bf23562c74a}
+  checks:
+    - "Owner verified Office steps 01–03 and completed the Welcome and privacy step through the Google account chooser. No selection or completed signup assumed."
+    - "Both reviews had clean merge status on main and only the expected paths. Reran the product suite with 252 tests passing."
+unresolved:
+  - "Real Google return and remaining owner steps are pending. Preserve existing staging accounts and separate the later grower pilot from these tests."
+  - "The attribution test limitation and next Preview build check remain as documented in the preceding checkpoints. No production release or sale activation."
+next_action:
+  action: "Step 05 on staging only. Use a fresh test account to check the first-garden screen, or identify the returning-user screen without changing any data."

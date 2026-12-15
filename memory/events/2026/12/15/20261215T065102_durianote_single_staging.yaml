@@ -1,0 +1,20 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T065102_durianote_single_staging
+type: decision
+recorded_at: "2026-12-15T06:51:02+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Consolidate the staging entry points during 41D.}
+outcome:
+  status: decided
+  summary: "Owner approved a single staging origin, including login redirects, legacy references, share configuration, tests, rollback and retiring the obsolete staging alias."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.195"
+  slice: "41"
+  sub_slice: 41D
+  repository: {project: praneet-durianote, head: c274a667f3c5b39f4554f326a450bb9e30ee39fa}
+  prior: evt_20261214T201007_durianote_41d_staging
+unresolved:
+  - "Preserve historical orders and user data. No production, Stripe Live or sales changes."
+next_action:
+  action: "Verify the canonical staging site and callbacks before unassigning only the obsolete alias. Resume owner Step 04."

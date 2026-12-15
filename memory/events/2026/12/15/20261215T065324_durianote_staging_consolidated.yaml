@@ -1,0 +1,32 @@
+schema_version: ciel.event.v0.1
+id: evt_20261215T065324_durianote_staging_consolidated
+type: closeout
+recorded_at: "2026-12-15T06:53:24+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Keep one canonical staging entry point during the 41D owner walkthrough.}
+outcome:
+  status: staging-checkpoint
+  summary: "Owner confirmed Office walkthrough steps 01–03. Step 04 exposed an obsolete Welcome alias. Staging consolidated and retested. No production release or payment enabled."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.195"
+  slice: "41"
+  sub_slice: 41D
+  preceding: evt_20261215T065102_durianote_single_staging
+  repository: {project: praneet-durianote, head: 05ae82c448677ec576a2f134a685fd3cda68c197}
+  product_review: {number: 10, url: https://github.com/mojisejr/praneet-durianote/pull/10, base: main}
+  hq_review: {number: 142, url: https://github.com/mojisejr/ciel-os/pull/142, base: main, observed_head: 9395d7a819bef86283e6e43aa9b7e7d816120142}
+  canonical: https://durianote-share-staging.vercel.app
+  deployment: dpl_CbFRpxC1u4ztgkvkRZ1rg2bJzbcT
+  checks:
+    - "Verified the former 28D alias targeted a separate 1 December preview. Retired only its alias after tests. Vercel no longer resolves the alias and its Welcome returns 404. Canonical preview and production deployment dpl_2kYJecCzULBW16BazzeVFNQpSipE unchanged."
+    - "Set Vercel DURIANOTE_SHARE_ORIGIN for Preview, matching the current deployment override. Supabase staging Site URL and all nine allowed returns now use the canonical host. Verified after reload. Office includes finance and promotion paths. Offer sign-in returns to root."
+    - "Historical Omise attempts had no pending orders. Changed only the legacy CORS origin and test. Verified the deployed staging function source against Git before and after, version 8 to 9 with unchanged JWT setting. Stripe staging function unchanged. Both preflights returned the canonical origin."
+    - "252 Bun tests and 15 Deno Stripe fixture tests passed, including card, PromptPay and repeated signed events. No new checkout or Stripe event created, staging accepting=false."
+    - "Before and after alias removal, Chrome and WebKit saw the notice then reached Google authorization for Welcome, Office and finance with expected return targets. No user sign-in performed. Anonymous Office API returned 401. Simulated Office with real staging aggregates passed at 390 and 320 pixels. A QA share returned 200 and its photo enlarged, missing links returned 404."
+  rollback: "Only if needed, verify ownership then reassign durianote-staging-mojisejr.vercel.app to dpl_9PDSnhCmQvUNgVcNPzCRYnxrQWSB. Prior staging Site URL used that host with /ops.html, /offer.html and /offer.html[?]** plus canonical / and /[?]visit=*. Legacy function source was c274a66. Preview origin previously required an explicit per-deployment override."
+unresolved:
+  - "Real Google return and fresh user walkthrough pending. Prior marketing attribution and cohort measurement limitations remain. New Preview default will be exercised on the next Preview build."
+  - "No real payment, Stripe Live, user reset, data migration, tracking expansion or public rollout."
+next_action:
+  action: "Resume 41D step 04 from the canonical /welcome.html in a private window. Confirm เริ่มจดฟรี and the notice before Google. Keep both reviews in draft pending the owner's remaining walkthrough."
