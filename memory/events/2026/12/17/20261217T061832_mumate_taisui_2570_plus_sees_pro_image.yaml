@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261217T061832_mumate_taisui_2570_plus_sees_pro_image
+type: closeout
+recorded_at: "2026-12-17T06:18:32+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Let Plus members see the Pro 25% picture on the ปีชง 2570 page."
+
+outcome:
+  status: plus-sees-pro-image
+  summary: >-
+    On the owner's word, a Plus member now sees the owner's Pro 25% picture on bazichart.mumate.co/taisui-2570, with
+    the note that the rest of the Plus term ends on upgrade under it. A Pro member still sees only the Planner picture;
+    a visitor or Free member sees both pictures. mootech-fe PR 1031 (merge 71e5671f), promote run 49928252122.
+    Not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.17"
+  repository:
+    head: "6ab38c73f832725284b2383e1a9fd8a5afbcf402"
+    branch: hq/20261217
+  pull_request: https://github.com/mojisejr/mootech-fe/pull/1031
+  previous: memory/events/2026/12/16/20261216T173320_mumate_taisui_2570_pro_code_25.yaml
+  owner_statements:
+    - "ให้ plus เห็นด้วย เพราะเผื่อจะ เปลี่ยนไปเป็นโปรเไง คุนทำได้เลยป่ะ ทำได้ทำเลยแล้วขึ้น prod ไปเลยสำหรับ ส่วนนี้"
+  checks:
+    - "scripts/taisui-2570.test.ts 68 passed; full npm test 4688 passed; lint 0 errors; tsc clean."
+    - "Production render at 390 px with /api/taisui/me faked per level: plus shows Pro and Planner pictures and the note; pro shows Planner only; visitor shows both."
+    - "release-watch on production: 0 5xx of 378 requests in 120 s."
+    - "Pushed with --no-verify: verify-architecture fails identically on origin/main (owner's word for this given 2026-12-16)."
+
+unresolved:
+  - "The owner saw only the Planner picture on his phone; most likely his account is Pro (not checked). The Pro picture is checked logged out or in a private window."
+
+next_action:
+  action: "The team tries the page and one Pro checkout before the LINE broadcast."
