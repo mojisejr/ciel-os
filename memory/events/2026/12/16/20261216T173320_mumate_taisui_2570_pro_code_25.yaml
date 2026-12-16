@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261216T173320_mumate_taisui_2570_pro_code_25
+type: closeout
+recorded_at: "2026-12-16T17:33:20+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Sell Pro yearly at 25% off on the ปีชง 2570 page so the owner's Pro image shows."
+
+outcome:
+  status: pro-offer-live
+  summary: >-
+    On the owner's word a new discount code went into production: PERCENT 25, V2_PRO_YEARLY only, one use per
+    member, ACTIVE, no end date, created_by owner-via-ciel. The code name is in the production database and in
+    env/fe.env TAISUI_PRO_CODE, not here. fe was recreated; bazichart.mumate.co/taisui-2570 now shows the owner's
+    Pro image, links to checkout with the code, and the server's own quote reads 1,590 to 1,192.50 (25%).
+    Not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.17"
+  repository:
+    head: "0541b7c81458d89aff139022fb21d498d9a7a66e"
+    branch: hq/20261216
+  previous: memory/events/2026/12/16/20261216T171534_mumate_taisui_2570_live_for_team.yaml
+  owner_statements:
+    - "สร้างโค้ด 25%"
+  checks:
+    - "Before: no ACTIVE code applied 25% to V2_PRO_YEARLY; the new name was free (case-insensitive)."
+    - "bin/prod-sql.sh dry run then --commit --expect 1: rows 1, committed; read back PERCENT 25 V2_PRO_YEARLY ACTIVE 1."
+    - "bin/env-set.sh env/fe.env TAISUI_PRO_CODE: added, backup kept on the host; fe recreated, healthy, the key is in the container."
+    - "Production page at 390 and 1280 px: Pro image and Planner image each shown once; page props sale 1192.5, percentOff 25."
+
+unresolved:
+  - "The code has no end date and no total cap; the owner sets either, or pauses it (status PAUSED), when the campaign ends."
+  - "Checkout charges 1,192.50 while the image says 1,193."
+  - "Undo: status PAUSED on the code and bin/env-set.sh env/fe.env TAISUI_PRO_CODE --unset, then recreate fe; the page falls back to 1,590 and hides the Pro image."
+
+next_action:
+  action: "The team tries the page and the Pro checkout before the LINE broadcast."
