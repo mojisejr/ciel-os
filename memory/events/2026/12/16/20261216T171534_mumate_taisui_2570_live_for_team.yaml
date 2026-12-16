@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261216T171534_mumate_taisui_2570_live_for_team
+type: closeout
+recorded_at: "2026-12-16T17:15:34+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-taisui-2570-001
+  lane: taisui-2570
+  objective: "Open the ปีชง 2570 page on production so the team can try it before the LINE broadcast."
+
+outcome:
+  status: live-for-team-trial
+  summary: >-
+    https://bazichart.mumate.co/taisui-2570 answers 200 on production (fe d5c753c0, mootech-fe PR 1028, promoted by
+    promote-production run 49771160926). The shop shows the owner's Planner image; the owner's Pro image (1,590 to
+    1,193, 25%) shows only while the live offer matches it, and today the page sells Pro yearly at 1,590 because
+    TAISUI_PRO_CODE is unset. The offer's sale price and percent now come from the checkout's own quote.
+    Not a slice delivery: slice 9 closes after the broadcast and its funnel readout.
+
+evidence:
+  plan: workstreams/mumate-taisui-2570-001/PLAN.md
+  plan_revision: "0.17"
+  repository:
+    head: "a216b4ee84d1aee281523dcec359df78de63e5ed"
+    branch: hq/20261216
+  pull_request: https://github.com/mojisejr/mootech-fe/pull/1028
+  owner_statements:
+    - "โอเคงั้นเปิด บน prod ให้ทีมลองเลยก็ได้ครับ"
+    - "เอาภาพไปใส่ ให้ผมด้วยเลยก็ดีนะครับก่อน ขึ้น"
+    - "push --no-verify เลย (แนะนำ)"
+  checks:
+    - "scripts/taisui-2570.test.ts 68 passed; full npm test 4688 passed on the branch; tsc clean; npm run build compiled."
+    - "verify-architecture fails identically on origin/main (4 old violations in untouched files); pushed with --no-verify on the owner's word."
+    - "Staging and production render the Planner image once and the Pro text card at 1,590 per year."
+    - "release-watch on production: 0 5xx of 419 requests in 120 s."
+    - "Two earlier promote runs were refused by the 10-minute staging gate; nothing deployed from them."
+
+unresolved:
+  - "No 25% Pro yearly discount code exists on production. The Pro image shows only after the owner creates one and sets TAISUI_PRO_CODE (env change and fe recreate). At 25% checkout charges 1,192.50; the image says 1,193."
+  - "Slice 8's in-app entries (home banner, Destiny tag, chat chip, push) are not built; only link holders reach the page."
+  - "The page's markup still holds a hidden 'ลด 50%' badge text; it is rewritten from the live offer whenever a discount shows."
+
+next_action:
+  action: "The team tries https://bazichart.mumate.co/taisui-2570; the owner decides the Pro code before the LINE broadcast."
