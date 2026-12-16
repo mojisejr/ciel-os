@@ -1,13 +1,22 @@
 # MuMate — ปีชง 2570 ของคุณ (Tai Sui 2027)
 
 **Workstream:** `mumate-taisui-2570-001`
-**State:** paused
+**State:** active
 **Execution lane:** taisui-2570
-**Plan revision:** 0.16
+**Plan revision:** 0.17
 **Execution phase:** 1
-**Execution state:** idle
+**Execution state:** executing
 **Parallelism:** proposed
 
+
+## Revision 0.17: open on production for the team to try (owner, 2026-12-16)
+
+The owner: "โอเคงั้นเปิด บน prod ให้ทีมลองเลยก็ได้ครับ". The team is preparing a LINE broadcast and wants to check the page on production first.
+
+- Slice 9 starts: turn TAISUI_2570_LIVE on and promote, so `https://bazichart.mumate.co/taisui-2570` answers. The app has no in-app entry yet (slice 8's home banner, Destiny tag, chat chip and push were not built), so until the broadcast only people holding the link reach it.
+- The production app host is bazichart.mumate.co. mumate.co is a different site and must not appear in broadcast links.
+- TAISUI_PRO_CODE stays unset until the owner names the code; without it the page sells Pro yearly at its list price.
+- Slice 10's team trial notes, the campaign kit and the funnel readout after the first broadcast remain open; slice 9 closes after the broadcast.
 
 ## Revision 0.16: paused (owner, 2026-12-15)
 
