@@ -1,0 +1,29 @@
+schema_version: ciel.event.v0.1
+id: evt_20261218T112108_guide_confirm_live
+type: closeout
+recorded_at: "2026-12-18T11:21:08+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Release the confirmed Pro camera guide with matching framing.}
+outcome:
+  status: confirmed-guide-live-field-results-pending
+  summary: "Promoted the verified production build from the product PR head to durianote.ptplant.com. Existing public pricing, permissions and data model unchanged. No real checkout or garden write. Both Git merges remain pending owner review."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.202"
+  slice: "34"
+  preceding: evt_20261218T111722_guide_confirm_release
+  repository: {project: praneet-durianote, head: 859604c10a638b8387212240b2a4c1fdb4c05f8d}
+  product_review: {number: 15, url: https://github.com/mojisejr/praneet-durianote/pull/15, base: main, observed_head: 859604c10a638b8387212240b2a4c1fdb4c05f8d}
+  hq_review: {number: 153, url: https://github.com/mojisejr/ciel-os/pull/153, base: main, observed_head: f107ac45399aa036d521a4da77ca7cecf9b8b040}
+  production:
+    public: dpl_4JryJ8Nre8q4s7Vnhj1HfPfGH2gr
+    rollback: dpl_8Wf9fEU2K47Q2sB1usLWjLmsM7CY
+  checks:
+    - "First unassigned build exposed a narrow-screen sizing regression caused by bundled CSS selector specificity. Corrected the close-button rule and verified the 70px round shutter and stable frame on the replacement build before promotion."
+    - "Frozen build and 262 Bun tests passed. Chrome and WebKit exercised the downloaded camera module through a test-only in-memory export with mocked video, local and remote fixture images, no-readback fallback, denied camera and plain capture. Verified repeated taps before opening, zoom, hold, retake, original link and clean JPEG crop at 1x and 1.5x. Eight simulated offer checks passed."
+    - "Domain confirmed after promotion. 40 JS/CSS files, nine HTML pages and worker matched, 52 shell paths checked. Anonymous Office 401, invalid share and legacy payment 404. Signed-out Chrome 390 and WebKit 320 passed Welcome, notice, 99 and 990 baht, sample timeline, Office, terms, privacy, support and share with 20 records, eight images and 17-day comparison."
+unresolved:
+  - "Real phone lens, outdoor alignment and practical ease await owner trial. Digital crop cannot widen the actual lens. Keep unrelated features paused."
+  - "Until the product head is integrated, deploying an older main build would lose this revision."
+next_action:
+  action: "Owner to try repeat photos outdoors and review the two PRs for integration."
