@@ -1,0 +1,28 @@
+schema_version: ciel.event.v0.1
+id: evt_20261218T122827_camera_frame_live
+type: closeout
+recorded_at: "2026-12-18T12:28:27+07:00"
+recorded_by: {human: คุณหนวด, agent: codex}
+workstream: {id: praneet-durianote-001, lane: single, objective: Keep the camera frame usable within the journal dialog.}
+outcome:
+  status: camera-frame-live
+  summary: "Published the wrapper sizing fix. The old isolated test bypassed prepareDialog. A repeatable Chrome regression check now goes through showDialog and taps a generated branch. Owner approved both merges for this repair."
+evidence:
+  plan: workstreams/praneet-durianote-001/PLAN.md
+  plan_revision: "0.203"
+  slice: "34"
+  preceding: evt_20261218T122619_camera_frame_fix
+  repository: {project: praneet-durianote, head: 3eb95fe1d3f9f21b94fdb9fa3e16207fa64f5044}
+  product_review: {number: 16, url: https://github.com/mojisejr/praneet-durianote/pull/16, base: main, observed_head: 3eb95fe1d3f9f21b94fdb9fa3e16207fa64f5044}
+  hq_review: {number: 154, url: https://github.com/mojisejr/ciel-os/pull/154, base: main, observed_head: c21a965e0b33e4f2a06185e8d957d941028fdb81}
+  production:
+    public: dpl_49GEYdkYsVfAQrwqFA9e9fGUSuMM
+    rollback: dpl_4JryJ8Nre8q4s7Vnhj1HfPfGH2gr
+  checks:
+    - "Chrome 360x786 reproduced a 0x0 guide target and recovered to 360x480. Separate browser test passed four viewports. All 262 Bun tests passed."
+    - "Downloaded candidate modules with in-memory test exports and real showDialog passed Chrome and WebKit using synthetic images and mock video. Checked repeat taps, confirmation, zoom, hold, retake, clean saved crop, plain camera, denied access and overlay fallback."
+    - "Production target Ready. Compared 50 deployed files with the tested build and checked 52 shell paths. Production flags preserved. Anonymous Office returned 401, invalid share and legacy payment returned 404."
+unresolved:
+  - "Physical phone, outdoor alignment and lens behavior await owner feedback. Other work remains paused."
+next_action:
+  action: "Owner to reopen online, select a reference and retry in the orchard."
