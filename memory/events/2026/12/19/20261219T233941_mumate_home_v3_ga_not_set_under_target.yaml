@@ -1,0 +1,40 @@
+schema_version: ciel.event.v0.1
+id: evt_20261219T233941_mumate_home_v3_ga_not_set_under_target
+type: closeout
+recorded_at: "2026-12-19T23:39:41+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: single
+  objective: "Answer the check the closing record left open: does (not set) stay under 2% of page views in GA."
+
+outcome:
+  status: ga-not-set-check-recorded
+  summary: >-
+    The check slice 28 asked for seven days after release passes. In GA4, 12 to 18 December 2026, page views
+    with a "(not set)" page title are at most 0.39%, against 38% before the fix and a 2% target. A record about
+    the closed workstream, not a slice.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  repository:
+    head: "67120b65cb8b8329a36066aaa9aaf7c18aa1f5be"
+    branch: hq/20261220
+  previous: memory/events/2026/12/15/20261215T103251_mumate_home_v3_closed.yaml
+  owner_statements:
+    - "ผมอยการู้ว่าเราจัดการกับ not set เีรยบร้อยหรือยัง"
+    - "คุนเปิด อ่านเองเลย"
+  checks:
+    - "GA4 property for mumate.co, Pages and screens by page title, last 7 days (12 to 18 Dec 2026), read only in the owner's Chrome: 91,827 views in total."
+    - "Rows whose title contains 'mumate': 91,468 views (99.61%). Rows whose title contains 'not set': none. So (not set) is at most 359 views (0.39%)."
+    - "Production serves a title on /v2, /v2/login, /v2/register, /v2/onboarding, /v2/first-run and /v2/chat (curl, 2026-12-19)."
+
+unresolved:
+  - "The 359 views outside the 'mumate' titles were not broken down; they may be other titled pages."
+  - "Only the page-title dimension was checked, the one the 2026-12-10 findings measured."
+
+next_action:
+  action: "None for this check."
