@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261219T154823_mumate_team_release_planner_web_setup
+type: closeout
+recorded_at: "2026-12-19T15:48:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Do the web side of the teammate's Planner 2027 setup list on production."
+
+outcome:
+  status: planner-web-side-ready
+  summary: >-
+    The web side of the teammate's setup file is done on production: a private Supabase bucket planner-books, and
+    PLANNER_WORKER_SECRET generated on the host and loaded by fe. The three Planner packs stay switched off, because
+    no machine builds books yet and SendGrid is not configured. A record, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "119d67256a6f044ab5a612cb93e239d2ae423cfb"
+    branch: hq/20261219
+  previous: memory/events/2026/12/18/20261218T145016_mumate_team_release_planner_2027_and_guard_fix.yaml
+  owner_statements:
+    - "เพื่อนผมส่งไฟล์นี้มาด้วย เค้าบอกวใ่าคุนต้องอ่านเพื่อที่จะ setup ครับผม"
+    - "ทำต่อเลยให้เรียบร้อง"
+  checks:
+    - "The file says customers can already pay. Production says otherwise: 3 Planner packs, 0 active, 0 orders, 0 payments."
+    - "Bucket planner-books: public=false; a test file was refused without a key (400) and on the public path (400), opened by signed link (200), then deleted."
+    - "Worker route: 401 without a secret, 401 with a wrong one, 200 with an empty queue using the real one. The value was never printed."
+    - "fe recreated on the same image f2126e2d, healthy; 0 5xx of 313 requests in 60 s."
+
+unresolved:
+  - "No machine runs the book worker. jaroensakyod/planner-canva is private and the owner's GitHub account cannot read it."
+  - "No SENDGRID key exists in the production env files checked (fe, be, bazi, ebook, alert); without it no book email is sent. The order page still offers the download."
+  - "6 ACTIVE discount codes apply to every package, so they would also discount the Planner packs once those open."
+  - "mootech-fe PR 1032 (opens theme 2) is left unmerged until the worker runs planner-canva d9b3d8b or later."
+  - "The whole path (real payment, book, email) has not been tried on production."
+
+next_action:
+  action: "The owner chooses the machine for the book worker; then one real test order before the packs open."
