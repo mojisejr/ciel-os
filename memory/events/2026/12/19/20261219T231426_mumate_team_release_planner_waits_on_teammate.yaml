@@ -1,0 +1,46 @@
+schema_version: ciel.event.v0.1
+id: evt_20261219T231426_mumate_team_release_planner_waits_on_teammate
+type: closeout
+recorded_at: "2026-12-19T23:14:26+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Park the Planner 2027 setup until the teammate answers where and how the book builder runs."
+
+outcome:
+  status: planner-setup-waiting-on-teammate
+  summary: >-
+    The owner parked the Planner setup on 2026-12-19. The web side is done; the book builder has no home yet.
+    The teammate's file never names a machine, but every instruction assumes his Windows machine. Whether the
+    builder can run on the existing DigitalOcean hosts is unknown, because its repository is private to us.
+    The owner will ask the teammate. A record, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "afa33e202cd8d4780d6dee8e46b4fd6f79bcbe89"
+    branch: hq/20261219
+  previous: memory/events/2026/12/19/20261219T154823_mumate_team_release_planner_web_setup.yaml
+  owner_statements:
+    - "งานนี้เราอ closeout เอาไว้ก่อน ว่าเราต้องถามเพื่อน"
+  checks:
+    - "Planner packs on production: 3, all inactive; 0 orders; 0 payments (read 2026-12-19)."
+    - "mootech-fe: production and staging both run main f2126e2d. One open PR, 1032 (theme 2 and the highlight fix), by the teammate. No other recent unmerged branch of his."
+    - "bazi: production runs f1a80ef8, staging runs 0ca3464. The one commit between them is the teammate's new day and hour percent formula (9 files). The setup file requires the book builder to use 0ca3464 or later."
+    - "Both machines have 2 CPUs and 3.9 GiB; about 1.7 GiB free on production and 2.7 GiB on staging."
+
+unresolved:
+  - "Questions for the teammate: is the builder headless and does it run on Linux; how many hard-coded Windows paths; does it need Canva or any Windows-only program; memory per book; can the owner's GitHub account read planner-canva; who supplies the SendGrid key and sender; is his machine on 24 hours."
+  - "bazi 0ca3464 is not on production. Until it is promoted, the web almanac percent and the book's percent come from different formulas. Promotion needs the owner's word."
+  - "No SENDGRID key on production fe; no book email is sent without it."
+  - "6 ACTIVE discount codes apply to every package and would discount the Planner packs once they open."
+  - "PLANNER_WORKER_SECRET exists only on the production host; it has not been handed to anyone."
+  - "No end-to-end order has been tried on production. The /planner sales page is public and promises the book within one hour, so it should not be promoted yet."
+  - "Not pushed: this round's HQ branch."
+
+next_action:
+  action: "The owner sends the questions to the teammate; resume when he answers."
