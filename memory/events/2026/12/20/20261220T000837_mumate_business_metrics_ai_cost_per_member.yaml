@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261220T000837_mumate_business_metrics_ai_cost_per_member
+type: closeout
+recorded_at: "2026-12-20T00:08:37+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-business-metrics-001
+  lane: single
+  objective: "Answer the 2026-11-24 meeting's open item: the real AI cost per paying customer, to set quotas."
+
+outcome:
+  status: ai-cost-report-recorded
+  summary: >-
+    A one-time report, not a slice. The owner allowed a read of production. Over 30 days to 2026-12-19 all AI
+    use logged by the app cost about 846 baht. Paying Pro members average 2.80 baht a month and the heaviest
+    one 50.25; paying Plus members average 1.25. The meeting had estimated 250 baht a year for Plus and 940 to
+    2,400 for Pro; real use is 15 and 34 on average. Free members carry 66% of the cost. The report is a
+    private page kept by the owner.
+
+evidence:
+  plan: workstreams/mumate-business-metrics-001/PLAN.md
+  repository:
+    head: "6b0e578270ff657461e1b33561ba9179f4ad5b19"
+    branch: hq/20261220-2
+  owner_statements:
+    - "อนุญาต อ่าน production ได้ ดูข้อมูลก่อนเลย แล้ว ทำเป็น arrtifact ก้ได้"
+  checks:
+    - "Read only, through bin/prod-sql.sh dry runs on production; totals only, no member id left the host."
+    - "All 23,384 AI calls in the 30 days carry a member id (the 2026-10-21 staging finding of none no longer holds on production), so cost per member is counted, not estimated."
+    - "Prices are the app's own table (bazi src/lib/llm-usage/pricing.ts): 0.25 and 1.50 USD per million tokens, 32 baht per USD. Chat counts thinking tokens."
+    - "Cost per call matches the figures the team showed in the meeting (chat 0.03 baht a call, a reading 0.23)."
+    - "Chat is 74% of cost; one question makes about 3 calls and costs about 0.10 baht."
+    - "A Pro cap of 50 questions a day would cut 82 of 911 Pro questions on 3 member-days, saving about 8 baht a month."
+
+unresolved:
+  - "Not compared with Google's real bill. November 2026 should be near 809 baht if the log and price table are right."
+  - "AI spend outside the app's usage tables (for example the e-book bot) is not included."
+  - "One 30-day window; the plan is each member's plan on the day of the read; yearly figures are the window times 12."
+  - "If AI prices double and Pro yearly sells at half price, the single heaviest member would cost more than they paid."
+  - "Whether questions beyond the Free and Plus allowance were all paid in QI was not checked."
+  - "Not pushed: this record."
+
+next_action:
+  action: "The owner compares November's Google bill with 809 baht, then decides the quotas (Q15)."
