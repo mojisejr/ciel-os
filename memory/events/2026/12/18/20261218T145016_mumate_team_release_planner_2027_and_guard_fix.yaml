@@ -1,0 +1,48 @@
+schema_version: ciel.event.v0.1
+id: evt_20261218T145016_mumate_team_release_planner_2027_and_guard_fix
+type: closeout
+recorded_at: "2026-12-18T14:50:16+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Release a teammate's two mootech-fe PRs to production on the owner's word."
+
+outcome:
+  status: teammate-work-released
+  summary: >-
+    The owner asked to gather what the teammate had pushed and release it. Two open mootech-fe PRs by the teammate were
+    merged and promoted: PR 1029 (the four old verify-architecture violations fixed; checkout, qrcode and เซียมซี
+    use the shared login gate, which also removes hydration errors) and PR 1030 (the MU MY PLAN 2027 Planner shop:
+    /planner sales page, /planner/order, the book page, three packages). Migration 0048 ran on production and
+    staging before the merge; the three Planner packages are switched off, so /planner is public but nothing can
+    be bought yet. A record about the release lane, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "e62902d9cd812c0736d24221981fe29520296281"
+    branch: hq/20261218
+  pull_requests:
+    - https://github.com/mojisejr/mootech-fe/pull/1029
+    - https://github.com/mojisejr/mootech-fe/pull/1030
+  owner_statements:
+    - "เพื่อนผม push อะไรขึ้นมาบ้าง ? คุนรวบรวมแล้ว ขุ้น prod ให้เขาเลยครับ"
+    - "รีวิวเป็นของจริง ขึ้นเลย (the three customer reviews on the /planner sales page)"
+  checks:
+    - "Review: every shared payment change in PR 1030 is behind isPlannerPack; migration 0048 is additive (three inactive packages and a new planner_order table, no ALTER, DROP or UPDATE)."
+    - "Migration 0048: production via bin/prod-sql.sh dry run then commit; staging via the pgstaging container; both read back 3 packages, 0 active, planner_order present."
+    - "Merged main f2126e2d: verify-architecture passes; full npm test 4700 passed, 255 skipped."
+    - "Staging f2126e2d healthy; promote-production run 50250135758 succeeded; production /planner, /planner/order, /taisui-2570, /v2, checkout and เซียมซี answer 200; release-watch 0 5xx of 182 requests."
+
+unresolved:
+  - "Before the Planner opens for sale (the PR's own list): a private Supabase bucket planner-books; env PLANNER_WORKER_SECRET, PLANNER_STORAGE_BUCKET and SENDGRID_*; an always-on machine for the book worker; open the packs in /ops."
+  - "Existing discount codes that apply to every package would also discount the Planner packs; limit them before opening sales."
+  - "The teammate saw two simultaneous member-code redemptions both fail on the first try (GRANT_FAILED / CAPPED); not reproduced or explained yet."
+  - "Card payment and the real Beam, Supabase and SendGrid have not been tried end to end."
+
+next_action:
+  action: "The teammate and the owner finish the pre-sale list, then open the Planner packs."
