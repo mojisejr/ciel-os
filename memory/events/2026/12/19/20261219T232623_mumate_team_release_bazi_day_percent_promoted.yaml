@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261219T232623_mumate_team_release_bazi_day_percent_promoted
+type: closeout
+recorded_at: "2026-12-19T23:26:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Promote to production what staging already ran and was ready."
+
+outcome:
+  status: bazi-day-percent-on-production
+  summary: >-
+    The owner asked to promote whatever was on staging and ready. One thing differed: bazi 0ca3464, the
+    teammate's new day and hour percent formula for the 2570 calendar. It is now on production. fe did not
+    change. A record, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "a61f924a0fa5a6299c885179afc7e805befbb03c"
+    branch: hq/20261220
+  previous: memory/events/2026/12/19/20261219T231426_mumate_team_release_planner_waits_on_teammate.yaml
+  owner_statements:
+    - "อะไรที่อยู่บน staging แล้วพร้อมที่จะขึ้นไปบน prod คุนเอาขึ้นเลย"
+  checks:
+    - "Before: production bazi f1a80ef8, staging bazi 0ca3464 unchanged for 766 minutes; fe f2126e2d on both. ebook the same on both."
+    - "Promote run 50510066190 succeeded. Production bazi now runs 0ca3464, healthy."
+    - "/v2, /v2/calendar, /taisui-2570 and /planner answer 200; 0 5xx of 24 requests in 60 s."
+    - "The commit says all 365 days and 4,380 hours of 2570 match the Sinse's workbook; the agent did not repeat that check."
+
+unresolved:
+  - "Members see the change: the calendar day page's left ring (the general day score) now uses the new formula. In 2570 it ranges 33 to 76, so no day reads ดีเยี่ยม (80 or more): 68 days ดี, 255 พอใช้, 42 ระวัง. The word bands are the old draft and the code says they wait for the Sinse."
+  - "The 2026-11-24 meeting set the Planner's bad-day line at 30% or less; under the new formula no day of 2570 is that low. The line needs the Sinse's or the team's answer."
+  - "To undo: bin/rollback.sh on production returns bazi to f1a80ef8."
+  - "Not pushed: this record."
+
+next_action:
+  action: "Ask the Sinse to confirm the word bands for the new scale."
