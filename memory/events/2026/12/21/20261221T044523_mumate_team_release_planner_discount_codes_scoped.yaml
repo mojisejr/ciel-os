@@ -1,0 +1,50 @@
+schema_version: ciel.event.v0.1
+id: evt_20261221T044523_mumate_team_release_planner_discount_codes_scoped
+type: closeout
+recorded_at: "2026-12-21T04:45:23+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Keep the open discount codes off the Planner 2027 packs before sales open."
+
+outcome:
+  status: planner-discount-codes-scoped
+  summary: >-
+    The owner decided on 2026-12-21 that discount codes must not apply to Planner yet. The 6 ACTIVE codes
+    that applied to every package now list the 17 packages that are active today and are not Planner packs.
+    Nothing else on production changed. The owner also decided not to build a book builder: the teammate is
+    assumed to run his own. Planner packs stay inactive. A record, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "80f533152236f0bfd73bfad16cbda35226c51aec"
+    branch: hq/20261221
+  previous: memory/events/2026/12/19/20261219T231426_mumate_team_release_planner_waits_on_teammate.yaml
+  owner_statements:
+    - "ยังไม่ให้ใช้กับ planner"
+    - "ไม่ต้องทำตัวสร้างเล่มอ่ะไรทั้งนั้น แค่ setup ระบบแล้วจัดการให้เขาเลยครับ เขาน่าจะมีตัวสร้างเล่มอยู่แล้ว"
+  checks:
+    - "Production write through bin/prod-sql.sh --commit --expect 6: 6 rows, committed. Before: applies_to empty on all 6."
+    - "After: no ACTIVE code is unscoped, and no code of any status lists a Planner pack. 5 other ACTIVE codes were already scoped and were not touched."
+    - "mootech-fe main f2126e2d has no code that builds the book: claimNext is called only from pages/api/v2/planner/worker.ts, and production runs no builder service."
+    - "The setup file itself requires a machine that stays on 24 hours for the builder (its section 3)."
+    - "Production fe.env key names: PLANNER_WORKER_SECRET, NEXTAUTH_URL, Supabase and Beam keys present; no SENDGRID key."
+    - "Without SendGrid the order page still offers the download and the member code, and its send-to-email button can be pressed later."
+    - "Planner packs: 3, all inactive; 0 orders (read 2026-12-21)."
+
+unresolved:
+  - "Undo for the code change: set applies_to back to empty on the 6 codes that now list 17 packages."
+  - "A package created later is not covered by those 6 codes until it is added to their lists."
+  - "7 PAUSED codes are still unscoped; reactivating one would discount Planner."
+  - "PLANNER_WORKER_SECRET has not reached the teammate; no machine other than our own test has called the worker route."
+  - "No SENDGRID key on production. Without it a customer who closes the order page gets no link, though the page says one will be sent."
+  - "No end-to-end order has been tried on production; mootech-fe PR 1032 is still open."
+  - "Not pushed: this round's HQ branch."
+
+next_action:
+  action: "When the teammate's builder is seen calling the worker route, activate the packs and run one real order with the owner."
