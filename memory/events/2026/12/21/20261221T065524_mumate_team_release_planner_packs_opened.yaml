@@ -1,0 +1,45 @@
+schema_version: ciel.event.v0.1
+id: evt_20261221T065524_mumate_team_release_planner_packs_opened
+type: closeout
+recorded_at: "2026-12-21T06:55:24+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Open the Planner 2027 packs on production on the owner's word."
+
+outcome:
+  status: planner-packs-opened-builder-unconfirmed
+  summary: >-
+    On the owner's word the 3 Planner 2027 packs are active on production, so a customer can now pay.
+    No book builder has been seen calling the web, and the worker secret has not reached the teammate, so a
+    paid order waits in the queue until his builder connects. No SendGrid key is set, so no book email is
+    sent. The owner chose to open first and settle both with the teammate. A record, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "fa76cdc43c3e4aa165705058865cf8632eb99d4e"
+    branch: hq/20261221
+  previous: memory/events/2026/12/21/20261221T044523_mumate_team_release_planner_discount_codes_scoped.yaml
+  owner_statements:
+    - "push แล้ว merge แล้วปล่อยขึ้น prod ไปเลย"
+    - "ถ้าขึ้น ขึ้น prod แล้วส่วนอื่นไม่แตกทำไปได้เลยครับ"
+  checks:
+    - "Production write through bin/prod-sql.sh --commit --expect 3: 3 rows, committed. PLANNER_2027 790, PLANNER_2027_PLUS 1150, PLANNER_2027_PRO 1750, all active."
+    - "No deploy: fe and bazi images unchanged. /planner, /planner/order, /v2 and /v2/shop answer 200; fe, bazi and ebook healthy; 0 5xx of 3 requests in 20 s."
+    - "bin/release-watch.sh posted one information line to the team alert channel as a side effect."
+    - "No paid test order was made."
+
+unresolved:
+  - "Undo: set is_active to false on the 3 PLANNER_2027 packs."
+  - "Until the teammate's builder calls the worker route with the secret, a customer who pays gets no book, while the sales page promises it within one hour."
+  - "PLANNER_WORKER_SECRET has not reached the teammate; the owner reads it on the host and passes it on."
+  - "No SENDGRID key on production: the order page offers the download and the member code, but no email goes out."
+  - "No end-to-end order has been tried on production; mootech-fe PR 1032 (theme 2) is still open and needs the builder at planner-canva d9b3d8b or later."
+
+next_action:
+  action: "Watch for the first worker call and the first order; run one real order with the owner once the builder is connected."
