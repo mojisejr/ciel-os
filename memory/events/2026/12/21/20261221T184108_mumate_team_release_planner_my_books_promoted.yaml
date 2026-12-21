@@ -1,0 +1,47 @@
+schema_version: ciel.event.v0.1
+id: evt_20261221T184108_mumate_team_release_planner_my_books_promoted
+type: closeout
+recorded_at: "2026-12-21T18:41:08+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Promote the teammate's Planner follow-up work to production on the owner's word."
+
+outcome:
+  status: planner-my-books-promoted-builder-unconfirmed
+  summary: >-
+    On the owner's word production now runs mootech-fe ef48e104 and bazi 7a6526cc. Members get a
+    My Planners card in the profile, theme 2 is open for sale, and the order page no longer promises an
+    email. No book builder has called the web yet, so a paid order still waits. A ready-made worker settings
+    file was written on the owner's machine for him to pass to the teammate. A record, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "555b797d2104e1484457b1e27d742738646ef5d5"
+    branch: hq/20261221-2
+  previous: memory/events/2026/12/21/20261221T065524_mumate_team_release_planner_packs_opened.yaml
+  owner_statements:
+    - "ลองคุนเชคนะแล้ว deploy to prod ให้ผมเลยถ้่าทุกอย่างพร้อม แล้วคุน run ssh ให้ผมเลย ถ้าทำได้"
+    - "ทำให้ planner ใช้งานได้ จะได้จบงานได้ครับ"
+  checks:
+    - "mootech-fe f2126e2d..ef48e104: PR 1032 and PR 1033 by the teammate, 3 commits, 11 code files read in full. New GET /api/v2/planner/mine takes identity from the session only and answers 401 logged out."
+    - "bazi 0ca3464..7a6526cc: one commit, one file (the book's current life stage uses the book-year age)."
+    - "Container builds passed on both heads. Staging ran the pair for 442 minutes, all services healthy."
+    - "Promote run 50791417010 succeeded. Production fe and bazi healthy on the new images; 0 5xx of 96 requests in 45 s; /v2, /v2/account, /v2/calendar, /v2/shop, /taisui-2570, /planner and /planner/order answer 200."
+    - "Worker route in two days of access logs: 2 calls, both 401, both our own tests. Planner orders: 0."
+    - "The worker settings file holds 2 keys and a 64-character secret; a claim with its value answers 200 with an empty queue. The value was never displayed."
+
+unresolved:
+  - "No builder has connected. Until it does, a customer who pays gets no book. Theme 2 also needs the builder at planner-canva d9b3d8b or later."
+  - "No SENDGRID key on production; no book email. The profile card and the order page are the ways back to the book."
+  - "No end-to-end order has been tried on production."
+  - "The settings file with the secret sits in the owner's Downloads folder until he sends and deletes it."
+  - "Not pushed: this round's HQ branch."
+
+next_action:
+  action: "The owner passes the settings file to the teammate; when the first worker call appears, run one real order with the owner."
