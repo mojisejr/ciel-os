@@ -1,0 +1,54 @@
+schema_version: ciel.event.v0.1
+id: evt_20261222T185754_mumate_team_release_planner_backstage_and_guest_promoted
+type: closeout
+recorded_at: "2026-12-22T18:57:54+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Promote the teammate's Planner backstage queue and guest purchase, and set what the web side needs."
+
+outcome:
+  status: planner-backstage-promoted-builder-and-sender-wait-on-team
+  summary: >-
+    On the owner's word production runs mootech-fe 8d447f31 and bazi c7da9a7. A Planner can be bought
+    without signing in, and the backstage can order the same book through a queue the builder serves.
+    The worker secret is set on the backstage, and the SendGrid key on the shop. Both worker routes were
+    exercised on production up to the signed upload link, without building a book. Two things wait on the
+    team: the builder itself, and a sender address the SendGrid account is allowed to send from.
+    A record, not a slice delivery.
+
+evidence:
+  plan: workstreams/mumate-team-release-001/PLAN.md
+  repository:
+    head: "d107d492afa2b835e8642dbc3000940dff3deef2"
+    branch: hq/20261222
+  previous: memory/events/2026/12/21/20261221T184108_mumate_team_release_planner_my_books_promoted.yaml
+  owner_statements:
+    - "ทำให้เสร็จ สุดท้ายผมอยากจะเห็นว่า ระบบทีทีมต้องการ ขึ้นไปอยู่บน prod ได้อย่างปลอดภัย"
+    - "ถ้าติด อะไร ให้ส่งข้อความกลับมาผมจะส่งให้เพื่อน"
+  checks:
+    - "mootech-fe ef48e104..8d447f31: one commit by the teammate, guest purchase for Planner packs only; read in full. Other packages still answer 401 logged out."
+    - "bazi 7a6526c..c7da9a7: two commits by the teammate, the backstage Planner queue and Planner packs in the discount form; read in full. The queue table is created by the code on first use."
+    - "Container builds passed on both heads; staging ran the pair 202 minutes, healthy. Promote run 51049757036 succeeded."
+    - "Production after release: fe and bazi healthy, seven shop pages answer 200, fe sees PLANNER_WORKER_SECRET and SENDGRID_API_KEY, bazi sees PLANNER_WORKER_SECRET (same value as fe, compared by hash)."
+    - "Shop worker route on production: 401 without the secret, 200 with it."
+    - "Backstage worker route on production: 401 without the passkey, 401 with the passkey and no secret, 200 with both."
+    - "One test row through the production backstage queue: enqueue, claim, signed upload link into the private planner-books bucket under ops/, progress, a stale attempt refused with 409, fail returns it to the queue. The row was deleted; queue and orders are both 0."
+    - "SendGrid: the key is valid and may send mail, but the account lists no verified sender and no authenticated domain."
+    - "Staging got its own worker secret on fe and bazi. Its storage host does not resolve, so a claim fails there with 500."
+
+unresolved:
+  - "No builder has been confirmed. It needs the worker secret, the shop address, the backstage address and the backstage passkey the team already uses."
+  - "No book email until the team verifies a sender in SendGrid and names SENDGRID_FROM_EMAIL; the shop treats a missing sender as no email, the book stays downloadable."
+  - "The SendGrid key travelled through a chat message; the team may want to replace it later."
+  - "No full book has been built from the real backend, by the teammate's own account; no end-to-end order on production."
+  - "Each guest buyer adds a row to the user table marked planner-guest; member counts that read that table may include them."
+  - "One CIEL TEST row remains in the staging planner_ops_book table; the staging SQL tool failed to connect."
+  - "Not pushed: this round's HQ branch."
+
+next_action:
+  action: "Wait for the team: builder connected and a SendGrid sender named; then set the sender and recreate fe."
