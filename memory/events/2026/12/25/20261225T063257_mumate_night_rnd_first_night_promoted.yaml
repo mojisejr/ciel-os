@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T063257_mumate_night_rnd_first_night_promoted
+type: closeout
+recorded_at: "2026-12-25T06:32:57+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: night-rnd
+  objective: "Record the first night, the owner's decisions on it, and its one change reaching production."
+
+outcome:
+  status: first-night-reviewed-and-promoted
+  summary: >-
+    The first unattended night ran, drove the app's browser on staging, and left one draft pull request and a report.
+    The owner reviewed it, had the pull request merged and promoted, kept the calendar colours as they are, and asked
+    that the other undecided findings be kept without being investigated again until he picks one. A record, not a
+    slice delivery: the pilot continues.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  repository:
+    head: "51097a7346e26e9359fdaf031b00df2d234e9c18"
+    branch: hq/20261225
+  previous: memory/events/2026/12/24/20261224T193229_mumate_night_rnd_pilot_authorized.yaml
+  owner_statements:
+    - "โอเค คงสีเดิม"
+    - "merge PR แล้วขึ้น prod เลยครับ"
+    - "เรื่องอื่นที่เราตัดสินใจไม่ได้ เก็บไว้ครับ จะได้ไม่หาสาเหตุซ้ำ แต่เราจำไว้ วันไหนจะหยิบมาแก้จะได้รู้"
+  checks:
+    - "First-night questions, from code, runbook 05 and key names only: staging has no key to send LINE messages or email; push uses its own keys; its pay path is Beam live, so real money."
+    - "mootech-fe pull request 1038 merged as 5fc11564: day title on one line, dead paths removed from the bell, one guard test. Related tests passed; the type check showed only a package missing on this machine; the full suite was not run."
+    - "Before the merge production, staging and main ran the same fe commit, so the release carried this change alone. bazi stayed at 0c9fc627."
+    - "Staging release run 51684474069, page checked there at 390, 375 and 360 px; promote run 51686089065 after a 10-minute soak."
+    - "Production after release: fe on 5fc11564 and healthy, 0 5xx in 703 requests over 5 minutes, three pages answer 200. The signed-in day page was not opened on production."
+
+unresolved:
+  - "Parked by the owner, start points in .assets/mumate-night-rnd/backlog.md. P1: a 40% day is announced as caution while the calendar legend says below 40%."
+  - "P2: the avoid line names one side when two sides score the same."
+  - "P3: a love day shown on a day that says to avoid a partner; needs the Sinse."
+  - "P4: service worker registration failed in the app's browser; unknown on a real phone."
+  - "P5: small tap targets on the home page."
+  - "Staging still carries a hold left by the PR 1036 Planner rehearsal, so it does not follow main by itself; it was left in place and the release button was used."
+  - "Nightly reports and the backlog live under .assets on one machine with no backup."
+
+next_action:
+  action: "Let the second night run: compatibility pages at 390 and 360, and a review of mootech-fe pull request 1037."
