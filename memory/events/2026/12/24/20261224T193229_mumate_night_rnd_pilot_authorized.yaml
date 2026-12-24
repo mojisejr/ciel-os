@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261224T193229_mumate_night_rnd_pilot_authorized
+type: decision
+recorded_at: "2026-12-24T19:32:29+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: night-rnd
+  objective: "Open a nightly unattended R&D round on MuMate staging and authorize its pilot: one hour a night, few items, draft pull requests that wait for the owner."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner asked for a session that wakes by itself after midnight, plays the app on staging with his own account,
+    reviews code, traces bugs, tries UX/UI changes, and leaves a report with pull requests he checks in the morning.
+    The agent probed without changing anything and came back with four questions. The owner answered: a little each
+    night because the machine is small; few items and a stop at 10 turns for anything that does not pass, to protect
+    his token limits; his LINE account as held by the app's browser; reports wherever the agent sees fit as long as
+    they can be read back in full; one hour a night for the pilot. He allowed pushing with --no-verify for this work
+    and forbade merging before he checks.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: "513ce391bd303ff673c5773e773636aabec3c291"
+    branch: hq/20261224-night-rnd
+  checks:
+    - "The desktop app can run a task on a daily schedule while it is open and the machine is awake; none was set before this decision."
+    - "The app's browser holds a signed-in LINE session on app.staging.mumate.co that expires 2027-01-23; its display name is the owner's."
+    - "mootech-fe has 14 browser specs and both child repositories have unit tests."
+    - "This machine has 8 GB of memory; staging has 2 CPUs and 4 GB and runs the Planner builder for production's queue."
+    - "Staging and production were read only; nothing was changed during the probe."
+  owner_statements:
+    - "ลองแค่คืนละนิดไม่จัดใหญ่ เพราะว่าคอมเราเล็ก อันนี้สำคัญมาก"
+    - "ไม่เกิน 10 turns สำหรับเรื่องที่ไม่ผ่าน"
+    - "สามารถ push แบบ no-verify ได้เลย แค่ห้าม merge เองก่อนผมตรวจ"
+    - "ทำแค่วันละ ชม พอในช่วงนำร่อง"
+
+unresolved:
+  - "Not checked: whether staging can message a real person, and whether its pay path is a test mode. The first night finds out before any free play."
+  - "Not proved: that an unattended scheduled session can drive the app's browser pane and open a pull request. The first night shows it."
+  - "Nightly reports live under .assets on one machine with no backup."
+  - "A trial change cannot be seen on staging, because the production promote takes what staging runs; trials run locally, one at a time."
+
+next_action:
+  action: "Let the first night run, then read its report with the owner."
