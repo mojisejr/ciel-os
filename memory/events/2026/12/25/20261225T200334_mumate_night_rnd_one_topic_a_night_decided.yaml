@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T200334_mumate_night_rnd_one_topic_a_night_decided
+type: decision
+recorded_at: "2026-12-25T20:03:34+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.4: a night works one topic of the agent's own choosing, as far as it goes, instead of two items."
+  scope:
+    - "Plan 0.4 slice 1 as written in workstreams/mumate-night-rnd-001/slices/1.md, from the night of 2026-12-26."
+    - "Slice 3, the bug inbox and its afternoon round, is unchanged by this revision and keeps running as decided earlier the same day."
+  out_of_scope:
+    - "Opening production data to the night: not decided; until the owner does, a night about numbers is not picked."
+    - "Building anything shown in a proposal before the owner has picked."
+    - "Slice 2, the standing nightly round."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: >-
+    Carried from the decisions earlier the same day: the owner said this work may run beside the other MuMate work,
+    and nothing a night makes is merged before he has checked it.
+  summary: >-
+    The owner asked whether one topic a night would be better than several, heard the agent's view and its limits
+    (one night of evidence, rules that are instructions only), and decided: every night focuses on one topic, which
+    the agent chooses itself. He widened what a topic may be: playing the app, fixing a bug, making a feature better,
+    thinking a change through and showing it as a page to look at, or reading the numbers and proposing a way to
+    earn more. The agent added, and he accepted with the decision, that an unfinished topic comes before a new one
+    and that what a night meets beside its topic is written in one line and left alone.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.4"
+  slice: "1"
+  repository:
+    head: "a45dfb6b1188d2baa61502eac91f06840869c535"
+    branch: hq/20261225-night-one-topic
+  previous: memory/events/2026/12/25/20261225T141312_mumate_night_rnd_afternoon_bug_round_decided.yaml
+  owner_statements:
+    - "ไม่ให้กวาดทำหลายๆ อย่างในหนึ่งคืน เราจะไม่ focus แล้วก็งานค้าง งานบวมไม่เสร็จเต็มไปหมด"
+    - "มันน่าจะทำให้คุมง่าย ไม่เปลือง token แล้วตอนเช้าไม่หัวบวมเพราะตัดสินใจหลายเรื่อง"
+    - "งั้นปรับเลย เป็นทุกคืน focus เรื่องเดียว คุนคิดเองได้เลยในแต่ละคืน"
+  checks:
+    - "The first night, under two items a night, left five side findings and one pull request; the owner parked all five the next morning."
+    - "The first afternoon bug round, 2026-12-25, started at 15:09, waited on an approval, was stopped at 15:58 and did nothing; report 1 is still new. The owner has since set the task's permission mode himself."
+    - "On the owner's machine, outside Git: the night's prompt and tonight's plan were rewritten to one topic."
+
+unresolved:
+  - "Whether one topic a night is better is unproved: to be read from three mornings (decisions per morning, carried work, turns used)."
+  - "A night about numbers has no data it may read. Production is closed to the night and the staging copy is not real; the owner has not said whether to open a read-only way."
+  - "The rules are instructions; nothing enforces them."
+  - "This decision names slice 1, so Wake may no longer show slice 3 as authorized at the new revision although nothing about it changed."
+  - "Carried: no bug report has travelled the whole way yet; the SendGrid key needs revoking by the team; the inbox has no backup and is not watched; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "The night of 2026-12-26 works one topic, the compatibility pages; the afternoon round of 2026-12-26 takes report 1."

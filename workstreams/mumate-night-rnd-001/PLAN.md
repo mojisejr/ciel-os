@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.3
+**Plan revision:** 0.4
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -59,6 +59,18 @@ Changed the same day (revision 0.3), after the first report was filed:
   from where the last round stopped.
 - The owner reads the afternoon's and the night's results together the next
   morning.
+
+Changed the same evening (revision 0.4), before the second night:
+
+- One topic a night, worked as far as it goes. Many small things in one night
+  left work half done and the owner with several decisions each morning.
+- The agent picks the topic itself. It may be playing one part of the app,
+  fixing a bug the night finds, making one feature better, thinking a change
+  through and showing it as a private page for the owner to look at, or
+  reading the numbers and proposing a way to earn more.
+- An unfinished topic comes before a new one. What a night meets beside its
+  topic is written down in one line and left alone.
+- The owner reads one thing in the morning and decides one thing.
 
 ## Project links
 
