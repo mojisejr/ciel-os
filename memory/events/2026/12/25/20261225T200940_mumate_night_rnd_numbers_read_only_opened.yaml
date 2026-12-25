@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T200940_mumate_night_rnd_numbers_read_only_opened
+type: decision
+recorded_at: "2026-12-25T20:09:40+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.5: a night about the numbers may read production's database, read only."
+  scope:
+    - "Plan 0.5 slice 1: the numbers topic reads production through the existing query tool in its roll-back mode, totals only."
+  out_of_scope:
+    - "Any production write, deploy, promote, env change, log read or other command on the production machine."
+    - "Member content or anything that identifies a member."
+    - "Slice 3 and slice 2, unchanged."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: "Carried from the decisions earlier the same day; a read changes nothing another workstream depends on."
+  summary: >-
+    The owner wants a night to be able to check the data, sum up the marketing and propose ways to earn more. Told
+    that the night had no real data it could read, he opened production for reading only. The plan limits it to the
+    one query tool, in the mode that rolls back, with totals only and no group smaller than five.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.5"
+  slice: "1"
+  repository:
+    head: "547d00f4acbd18c9f6b0fa1a086540c0a000d18d"
+    branch: hq/20261225-night-numbers
+  previous: memory/events/2026/12/25/20261225T200334_mumate_night_rnd_one_topic_a_night_decided.yaml
+  owner_statements:
+    - "ลองเชคข้อมูลแล้วสรุป marketing แล้วหาแนวทางที่จะทำเงินได้เพิ่ม"
+    - "อ่านอย่างเดียวได้"
+  checks:
+    - "The query tool's own header: by default the whole SQL runs in one transaction that is rolled back; it prints only name|value lines and never the connection secret."
+    - "The tool connects with the application's own database role, which can write. Read only therefore rests on the roll-back mode and on the rule never to pass the commit flag, not on a read-only role."
+
+unresolved:
+  - "No read-only database role exists for this; the limit is the tool's default mode plus an instruction."
+  - "An unattended session has been refused production reads before; a numbers night may be refused and will then pick another kind."
+  - "Marketing numbers that live outside the database (ad spend, LINE broadcasts, Google Analytics) are not opened by this decision."
+  - "This decision names slice 1, so Wake may not show slice 3 as authorized at the new revision although nothing about it changed."
+  - "Carried: one topic a night is unproved until three mornings are read; no bug report has travelled the whole way yet; the SendGrid key needs revoking by the team; the inbox has no backup and is not watched; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "The night of 2026-12-26 works the compatibility pages as planned; a later night may pick a numbers topic."

@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.4
+**Plan revision:** 0.5
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -72,6 +72,13 @@ Changed the same evening (revision 0.4), before the second night:
   topic is written down in one line and left alone.
 - The owner reads one thing in the morning and decides one thing.
 
+Opened the same evening (revision 0.5):
+
+- A night about the numbers may read production's database, read only,
+  through the one query tool that exists for it. Counts and totals only; no
+  member's content and no member id leaves the machine. Everything else about
+  production stays closed to the night.
+
 ## Project links
 
 | Project ID | Role | Local binding |
@@ -107,7 +114,9 @@ Changed the same evening (revision 0.4), before the second night:
 
 ## Boundaries
 
-- No production read, write, deploy, promote or env change, on any night.
+- No production write, deploy, promote or env change, on any night. The one
+  production read a night may make is the read-only query of slice 1's
+  numbers topic.
 - Staging is played as it runs. No deploy of trial code to staging, no change
   to its env files, compose files or Caddy, and nothing under
   `~/planner-worker` on the staging machine: that builder serves production's
