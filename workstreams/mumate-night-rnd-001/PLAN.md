@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -34,13 +34,25 @@ Agreed on 2026-12-24:
 - The pilot runs one hour a night.
 - Production is never touched.
 
+Added on 2026-12-25 (revision 0.2), after the first night was read:
+
+- The owner and his team get one place to report a bug they meet: a note, the
+  page it happened on, and up to five pictures. The nightly round takes its
+  work from that inbox before any free play, fixes what it can, and opens one
+  draft pull request per bug. The owner checks in the morning and says which
+  to merge and deploy.
+- The inbox is a dev back room. It lives on the staging machine only, at
+  `bugs.staging.mumate.co`, and never on production.
+- This work may run beside the other active MuMate workstreams that touch
+  `mootech-fe` and `bazi-sft-dataset` (owner, 2026-12-25).
+
 ## Project links
 
 | Project ID | Role | Local binding |
 |---|---|---|
 | `mootech-fe` | the member app (front of house) | `/Users/non/ghq/github.com/mojisejr/mootech-fe` |
 | `bazi-sft-dataset` | the engine, `/ops` backstage and `/bdash` | `/Users/non/ghq/github.com/mojisejr/bazi-sft-dataset` |
-| `mumate-infra` | read only: how staging is laid out | `/Users/non/ghq/github.com/mojisejr/mumate-infra` |
+| `mumate-infra` | how staging is laid out; holds the bug inbox service (slice 3) | `/Users/non/ghq/github.com/mojisejr/mumate-infra` |
 | `ciel-os` | this plan and its events | `.` |
 
 ## Where each thing lives
@@ -53,6 +65,9 @@ Agreed on 2026-12-24:
   notes that can be run again. Security findings and screenshots stay here and
   never enter a public repository or a pull request.
 - Child repositories: one draft pull request per change worth the owner's look.
+- Bug reports and their pictures: on the staging machine's disk, inside the
+  inbox service. Pictures are deleted when a report is closed; what was wrong
+  and how it was fixed is kept.
 - HQ events: one closeout when the owner reviews a stretch of nights, not one
   per night.
 - The timer that wakes the session belongs to the host machine, not to CIEL.
@@ -60,6 +75,7 @@ Agreed on 2026-12-24:
 ## Slices
 
 - [1. Pilot: one hour a night](slices/1.md)
+- [3. Bug inbox on staging](slices/3.md)
 - [2. Standing nightly round](slices/2.md)
 
 ## Boundaries
@@ -71,5 +87,8 @@ Agreed on 2026-12-24:
   Planner queue.
 - No payment is pressed and no message is sent to a real person.
 - No merge, by any route, of any pull request this work opens.
-- No new service, machine or paid tool.
+- No new service, machine or paid tool, with one exception: the bug inbox of
+  slice 3, built and deployed in the daytime on the owner's word. A night
+  never deploys or changes it; a night only uses the inbox's own commands to
+  read reports and to write their status.
 - Each slice needs its own owner decision.

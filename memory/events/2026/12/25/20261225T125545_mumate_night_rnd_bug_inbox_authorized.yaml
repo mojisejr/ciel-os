@@ -1,0 +1,63 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T125545_mumate_night_rnd_bug_inbox_authorized
+type: decision
+recorded_at: "2026-12-25T12:55:45+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.2 and authorize slice 3: a bug inbox for the owner and his team on the staging machine, from which the nightly round takes its work."
+  scope:
+    - "Plan 0.2 slice 3 as written in workstreams/mumate-night-rnd-001/slices/3.md."
+    - "Slice 1, the one-hour pilot authorized on 2026-12-24, keeps running unchanged under this revision."
+  out_of_scope:
+    - "Production: no service, site, env or data change for the inbox."
+    - "Reports from members; a notification per report; accounts or names."
+    - "Slice 2, the standing nightly round, which still needs its own decision."
+
+outcome:
+  status: decided
+  slice: "3"
+  parallelism: approved
+  parallelism_basis: >-
+    The owner said the work may run beside the other MuMate work. The inbox itself lives in mumate-infra and on the
+    staging machine. The nightly round touches mootech-fe and bazi-sft-dataset only through its own short-lived
+    branches and draft pull requests, which nobody merges before the owner has checked them.
+  summary: >-
+    After reading the first night's report the owner approved adding the bug inbox as a slice and asked for it to be
+    built without waiting, coming back to him only if something blocks. The shape was agreed over 2026-12-24 and
+    2026-12-25: on staging and not production because it is a dev back room; three fields and no more; pictures on
+    the staging disk, shrunk hard but readable, deleted when a report is closed, keeping only what was changed and
+    how; the business dashboard's passkey as the door; the HQ Discord channel for the nightly message.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "3"
+  repository:
+    head: "dd4d461f264cc701707013118430fc4fb125bbe8"
+    branch: hq/20261225-bug-inbox
+  previous: memory/events/2026/12/25/20261225T063257_mumate_night_rnd_first_night_promoted.yaml
+  owner_statements:
+    - "อนุมัติ ส่งแผนมาเลย เต็มๆ"
+    - "ใช่ ทำขนานได้เลย ไม่ติด"
+    - "ถ้าติดอะไรกลับมาบอกผมก่อน ถ้าไม่ติดยิงยาวได้เลย"
+    - "เราสร้างของแบบนี้เอาไว้บน staging ไม่ดีกว่าเหรอ ไม่ต้องขึ้น prod ไง เพราะมันเป็นหลังบ้านของ dev"
+    - "ช่องไม่ต้องเยอะ เอาเท่าที่จำเป็น ผมว่าสามช่องจบ"
+    - "เก็บบน disk ได้นะแต่ต้องย่อให้เล็กจริง แต่อ่านรู้เรื่อง แล้วเคลียร์ออกหลังจากจบงานแล้ว เก็บเฉพาะสิ่งที่ปรับ"
+  checks:
+    - "staging.mumate.co is served by DigitalOcean DNS; bugs.staging.mumate.co did not resolve on 2026-12-25."
+    - "Staging has 2 CPUs and 4 GB and also runs the Planner builder for production's queue, so the inbox is one small container with no build step."
+    - "No bug-report feature exists in mootech-fe or bazi-sft-dataset."
+
+unresolved:
+  - "The two earlier events of this workstream name the lane night-rnd while the plan says single, so Wake did not read the 2026-12-24 decision as an authorization. This event uses the plan's lane."
+  - "This revision makes slice 3 the slice Wake reports as authorized; slice 1 has no delivery closeout and keeps running each night."
+  - "The passkey is shared, so a report does not say who wrote it."
+  - "Reports and pictures sit on the staging disk with no backup; the closed-report record is small text only."
+
+next_action:
+  action: "Build the inbox in mumate-infra, deploy it on staging, file one real report, then teach the nightly task to take its work from it."
