@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T201955_mumate_night_rnd_spend_measured_and_steered
+type: decision
+recorded_at: "2026-12-25T20:19:55+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.6: an unattended run is steered by what it actually costs, calls times context, as measured on the first night."
+  scope:
+    - "Plan 0.6 slice 1: the spending rules, the self-measurement, and rules carried in the prompt instead of read from the plan each night."
+    - "The same spending rules were put into the afternoon bug round's prompt; slice 3's text is unchanged."
+  out_of_scope:
+    - "Lowering the fixed starting context by switching off connectors the runs do not use: unproved, and the owner's to try on the task's own page."
+    - "Changing the model the runs use: the owner's choice."
+    - "Tying each night's topic to the two aims the owner named (more income, a better app) and an opportunity map from the numbers: proposed, not yet decided."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: "Carried from the decisions earlier the same day; this revision changes how a run spends, not what it touches."
+  summary: >-
+    The owner asked for research and a trial, not a real change, into what makes the midnight session efficient. The
+    first night's own transcript answered it: four minutes, 23 model calls, a context that started at 94,025 tokens
+    and ended at 191,572, about 3.46 million tokens read (95 percent from cache) and 25,581 written. The stopped
+    afternoon run started at 95,806, so the starting size is fixed. The growth came mostly from whole source files
+    printed into the context. Shown this, the owner said to change it.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.6"
+  slice: "1"
+  repository:
+    head: "2dbb1521f38d07714516f5915c8abdf979ff4acf"
+    branch: hq/20261225-night-spend
+  previous: memory/events/2026/12/25/20261225T200940_mumate_night_rnd_numbers_read_only_opened.yaml
+  owner_statements:
+    - "คุนไปลอง ค้นคว้า แล้ว พิสูจน์ แบบลองๆ ไม่ต้องทำจริง แต่ให้รู้ผล"
+    - "ผมถึงจะทำให้ session เที่ยงคืนมีประสิทธิภาพสูง ไม่เปลืองโทเคนเล่นๆ"
+    - "แก้เลย"
+  checks:
+    - "Read from the first night's transcript on the owner's machine: the figures above; five of the nine largest tool results were whole source files; seven screenshots."
+    - "The same session, continued by the owner the next morning, reached 49 calls and about 9.4 million tokens read: the morning conversation cost more than the night."
+    - "The instruction files loaded at start are about 35 KB together; the rest of the starting context is the host application's own tool, connector and skill listing."
+    - "One read-only count on production through the query tool, attended: answered in 2 seconds and rolled back."
+    - "A measuring script and a script that keeps Wake's verdict lines were added to the kit and tried against both recorded runs."
+
+unresolved:
+  - "No side-by-side trial of the old and the new prompt was run: the command-line client's sign-in had expired. The saving is reasoned, not measured, until a night runs under the new prompt."
+  - "How the owner's limits count tokens read from cache is unknown, so the figures cannot be turned into a share of his limits."
+  - "The warning line is an instruction the run applies to itself; nothing stops a run that ignores it."
+  - "An unattended run reads only Wake's verdict lines, not its full report."
+  - "This decision names slice 1, so Wake does not show slice 3 as authorized at the new revision although nothing about it changed."
+  - "Carried: one topic a night is unproved until three mornings are read; a numbers night may be refused the production read when unattended; no bug report has travelled the whole way yet; the SendGrid key needs revoking by the team; the inbox has no backup and is not watched; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "Read the night of 2026-12-26's report for its calls, largest context and total read, and compare with the first night."
