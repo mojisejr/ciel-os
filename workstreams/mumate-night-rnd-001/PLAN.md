@@ -3,12 +3,17 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.6
+**Plan revision:** 0.7
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
 
 ## Objective and owner intent
+
+**The two aims (owner, 2026-12-25, revision 0.7).** The night's work exists
+to find chances to earn more and chances to make the application better.
+Playing the app, reviewing code and trying changes are ways to those two
+aims, not aims themselves. A topic that serves neither is not worked.
 
 The owner (2026-12-24) wants an R&D team that works while he is away: every
 night after midnight a session wakes by itself, plays the MuMate app in
@@ -89,6 +94,15 @@ Measured and changed the same evening (revision 0.6):
 - A run carries its own rules in its prompt and reads the plan only in doubt.
 - The owner answers a run's report in his main session, not in the run's own
   session, whose context is already large.
+
+Aimed the same evening (revision 0.7):
+
+- Every night says which of the two aims its topic serves, what it expects to
+  gain, and how that would be seen afterwards.
+- The first night under this rule draws a map of chances from the real
+  numbers. Later nights take their topics from that map, one at a time, and
+  about once a week a night goes back to see whether what was shipped moved
+  the numbers.
 
 ## Project links
 
