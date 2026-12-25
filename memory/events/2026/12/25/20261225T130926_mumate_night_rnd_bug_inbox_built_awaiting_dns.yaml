@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T130926_mumate_night_rnd_bug_inbox_built_awaiting_dns
+type: closeout
+recorded_at: "2026-12-25T13:09:26+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record the bug inbox built and running on the staging machine, and what still stands between it and its first real report."
+
+outcome:
+  status: built-on-staging-awaiting-dns
+  summary: >-
+    A record, not the delivery of slice 3. The inbox service was written, merged into mumate-infra and started on the
+    staging machine in its own compose profile; the nightly task was taught to take its work from it and to post one
+    message a night on the HQ Discord channel. The public name does not exist yet: the DigitalOcean session in the
+    owner's browser was signed out and the local DigitalOcean token no longer authenticates, so the DNS record was not
+    added and Caddy was not recreated. Nobody has signed in through the door or filed a report on staging. In the same
+    sitting the unused SendGrid key was removed from production's fe env file on the owner's word.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "3"
+  repository:
+    head: "3d76c1d60f851163f8db5ebfb6b230b9ad1b321a"
+    branch: hq/20261225-bug-inbox
+  previous: memory/events/2026/12/25/20261225T125545_mumate_night_rnd_bug_inbox_authorized.yaml
+  owner_statements:
+    - "คุนไปทำให้ผมให้เรียบร้อยเลยถ้าทำได้ ใช้ computer use ติดตรงไหนบอกผม"
+    - "ใช่ ลบออกให้เรียบร้อยครับ"
+  child_repositories:
+    - "mumate-infra pull requests 77 and 78, merged; main at 8f6cdb7bd1c178a69dd6958c34177a83505f5149. The staging checkout is on that commit; production's checkout was not pulled."
+  checks:
+    - "bun test bugs/: 10 tests pass. bash scripts/test-all.sh in mumate-infra: 26 test files, 0 failed. Caddy configuration validated for staging and for production."
+    - "Run on this machine at phone size: signed in with a throwaway passkey and filed a report with five generated 1170x2532 pictures of about 3.3 MB each; each was stored at about 269 KB, 739x1600, with small Thai text readable. Generated pictures, not real phone screenshots."
+    - "That trial found and fixed a fault: a plain form post was refused because the browser sent Origin null."
+    - "On staging: the container answers its health check from inside the compose network, redirects to the sign-in page, uses about 9 MB, and its command lists zero reports."
+    - "The door's hash was made on the staging machine from the business dashboard's passkey piped from production without being displayed; staging holds the hash, not the passkey."
+    - "One test message reached the HQ Discord channel through the night's poster (HTTP 204)."
+    - "Production: SENDGRID_API_KEY removed from env/fe.env with bin/env-set.sh; no other key changed. mootech-fe main has no code that reads it outside its test environment files."
+
+unresolved:
+  - "bugs.staging.mumate.co has no DNS record. After it exists: recreate Caddy on staging (about one second), then check that the host answers over HTTPS and that nothing but the sign-in page is served without the passkey."
+  - "Not yet done by anyone: a sign-in with the real passkey, a report from a real phone, and one report travelling through a night."
+  - "The running production fe container still holds the removed SendGrid key until its next release, and the earlier env backup files on that machine still contain it. Only revoking the key at SendGrid, which the team must do, ends it."
+  - "The inbox is not watched by the health timer or the synthetic checks, and reports and pictures have no backup."
+  - "The night's limits (one hour, 10 turns, two items) are instructions only; nothing enforces them."
+  - "The Planner builder that runs on staging for production's queue, and its four production secrets held there, are still not recorded in an event of their own."
+  - "Carried: parked findings P1 to P5 in .assets/mumate-night-rnd/backlog.md; staging still carries the hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "The owner signs in to DigitalOcean so the A record bugs.staging.mumate.co can be added, then Caddy on staging is recreated and the owner files the first report from his phone."
