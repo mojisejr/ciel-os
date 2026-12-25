@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.5
+**Plan revision:** 0.6
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -78,6 +78,17 @@ Opened the same evening (revision 0.5):
   through the one query tool that exists for it. Counts and totals only; no
   member's content and no member id leaves the machine. Everything else about
   production stays closed to the night.
+
+Measured and changed the same evening (revision 0.6):
+
+- The first night took four minutes and 23 model calls, and read about 3.5
+  million tokens: each call re-reads the whole context, which starts near
+  94,000 tokens. What a run costs is its calls times its context, not its
+  hour. A run is steered by that: few full calls, no whole files, and a
+  warning line on context size after which it writes up and carries over.
+- A run carries its own rules in its prompt and reads the plan only in doubt.
+- The owner answers a run's report in his main session, not in the run's own
+  session, whose context is already large.
 
 ## Project links
 
