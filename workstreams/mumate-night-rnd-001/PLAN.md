@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.2
+**Plan revision:** 0.3
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -46,6 +46,20 @@ Added on 2026-12-25 (revision 0.2), after the first night was read:
 - This work may run beside the other active MuMate workstreams that touch
   `mootech-fe` and `bazi-sft-dataset` (owner, 2026-12-25).
 
+Changed the same day (revision 0.3), after the first report was filed:
+
+- Reported bugs get a round of their own in the afternoon, 15:00 to 20:00,
+  apart from the night's free experimenting. The night no longer takes work
+  from the inbox.
+- The round works one report at a time, the most important open one first.
+  Finished: update the status and open the pull request. Hard, unfinished, or
+  waiting on a decision: write where it stands, stop, and go on to the next
+  most important.
+- A round need not finish a report. It must always be possible to continue
+  from where the last round stopped.
+- The owner reads the afternoon's and the night's results together the next
+  morning.
+
 ## Project links
 
 | Project ID | Role | Local binding |
@@ -70,7 +84,8 @@ Added on 2026-12-25 (revision 0.2), after the first night was read:
   and how it was fixed is kept.
 - HQ events: one closeout when the owner reviews a stretch of nights, not one
   per night.
-- The timer that wakes the session belongs to the host machine, not to CIEL.
+- The timers that wake the night session and the afternoon bug round belong
+  to the host machine, not to CIEL.
 
 ## Slices
 
@@ -89,6 +104,6 @@ Added on 2026-12-25 (revision 0.2), after the first night was read:
 - No merge, by any route, of any pull request this work opens.
 - No new service, machine or paid tool, with one exception: the bug inbox of
   slice 3, built and deployed in the daytime on the owner's word. A night
-  never deploys or changes it; a night only uses the inbox's own commands to
-  read reports and to write their status.
+  round never deploys or changes it; the afternoon bug round only uses the
+  inbox's own commands to read reports and to write their status and notes.
 - Each slice needs its own owner decision.

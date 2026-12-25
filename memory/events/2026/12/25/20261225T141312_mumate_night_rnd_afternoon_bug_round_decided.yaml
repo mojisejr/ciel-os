@@ -1,0 +1,65 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T141312_mumate_night_rnd_afternoon_bug_round_decided
+type: decision
+recorded_at: "2026-12-25T14:13:12+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.3: reported bugs are worked in an afternoon round of their own, 15:00 to 20:00, by importance, resumable, apart from the night's free experimenting."
+  scope:
+    - "Plan 0.3 slice 3 as written in workstreams/mumate-night-rnd-001/slices/3.md, piloted from 2026-12-25."
+    - "Slice 1, the one-hour night pilot, keeps running; it no longer takes work from the inbox."
+  out_of_scope:
+    - "Production release of any fix: each waits for the owner's word after he has read the pull request."
+    - "Closing a report: only on the owner's word in the daytime."
+    - "Slice 2, the standing nightly round."
+
+outcome:
+  status: decided
+  slice: "3"
+  parallelism: approved
+  parallelism_basis: >-
+    Carried from the decision earlier the same day: the owner said the work may run beside the other MuMate work.
+    The bug round touches mootech-fe and bazi-sft-dataset only through its own short-lived branches and draft pull
+    requests, which nobody merges before the owner has checked them.
+  summary: >-
+    Minutes after the first report was filed the owner split the work in two. Reported bugs are worked between 15:00
+    and 20:00, one at a time, the most important open report first; a finished one gets its status and a pull
+    request; a hard, unfinished or undecided one gets its latest state written down and the round moves to the next.
+    A round need not finish, but the next must be able to continue from where it stopped. He reads the afternoon's
+    and the night's results together the next morning, and asked for the pilot to start the same day.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.3"
+  slice: "3"
+  repository:
+    head: "32a1db5622b4ec4483c0b7b002c58869f58ac180"
+    branch: hq/20261225-bug-round
+  previous: memory/events/2026/12/25/20261225T140733_mumate_night_rnd_bug_link_promoted.yaml
+  owner_statements:
+    - "ผมอยากให้ทำ bug ตรงนี้ในช่วง 15:00 - 20:00 ครับ แยกกันกับการทดลองอิสระ"
+    - "เลือกมาทำ 1 เรื่องที่ค้างอยู่ และสำคัญที่สุดก่อน ทำจบก็ update status เปิด PR มา"
+    - "อันไหนทำยากไม่เสร็จ หรือต้องรอตัดสินใจ บันทึก status ล่าสุดแล้วหยุดทำ แล้วข้ามไปทำที่สำคัญรองลงมาก่อน"
+    - "ไม่จำเป็นต้องจบงานทุกครั้ง แต่ต้องทำต่อได้จากเดิมทุกครั้ง"
+    - "แล้วลอง pilot วันนี้เลยนะ"
+  checks:
+    - "The inbox held one report, status new, with one picture, when this was decided."
+    - "On 2026-12-24 the owner had said the unattended work runs at night only; this decision changes that for the bug round alone."
+    - "mumate-infra pull request 79, merged as 84d6bfef45ff37f0f39f26bfaf6059b43cb08aa8: the inbox gained a work queue and progress notes, so an unfinished report carries where it stands. 11 inbox tests and the repository's 26 test files pass. The staging checkout was pulled to that commit and the inbox container restarted; the queue command there lists report 1."
+    - "On the owner's machine, outside Git: a daily timer for the bug round at 15:00, a prompt of its own, and the inbox steps removed from the night's prompt."
+
+unresolved:
+  - "The round's limits (stop by 20:00, the 10-turn stop, one heavy process) are instructions; nothing enforces them. It runs in the daytime on the owner's 8 GB machine and against his token limits while he may be working."
+  - "Importance is judged by the round from the report's words; the form has no priority field, by the owner's choice of three fields."
+  - "The timer starts a round only while the desktop app is open and the machine is awake."
+  - "The new timer was not saved with the unattended permission mode, so a round may stop and wait for an approval until the owner sets the mode on the task himself."
+  - "Progress notes are readable by everyone who signs in to the inbox."
+  - "Carried: no report has travelled the whole way yet; the SendGrid key needs revoking by the team; the inbox has no backup and is not watched; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "Run the first afternoon round on 2026-12-25 against report 1; the owner reads its result with the night's on the morning of 2026-12-26."
