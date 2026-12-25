@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T135047_mumate_night_rnd_bug_inbox_opened_and_linked
+type: closeout
+recorded_at: "2026-12-25T13:50:47+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record the owner opening the bug inbox by its name, and the link to it from the business dashboard released to staging."
+
+outcome:
+  status: opened-by-owner-link-on-staging
+  summary: >-
+    A record, not the delivery of slice 3. The owner's browser first answered that the name could not be found: the
+    network had cached the earlier answer from before the record existed, and the zone keeps such an answer for 30
+    minutes. At 13:44 the sign-in page opened by name from the owner's machine three times in a row and the owner
+    confirmed the page came up. He asked that the team not have to remember a second address, so the business
+    dashboard's header gained one link to the inbox; it was merged and released to staging. No report has been filed
+    yet.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "3"
+  repository:
+    head: "40a4a41b8c261691f12a6869405987dc3b616f14"
+    branch: hq/20261225-bug-link
+  previous: memory/events/2026/12/25/20261225T131844_mumate_night_rnd_bug_inbox_host_live.yaml
+  owner_statements:
+    - "ทำไมเราทำใน bdash หละเนาะ ทีมจะได้ไม่ต้องจำ url หลายอัน"
+    - "ระหว่างนี้ ทำ ปุ่มแจ้งบัคเลยก็ได้นะ"
+    - "โอเค ขึ้นละ คุนทำต่อเย อะไร merge push ปลอดภัยทำเลยครับ"
+  child_repositories:
+    - "bazi-sft-dataset pull request 99, merged to pdf-dev as 87c4407f507050be1f6e8c069b9556f797ea72e5: one link in the bdash header, a link only."
+  checks:
+    - "Two bdash test files, 7 tests, pass; type check clean; lint clean on the changed files. The full suite was not run."
+    - "Staging release run 51742400442 succeeded: fe unchanged at 5fc11564d6ea8c8b0638b2808c82770aad5b9978, bazi at 87c4407f507050be1f6e8c069b9556f797ea72e5; ops-status shows configured and running tags equal and bazi healthy."
+    - "The running staging build contains the inbox address in its server files and the link's style in its static files."
+    - "Production was not released: bazi there stays at 0c9fc627."
+
+unresolved:
+  - "Nobody has looked at the link on a page: bdash on staging sits behind a passkey the agent does not type. Its look at phone width and in dark mode is unseen."
+  - "The link is not on production's bdash, which is the one the team opens, until the owner asks for a promote."
+  - "Still unproved: a sign-in with the real passkey as seen by the server, a report from a real phone, and one report travelling through a night."
+  - "Carried: the SendGrid key needs revoking by the team; the inbox has no backup and is not watched; the night's limits are instructions only; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal, under which staging does not follow main by itself."
+
+next_action:
+  action: "The owner files the first report; the night of 2026-12-26 picks it up. On the owner's word, promote bazi 87c4407f to production so the team sees the link."
