@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T202315_mumate_night_rnd_two_aims_decided
+type: decision
+recorded_at: "2026-12-25T20:23:15+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.7: the night's work has two aims, earning more and a better application, and every topic is chosen and judged against them."
+  scope:
+    - "Plan 0.7 slice 1: the two aims, the three lines a topic must carry, the map of chances, and a measuring night about once a week."
+    - "The night of 2026-12-26 draws the first map of chances from production's numbers, read only."
+  out_of_scope:
+    - "Building or releasing anything the map proposes: each waits for the owner's pick."
+    - "Numbers that live outside the database (ad spend, LINE broadcasts, Google Analytics): not opened."
+    - "Slice 3 and slice 2, unchanged."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: "Carried from the decisions earlier the same day; this revision changes what a night chooses, not what it may touch."
+  summary: >-
+    The owner named what the night is for: finding chances to earn more and chances to make the application better.
+    Asked whether the plan as written delivered that, the agent said not yet: the plan described ways of working
+    and no aim, topics were picked by feel, there was no map of where money or members are lost, and nothing looked
+    back at what had shipped. The owner said to switch to the new aims starting tonight.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.7"
+  slice: "1"
+  repository:
+    head: "61aa748144f595fa1f89c589edd758517ac53ef4"
+    branch: hq/20261225-night-aims
+  previous: memory/events/2026/12/25/20261225T201955_mumate_night_rnd_spend_measured_and_steered.yaml
+  owner_statements:
+    - "เป้าหมายของการทำงานกลางคืน คือ หาโอกาสที่เราจะทำเงินได้มากขึ้น และ หาโอกาสในการปรับปรุงให้ application ดีขึ้น"
+    - "เปลี่ยนไปใช้เป้าหมายใหม่ คืนนี้เลย"
+  checks:
+    - "The first night's findings were small matters of colour, wording and button size; the owner parked all five."
+    - "To save the night from searching, the names and rough sizes of production's 70 largest tables were read once, attended, through the read-only query tool, and left in the night's private kit. No row content was read."
+
+unresolved:
+  - "Nothing promises more income: a night can promise one proposal backed by a number and a way to see whether it worked."
+  - "The map sees only what the database holds, from the moment a person is in the app; what was spent to bring them is outside it."
+  - "The first map night may be refused the production read when nobody is present; it then says so and plays the app instead."
+  - "A measuring night needs something shipped first; the weekly rhythm is an instruction, not a schedule."
+  - "This decision names slice 1, so Wake does not show slice 3 as authorized at the new revision although nothing about it changed."
+  - "Carried: one topic a night and the spending rules are unproved until the coming mornings are read; no bug report has travelled the whole way yet; the SendGrid key needs revoking by the team; the inbox has no backup and is not watched; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "Read the map of chances with the owner on the morning of 2026-12-26; he picks the first chance to work."
