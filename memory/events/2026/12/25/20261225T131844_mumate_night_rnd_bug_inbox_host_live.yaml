@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T131844_mumate_night_rnd_bug_inbox_host_live
+type: closeout
+recorded_at: "2026-12-25T13:18:44+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record the bug inbox reachable at its public name on staging, and what is still unproved before slice 3 can be called delivered."
+
+outcome:
+  status: host-live-awaiting-first-report
+  summary: >-
+    A record, not the delivery of slice 3. The owner signed in to DigitalOcean in the app's browser and the agent
+    added the A record for bugs.staging.mumate.co; Caddy on staging was recreated and obtained a certificate. From
+    outside, without the passkey, the host serves only the sign-in page, its stylesheet and script, and the health
+    check. Nobody has yet signed in with the real passkey or filed a report.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "3"
+  repository:
+    head: "736e0082ae4b9b8ef7d82d57e8826574de4e576a"
+    branch: hq/20261225-bug-inbox
+  previous: memory/events/2026/12/25/20261225T130926_mumate_night_rnd_bug_inbox_built_awaiting_dns.yaml
+  owner_statements:
+    - "ล็อกอินแล้ว ทำต่อเลย"
+  checks:
+    - "The name answers with the staging machine's address from DigitalOcean's name server and from two public resolvers."
+    - "Caddy validated for staging before the recreate; its log shows the certificate for the new host obtained."
+    - "Without a cookie: the front page redirects to sign-in, a report page and a picture path answer 401, posting a report answers 401, a wrong passkey answers 401, a sign-in posted from another origin answers 403, a dotfile path answers 404, and plain http redirects to https."
+    - "After the recreate app.staging.mumate.co answers as before; the inbox holds zero reports."
+
+unresolved:
+  - "Not yet done by anyone: a sign-in with the real passkey, a report from a real phone with real screenshots, and one report travelling through a night to a pull request or a question."
+  - "This machine's own resolver still answered that the name does not exist minutes after the record was added, a cached earlier answer; a teammate who tried the name before today may see the same for up to an hour."
+  - "Carried from the previous record: the SendGrid key still needs revoking by the team; the inbox has no backup and is not watched; the night's limits are instructions only; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold."
+
+next_action:
+  action: "The owner signs in at https://bugs.staging.mumate.co from his phone and files one real report; the next night picks it up."
