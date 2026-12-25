@@ -1,0 +1,46 @@
+schema_version: ciel.event.v0.1
+id: evt_20261225T140733_mumate_night_rnd_bug_link_promoted
+type: closeout
+recorded_at: "2026-12-25T14:07:33+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record the business dashboard's link to the bug inbox released to production on the owner's word."
+
+outcome:
+  status: link-promoted-to-production
+  summary: >-
+    A record, not the delivery of slice 3. The owner said to release, and the pair staging ran was promoted:
+    mootech-fe unchanged, bazi-sft-dataset moved by one change, the link to the bug inbox in the bdash header. The
+    first press failed its own gate because staging had run the pair for two minutes, not ten; production was not
+    touched by it. The second press, after the ten minutes, succeeded.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "3"
+  repository:
+    head: "877087390976c5c02a908729e743cac9f41558be"
+    branch: hq/20261225-bug-link-prod
+  previous: memory/events/2026/12/25/20261225T135047_mumate_night_rnd_bug_inbox_opened_and_linked.yaml
+  owner_statements:
+    - "ขึ้น production เลย"
+  checks:
+    - "Before: production ran fe 5fc11564d6ea8c8b0638b2808c82770aad5b9978 and bazi 0c9fc627e69d560a65803a3950a70133429473c2, both healthy; the only commits between that bazi and the new one are the link and its merge."
+    - "Promote run 51742753882 failed at the gate (staging changed 2 minutes earlier). Promote run 51743862913 succeeded; production's deploy history shows ok at 2026-12-25T07:01:45Z with bazi 87c4407f507050be1f6e8c069b9556f797ea72e5."
+    - "After: ops-status shows configured and running tags equal for fe and bazi and both healthy; the member site's front page and health route answer; in the ten minutes around the release Caddy logged 1328 2xx and one 5xx, a 503 on a calendar route during the recreate."
+    - "The running production build contains the inbox address in its server files."
+    - "The release recreated fe as well, so the running fe no longer holds the SendGrid key removed from its env file earlier today."
+
+unresolved:
+  - "The link has not been seen on a page by the agent: bdash sits behind a passkey the agent does not type."
+  - "No report has been filed in the inbox yet, and none has travelled through a night."
+  - "The SendGrid key is still valid until the team revokes it, and older env backup files on the production machine still contain it."
+  - "Carried: the inbox has no backup and is not watched; the night's limits are instructions only; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "The owner files the first report; the night of 2026-12-26 picks it up before free play."
