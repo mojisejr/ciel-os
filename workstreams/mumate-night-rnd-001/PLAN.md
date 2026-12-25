@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.7
+**Plan revision:** 0.8
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -104,6 +104,18 @@ Aimed the same evening (revision 0.7):
   about once a week a night goes back to see whether what was shipped moved
   the numbers.
 
+Server care added the next morning (owner, 2026-12-26, revision 0.8), as
+preventive maintenance that looks and plans but does not act:
+
+- Every night's start runs one read-only check of the staging and production
+  machines. A quiet check is one line; a fact past its line opens the
+  morning report.
+- The night after Sunday is the server night: its one topic is the two
+  machines. It leaves a list ordered by importance and urgency, with a
+  recommendation and a ready plan for each item, and changes nothing. The
+  owner decides in the morning and the work is done attended, in the daytime.
+- For this the night may look at the production machine, read only.
+
 ## Project links
 
 | Project ID | Role | Local binding |
@@ -139,9 +151,9 @@ Aimed the same evening (revision 0.7):
 
 ## Boundaries
 
-- No production write, deploy, promote or env change, on any night. The one
-  production read a night may make is the read-only query of slice 1's
-  numbers topic.
+- No production write, deploy, promote or env change, on any night. The
+  production reads a night may make are the read-only query of slice 1's
+  numbers topic and the read-only server check of slice 1's server watch.
 - Staging is played as it runs. No deploy of trial code to staging, no change
   to its env files, compose files or Caddy, and nothing under
   `~/planner-worker` on the staging machine: that builder serves production's

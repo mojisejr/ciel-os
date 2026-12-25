@@ -1,0 +1,60 @@
+schema_version: ciel.event.v0.1
+id: evt_20261226T060154_mumate_night_rnd_server_watch_decided
+type: decision
+recorded_at: "2026-12-26T06:01:54+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.8: the night also cares for the staging and production machines, by looking and planning and never by acting."
+  scope:
+    - "Plan 0.8 slice 1: a read-only server check at every night's start, and a server night once a week that leaves a list by importance and urgency with a ready plan for each item."
+    - "The night may look at the production machine, read only, for this check."
+  out_of_scope:
+    - "Doing any item the server night lists: each waits for the owner's word and is done attended, in the daytime."
+    - "Any change to a machine, a container, an env file or a timer by a night."
+    - "Slice 3 and slice 2, unchanged."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: "Carried from the decisions of 2026-12-25; this revision adds a read-only look and one kind of night."
+  summary: >-
+    The owner asked for one more piece of night work: whether anything must be done to the staging and production
+    servers, whether they are still well, with the agent's recommendation, importance and urgency, nothing done but
+    a plan ready. A second job every night would break the one-topic rule agreed the evening before, so the agent
+    proposed two layers: a cheap warning check in every night's start, and one whole night a week for the machines.
+    It also asked for read-only access to the production machine. The owner accepted the proposal as put.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.8"
+  slice: "1"
+  repository:
+    head: "a343ebeb79c37529cf264f0c70dee9924dae99fc"
+    branch: hq/20261226-night-server-watch
+  previous: memory/events/2026/12/25/20261225T202315_mumate_night_rnd_two_aims_decided.yaml
+  owner_statements:
+    - "ต้องทำอะไรกับ server staging กับ prod หรือเปล่า ตอนนี้มันยังดีอยู่มั๊ย พร้อมคำแนะนำที่คุนเอน และลำดับความสำคัญ และความเร่งด่วน แบบยังไม่ลงมือ แต่มีแผนพร้อม"
+    - "อันนี้ก็สำคัญ เป็นการทำ preventive maintainance"
+    - "โอเค เอาแบบนี้"
+  checks:
+    - "The check was run attended on 2026-12-26 about 06:00 on both machines, twice. Both ended with no alarm: every container running, none restarted by itself, the existing ops status clean on both, public health answers 200, certificates 53 to 89 days from their end."
+    - "It listed slow matters for the first server night: both machines wait for a restart after about 85 days up, package updates wait on both, and Docker holds several gigabytes of unused images on each."
+    - "The night of 2026-12-26 ran under plan 0.7 before this change: 15 model calls and about 1.7 million tokens read for the run itself, against 23 and about 3.5 million on the first night. The production read worked unattended."
+
+unresolved:
+  - "No night has run with the check in its start command; whether the unattended run may reach the production machine for it is unproved (the numbers query did work unattended)."
+  - "The owner's acceptance was one sentence to a proposal that held two points; the agent read it as covering both, including the production look."
+  - "The lines that raise an alarm are the agent's first guess and have never fired; a line that cries every night is to be moved, not ignored."
+  - "The production machine reports its backup as not checked there; the daily backup stamp is on the staging machine. Which machine's stamp covers production's database is for the first server night to confirm."
+  - "The check and its history live in the gitignored night folder, with no backup."
+  - "This decision names slice 1, so Wake does not show slice 3 as authorized at the new revision although nothing about it changed."
+  - "Carried: the owner has not picked a chance from the map; one topic a night and the spending rules are two mornings old; the owner's follow-up inside the night's own session again grew it to about 6.3 million tokens read; no bug report has travelled the whole way yet; the SendGrid key needs revoking by the team; the inbox has no backup and is not watched; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "Read the first server night's list with the owner on the morning of Monday 2026-12-28; he picks the first item to do."
