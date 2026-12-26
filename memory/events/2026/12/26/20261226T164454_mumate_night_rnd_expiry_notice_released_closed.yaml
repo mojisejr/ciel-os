@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261226T164454_mumate_night_rnd_expiry_notice_released_closed
+type: closeout
+recorded_at: "2026-12-26T16:44:54+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record bug report 2: the notice before a member's package ends is built, on production, and closed until the owner opens it."
+  scope:
+    - "The sender, the switch kept on the server, and the row in the notification centre."
+  out_of_scope:
+    - "Sending to members: not started."
+
+outcome:
+  status: released-closed
+  summary: >-
+    The settings switch promised a notice before a package ends and nothing sent it. A daily job now tells a member
+    about a week before and the day before, in the notification centre and as a push when there is a device. The owner
+    asked for it to be finished and released in one go on 2026-12-26. The agent released it closed, because opening it
+    messages real members.
+
+evidence:
+  repository:
+    head: "7905ffc107f3e576be818a0168ac97da8e99d89c"
+    branch: hq/20261226-first-bug-shipped
+  pull_request:
+    url: "https://github.com/mojisejr/mootech-fe/pull/1040"
+    merge_commit: "c7e413a8e24cd67a7be0485b809cec091f88bcd9"
+  owner_statements:
+    - "ยิงยาวนะถ้าไม่มีอะไรเสี่ยงตัดสินใจเองเลย แล้วขึ้น prod ไปเลย"
+  checks:
+    - "Staging, the one test member, with the package dates moved and then restored: one notice at seven days, none on a second run, none while an older membership still covers, none with the switch off."
+    - "Staging settings page: the switch is kept on the server and survives an emptied phone store."
+    - "9 new tests and the related files passed; the SQL ran against a throwaway local database. The full suite was not run."
+    - "Production release run 51929213454: healthy, 0 server errors in 708 requests over five minutes. The job answers 'not open' there."
+
+unresolved:
+  - "Not open: PLAN_EXPIRY_NOTICE_OPEN is unset on production. The owner opens it."
+  - "mojisejr/mumate-infra#80 adds the daily timer and waits for the owner's merge. Until it is merged and installed, a deploy reports that the cron table differs from the app; the alert of 16:38 is this and is harmless."
+  - "Agent's defaults, not confirmed one by one by the owner: 7 days and 1 day, 10:00, the wording, and that members with a free package from a coupon are told too."
+  - "A member who turned the switch off on the phone before this change counts as on until they open the settings page again."
+  - "Members whose membership exists only in the old payment table are not covered."
+
+next_action:
+  action: "The owner merges mojisejr/mumate-infra#80 and says when to open the notice; the agent then installs the timer and sets the switch."
