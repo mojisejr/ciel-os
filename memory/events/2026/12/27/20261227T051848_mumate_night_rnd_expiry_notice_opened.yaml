@@ -1,0 +1,42 @@
+schema_version: ciel.event.v0.1
+id: evt_20261227T051848_mumate_night_rnd_expiry_notice_opened
+type: closeout
+recorded_at: "2026-12-27T05:18:48+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record that the notice before a member's package ends was opened to members on production."
+  scope:
+    - "The daily timer on both hosts and the switch on production."
+  out_of_scope:
+    - "Any change to the code, the wording or the days."
+
+outcome:
+  status: opened-to-members
+  summary: >-
+    The owner was told what the notice waited for, with the wording and the point that coupon members are told too, and
+    said to go ahead. The agent installed the timer on both hosts, set PLAN_EXPIRY_NOTICE_OPEN on production and
+    recreated the app container. Bug report 2 is closed in the inbox. The first run is 2026-12-27 10:00 Bangkok.
+
+evidence:
+  repository:
+    head: "4f924481972fc39698283f4122563ac01cd5c0bd"
+    branch: hq/20261227-expiry-notice-open
+  previous: memory/events/2026/12/26/20261226T164454_mumate_night_rnd_expiry_notice_released_closed.yaml
+  owner_statements:
+    - "โอเค ลุยได้เลย จบงาน"
+  checks:
+    - "Production after the change, 05:18: app and engine healthy, no server error in five minutes, cron-check agrees with the app, and the job answers 'not this hour' in place of 'not open'."
+    - "Up to 38 members fall in the first run's two windows; renewed, covered, switched-off and deleted accounts are then left out."
+
+unresolved:
+  - "The first real run has not happened at the time of this record; nobody has read its count yet."
+  - "To stop it: remove PLAN_EXPIRY_NOTICE_OPEN with bin/env-set.sh and recreate fe."
+  - "Carried from the previous record: a member who turned the switch off only on the phone counts as on until they open the settings page; members only in the old payment table are not covered."
+
+next_action:
+  action: "Read the first run's sent and failed counts after 10:00 on 2026-12-27."
