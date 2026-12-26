@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261226T160444_mumate_night_rnd_first_bug_report_shipped
+type: closeout
+recorded_at: "2026-12-26T16:04:44+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record the first bug report that travelled the whole way: filed by the team, worked in the afternoon round, released to production and closed."
+  scope:
+    - "Bug report 1: the chat's percent for a day did not match the calendar."
+  out_of_scope:
+    - "Bug report 2, the notice before a package ends: not started."
+
+outcome:
+  status: bug-report-shipped
+  summary: >-
+    The chat was given real day scores only for today, tomorrow and a few top days, so it estimated a percent for any
+    other date. It now reads the date in the question and uses that day's real score, the same as the calendar. The
+    first afternoon round opened the pull request; the owner then took it over in the same session, asked for a test
+    with the real model, and ordered the merge, the production release and this record.
+
+evidence:
+  repository:
+    head: "02729e71c338738471c6639234cf678c9f9cbb33"
+    branch: hq/20261226-first-bug-shipped
+  pull_request:
+    url: "https://github.com/mojisejr/bazi-sft-dataset/pull/100"
+    merge_commit: "760164559b993fbcb5dc19aefef563947fa96de6"
+  owner_statements:
+    - "กุญแจ คุนไปเอาในเครื่อง prod มาใช้เลย แล้วเดี่ยวค่อยเอาออก"
+    - "ถ้าไม่มีอะไรติดแล้วแก้ต่อเลยให้จบแล้ว เสร็จแล้วก็ขึ้น prod ไปเลยนะ แล้ว update state ของ งานด้วยหละหลังจบ"
+  checks:
+    - "Real model, new code, a made-up birth: 8 of 8 answers gave the exact percent."
+    - "Staging app after the release: 3 of 3 answers matched the calendar's day page. Before the fix the same first question was answered with an estimate."
+    - "204 related tests passed; the full suite was not run."
+    - "Production release run 51924920244 on 2026-12-26: healthy, 0 server errors in 193 requests over five minutes. Only the bazi commits of pull request 100 went out; the app commit did not change."
+    - "The Gemini key was read from production into one command's memory on the owner's word; it was not written to a file or shown."
+
+unresolved:
+  - "Package limits: the calendar limits how far ahead each package can see and the chat does not. With this change the chat gives an exact score for any named date up to two years ahead, to every member. The owner has been told and has not decided."
+  - "The production chat was not asked a question after the release; the proof is the same commit on staging."
+  - "The local Gemini key of the bazi checkout is no longer valid, so a local test with the real model needs a new one."
+  - "Bug report 2 waits for the next round; the days before the end (7 and 1) and whether coupon members get the notice are the owner's to confirm."
+  - "The staging hold left by the pull request 1036 rehearsal is still in place; the release button was used and the hold was not touched."
+  - "The unattended round reached its context limit after one report, so two reports in one afternoon are unproved."
+
+next_action:
+  action: "The next afternoon round starts bug report 2 on branch bug/2-expiry-notice; the owner decides whether the chat follows the calendar's package limits."
