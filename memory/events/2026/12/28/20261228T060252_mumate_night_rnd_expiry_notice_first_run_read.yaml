@@ -1,0 +1,39 @@
+schema_version: ciel.event.v0.1
+id: evt_20261228T060252_mumate_night_rnd_expiry_notice_first_run_read
+type: closeout
+recorded_at: "2026-12-28T06:02:52+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Read the first production run of the notice before a member's package ends."
+
+outcome:
+  status: first-run-read
+  summary: >-
+    The first run, 2026-12-27 10:00 Bangkok, sent 37 notices and failed none. Most of those members have no device
+    registered for push, so they can see the notice only inside the app. No member who got one had bought a package
+    again by the time of this reading, about 20 hours later, which is too early to judge the notice.
+
+evidence:
+  repository:
+    head: "b3978ad9871c685b9de84eff2712c64a6270c071"
+    branch: hq/20261228-parallel-and-notice
+  previous: memory/events/2026/12/27/20261227T051848_mumate_night_rnd_expiry_notice_opened.yaml
+  owner_statements:
+    - "1 ,2 อีก session ทำละ เดี๋ยวคุนทำ 3 , 4 แล้วรายงาน"
+  checks:
+    - "Production journal: cron plan-expiry 200, sent=37 failed=0, 2 seconds."
+    - "Production database, read-only, totals only: 37 notices stored, matching the journal."
+    - "The database keeps a read time only when a member presses อ่านทั้งหมด, so it cannot say how many opened the notice."
+
+unresolved:
+  - "Whether the notice brings renewals is unknown until the notified packages have ended."
+  - "Carried: a member who turned the switch off only on the phone counts as on until they open the settings page; members only in the old payment table are not covered."
+  - "To stop it: remove PLAN_EXPIRY_NOTICE_OPEN with bin/env-set.sh and recreate fe."
+
+next_action:
+  action: "From 2027-01-04, count how many of the first run's members bought again, and compare it with members whose packages ended before the notice existed."
