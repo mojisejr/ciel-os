@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261227T164606_mumate_home_offer_plus_yearly_20_percent
+type: closeout
+recorded_at: "2026-12-27T16:46:06+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-home-v3-001
+  lane: home-v3
+  objective: "Record the owner's change of the home Limited time offer after the workstream closed: Mumate+ yearly at 20% off in place of Mumate Pro monthly at 25% off."
+
+outcome:
+  status: offer-package-changed
+  summary: >-
+    Four requests in the team's bug inbox asked for a 20% yearly offer on home, a change to the check-in popup, and two
+    looks at who pays and who uses the app for free. None was a bug. The owner accepted the agent's lean: read the real
+    numbers first, then offer Mumate+ yearly at 20% off to free members, in place of the Pro monthly offer. The agent
+    counted on production, read-only and in totals, then opened the offer on staging and on production. The price is 632
+    baht from 790, one use per member, until 2027-01-10 23:59 Bangkok time. The check-in popup stays for members who
+    have no offer. No code changed and no new image was released. This is a record about the closed workstream, not a
+    new slice.
+
+evidence:
+  plan: workstreams/mumate-home-v3-001/PLAN.md
+  plan_revision: "2.12"
+  repository:
+    head: "590ad2594c63574f8642a264b91b6ee31591f33b"
+    branch: hq/20261227-yearly-offer
+  previous: memory/events/2026/12/15/20261215T123318_mumate_home_v3_offer_now_25_percent.yaml
+  owner_statements:
+    - "โอเคเอาตามนี้ ลุยได้ จบงานขึ้น prod ไปเลย"
+    - "ถ้าไม่มี อะไรเสี่ยงไม่ต้องกลับมาถามนะ ลุยไปเลย เจอกันหลัง prod"
+  checks:
+    - "Staging, 390 wide, with the test account made a free member for a few minutes and then restored: the popup showed Mumate+ yearly, 20%, 790 to 632, a 14-day countdown, and its button opened checkout at 632 baht. As a Plus member the same account got no offer."
+    - "Production: one new discount_code row through bin/prod-sql.sh --commit --expect 1; LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE changed through bin/env-set.sh; only fe was recreated, on the same image as before (mootech-fe c7e413a8), and it came back healthy."
+    - "Production access log, about four minutes after the change: 11 answers of the offer route carried an offer. No error line in the fe log."
+    - "The code string is not in this record or the repository; the member counts are not either, because this repository is public."
+
+unresolved:
+  - "No purchase through the new offer had been seen when this was written."
+  - "The popup uses the design already released, not the picture attached to the request, and has no 7-day hide button."
+  - "Members who hold Mumate+ or Pro do not see the offer, so a member on the 49 baht first month sees it only after that month ends."
+  - "The Pro monthly code is still active until its own end on 2026-12-28 12:16 Bangkok time; only its place on home was taken."
+  - "To undo: set LIMITED_OFFER_PACKAGE and LIMITED_OFFER_CODE back from the env backups taken at 2026-12-27 09:41 UTC on production, and recreate fe."
+
+next_action:
+  action: "After 2027-01-10, count purchases of the offer and decide whether to keep it, change it, or offer the yearly package before the 49 baht month ends."
