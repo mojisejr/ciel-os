@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.8
+**Plan revision:** 0.9
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -36,7 +36,7 @@ Agreed on 2026-12-24:
   pull request waits for the owner.
 - Where reports live is the agent's call, as long as everything can be read
   back in full and the work can continue from it.
-- The pilot runs one hour a night.
+- The pilot ran one hour a night until 2026-12-28, and up to three hours since.
 - Production is never touched.
 
 Added on 2026-12-25 (revision 0.2), after the first night was read:
@@ -116,6 +116,18 @@ preventive maintenance that looks and plans but does not act:
   owner decides in the morning and the work is done attended, in the daytime.
 - For this the night may look at the production machine, read only.
 
+A longer night (owner, 2026-12-28, revision 0.9). Four nights had each ended
+within six minutes: what stopped them was the context warning line, not the
+clock. The owner widened the night to three hours and allowed more tokens,
+with two limits in his words: never so much that the account hits its limit,
+about two to five percent of the weekly limit a night at most, and the work
+must have quality and be worth the tokens.
+
+- Still one topic a night. The time is for depth and for finishing properly.
+- The night steers by the account's weekly percent, which it can read.
+- Heavy pieces go through one helper at a time so the main session stays small.
+- Each report says what the tokens bought.
+
 ## Project links
 
 | Project ID | Role | Local binding |
@@ -145,7 +157,7 @@ preventive maintenance that looks and plans but does not act:
 
 ## Slices
 
-- [1. Pilot: one hour a night](slices/1.md)
+- [1. Pilot: one topic a night, up to three hours](slices/1.md)
 - [3. Bug inbox on staging](slices/3.md)
 - [2. Standing nightly round](slices/2.md)
 
