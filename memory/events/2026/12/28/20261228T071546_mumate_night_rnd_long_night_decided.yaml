@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261228T071546_mumate_night_rnd_long_night_decided
+type: decision
+recorded_at: "2026-12-28T07:15:46+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.9: a night may work up to three hours and spend more, steered by the account's weekly limit and judged by whether the work was worth its tokens."
+  scope:
+    - "Plan 0.9 slice 1: three hours at most, still one topic; the weekly percent as the budget with a ceiling of five points a night; heavy pieces through one helper at a time; a quality check before the report; a line in each report on what the tokens bought."
+  out_of_scope:
+    - "A second topic in one night, two helpers at once, or any change to what a night may touch."
+    - "The afternoon bug round and the server night: unchanged."
+    - "Slice 3 and slice 2, unchanged."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: "Carried from earlier decisions; helpers run one at a time inside the one night session."
+  summary: >-
+    The owner proposed widening the night to three hours. The agent showed that no night had come near its one
+    hour: four nights ended within three to six minutes, stopped by the context warning line, so more time alone
+    would add nothing; depth needs the heavy work moved to helpers that start with an empty context, and that
+    costs more tokens. The owner accepted the cost with limits: not so much that the account hits its limit,
+    about two to five percent of the weekly limit, and in the end the work must have quality and be worth the
+    tokens; much or little does not matter if it is worth it.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.9"
+  slice: "1"
+  repository:
+    head: "9de14df326f9616d58237988a00b3adb7849a8f9"
+    branch: hq/20261228-night-long
+  previous: memory/events/2026/12/26/20261226T060154_mumate_night_rnd_server_watch_decided.yaml
+  owner_statements:
+    - "ผมคิดว่าเราน่าจะขยายเวลา เป็น 3 ชั่วโมงได้แล้ว"
+    - "เปลี่ยนให้ทำงายาวๆ ได้ token มากขึ้นไม่เป็นไร แต่ไม่ให้ เยอะจนติด limit และไม่ควรเกิน 2-5% ของ weekly limit"
+    - "สุดท้าย ต้องได้งานที่มีคุนภาพ คุ้มค่า token ผมต้องใช้คำนี้"
+    - "จะมากจะน้อยไม่ว่าเอาจริงๆ ถ้าคุ้มก็ต้องใช้ไป"
+  checks:
+    - "The four nights' own reports: 4, 6, 4 and 3 minutes; 23, 15, 14 and 8 model calls; about 3.5, 1.7, 2.2 and 0.9 million tokens read. The night of 2026-12-27 stopped at its proposal because its context passed the warning line."
+    - "The account's weekly percent can be read from inside a session with the app's usage tool, in whole points. Read attended on the morning of 2026-12-28."
+    - "The first server night ran on 2026-12-28 and the nightly server check has printed no alarm on three nights, all unattended."
+
+unresolved:
+  - "No night has run the long way. Whether the unattended run can load the usage tool is unproved; if it cannot, the prompt sends it back to the one-hour way."
+  - "How many tokens one weekly point is worth is unknown, and the percent moves in whole points, so the first long nights are the measurement."
+  - "The weekly percent counts everything on the account that night, not only the night's own work."
+  - "Quality and worth are judged by the agent that did the work; its line in the report is evidence for the owner, not a verdict."
+  - "The owner has not yet answered the renewal pop-up samples of 2026-12-27 or the first server night's list of 2026-12-28."
+  - "This decision names slice 1, so Wake does not show slice 3 as authorized at the new revision although nothing about it changed."
+  - "Carried: no bug report has travelled the whole way yet; the SendGrid key needs revoking by the team; the inbox, the night's reports and the server history have no backup; the Planner builder on staging is unrecorded; parked findings P1 to P5; the staging hold left by the pull request 1036 rehearsal."
+
+next_action:
+  action: "Read the first long night's report on the morning of 2026-12-29 with its weekly percent at start and end, and decide with the owner whether the tokens were worth it."
