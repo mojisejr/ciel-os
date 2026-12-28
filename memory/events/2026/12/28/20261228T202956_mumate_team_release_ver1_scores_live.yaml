@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261228T202956_mumate_team_release_ver1_scores_live
+type: closeout
+recorded_at: "2026-12-28T20:29:56+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Check the teammate's new pull requests and release them to production when nothing is wrong."
+  scope:
+    - "mootech-fe 1041 and bazi-sft-dataset 101: the app's scores use the Planner Ver1 formula."
+  out_of_scope:
+    - "bazi-sft-dataset 98 (chat from Planner 2570), open since 2026-12-25."
+
+outcome:
+  status: team-release-shipped
+  summary: >-
+    Day percent, the four skills and the life path now use the formula of the Planner book, on production since
+    2026-12-28 20:24. The review found one defect: paying members' calendar months are kept in the browser with no
+    expiry and the pull request did not change that cache's version, so an already-seen month would have kept its old
+    percent beside a new day page. The release stopped, the owner chose to fix and ship, and the fix went into 1041.
+    The engine was released before the app on both hosts, as the teammate asked.
+
+evidence:
+  repository:
+    head: "f9435c8ed0efab5322674cc6c3d2e3475091a72f"
+    branch: hq/20261228-ver1-scores-live
+  pull_requests:
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/101"
+      merge_commit: "1d9edc1cf4efd97ac2c50267239eed04ad3adfb8"
+    - url: "https://github.com/mojisejr/mootech-fe/pull/1041"
+      merge_commit: "dbf9216160d7bd0fb44aab8ff9ab422552c19710"
+      fix_commit: "40f57e9847c6e2ac4a9d58c4996fc915e90c9a6d"
+  owner_statements:
+    - "จัดการขึ้น prod เลยถ้าไม่มีปัญหาอะไร ลุย"
+    - "แก้แล้วขึ้นเลย push จุดแก้เข้า PR 1041, merge, ตรวจ staging ผ่านแล้วขึ้น prod"
+  checks:
+    - "fe: the full suite passed (4768 passed, 262 skipped). bazi: type check passed; 10 tests fail, the same 10 as on pdf-dev before the change."
+    - "Staging, the signed-in Plus account: calendar, day page and home all showed 58% for 2026-12-28; an old saved month was still in that browser and was not used."
+    - "Production release runs 52302627157 (engine) and 52304031150 (pair): healthy, 0 server errors in 1657 and 395 requests over five minutes each."
+    - "Production engine, two made-up births: day, month and home agree; an unknown birth time gives no learning skill."
+    - "Sixty made-up charts over 2027: the grade changes on 73% of days; days graded A- or better fall from 1.65% to 0.05%."
+
+unresolved:
+  - "Golden days (A- or better) almost disappear, so the calendar's golden-day row and the good-day push will rarely show. The teammate left the new threshold to the team."
+  - "For a member with no birth time the chat still scores with 12:00, so its day percent can differ from the calendar by up to 3 points."
+  - "The signed-in check was on staging; on production only the engine's answers and health were checked."
+
+next_action:
+  action: "The team decides the golden-day threshold."
