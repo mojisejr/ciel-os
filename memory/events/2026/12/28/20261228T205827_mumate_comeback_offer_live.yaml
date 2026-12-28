@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261228T205827_mumate_comeback_offer_live
+type: closeout
+recorded_at: "2026-12-28T20:58:27+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record bug report 7: a member whose bought package has ended is offered that same package at 20% off for 7 days, live on production."
+  scope:
+    - "The offer on home, the limit at checkout, the discount code and the two env keys."
+  out_of_scope:
+    - "The general Limited time offer, prices, and renewals: unchanged."
+
+outcome:
+  status: released-open
+  summary: >-
+    The team asked for a 20% popup for 7 days after a Plus or Pro package ends. The agent leaned to wait until the
+    general offer ends on 2027-01-10; the owner chose to build it for all four packages and release it. Home's existing
+    popup now shows such a member the package that ended, with a countdown of their own, before the general offer.
+    Preview and charge refuse the code to anybody outside their 7 days or on another package.
+
+evidence:
+  repository:
+    head: "f9435c8ed0efab5322674cc6c3d2e3475091a72f"
+    branch: hq/20261228-comeback-offer
+  pull_request:
+    url: "https://github.com/mojisejr/mootech-fe/pull/1042"
+    merge_commit: "73fad807097fc00c72c9440f17e76397d75ffa6b"
+  owner_statements:
+    - "ทำ ทุกแพ็ก มี session อื่นทำอยู่ คุนรอเสร็๗แล้ว ทำต่อลแ้วขึ้น ไปเลยนะครับ prod ถ้าทำได้"
+  checks:
+    - "Staging, 390 wide, the test account with its package dates moved and then restored: Pro monthly 199 to 159 on the popup and 159.20 at checkout; the other three packages refused; day 7 still offered (Plus yearly, 632); day 8 refused, and the general offer shown instead."
+    - "New spec plus 13 related spec files passed locally. The full suite was not run."
+    - "Production release run 52308773256, after the other session's release had finished: healthy, 0 server errors in 601 requests over five minutes. One discount_code row was added through bin/prod-sql.sh --commit --expect 1."
+
+unresolved:
+  - "No purchase through the offer, and no real member's popup, had been seen when this was written. No payment was made on staging."
+  - "Rolling fe back to an image older than mootech-fe 73fad807 removes the checkout limit: pause the discount_code row whose name starts with BACK_ first."
+  - "Agent's defaults, not confirmed one by one by the owner: one use per member ever, bought packages only (not gifts, refunds or upgrades), and this offer shown before the general one."
+  - "For those 7 days a lapsed monthly member sees their monthly package, not the yearly offer."
+  - "The popup rounds to whole baht; checkout shows and charges the satang."
+  - "To close: set COMEBACK_OFFER_OPEN to off on production and recreate fe. The popup stops and the code is refused."
+
+next_action:
+  action: "After 2027-01-10, count purchases through the comeback offer next to the general offer, and decide whether to keep it."
