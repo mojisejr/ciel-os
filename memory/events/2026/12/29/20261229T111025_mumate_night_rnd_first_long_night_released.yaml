@@ -1,0 +1,61 @@
+schema_version: ciel.event.v0.1
+id: evt_20261229T111025_mumate_night_rnd_first_long_night_released
+type: closeout
+recorded_at: "2026-12-29T11:10:25+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record the first long night (2026-12-29): the one-time production restart, the Planner banner released, and the renewal offer opened on production the next morning."
+  scope:
+    - "What the night of 2026-12-29 and the owner's follow-up that morning changed on production, and what the night cost."
+  out_of_scope:
+    - "The comeback offer, the general Limited time offer and prices: unchanged."
+    - "The 1-day 40% round the team asked for: not built."
+
+outcome:
+  status: released-open
+  summary: >-
+    The night ran about 50 minutes of its three hours. It restarted the production machine once at 00:49 as the owner
+    had ordered, released the fix that makes the Planner banner on the Tai Sui page open the Planner page, and built
+    the renewal offer as a draft pull request behind a switch. In the morning the owner told the night's own session to
+    follow the agent's leans and ship: the pull request was merged, the additive migration was run, and the offer was
+    opened on production at 07:43. A member who bought a monthly package and has 7 days or fewer left is offered the
+    yearly package of the same level at 30% off, on a 15-minute clock of their own kept on the server.
+
+evidence:
+  repository:
+    head: "b84486a4d5d65fdfbda92d6b52fc6858fbd13a89"
+    branch: hq/20261229-first-long-night
+  pull_requests:
+    - url: "https://github.com/mojisejr/mootech-fe/pull/1043"
+      merge_commit: "d1829eb35b618c4a91095a0fcff81f76000bd7db"
+    - url: "https://github.com/mojisejr/mootech-fe/pull/1044"
+      merge_commit: "2e319cf6723c980e13f635f41efbb5282cb6296b"
+  owner_statements:
+    - "ให้เขาทำก่อน พร้อมก็ขึ้น prod ไปเลยไม่ต้องรอผมตัดสินใจพรุ่งนี้ แล้วทำอย่างอื่นต่อไปได้เลยตาม process อะไรที่ไม่ต้องรอผมตัดสินใจ ก็ merge ขึ้น prod ไปเลย"
+    - "บันทึก แล้วปิดจ๊อบ archive chat ให้เรียบร้อยเลย"
+  claims_from_the_night_report:
+    - "Restart: one try, result restarted_ok, the site was away about 35 seconds; before it no payment in 10 minutes and no deploy running; after it five containers healthy, no failed unit, the database answering."
+    - "Banner: the Tai Sui spec file passed (69), container-build green, played on staging and on production at 390 wide: the banner reaches the Planner page and back. Five minutes after release, 0 server errors in 592 requests. Only fe was released; bazi stayed on its own SHA."
+    - "Renewal offer: built on the comeback offer's gate, which answers first and is unchanged. 11 spec files, 179 tests, among them that the popup amount, the checkout amount and the charged amount agree for both levels, that the discount is refused after the clock ends, to another member, and a second time, and that two discounts cannot stack."
+    - "Morning: played on staging at 390 wide (popup with days left, 790 to 553, countdown running, checkout at 553 with no popup on top; no payment made). Production: migration 0049 run (new empty table), fe released with the switch off (0 server errors in 745 requests), then one discount_code row added, the switch set and fe recreated at 07:43."
+    - "Cost: 48 model calls, context peak 191,433, about 7.3 M tokens read; the weekly limit read 25% at the start and 26% at the end, the five-hour limit 24% and 32%; two helpers, one at a time. The unattended run could read the limit by itself."
+  observed_when_recording:
+    - "2026-12-29 11:07: production /api/health answers ok with sha 2e319cf6723c980e13f635f41efbb5282cb6296b; the server check prints server|ok for both machines."
+
+unresolved:
+  - "The owner's morning order was given in the night's own session; its exact words are not in this record. The night report says he chose: the comeback 20% stays for a member who skipped the 30%, the last day reads วันสุดท้าย, and the card is accepted as built."
+  - "No real charge with the renewal code has been seen (tests and a staging walk to checkout only), and the Pro card has not been opened in the app."
+  - "Rolling fe back to an image older than mootech-fe 2e319cf6 removes the limit on who may use the code: pause the discount_code row whose name starts with RENEW_ first."
+  - "To close: unset RENEWAL_OFFER_OPEN on production with bin/env-set.sh and recreate fe."
+  - "The night stopped at 50 minutes because its context neared 200,000, not because the work was done; the report says the early steps should have gone to a helper. One night is not enough to say what one weekly point buys."
+  - "The night report first said visitors who are not signed in cannot see the banner; the morning note corrects it: anyone who has entered a birth date and got a result sees it."
+  - "The reports, the server history and the bug inbox data still live in a gitignored folder with no backup."
+  - "Every decision of this workstream names slice 1, so Wake does not show slice 3 as authorized at the current plan revision."
+
+next_action:
+  action: "After 2027-01-12, count payments made with the renewal code and the share of ended monthly packages that have a next one, then decide with the owner whether to build the 1-day 40% round."
