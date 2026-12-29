@@ -3,7 +3,7 @@
 **Workstream:** `mumate-bdash-ask-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -62,6 +62,14 @@ Proposed by the agent and approved by the owner with this plan on 2026-12-29:
 - **Spend limit.** 20 USD a month on the workspace made for this box.
 - **Beside other MuMate work.** Allowed; the parallel decision is in the event
   that approves this plan.
+
+## Changed on 2026-12-29 (revision 0.2)
+
+The owner chose to try the box on production's data straight away, not on
+staging first, and to close the work in the same round. So slice 2 opens
+without the staging trial, the agent compares the answers with the bdash pages
+in the owner's signed-in browser, and the seven-day count is no longer a
+condition for closing.
 
 ## Project links
 

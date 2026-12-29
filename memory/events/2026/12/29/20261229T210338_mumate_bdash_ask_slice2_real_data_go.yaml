@@ -1,0 +1,37 @@
+schema_version: ciel.event.v0.1
+id: evt_20261229T210338_mumate_bdash_ask_slice2_real_data_go
+type: decision
+recorded_at: "2026-12-29T21:03:38+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-bdash-ask-001
+  lane: single
+  objective: "A read-only question box on bdash that answers business questions from the real system."
+
+outcome:
+  status: decided
+  summary: >-
+    The owner told the agent to carry the box through to the point where the team can try it, then chose to try it on
+    production's real data rather than spend on a staging trial, and to close the work in the same round. Plan revision
+    0.2 says so. This event was written after the release it authorizes; the owner's words came before it.
+
+evidence:
+  plan: workstreams/mumate-bdash-ask-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "2"
+  repository:
+    head: "d50a12f9c67bbbf4bfad500b2b9be578a77efa39"
+    branch: hq/20261229-bdash-ask-approved
+  previous: memory/events/2026/12/29/20261229T192113_mumate_bdash_ask_slice1_approved.yaml
+  owner_statements:
+    - "โอเค คุนไปทำต่อให้ผมได้เลยครับเสร็จแล้วถ้าให้ทีมลองใช้ได้เลยก็บอกผมได้เลยครับ จัดมา ยาวๆ"
+    - "ผมคิดว่าทีมน่าจะอยากลองกับ prod data เลยจะได้ไม่ เสียเงิน ลอง stagign ถ้าทำได้ก็ทำเลยแล้วสรุป รวดเดียวลองแล้วจะได้ปิด job ไปเลย"
+
+unresolved:
+  - "The seven standard replies went live in the agent's wording. The owner had been told they needed his approval first and has not commented on them."
+
+next_action:
+  action: "Release the box to production, compare its answers with the bdash pages, and hand the team a page with the link and how to try it."
