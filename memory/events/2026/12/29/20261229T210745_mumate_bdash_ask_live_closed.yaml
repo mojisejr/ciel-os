@@ -1,0 +1,64 @@
+schema_version: ciel.event.v0.1
+id: evt_20261229T210745_mumate_bdash_ask_live_closed
+type: closeout
+recorded_at: "2026-12-29T21:07:45+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-bdash-ask-001
+  lane: single
+  objective: "A read-only question box on bdash that answers business questions from the real system."
+
+outcome:
+  status: ready-for-owner-merge
+  summary: >-
+    The question box is live on production's bdash since 2026-12-29 and the team can use it. Its first answers on real
+    data matched the bdash pages, and the same comparison found answers that were wrong or confusing; those were fixed
+    and released the same evening.
+
+evidence:
+  plan: workstreams/mumate-bdash-ask-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "2"
+  repository:
+    head: "bec350873edd9ccdb5f62a3577263ef08eb0dbe8"
+    branch: hq/20261229-bdash-ask-approved
+  previous: memory/events/2026/12/29/20261229T210338_mumate_bdash_ask_slice2_real_data_go.yaml
+  pull_requests:
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/102"
+      merge_commit: "5dbec822c43bc6f4fb3db8dde605ee563ea044d3"
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/103"
+      merge_commit: "e8e62eaf6f9811c0ceb97d28bd742f43c27aac55"
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/104"
+      merge_commit: "d5e582617c149c283e70d390e1cabe612de6a40e"
+  releases:
+    - "promote-production run 52528178624: success."
+    - "promote-production run 52532725052: success."
+    - "promote-production run 52536444783: success. Production bazi d5e58261, fe unchanged; every service healthy."
+  checks:
+    - "Real Claude on made-up data: 47 questions, all answered or properly declined; about 0.04 USD a question."
+    - "Production, in the owner's signed-in browser: 27 questions, all answered or properly declined, the slowest under 10 seconds. The figures for money, features, chat topics, E-Book, friend reports and return rate were compared with the bdash pages for the same dates and matched."
+    - "One question was asked through the panel itself: answered in 6 seconds, with a link to the source page for the same dates."
+    - "Asked for payer names and for a price change on production, the box declined both."
+    - "bdash pages opened while three questions were being answered took 0.1 to 2.2 seconds."
+    - "Production access log for the hour around the releases: no server error."
+    - "npm run test:bdash-db: 83 passed. The key name appears on both hosts; its value was moved by pipe and never shown."
+  fixed_after_real_data:
+    - "Discount codes with no start date were called closed, and the list stopped at ten."
+    - "A fixed discount was read in baht instead of satang, which made a price negative."
+    - "Some packages showed raw codes, and the return rate differed from the overview page's figure."
+    - "Daily averages were called too few to conclude from."
+
+unresolved:
+  - "The box was not asked anything on staging: the staging passkey was not at hand and the owner chose production."
+  - "Of the trial's 160 questions, only a part was asked again with the real Claude. The guard is a word list, so a comparison put in new words can pass; the team is told to compare with the page before a big decision."
+  - "The seven standard replies are the agent's wording. They are on the team's page for correction; the owner has not confirmed them."
+  - "The workspace spend limit was set by the owner and not checked by the agent. The credit granted on 2026-12-29 ends on 2027-01-07; without new credit the box stops answering."
+  - "The question count is in memory and restarts with the container. Not tried on a real phone, nor removing the key on a live host; tests cover the box without a key."
+  - "npm audit reports moderate advisories for the installed Next.js version. Not changed here."
+  - "The private page of design samples still exists; the plan says to delete it."
+
+next_action:
+  action: "None for this work. If the team reports a wrong answer, start from the question and the dates on screen."
