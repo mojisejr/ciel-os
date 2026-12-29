@@ -1,9 +1,9 @@
-# MuMate — a nightly, unattended R&D round that plays the app on staging, reviews code, and leaves a morning report with draft pull requests
+# MuMate — a nightly, unattended R&D round that plays the app on staging, reviews code, leaves a morning report, ships small safe changes by itself and leaves the rest as draft pull requests
 
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.9
+**Plan revision:** 0.10
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -32,12 +32,12 @@ Agreed on 2026-12-24:
   constraint: the owner needs his limits during the day.
 - The account is the owner's own. The LINE sign-in already held by the app's
   browser on staging is his and is used as it is.
-- Pushing with `--no-verify` is allowed for this work. Merging is not: every
-  pull request waits for the owner.
+- Pushing with `--no-verify` is allowed for this work. Merging was not until
+  revision 0.10, which opens it for small work only.
 - Where reports live is the agent's call, as long as everything can be read
   back in full and the work can continue from it.
 - The pilot ran one hour a night until 2026-12-28, and up to three hours since.
-- Production is never touched.
+- Production is never touched (until revision 0.10, for small work only).
 
 Added on 2026-12-25 (revision 0.2), after the first night was read:
 
@@ -128,6 +128,16 @@ must have quality and be worth the tokens.
 - Heavy pieces go through one helper at a time so the main session stays small.
 - Each report says what the tokens bought.
 
+Small work ships by itself (owner, 2026-12-29, revision 0.10), after one night
+in which it was allowed and went well:
+
+- Every night may merge and release a small change to production without
+  waiting for the owner, whether he asked for it or the night thought of it.
+- Never when it touches money or the database. What counts as small, what
+  always waits, and how a release is made are in slice 1.
+- Everything else is as before: one topic a night, and a draft pull request
+  that waits for the owner.
+
 ## Project links
 
 | Project ID | Role | Local binding |
@@ -163,15 +173,18 @@ must have quality and be worth the tokens.
 
 ## Boundaries
 
-- No production write, deploy, promote or env change, on any night. The
-  production reads a night may make are the read-only query of slice 1's
+- A night changes production in one way only: the release of a small change
+  under slice 1's "Shipping small work". No data write, migration, env change,
+  switch or restart. The production reads a night may make are that release's
+  own checks, the read-only query of slice 1's
   numbers topic and the read-only server check of slice 1's server watch.
 - Staging is played as it runs. No deploy of trial code to staging, no change
   to its env files, compose files or Caddy, and nothing under
   `~/planner-worker` on the staging machine: that builder serves production's
   Planner queue.
 - No payment is pressed and no message is sent to a real person.
-- No merge, by any route, of any pull request this work opens.
+- No merge of any pull request this work opens, except a night's small change
+  under slice 1. The afternoon bug round never merges.
 - No new service, machine or paid tool, with one exception: the bug inbox of
   slice 3, built and deployed in the daytime on the owner's word. A night
   round never deploys or changes it; the afternoon bug round only uses the

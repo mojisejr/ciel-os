@@ -1,0 +1,49 @@
+schema_version: ciel.event.v0.1
+id: evt_20261229T111151_mumate_night_rnd_small_work_ships_decided
+type: decision
+recorded_at: "2026-12-29T11:11:51+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.10: every night may merge and release small work to production by itself, including its own ideas, as long as it touches neither money nor the database."
+  scope:
+    - "Plan 0.10 slice 1: what counts as small, what always waits for the owner, and the steps and stops of a night's release."
+  out_of_scope:
+    - "The afternoon bug round: still draft pull requests only."
+    - "One topic a night, the hours, the spending and the server night: unchanged."
+    - "Slice 3 and slice 2, unchanged."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: "Carried from earlier decisions."
+  summary: >-
+    After one night with the permission, the agent leaned to keep it for work the owner orders. The owner chose the wider
+    form: small work every night, also what the night thinks of itself, not touching money or the database.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.10"
+  slice: "1"
+  repository:
+    head: "f658f726966c22618ccd49ac66845142ee8ab9c2"
+    branch: hq/20261229-night-ships-small
+  previous: memory/events/2026/12/29/20261229T111025_mumate_night_rnd_first_long_night_released.yaml
+  owner_statements:
+    - "งานเล็กทุกคืน"
+    - "รวมเรื่องที่ทีมคิดเองด้วย ไม่แตะเงินหรือฐานข้อมูล และบันทึกผลคืนนี้"
+  checks:
+    - "The night of 2026-12-29 shipped one ordered change inside its limits, and left the change that touched money and the database as a draft."
+
+unresolved:
+  - "The agent added limits the owner did not name one by one: sign-in, member data, messages to people, env and switches, scores, predictions and AI answers, new features, looks and wording, and security fixes also wait for him; at most one release a night."
+  - "One night is the whole evidence so far, and that change was ordered, not the night's own idea."
+  - "The harness sometimes refuses a merge or a release; the night then leaves the step for the owner."
+
+next_action:
+  action: "Read the first report in which the night shipped an idea of its own, and check with the owner that the line between small and not small sits where he wants it."
