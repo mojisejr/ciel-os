@@ -1,0 +1,51 @@
+schema_version: ciel.event.v0.1
+id: evt_20261229T191058_mumate_team_release_day_detail_and_planner_chat_live
+type: closeout
+recorded_at: "2026-12-29T19:10:58+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-team-release-001
+  lane: single
+  objective: "Check the teammate's new pull requests and release them to production when nothing is wrong."
+  scope:
+    - "mootech-fe 1046: the day page opens for a member whose birth time is unknown."
+    - "bazi-sft-dataset 98: the chat answers from Planner 2570, with Buddhist-era dates and the web page's scores."
+  out_of_scope:
+    - "Creating and filling the table bazi_knowledge_tree on the production database."
+
+outcome:
+  status: team-release-shipped
+  summary: >-
+    Both pull requests are on production since 2026-12-29 19:01. The release waited from 18:25 to 19:00 because the
+    runbook stops a release when a database read was given up in the last two hours, and one was at 16:59. The chat
+    change was released without its new table: the code answers as before when the table is missing, and staging, which
+    has no table either, showed that.
+
+evidence:
+  repository:
+    head: "22c2a1c11ead98aa326857d25410e8a575739f31"
+    branch: hq/20261229-team-release-1046-98
+  pull_requests:
+    - url: "https://github.com/mojisejr/mootech-fe/pull/1046"
+      merge_commit: "a532fe56ec0360cbdfe3aa19944489fc949dd0bc"
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/98"
+      merge_commit: "3bff7718214f1585fb49f5d6a2a9b56dd4469396"
+  owner_statements:
+    - "ถ้าไม่มีอะไรที่ผมต้องเคาะ ขึ้น prod ให้เขาไปเลยครับ"
+    - "ถ้าทุกอย่างพร้อมแล้วขึ้นได้ขุึ้นไปเลย"
+    - "merge แล้วสรุปไปเลยนะ"
+  checks:
+    - "Staging chat, the signed-in account: next month was January 2570, and 24 January scored 70% B+ in the chat and on the calendar. A question about work stress got a full answer without the table."
+    - "Production release run 52515975979 (promote-production) succeeded; both services healthy on the new commits, 0 server errors in 2273 requests over 15 minutes."
+
+unresolved:
+  - "The teacher's knowledge tree is not on production: the table does not exist, the content is outside the public repository, and the import needs the owner's order. Until then the engine logs a harmless 'knowledge-tree load failed' line."
+  - "Production database reads stalled for 5 seconds and were retried 11 times between 13:33 and 18:05 on 2026-12-29, and one was given up after 35 seconds. The cause was not looked for."
+  - "The day page was not tried with a member whose birth time is unknown; the fix rests on the code and the teammate's test."
+  - "The chat was not tried on production. The teammate notes that Planner and Your Life Code judge chart strength differently and the teacher has yet to choose."
+
+next_action:
+  action: "The owner decides whether to import the knowledge tree to production, with the content from the teammate."
