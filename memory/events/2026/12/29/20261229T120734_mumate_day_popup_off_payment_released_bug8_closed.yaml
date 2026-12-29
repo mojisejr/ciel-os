@@ -1,0 +1,66 @@
+schema_version: ciel.event.v0.1
+id: evt_20261229T120734_mumate_day_popup_off_payment_released_bug8_closed
+type: closeout
+recorded_at: "2026-12-29T12:07:34+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Record the owner's daytime round of 2026-12-29: the promo pop-up kept off the Mumate+ and Pro payment screens and released to production, bug inbox item 8 answered and closed, and the Planner banner link confirmed by the team."
+  scope:
+    - "What the owner ordered in the daytime of 2026-12-29 and what it changed on production and in the bug inbox."
+  out_of_scope:
+    - "The offers, prices and who sees them: unchanged."
+    - "Whether to announce the score formula change to members: the owner left it to the team."
+    - "The night round and the afternoon bug round themselves: unchanged, both still scheduled."
+
+outcome:
+  status: released
+  summary: >-
+    With nothing in flight, the owner asked for the afternoon queue and the pop-up fix to be done at once by two
+    helpers. Item 8 (a day's percent in the calendar read 57 before and 49 on the day) is not a defect: it is the Ver1
+    score formula released on 2026-12-28; the owner ordered it closed and a page for the team to answer customers from.
+    The promo pop-up no longer opens over the checkout, QR code and payment result screens of the Mumate+ and Mumate
+    Pro packages; the owner ordered it tried on staging and, if clean, released, and it is on production. The owner
+    also said the team checked the Planner banner link on the Tai Sui page and it is fine.
+
+evidence:
+  repository:
+    head: "0d8c8d6c6053aac72740c66a9f4f30f352e4f840"
+    branch: hq/20261229-day-popup-and-bug8
+  previous: memory/events/2026/12/29/20261229T111151_mumate_night_rnd_small_work_ships_decided.yaml
+  pull_requests:
+    - url: "https://github.com/mojisejr/mootech-fe/pull/1045"
+      merge_commit: "6732d2737c9bc0ff9bc067244d2e96e1f61c8797"
+  owner_statements:
+    - "โอเค งั้นตอนนี้เราว่างอยู่ จัดทีมทำงานของ ชุดบ่ายสามกับแก้ป๊อบ อัพตอนี้เลยได้หรือเปล่า"
+    - "ปิดเรื่อง 8 ได้เลย ทำ artifact ให้ทีมไปตอบลูกค้าได้ง่ายๆ ผมจะส่งให้ทีม"
+    - "ร่วมเรื่องประกาศเปลี่ยนสูตรเข้าไปด้วย ใน artifact อ่ะ ผมไม่ตัดสินให้ทีมตัดสิน"
+    - "ล่าสุดที่ทีมให้ทำ ทีมตรวจละโอเค"
+    - "ลองบน staging แล้วถ้าเกิดว่าไม่มีอะไร ผิดพลาดพร้อมแ้วก็ขึ้น prod แล้ว บันทึก  HQ ปิดจ๊อบให้ผมสะอาดๆ เลย"
+  observed_by_the_agent:
+    - "Before the merge, staging on mootech-fe 2e319cf6 at 375 wide: the pop-up opened over the Mumate Pro monthly checkout when that page was the first of the visit."
+    - "After the merge, staging on 6732d273 at 375 wide, signed in as a Mumate+ member: no pop-up on the Pro monthly checkout nor on the Mumate+ yearly checkout, nothing marked as seen there, and the pop-up came up on home as the next page. No payment was made."
+    - "Before the release: production fe 2e319cf6 and bazi 1d9edc1c both healthy, and the commits between production and the merge were this change only."
+    - "Release run 52453022064 of mumate-infra release.yml: fe 6732d273 with bazi unchanged; gates, deploy and the five-minute watch green; 0 server errors in 323 requests."
+    - "After the release, production at 375 wide: health answers the merge SHA, no pop-up on the Pro monthly checkout, the pop-up comes up on home. No payment was made."
+    - "The change itself: one component file, one new spec file and its line in the test list (3 files, 175 lines added, 4 removed)."
+    - "Bug inbox: item 8 closed with its cause and outcome; the open list is empty. The merged branches of mootech-fe 1043 and 1045 were deleted on the remote after checking each was inside main; the 1045 worktree was removed."
+  claims_from_the_helpers:
+    - "Item 8: running the old and the new engine over every chart shape for 25 to 31 December 2026, exactly one shape gives all ten numbers in the customer's two pictures; the old column matches the first picture and the new one the second. The engine change is bazi-sft-dataset 5330ae4. The browser and server caches were bumped or emptied by that release; only a tab left open since before it can still show old numbers."
+    - "Pop-up: the new spec has 38 tests, 30 of which fail without the one new component line; ten spec files with 189 tests passed, among them the renewal and comeback offers; the type check passed; the repository's own pre-push run of the whole suite passed."
+
+unresolved:
+  - "The pop-up was tried on staging and production with one signed-in Mumate+ account at 375 wide, not 390, and not as a free member, who is the one offered the Limited time offer. The QR code and payment result screens were proven in tests only."
+  - "Other things paid for on the same three screens (Qi packs, Sinsae bookings, books, courses) still get the pop-up; an existing test pins that. Changing it is the owner's call."
+  - "The rule reads the package from the page address, as the Planner rule does; a payment screen reached without it is not kept clear."
+  - "Whether the pop-up over checkout ever cost a payment is not known; the next measurement of checkout after 2027-01-05 is the first look."
+  - "Item 8 rests on a search over chart shapes, not on the customer's account, which was not read. Whether to announce the formula change is with the team; the page for the team has a draft and was not opened in a browser after it was made."
+  - "The team's check of the Planner banner link is the owner's word; no record of it from the team is in the repository."
+  - "Carried: no real charge with the renewal code has been seen; the reports, the server history and the bug inbox data live in a gitignored folder with no backup."
+
+next_action:
+  action: "After 2027-01-05, read the checkout numbers again with the night kit's queries and compare the share of opened Mumate+ and Pro checkouts that pay with the share before 2026-12-29."
