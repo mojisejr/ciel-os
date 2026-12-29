@@ -1,0 +1,44 @@
+schema_version: ciel.event.v0.1
+id: evt_20261229T192113_mumate_bdash_ask_slice1_approved
+type: decision
+recorded_at: "2026-12-29T19:21:13+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-bdash-ask-001
+  lane: single
+  objective: "A read-only question box on bdash that answers business questions from the real system."
+
+outcome:
+  status: decided
+  parallelism: approved
+  summary: >-
+    The owner approved the plan and slice 1: build the question box and try it on staging. He first asked to wait for
+    the API key, then on the same day claimed the team's API credit and told the agent to carry on. The box may be built
+    beside the other MuMate workstreams that use bazi-sft-dataset and mumate-infra; the agent said that carrying on would
+    be read that way and the owner carried on.
+
+evidence:
+  plan: workstreams/mumate-bdash-ask-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: "de565a5652e7c424237cf9b718254834dc61c683"
+    branch: hq/20261229-bdash-ask-approved
+  owner_statements:
+    - "อนุมัติแผนรอบแรก บันทึกแผนและเริ่มสร้างหลังปุ่ม ยังไม่ต่อ Claude จริงจนกว่ามีเครดิต"
+    - "รับแล้ว"
+    - "ลุยต่อเลย"
+  checks:
+    - "The Console billing page showed the plan's 100 USD of API credit granted on 2026-12-29."
+
+unresolved:
+  - "The key is not in place yet. The owner stores it himself through the existing environment tool; it is never shown in a session."
+  - "The supplemental credit terms were not read by the agent; the public pages do not say whether a tool used by a team is covered."
+  - "The owner's wording for the guide tool is still needed; the trial used drafts."
+  - "The day the app opened is taken as 2026-09-14 and is checked against real data on staging."
+
+next_action:
+  action: "Build slice 1 in bazi on a topic branch from pdf-dev and open a draft pull request; no real Claude call until the key is in place."
