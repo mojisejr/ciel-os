@@ -3,7 +3,7 @@
 **Workstream:** `mumate-night-rnd-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.10
+**Plan revision:** 0.11
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -138,6 +138,16 @@ in which it was allowed and went well:
 - Everything else is as before: one topic a night, and a draft pull request
   that waits for the owner.
 
+Two standing jobs added (owner, 2026-12-30, revision 0.11), both allowed to
+reach production when nothing in them needs his decision:
+
+- The afternoon round first looks for new work from the teammate, checks it,
+  finishes what is small and missing, merges it and releases it. Then it works
+  the bug inbox as before. The rules are in slice 3.
+- The night first reads the errors production had that day, finds what caused
+  them, and fixes and releases what it can. Then it works its one topic. The
+  rules are in slice 1.
+
 ## Project links
 
 | Project ID | Role | Local binding |
@@ -173,18 +183,21 @@ in which it was allowed and went well:
 
 ## Boundaries
 
-- A night changes production in one way only: the release of a small change
-  under slice 1's "Shipping small work". No data write, migration, env change,
+- A night changes production in one way only: the release of a small change or
+  an error's fix under slice 1. The afternoon round changes it in one way
+  only: the release of the teammate's checked work under slice 3. No data write, migration, env change,
   switch or restart. The production reads a night may make are that release's
   own checks, the read-only query of slice 1's
-  numbers topic and the read-only server check of slice 1's server watch.
+  numbers topic, the read-only server check of slice 1's server watch and the
+  masked error summary of slice 1's error check.
 - Staging is played as it runs. No deploy of trial code to staging, no change
   to its env files, compose files or Caddy, and nothing under
   `~/planner-worker` on the staging machine: that builder serves production's
   Planner queue.
 - No payment is pressed and no message is sent to a real person.
 - No merge of any pull request this work opens, except a night's small change
-  under slice 1. The afternoon bug round never merges.
+  under slice 1. The afternoon round merges the teammate's pull requests under
+  slice 3, never its own bug fixes.
 - No new service, machine or paid tool, with one exception: the bug inbox of
   slice 3, built and deployed in the daytime on the owner's word. A night
   round never deploys or changes it; the afternoon bug round only uses the
