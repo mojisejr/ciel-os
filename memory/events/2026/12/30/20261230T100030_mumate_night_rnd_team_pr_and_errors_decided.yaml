@@ -1,0 +1,56 @@
+schema_version: ciel.event.v0.1
+id: evt_20261230T100030_mumate_night_rnd_team_pr_and_errors_decided
+type: decision
+recorded_at: "2026-12-30T10:00:30+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-night-rnd-001
+  lane: single
+  objective: "Raise the plan to 0.11: the afternoon round checks and releases the teammate's pull requests, and the night reads production's errors and fixes what it can."
+  scope:
+    - "Slice 3: the teammate's pull requests, every afternoon before the bug inbox, from 2026-12-30."
+    - "Slice 1: the day's errors, every night before the topic, from the night of 2026-12-31."
+  out_of_scope:
+    - "The afternoon's own bug fixes: still draft pull requests only."
+    - "Hours, spending, one topic a night and the server night: unchanged."
+
+outcome:
+  status: decided
+  slice: "1"
+  parallelism: approved
+  parallelism_basis: "Carried from earlier decisions."
+  summary: >-
+    The owner asked whether both rounds suit the two jobs and, if so, to assign them and start the same day. Both do:
+    each already works unattended and the night has released to production by itself. What stood in the way was their
+    rules and one missing tool, an error summary that prints no member data; both were added.
+
+evidence:
+  plan: workstreams/mumate-night-rnd-001/PLAN.md
+  plan_revision: "0.11"
+  slice: "1"
+  repository:
+    head: "b4e20b493d3fd9c28e6dd04721d7cc337fa2415d"
+    branch: hq/20261230-mumate-team-pr-and-errors
+  previous: memory/events/2026/12/29/20261229T111151_mumate_night_rnd_small_work_ships_decided.yaml
+  owner_statements:
+    - "ตรวจ PR ว่ามีคน push อะไรขึ้นมาใหม่หรือเปล่า แล้ว ทำให้เขาแล้ว push ขึ้น prod เลยถ้าไม่มีอะไรที่ผมต้องตัดสินใจ"
+    - "วันนี้มี error อะไรเกิดขึ้นในระบบหรือเปล่า แล้วเกิดจากอะไร แล้วถ้าแกได้แก้แล้วขึ้น prod เลย ถ้าไม่มีเรื่องที่ผมต้องตัดสินใจ"
+    - "ถ้าเหมาะแล้ว มอบหมายให้แต่ละทีมตาที่ผมบอก แล้วให้เขาเริ่ม ตั้งแต่ บ่ายสามวันนี้และ คืนนี้เลยครับ"
+  checks:
+    - "2026-12-30 09:52: no open pull request in either app repository, and production runs the head of both release branches."
+    - "The error summary ran on production's last 24 hours: 9 server errors in 265,058 requests, 19 the day before."
+    - "The read-only commands of both rounds were run by hand; both timers are on, next at 15:09 and 00:20."
+
+unresolved:
+  - "Neither new job has run unattended yet. The harness sometimes refuses a merge or a release; the round then leaves the step for the owner."
+  - "The agent drew the line of what waits for the owner: money, the database, env and switches, sign-in, messages to people, security, and the shared database connection code. The teammate's own product changes do not wait."
+  - "Seen and not traced: the app gives up a database read after about 5 seconds without trying again, about 10 times a day, at the time of most of the server errors."
+  - "Seen and not traced: the nightly account deletion job failed once, 2026-12-30 00:30, on a delete that timed out; and scheduling some reminder pushes is refused by the queue service's limit."
+  - "The hosted log reader sleeps when unused and takes some minutes to wake; whether its alerts run while it sleeps is not known."
+  - "The prompts, the error script and the lists live on this machine only, with no backup."
+
+next_action:
+  action: "Read the afternoon report of 2026-12-30 and the morning report of 2026-12-31, and check with the owner that what shipped and what waited sit where he wants them."
