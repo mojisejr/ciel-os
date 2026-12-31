@@ -1,0 +1,53 @@
+schema_version: ciel.event.v0.1
+id: evt_20261231T121722_mumate_customer_table_live_closed
+type: closeout
+recorded_at: "2026-12-31T12:17:22+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-customer-table-001
+  lane: single
+  objective: "A customer table on bdash and a notice for each new member."
+
+outcome:
+  status: ready-for-owner-merge
+  summary: >-
+    Everything the business team chose is live on production: the customer table, the phone menu, the new-member notice,
+    the source and the app opens. The consent names the CRM use, and each member is asked to accept it once.
+
+evidence:
+  plan: workstreams/mumate-customer-table-001/PLAN.md
+  plan_revision: "0.2"
+  slice: "2"
+  repository:
+    head: "04b497cff1505723b33d2723832e8c7eff3cffd0"
+    branch: hq/20261231-mumate-customer-table
+  previous: memory/events/2026/12/31/20261231T121721_mumate_customer_table_slice2_go.yaml
+  pull_requests:
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/108"
+      merge_commit: "3c04f68df441239308670eabff657155734b40d3"
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/109"
+      merge_commit: "bf50b06ee62ea8fac5a848a6607aac4320fd61be"
+    - url: "https://github.com/mojisejr/mootech-fe/pull/1051"
+      merge_commit: "9e4bdce7c18147592c9775a825b17594f284e6e7"
+  releases:
+    - "release run 52901592303 in mumate-infra: success. Deleted accounts leave the table."
+    - "release run 52906244298 in mumate-infra: success. Policy 2026-12.1, MEMBER_TRACE_OPEN on, no 5xx in the twelve minutes to 12:14."
+  checks:
+    - "Production: one member had accepted the new policy and one app open was recorded, for that member. No open was recorded without acceptance."
+    - "Production: a tagged link sets the source cookie."
+    - "Staging, signed in: home led to the updated-policy screen with the new text."
+    - "Production's customer table opened after the release and left out the deleted accounts."
+
+unresolved:
+  - "No source has been stored on production yet: it needs a new member who came through a tagged link and accepted the policy."
+  - "The agent has not seen a notice in the Discord room. Seven members had signed up by 11:35 after the switch, and the app logged no failed notice."
+  - "In slice 1's closeout, the two 503 answers are placed at the container recreate; they came at 08:50, during the release."
+  - "For about two and a half hours the table listed 135 people whose account deletion was complete. Their basic member row is still kept after the purge; that older gap is not changed here."
+  - "The first read of the table after a quiet spell can pass the 3 second limit. It is tried once more by itself; a cold read has not been seen since."
+  - "No legal review of the new policy text has been reported to the agent. Not tried on a real phone."
+
+next_action:
+  action: "None for this work. If members complain about the new consent screen, start from the policy file in mootech-fe."
