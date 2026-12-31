@@ -3,7 +3,7 @@
 **Workstream:** `mumate-customer-table-001`
 **State:** active
 **Execution lane:** single
-**Plan revision:** 0.1
+**Plan revision:** 0.2
 **Execution phase:** none
 **Execution state:** idle
 **Parallelism:** none
@@ -27,6 +27,14 @@ The business team chose, and the owner passed on, on 2026-12-31:
 - Everyone who can open bdash may see every member's name. Email, phone and
   member id stay out.
 - The phone menu of bdash was crowded. The agent decides its design.
+
+Added on 2026-12-31 (revision 0.2):
+
+- The business team asked for the CRM use to be named in the consent. The
+  policy says it, and every member is asked to accept it once.
+- The source and the app opens are recorded only after a member has accepted
+  that policy, and not for one who switched analytics off.
+- A deleted account leaves the table, and its two records are purged with it.
 
 ## Project links
 
