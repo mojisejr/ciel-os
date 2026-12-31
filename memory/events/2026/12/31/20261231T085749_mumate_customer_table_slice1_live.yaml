@@ -1,0 +1,52 @@
+schema_version: ciel.event.v0.1
+id: evt_20261231T085749_mumate_customer_table_slice1_live
+type: closeout
+recorded_at: "2026-12-31T08:57:49+07:00"
+recorded_by:
+  human: owner
+  agent: claude
+
+workstream:
+  id: mumate-customer-table-001
+  lane: single
+  objective: "A customer table on bdash and a notice for each new member."
+
+outcome:
+  status: ready-for-owner-merge
+  summary: >-
+    The customer table and the five-slot phone menu are live on production's bdash, and the new-member notice is switched
+    on. The code and tables for the source and the app opens are on production and closed.
+
+evidence:
+  plan: workstreams/mumate-customer-table-001/PLAN.md
+  plan_revision: "0.1"
+  slice: "1"
+  repository:
+    head: "c7587f0ef2551065ede33ee9e1e6d7e356cdfcd5"
+    branch: hq/20261231-mumate-customer-table
+  previous: memory/events/2026/12/31/20261231T085748_mumate_customer_table_slice1_authorized.yaml
+  pull_requests:
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/106"
+      merge_commit: "5b6b40ecf4fecddaaaa961cb56d89b8d6e38d7b4"
+    - url: "https://github.com/mojisejr/bazi-sft-dataset/pull/107"
+      merge_commit: "a03b816a9026bca6151625424e4346e345a79be1"
+    - url: "https://github.com/mojisejr/mootech-fe/pull/1050"
+      merge_commit: "1a483ff6088612a45d6cdcd210fa2a39bc346266"
+  releases:
+    - "release run 52881504424 in mumate-infra: success, with its five-minute watch."
+    - "mootech-fe migration 0050 committed on staging and on production before the release: two new tables."
+    - "SIGNUP_NOTICE_OPEN set on production and the fe container recreated, healthy after about 9 seconds."
+  checks:
+    - "Production, in the signed-in browser at 375 wide: all eight bdash pages answered 200 with the new menu, no sideways scroll, and the customers query took 0.7 seconds."
+    - "The page was also run locally on made-up data at 320, 390 and 1280 wide, with search, groups, pages and the menu sheet."
+    - "On staging an app open wrote one row and a tagged link set the source cookie. On production the same request sets none, because the part is closed."
+    - "Two 5xx answers were in production's access log around the container recreate, none in the five minutes after."
+
+unresolved:
+  - "No one had signed up between the switch and this record, so a real notice in the Discord room has not been seen. The address is of the right shape in the container; its value was not read."
+  - "The source and the app opens wait for the privacy wording: the settings screen says this data is analysed without identifying the member."
+  - "Google Analytics already receives a keyed id per member. The agent first told the owner it was not linked to members; that was wrong and was corrected with this delivery."
+  - "Not tried on a real phone."
+
+next_action:
+  action: "The owner decides slice 2 once the privacy wording is settled. Look at the first notice in the Discord room."
